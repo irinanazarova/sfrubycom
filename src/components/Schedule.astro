@@ -1,9 +1,10 @@
 ---
-// The 2026 schedule as a homepage section, rendered from
-// src/data/schedule-2026.js. One stage, two audiences: each talks block shows
-// who is in the hall and, beside it, the conversation group the other audience
-// is in at the same time. It used to be its own page; /schedule now redirects
-// to /#schedule, and the 2025 schedule lives on at /schedule-2025.
+// The 2026 schedule, rendered from src/data/schedule-2026.js. One stage, two
+// audiences: each talks block shows who is in the hall and, beside it, the
+// conversation group the other audience is in at the same time. It was a
+// homepage section during 2026 and lives on /2026 since the homepage turned to
+// 2027; /schedule and /speakers redirect there, and the 2025 schedule lives on
+// at /schedule-2025.
 //
 // Every talk slot is a button that opens the speaker's full card (the same
 // SpeakerProfile /speakers renders) in a native <dialog>. The open card is in
@@ -20,6 +21,7 @@ import { conferenceSpeakers, cfpNameAliases } from "../data/conference-2026.js";
 import { speakerKey } from "../utils/cfpTalks.js";
 import { buildProfiles } from "../utils/speakerProfiles.js";
 import cfpTalks from "../content/cfp-talks.json";
+import { videoFor2026, minutes, watchHref } from "../data/videos-2026.js";
 
 const { profiles } = buildProfiles(cfpTalks, conferenceSpeakers, cfpNameAliases);
 const profileByKey = new Map(profiles.map((p) => [p.key, p]));
@@ -54,8 +56,7 @@ const at = (d, hm) => `${d.date}T${hm.padStart(5, "0")}:00${PT_OFFSET}`;
 <section id="schedule" class="py-20 md:py-24 lg:pt-12 bg-sky-50 border-t-4 border-ink">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl mx-auto text-center">
-            <span class="px-plate px-font text-px8 px-3 py-1.5">Nov 10-12 · SFJAZZ</span>
-            <h2 class="px-font text-lg md:text-2xl text-gray-900 mt-6">
+            <h2 class="px-font text-lg md:text-2xl text-gray-900">
                 The schedule
             </h2>
             <p class="text-base md:text-lg text-gray-600 leading-relaxed mt-5">
@@ -210,6 +211,7 @@ const at = (d, hm) => `${d.date}T${hm.padStart(5, "0")}:00${PT_OFFSET}`;
                                                                     To be announced
                                                                 </p>
                                                             ) : profile ? (
+                                                                <>
                                                                 <button
                                                                     type="button"
                                                                     class="slot-btn group min-w-0 text-left tap-press"
@@ -223,6 +225,17 @@ const at = (d, hm) => `${d.date}T${hm.padStart(5, "0")}:00${PT_OFFSET}`;
                                                                     {/* one line on purpose: a line break before the comma renders as a space */}
                                                                     <span class="block text-sm text-gray-600 mt-1.5"><span class="font-medium text-ruby-600 underline-offset-2 group-hover:underline">{s.speaker}</span>, {s.org}</span>
                                                                 </button>
+                                                                {/* The recording, beside the slot button rather than
+                                                                    in it: a link inside a button is invalid. */}
+                                                                {videoFor2026(profile.key) && (
+                                                                    <a
+                                                                        href={watchHref(videoFor2026(profile.key).youtubeId)}
+                                                                        class="mt-2.5 flex w-fit items-center gap-1.5 px-plate px-plate--ruby px-font text-px8 px-2.5 py-1.5 tap-press tap-hit"
+                                                                    >
+                                                                        <span aria-hidden="true">&#9654;&#xFE0E;</span> Watch &#183; {minutes(videoFor2026(profile.key).seconds)}
+                                                                    </a>
+                                                                )}
+                                                                </>
                                                             ) : (
                                                                 <div class="min-w-0">
                                                                     <p class="font-display font-semibold text-base md:text-lg text-gray-900 leading-snug">
@@ -526,9 +539,15 @@ const at = (d, hm) => `${d.date}T${hm.padStart(5, "0")}:00${PT_OFFSET}`;
     const ptDate = (t: number) =>
         new Intl.DateTimeFormat("en-CA", { timeZone: "America/Los_Angeles" }).format(t);
 
+    // Once the last block has ended the schedule is an archive (/2026): nothing
+    // is live and nothing dims, so it reads like the program it was.
+    const timed = [...(section?.querySelectorAll<HTMLElement>("[data-start][data-end]") ?? [])];
+    const lastEnd = Math.max(...timed.map((el) => Date.parse(el.dataset.end!)));
+
     function markLive() {
         const t = now();
-        for (const el of section?.querySelectorAll<HTMLElement>("[data-start][data-end]") ?? []) {
+        if (t >= lastEnd) return;
+        for (const el of timed) {
             const start = Date.parse(el.dataset.start!);
             const end = Date.parse(el.dataset.end!);
             el.classList.toggle("is-live", t >= start && t < end);
@@ -542,8 +561,8 @@ const at = (d, hm) => `${d.date}T${hm.padStart(5, "0")}:00${PT_OFFSET}`;
     if (section && dayEls.length) {
         section.classList.add("js-days");
         const fromHash = location.hash.match(/^#day(\d+)$/)?.[1];
-        // Searched within the schedule: the hero's fighter panel carries the
-        // same data-speaker-dialog attribute, and comes first in the page.
+        // Searched within the schedule, so another element on the page with a
+        // data-speaker-dialog attribute can never pick the day.
         const fromSpeaker = initial
             ? section.querySelector(`.schedule-day [data-speaker-dialog="${CSS.escape(initial)}"]`)
                   ?.closest<HTMLElement>(".schedule-day")?.dataset.day

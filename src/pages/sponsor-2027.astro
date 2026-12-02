@@ -2,17 +2,14 @@
 /**
  * /sponsor-2027 — the sponsorship prospectus for the 2027 conference.
  *
- * Unlisted on purpose. The 2027 Luma page is private until the 2026
- * conference opens on Nov 10, 2026, so this page carries noindex, has no
- * Markdown twin, and is linked from no nav, footer or sitemap. It exists to
- * be emailed to a named company. Remove the robots meta and add the route to
- * src/lib/markdown-twins.js (with a renderer in src/lib/llm-content.js) when
- * 2027 goes public.
+ * Public since December 2026, when the homepage turned to 2027: the hero's
+ * sponsor card, the header's Sponsor link and /sponsors all lead here. Its
+ * Markdown twin is /sponsor-2027.md (sponsor2027Markdown in
+ * src/lib/llm-content.js).
  *
  * It is aimed at large engineering companies, not startups: the reasons in
  * whySponsor2027 lead with hiring and engineering brand, and the proof above
- * the prices is who sponsored and who sat in the room in 2026. Do not link
- * the Luma page from here while it is private.
+ * the prices is who sponsored and who sat in the room in 2026.
  */
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -35,6 +32,7 @@ import {
     sponsorFaq2027,
     sponsorInquiry2027,
 } from "../data/sponsor-tiers-2027.js";
+import { markdownTwinFor } from "../lib/markdown-twins.js";
 import { palette } from "../design/tokens.mjs";
 import "../styles/global.css";
 
@@ -51,8 +49,6 @@ const description = `Sponsor the San Francisco Ruby Conference 2027: one day of 
             name="viewport"
             content="width=device-width, initial-scale=1.0, viewport-fit=cover"
         />
-        <!-- Unlisted until 2027 is announced. See the note at the top. -->
-        <meta name="robots" content="noindex, nofollow" />
         <link rel="icon" type="image/x-icon" href="/favicon.ico" />
         <link
             rel="icon"
@@ -64,6 +60,7 @@ const description = `Sponsor the San Francisco Ruby Conference 2027: one day of 
         <meta name="description" content={description} />
         <meta name="theme-color" content={palette.ruby[600]} />
         <title>Sponsor the San Francisco Ruby Conference 2027 - SF Ruby</title>
+        <link rel="alternate" type="text/markdown" href={markdownTwinFor(Astro.url.pathname)} />
 
         <link
             rel="preload"

@@ -25,6 +25,7 @@
 import SocialLink from "./SocialLink.astro";
 import { toParagraphs } from "../utils/abstractText.js";
 import { speakerCardHref } from "../utils/speakerCard.js";
+import { videoFor2026, minutes, watchHref } from "../data/videos-2026.js";
 
 interface Props {
     profile: any;
@@ -42,6 +43,9 @@ const bio = toParagraphs(s.bio);
 // tapped had the time and the card replaced it.
 const when = s.slot && `${s.slot.weekday}, ${s.slot.date} · ${s.slot.time}`;
 const cardHref = speakerCardHref(s);
+// The talk's recording, once it is on YouTube (src/data/videos-2026.js). It
+// stays visible beside the share card at every width: the card cannot play.
+const video = videoFor2026(s.key);
 // 20 dialogs sit in the homepage's DOM at once, so 20 cards would be 8MB of
 // GIF on first paint. The src is withheld here and Schedule.astro fills it in
 // when the dialog opens, which is also the only moment the animation matters.
@@ -166,6 +170,17 @@ const poster = side && cardHref;
             </p>
         ))}
     </div>
+
+    {
+        video && (
+            <a
+                href={watchHref(video.youtubeId)}
+                class="px-btn px-font text-px10 gap-2 px-6 py-3.5 mt-5 self-start bg-ruby-500 text-white hover:bg-ruby-400 tap-press"
+            >
+                <span aria-hidden="true">&#9654;&#xFE0E;</span> Watch the talk &#183; {minutes(video.seconds)}
+            </a>
+        )
+    }
 
     <div
         data-speaker-bio

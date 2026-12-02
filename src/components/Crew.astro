@@ -9,6 +9,9 @@
 // since the nudge to draw one comes from the organizers themselves.
 import crew from "../content/crew-2026.json";
 
+// The line under the heading. /2026 thanks the crew after the fact.
+const { subtitle = "Say hi at SFJAZZ. They know where everything is." } = Astro.props;
+
 const people = [...(crew.organizers ?? []), ...(crew.volunteers ?? [])].sort((a, b) =>
     a.name.localeCompare(b.name),
 );
@@ -40,7 +43,7 @@ const islands = Array.from({ length: islandCount }, (_, i) =>
                         Organizers and volunteers
                     </h2>
                     <p class="text-base md:text-lg text-white px-shadow-ink-sm leading-relaxed mt-5">
-                        Say hi at SFJAZZ. They know where everything is.
+                        {subtitle}
                     </p>
                 </div>
 

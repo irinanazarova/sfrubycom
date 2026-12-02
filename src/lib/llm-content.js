@@ -22,9 +22,26 @@ import { getAllHosts } from "../data/hosts.js";
 import {
   conferenceSpeakers,
   cfpNameAliases,
-  ticketTiers,
   ticketLink,
 } from "../data/conference-2026.js";
+import {
+  CONFERENCE_2027,
+  EARLY_BIRD_2027,
+  ticketLink2027,
+} from "../data/conference-2027.js";
+import {
+  sponsorTiers2027,
+  whySponsor2027,
+  format2027,
+  sponsorFaq2027,
+  prospectus2027,
+  SPONSOR_CONTACT_2027,
+} from "../data/sponsor-tiers-2027.js";
+import {
+  videoFor2026,
+  openingVideos2026,
+  minutes,
+} from "../data/videos-2026.js";
 import {
   AUDIENCES,
   days,
@@ -50,15 +67,6 @@ import {
   DEADLINE_DISPLAY,
   FAQ_ITEMS,
 } from "../data/scholarship-2026.js";
-import {
-  ADDRESS,
-  MAPS,
-  transit,
-  garages,
-  programHours,
-  STREET_NOTE,
-  SOURCE_NOTE,
-} from "../data/venue-2026.js";
 import cfpTalks from "../content/cfp-talks.json";
 import crew from "../content/crew-2026.json";
 import news from "../content/news.json";
@@ -78,7 +86,6 @@ const SLACK_INVITE =
   "https://join.slack.com/t/sf-ruby/shared_invite/zt-3mi22dwb9-MGN_s0j_jNrt7hb4rvqkHg";
 const NEWSLETTER = "https://sfruby.substack.com/";
 const CONTACT_EMAIL = "conference@sfruby.com";
-const PIER_URL = "https://clouds.sfruby.com";
 
 // Strip the light HTML that sometimes appears in prose fields (<br>, <a>, entities).
 function plain(text) {
@@ -159,30 +166,7 @@ function upcomingMeetupsSection() {
     : `No meetup is on the calendar yet. Dates appear on [Luma](${LUMA_CALENDAR}).`;
 }
 
-// --- Conference (the homepage) ----------------------------------------------
-const price = (t) => `$${t.price}`;
-const note = (t) => String(t.note ?? "").replace(/\.+$/, "");
-const livePrices = ticketTiers
-  .filter((t) => t.state === "live")
-  .map((t) => t.price);
-const fromPrice = livePrices.length ? Math.min(...livePrices) : null;
-
-function ticketsSection(placement) {
-  const live = ticketTiers.filter((t) => t.state === "live");
-  const gone = ticketTiers.filter((t) => t.state === "gone");
-  const soon = ticketTiers.filter((t) => t.state === "soon");
-  const lines = [
-    ...live.map((t) => `- **${t.name}**: ${price(t)}. ${note(t)}.`),
-    ...soon.map((t) => `- ${t.name}: ${price(t)}. ${note(t)}.`),
-    ...gone.map((t) => `- ${t.name}: ${price(t)}. ${note(t)}.`),
-  ];
-  return `${lines.join("\n")}
-
-Buy on Luma: ${ticketLink(placement)}
-
-Teams of five and more get 10% off and a segment on stage: ${SITE}/team. Need company sign-off to attend? The email to send is at ${SITE}/manager.md.`;
-}
-
+// --- Conference 2026 (/2026) -----------------------------------------------
 // The same merge the speaker cards render, keyed by speaker. The schedule and
 // the speaker list below it both read titles from here, so the twin cannot
 // name a talk two ways in one file.
@@ -227,9 +211,11 @@ ${fmtDay(d)}. ${d.tagline}`;
             .map((s) => {
               const at = s.start ? `${formatTime(s.start)}: ` : "";
               if (s.tba) return `  - ${at}To be announced`;
-              const title =
-                byKey.get(speakerKey(s.speaker))?.title || s.title;
-              return `  - ${at}**${title}**, ${s.speaker} (${s.org})`;
+              const key = speakerKey(s.speaker);
+              const title = byKey.get(key)?.title || s.title;
+              const video = videoFor2026(key);
+              const watch = video ? `. Video: ${youtubeUrl(video.youtubeId)}` : "";
+              return `  - ${at}**${title}**, ${s.speaker} (${s.org})${watch}`;
             })
             .join("\n");
           const group = b.group
@@ -247,6 +233,34 @@ ${fmtDay(d)}. ${d.tagline}`;
       return `${head}\n\n${blocks}${links ? `\n\n${links}` : ""}`;
     })
     .join("\n\n");
+}
+
+const youtubeUrl = (id) => `https://youtu.be/${id}`;
+
+// Every published 2026 video in the order it ran on stage, as list lines.
+// Shared by the homepage twin and the videos twin.
+function videos2026Lines() {
+  const byKey = profilesByKey();
+  const lines = [];
+  for (const d of days) {
+    for (const o of openingVideos2026.filter((v) => v.day === d.n))
+      lines.push(
+        `- Day ${d.n}: **${o.title}**, ${o.speaker} (${o.org}), ${minutes(o.seconds)}. ${youtubeUrl(o.youtubeId)}`,
+      );
+    for (const b of d.blocks)
+      for (const s of b.sessions ?? []) {
+        if (s.tba) continue;
+        const key = speakerKey(s.speaker);
+        const video = videoFor2026(key);
+        const p = byKey.get(key);
+        if (!video || !p) continue;
+        const kind = b.kind === "keynote" ? "keynote, " : "";
+        lines.push(
+          `- Day ${d.n}: **${p.title}**, ${p.name} (${kind}${p.orgs?.[0]?.name ?? s.org}), ${minutes(video.seconds)}. ${youtubeUrl(video.youtubeId)}`,
+        );
+      }
+  }
+  return lines;
 }
 
 // Speakers in schedule order, then anyone on the roster the schedule has not
@@ -278,6 +292,9 @@ function speakersSection() {
         `### ${p.name}${p.keynote ? " (keynote)" : ""}`,
         meta,
         p.title ? `Talk: **${p.title}**` : "",
+        videoFor2026(p.key)
+          ? `Video: ${youtubeUrl(videoFor2026(p.key).youtubeId)} (${minutes(videoFor2026(p.key).seconds)})`
+          : "",
         p.abstract ? prose(p.abstract) : "",
         p.bio ? prose(p.bio) : "",
         socials ? `Links: ${socials}` : "",
@@ -302,38 +319,8 @@ const attendingSection = () => {
   const org = organizers.length
     ? `\n\nOrganizers: ${organizers.map((c) => c.name).join(", ")}`
     : "";
-  return `Companies with two or more ticket holders, volunteers included. Updated on every deploy.\n\n${names.join(" · ")}${org}`;
+  return `Companies with two or more ticket holders, volunteers included.\n\n${names.join(" · ")}${org}`;
 };
-
-function venueSection() {
-  const hours = programHours()
-    .map((h) => `Day ${h.n} runs ${h.opens} to ${h.closes}`)
-    .join(", ");
-  const transitLines = transit
-    .map((t) => `- **${t.name}**: ${t.detail} ${t.meta}.`)
-    .join("\n");
-  const garageLines = garages
-    .map(
-      (g) =>
-        `- **[${g.name}](${g.href})**, ${g.address}. ${g.walk}. ${g.rates
-          .map(([k, v]) => `${k}: ${v}`)
-          .join("; ")}. ${g.note}`,
-    )
-    .join("\n");
-  return `[SFJAZZ Center](https://www.sfjazz.org/), ${ADDRESS}, at Fell, in Hayes Valley. Entrance on Franklin. ${hours}.
-
-Directions: [Google Maps](${MAPS.google}), [Apple Maps](${MAPS.apple}).
-
-Public transit:
-${transitLines}
-
-Parking:
-${garageLines}
-
-${STREET_NOTE}
-
-${SOURCE_NOTE}`;
-}
 
 const crewSection = () =>
   [...(crew.organizers ?? []), ...(crew.volunteers ?? [])]
@@ -341,21 +328,70 @@ const crewSection = () =>
     .sort((a, b) => a.localeCompare(b))
     .join(" · ");
 
+// The homepage: 2027 tickets and sponsorships, the 2026 recap, the meetup.
 export function homeMarkdown() {
-  return `# San Francisco Ruby Conference 2026
+  const tiers = sponsorTiers2027
+    .map((t) => `- **${t.name}**: ${t.price ?? "custom quote"}. ${t.description}`)
+    .join("\n");
+  return `# San Francisco Ruby Conference 2027
 
-> Nov 10-12, 2026 at SFJAZZ Center, San Francisco. Two days of Ruby talks for small teams and big teams, Day 1 AI-heavy and Day 2 AI-light, then a community day. ${fromPrice ? `Tickets from $${fromPrice}. ` : ""}Organized by [Evil Martians](https://evilmartians.com).
+> ${CONFERENCE_2027.date} at SFJAZZ Center, San Francisco, the same venue as 2026. Year three of the conference, organized by [Evil Martians](https://evilmartians.com) and SF Ruby (${SITE}), the community for Ruby developers and founders in San Francisco.
 
-Year two of the conference, run by SF Ruby (${SITE}), the community for Ruby developers and founders in San Francisco. While Small teams are in a talk, Big teams are in a conversation group, then they swap. Keynotes are for everyone.
-
-- Tickets: ${ticketLink("index-md")}
-- The schedule on the site: ${SITE}/#schedule
-- Sponsor: ${SITE}/sponsor-2026.md
-- Questions: ${CONTACT_EMAIL}
+The program and speakers are not announced yet.
 
 ## Tickets
 
-${ticketsSection("index-md-tickets")}
+${EARLY_BIRD_2027.name}: $${EARLY_BIRD_2027.price} until ${EARLY_BIRD_2027.closes}, 2027.
+
+Buy on Luma: ${ticketLink2027("index-md")}
+
+## Sponsor 2027
+
+A sponsorship starts the day you sign: your open Ruby roles go on the SF Ruby jobs board, and in September your engineers and recruiters meet the community at SFJAZZ. Packages are held at 2026 prices.
+
+${tiers}
+
+Every package with its benefits: ${SITE}/sponsor-2027.md. Questions: ${SPONSOR_CONTACT_2027.email}.
+
+## 2026
+
+The 2026 conference ran Nov 10-12 at SFJAZZ. Thank you to every speaker, sponsor, volunteer and attendee. Day 1 talks are out. Day 2 talks and photos are coming.
+
+${videos2026Lines().join("\n")}
+
+The schedule with every talk and speaker, the sponsors, the companies in the room and the crew: ${SITE}/2026.md.
+
+## The monthly meetup
+
+Talks and demos at a Ruby company in San Francisco. Free.
+
+${upcomingMeetupsSection()}
+
+Recordings and hosts: ${SITE}/meetup.md.
+
+## SF Ruby all year round
+
+- [Jobs](${SITE}/jobs.md): Ruby and Rails roles at SF-area startups, audited monthly.
+- [Startups](${SITE}/startups.md): companies building on Ruby.
+- [Videos](${SITE}/videos.md): conference talks and meetup recordings.
+- [News](${SITE}/news.md): funding, launches, and hiring at Ruby companies.
+- [About](${SITE}/about.md): what SF Ruby is and how to get in touch.
+- Slack: ${SLACK_INVITE}
+- Past conferences: [2026](${SITE}/2026.md), [2025 schedule](${SITE}/schedule-2025), [2025 speakers](${SITE}/speakers-2025), [2025 sponsors](${SITE}/sponsors-2025).
+- Questions: ${CONTACT_EMAIL}
+`;
+}
+
+// /2026: the 2026 conference as it happened, the homepage twin it used to be.
+export function conference2026Markdown() {
+  return `# San Francisco Ruby Conference 2026
+
+> Nov 10-12, 2026 at SFJAZZ Center, San Francisco. Two days of Ruby talks for small teams and big teams, Day 1 AI-heavy and Day 2 AI-light, then a community day. Organized by [Evil Martians](https://evilmartians.com).
+
+Year two of the conference, run by SF Ruby (${SITE}), the community for Ruby developers and founders in San Francisco. While Small teams were in a talk, Big teams were in a conversation group, then they swapped. Keynotes were for everyone. Day 1 talks are out, linked below. Day 2 talks and photos are coming.
+
+- The schedule on the site: ${SITE}/2026#schedule
+- Next: the 2027 conference, ${CONFERENCE_2027.date} at SFJAZZ: ${SITE}/index.md
 
 ## Schedule
 
@@ -369,38 +405,67 @@ ${speakersSection()}
 
 ${sponsorsSection()}
 
-Join them: ${SITE}/sponsor-2026.md
+Sponsor 2027: ${SITE}/sponsor-2027.md
 
-## Companies attending
+## Companies in the room
 
 ${attendingSection()}
-
-## The Pier
-
-Everyone who comes gets a character. [The Pier](${PIER_URL}) is an 8-bit San Francisco where attendees, speakers and volunteers walk around as pixel versions of themselves. Buy a ticket, get a character. New quests come out until November, and the last badges are earned in person at SFJAZZ.
-
-## Venue and getting there
-
-${venueSection()}
 
 ## Organizers and volunteers
 
 ${crewSection()}
+`;
+}
 
-## SF Ruby all year round
+// --- Sponsor 2027 -----------------------------------------------------------
+export function sponsor2027Markdown() {
+  const format = format2027.map((f) => `- **${f.label}.** ${f.text}`).join("\n");
+  const why = whySponsor2027
+    .map((r) => `- **${r.title}.** ${r.text}`)
+    .join("\n");
+  const tiers = sponsorTiers2027
+    .map((t) => {
+      const head = `### ${t.name}: ${t.price ?? "custom quote"}`;
+      const benefits = t.benefits.map((b) => `- ${b}`).join("\n");
+      return `${head}\n${t.description}\n${benefits}`;
+    })
+    .join("\n\n");
+  const faq = sponsorFaq2027
+    .map((q) => `**${q.question}** ${q.answer}`)
+    .join("\n\n");
+  const room = [...guests, ...organizers].map((c) => displayName(c.name));
 
-SF Ruby meets every month: free meetups, a jobs board, and Ruby news.
+  return `# Sponsor the San Francisco Ruby Conference 2027
 
-- [Meetup](${SITE}/meetup.md): the next dates, recordings, and the companies that host it.
-- [Jobs](${SITE}/jobs.md): Ruby and Rails roles at SF-area startups, audited monthly.
-- [Startups](${SITE}/startups.md): companies building on Ruby.
-- [Videos](${SITE}/videos.md): conference talks and meetup recordings.
-- [News](${SITE}/news.md): funding, launches, and hiring at Ruby companies.
-- [About](${SITE}/about.md): what SF Ruby is and how to get in touch.
-- Last year: [2025 schedule](${SITE}/schedule-2025), [2025 speakers](${SITE}/speakers-2025), [2025 sponsors](${SITE}/sponsors-2025).
+> ${prospectus2027.headline} ${CONFERENCE_2027.date} at SFJAZZ, San Francisco.
 
-Next meetups:
-${upcomingMeetupsSection()}
+${prospectus2027.audience} ${prospectus2027.founders}
+
+## The format
+
+${format}
+
+## Why sponsor
+
+${why}
+
+## 2027 packages
+
+${prospectus2027.earlyText}
+
+${tiers}
+
+## 2026 sponsors
+
+${sponsorsSection()}
+${room.length ? `\n## Companies in the room in 2026\n\n${room.join(" · ")}\n` : ""}
+## Questions
+
+${faq}
+
+## Contact
+
+${prospectus2027.nextStep} Email ${SPONSOR_CONTACT_2027.email}. The conference: ${SITE}/index.md.
 `;
 }
 
@@ -535,7 +600,7 @@ ${hosts}
 - Slack: ${SLACK_INVITE}
 - Newsletter: ${NEWSLETTER}
 - Photos: ${SITE}/photos
-- The conference, Nov 10-12, 2026: ${SITE}/index.md
+- The conference, ${CONFERENCE_2027.date}: ${SITE}/index.md
 `;
 }
 
@@ -620,7 +685,10 @@ export function videosMarkdown() {
 
 > Conference talks from SF Ruby Conf and recordings of the monthly SF Bay Area Ruby meetups. See ${SITE}/videos for the browsable library.
 
-## Conference talks
+## SF Ruby Conference 2026 talks
+${videos2026Lines().join("\n")}
+
+## SF Ruby Conference 2025 talks
 ${confTalks}
 
 ## Meetup recordings
@@ -663,7 +731,7 @@ SF Ruby exists to promote Ruby as the language of choice for new startups, showc
 
 ## What we do
 - **Monthly meetups** with talks, demos, and networking: ${SITE}/meetup.md. RSVP on [Luma](${LUMA_CALENDAR}).
-- **Annual conference.** The 2026 San Francisco Ruby Conference aims to bring 400 Rubyists together: two days of talks and a community day, November 10–12 at SFJAZZ: ${SITE}/index.md.
+- **Annual conference.** The San Francisco Ruby Conference is back at SFJAZZ on ${CONFERENCE_2027.date}: ${SITE}/index.md. The 2026 conference, Nov 10-12: ${SITE}/2026.md.
 - **Startup directory.** Ruby startups in the Bay Area, from pre-seed to public companies: ${SITE}/startups.md.
 - **Jobs board.** Ruby and Rails roles, audited monthly: ${SITE}/jobs.md. Companies post at ${SITE}/jobs/post.
 - **Scholarship program.** Free conference tickets for students and early-career Rubyists new to the community: ${SITE}/scholarship.md.
@@ -743,6 +811,8 @@ ${LUNCH_NOTE} ${MAP_CREDIT}.
 // --- Page registry (drives the .md endpoint, llms.txt and llms-full.txt) ----
 const RENDERERS = {
   index: homeMarkdown,
+  "sponsor-2027": sponsor2027Markdown,
+  2026: conference2026Markdown,
   lunch: lunchMarkdown,
   manager: managerMarkdown,
   "sponsor-2026": sponsorMarkdown,
@@ -764,7 +834,7 @@ export const PAGES = TWINS.map((t) => {
   return { ...t, render };
 });
 
-const CONFERENCE_SLUGS = ["index", "lunch", "manager", "sponsor-2026", "scholarship"];
+const CONFERENCE_SLUGS = ["index", "sponsor-2027", "2026", "lunch", "manager", "sponsor-2026", "scholarship"];
 
 export function llmsTxt() {
   const link = (p) => `- [${p.title}](${SITE}/${p.slug}.md): ${p.description}`;
@@ -777,23 +847,23 @@ export function llmsTxt() {
 
   return `# SF Ruby
 
-> The community for Ruby developers, founders, and startups in San Francisco: the San Francisco Ruby Conference (Nov 10-12, 2026 at SFJAZZ), a monthly meetup, a curated Ruby/Rails jobs board, a startup directory, talk recordings, and a running feed of Ruby company news. Organized by Evil Martians.
+> The community for Ruby developers, founders, and startups in San Francisco: the San Francisco Ruby Conference (${CONFERENCE_2027.date} at SFJAZZ), a monthly meetup, a curated Ruby/Rails jobs board, a startup directory, talk recordings, and a running feed of Ruby company news. Organized by Evil Martians.
 
 Every page below is available as Markdown by appending \`.md\` to its URL, or by requesting the HTML URL with an \`Accept: text/markdown\` header. All of them in one file: ${SITE}/llms-full.txt.
 
-## Conference 2026
+## Conference
 ${conference.join("\n")}
 
 ## Community
 ${community.join("\n")}
 
 ## Also
-- Tickets: ${ticketLink("llms-txt")}
+- Tickets: ${ticketLink2027("llms-txt")}
 - Meetup RSVPs: ${LUMA_CALENDAR}
 - Slack: ${SLACK_INVITE}
 - Newsletter: ${NEWSLETTER}
 - News feed (RSS): ${SITE}/news/rss.xml
-- The Pier, the pre-conference game: ${PIER_URL}
+- 2026 archive: ${SITE}/2026
 - 2025 archive: ${SITE}/schedule-2025, ${SITE}/speakers-2025, ${SITE}/sponsors-2025
 - Contact: ${CONTACT_EMAIL}
 `;

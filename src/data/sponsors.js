@@ -1,3 +1,5 @@
+import { sponsorTiers2027, sponsors2027 } from "./sponsor-tiers-2027.js";
+
 // ============================================================
 // SF Ruby Conference 2026 — current sponsors
 // Rendered on the homepage (#sponsors-2026 section + hero ticker).
@@ -705,15 +707,26 @@ export function getAllSponsors() {
   return Object.values(sponsors);
 }
 
-// The 2026 sponsors whose jobs /jobs pins to the top: Emerald and up, which
+// The sponsors whose jobs /jobs pins to the top. 2026: Emerald and up, which
 // counts the Ruby-priced Coffee, Passport and Speaker Dinner tiers. Community,
 // Travel and Media do not qualify a company for the board (CLAUDE.md,
-// "Inclusion policy"). Read from the 2026 tiers on purpose: a job's sponsorId
+// "Inclusion policy"). 2027: every tier whose package includes job board
+// postings (Pickaxe, Ruby, Emerald), from the day the sponsor is added to
+// `sponsors2027`. Read from the yearly tiers on purpose: a job's sponsorId
 // points into the 2025 `sponsors` archive, so it says nothing about this year.
 const NOT_JOB_BOARD_TIERS = ["Community Sponsor", "Travel Sponsors", "Media Sponsors"];
-const jobBoardSponsorNames = conference2026SponsorTiers
-  .filter((t) => !NOT_JOB_BOARD_TIERS.includes(t.tier))
-  .flatMap((t) => t.sponsors.map((s) => s.name.toLowerCase()));
+const JOB_BOARD_TIERS_2027 = sponsorTiers2027
+  .filter((t) => t.benefits.some((b) => /job board posting/i.test(b)))
+  .map((t) => t.name);
+const unknown2027 = sponsors2027.filter((s) => !sponsorTiers2027.some((t) => t.name === s.tier));
+if (unknown2027.length)
+  throw new Error(`sponsors2027: unknown tier for ${unknown2027.map((s) => `${s.name} (${s.tier})`).join(", ")}`);
+const jobBoardSponsorNames = [
+  ...conference2026SponsorTiers
+    .filter((t) => !NOT_JOB_BOARD_TIERS.includes(t.tier))
+    .flatMap((t) => t.sponsors.map((s) => s.name)),
+  ...sponsors2027.filter((s) => JOB_BOARD_TIERS_2027.includes(s.tier)).map((s) => s.name),
+].map((n) => n.toLowerCase());
 export function isJobBoardSponsor(companyName) {
   const n = (companyName ?? "").toLowerCase();
   return jobBoardSponsorNames.some((s) => n === s || n.startsWith(`${s} `));

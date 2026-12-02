@@ -19,10 +19,10 @@
   to = "/"
   status = 301
 
-# The conference is the homepage now; the old page 301s home
+# The 2026 conference lives on /2026 since the homepage turned to 2027
 [[redirects]]
   from = "/conference-2026"
-  to = "/"
+  to = "/2026"
   status = 301
 
 [[redirects]]
@@ -40,25 +40,25 @@
   to = "/videos/:splat"
   status = 301
 
-# The 2026 schedule is a homepage section. 302 rather than 301 while the
-# placement is being tried out, so a change of mind is not cached away.
+# The schedule is 2026's until 2027 has one, so 302: the target will change.
 [[redirects]]
   from = "/schedule"
-  to = "/#schedule"
+  to = "/2026#schedule"
   status = 302
 
 # The 2026 speakers live in the schedule's talk cards. The page still builds
 # (it is the roster's full view), so the redirect is forced over the file.
 [[redirects]]
   from = "/speakers"
-  to = "/#schedule"
+  to = "/2026#schedule"
   status = 302
   force = true
 
+# The current year's prospectus. 302, since the year in the target changes.
 [[redirects]]
   from = "/sponsors"
-  to = "/sponsor-2026"
-  status = 301
+  to = "/sponsor-2027"
+  status = 302
 
 [[redirects]]
   from = "/startup-demos"
