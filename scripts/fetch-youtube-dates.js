@@ -18,15 +18,17 @@ import { fileURLToPath } from "url";
 import { talks } from "../src/data/talks.js";
 import { getAllMeetupRecordings } from "../src/data/meetup-recordings.js";
 import { getAllEmVideos } from "../src/data/em-videos.js";
+import { talkVideos2026, openingVideos2026 } from "../src/data/videos-2026.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(__dirname, "..", "src", "content", "youtube-dates.json");
 
-// Collect every unique YouTube id across the three sources.
+// Collect every unique YouTube id across the four sources.
 const ids = new Set();
 for (const t of Object.values(talks)) if (t.youtubeId) ids.add(t.youtubeId);
 for (const m of getAllMeetupRecordings()) if (m.youtubeId) ids.add(m.youtubeId);
 for (const v of getAllEmVideos()) if (v.youtubeId) ids.add(v.youtubeId);
+for (const v of [...Object.values(talkVideos2026), ...openingVideos2026]) ids.add(v.youtubeId);
 
 // Start from the existing cache so a failed fetch never loses a known date.
 let cache = {};

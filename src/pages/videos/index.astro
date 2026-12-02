@@ -10,6 +10,12 @@ import { getAllEmVideos } from "../../data/em-videos.js";
 import { events } from "../../data/events.js";
 import youtubeDates from "../../content/youtube-dates.json";
 import talkSummaries from "../../content/talk-summaries.json";
+import { days as days2026 } from "../../data/schedule-2026.js";
+import { conferenceSpeakers, cfpNameAliases } from "../../data/conference-2026.js";
+import { talkVideos2026, openingVideos2026 } from "../../data/videos-2026.js";
+import { buildProfiles } from "../../utils/speakerProfiles.js";
+import { speakerKey } from "../../utils/cfpTalks.js";
+import cfpTalks from "../../content/cfp-talks.json";
 
 const meetupRecordings = getAllMeetupRecordings();
 const emVideos = getAllEmVideos();
@@ -155,6 +161,52 @@ for (const talk of [...conferenceTalks, ...startupDemos]) {
     });
 }
 
+// 2026 conference: every published talk, in the order it ran on stage, with
+// the title, speaker and abstract the schedule prints (buildProfiles, where the
+// CFP app owns the title). Ids live in src/data/videos-2026.js.
+const CONF_EVENT_2026 = "SF Ruby Conference 2026";
+const { profiles: profiles2026 } = buildProfiles(cfpTalks, conferenceSpeakers, cfpNameAliases);
+const profile2026 = new Map(profiles2026.map((p: any) => [p.key, p]));
+let stageOrder = 0;
+for (const d of days2026) {
+    for (const o of openingVideos2026.filter((v) => v.day === d.n)) {
+        items.push({
+            yt: o.youtubeId,
+            start: 0,
+            slug: "talks",
+            event: CONF_EVENT_2026,
+            title: o.title,
+            speaker: o.speaker,
+            org: o.org,
+            desc: "",
+            date: d.date,
+            order: stageOrder++,
+        });
+    }
+    for (const b of d.blocks) {
+        for (const sess of b.sessions ?? []) {
+            if (sess.tba) continue;
+            const key = speakerKey(sess.speaker);
+            const video = talkVideos2026[key];
+            const p: any = profile2026.get(key);
+            if (!video || !p) continue;
+            items.push({
+                yt: video.youtubeId,
+                start: 0,
+                slug: b.kind === "keynote" ? "keynotes" : "talks",
+                sumKey: `v:${video.youtubeId}`,
+                event: CONF_EVENT_2026,
+                title: p.title,
+                speaker: p.name,
+                org: p.orgs?.[0]?.name || "",
+                desc: clean(p.abstract),
+                date: d.date,
+                order: stageOrder++,
+            });
+        }
+    }
+}
+
 // Meetups: substantial talks (seek to timestamp) + one "full recording" row, last.
 for (const rec of meetupRecordings) {
     if (!rec.youtubeId) continue;
@@ -240,7 +292,7 @@ const first = items[0];
 <BaseLayout
     ogImage="/og/videos.png"
     title="Ruby Videos - SF Ruby"
-    description="Watch Ruby and Rails videos: Startups on Rails founder interviews, SF Ruby Conference 2025 talks, monthly meetup recordings, and more. Newest first."
+    description="Watch Ruby and Rails videos: Startups on Rails founder interviews, SF Ruby Conference 2026 and 2025 talks, monthly meetup recordings, and more. Newest first."
 >
     <!-- Hero -->
     <PageHero title="Videos" compact>

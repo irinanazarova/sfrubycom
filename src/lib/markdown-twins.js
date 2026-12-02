@@ -13,9 +13,23 @@ export const TWINS = [
   {
     path: "/",
     slug: "index",
+    title: "San Francisco Ruby Conference 2027",
+    description:
+      "September 9, 2027 at SFJAZZ: tickets, sponsorship packages, the 2026 recap and the next monthly meetups.",
+  },
+  {
+    path: "/sponsor-2027",
+    slug: "sponsor-2027",
+    title: "Sponsor the 2027 conference",
+    description:
+      "2027 sponsorship packages with prices and benefits, the format, who sponsored and who came in 2026, and how to reach us.",
+  },
+  {
+    path: "/2026",
+    slug: "2026",
     title: "San Francisco Ruby Conference 2026",
     description:
-      "Nov 10-12, 2026 at SFJAZZ: the schedule with every talk and conversation group, the speakers with abstracts and bios, tickets, sponsors, the companies attending, the venue and how to get there.",
+      "Nov 10-12, 2026 at SFJAZZ: the schedule with every talk and conversation group, the speakers with abstracts and bios, the sponsors, the companies in the room and the crew.",
   },
   {
     path: "/lunch",

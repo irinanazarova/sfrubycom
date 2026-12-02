@@ -1,0 +1,44 @@
+// Talk videos from the 2026 conference, published on the Evil Martians channel
+// (https://www.youtube.com/@evil.martians/videos). Day 1 went up on Dec 1, 2026.
+//
+// Keyed by speakerKey (src/utils/cfpTalks.js), the key every 2026 surface
+// shares. Only what YouTube has lives here: the video id and its length in
+// seconds. The title, speaker, org and abstract come from buildProfiles(),
+// where the CFP app owns the title, so a video can never be named differently
+// from the talk on the schedule.
+//
+// Rendered by the homepage recap, /2026 (the schedule's slots and speaker
+// cards), /videos and the Markdown twins. Add Day 2 here as it is published.
+export const talkVideos2026 = {
+    "irina-nazarova": { youtubeId: "lsYyTPKoHEM", seconds: 2231 },
+    "vladimir-dementyev": { youtubeId: "vZxMkzulpXg", seconds: 2369 },
+    "madison-sites": { youtubeId: "ReLofPq5c08", seconds: 2086 },
+    "jp-camara": { youtubeId: "kOzesj7HTv4", seconds: 1504 },
+    "travis-turner": { youtubeId: "VPd_YY-J14s", seconds: 1862 },
+    "svyatoslav-kryukov": { youtubeId: "vfq9HBJnBTI", seconds: 1089 },
+    "carmine-paolino": { youtubeId: "bMpNgXovtug", seconds: 1471 },
+    "cj-avilla": { youtubeId: "CVGV2U55ypY", seconds: 1563 },
+    "sergey-karayev": { youtubeId: "_fFr6rOCyqE", seconds: 1582 },
+    "ryan-sherlock": { youtubeId: "1fE5jYEPPCI", seconds: 2330 },
+};
+
+// The welcome words on each day are not talks and have no speaker profile.
+export const openingVideos2026 = [
+    {
+        day: 1,
+        date: "2026-11-10",
+        title: "Opening words",
+        speaker: "Amanda Kinney",
+        org: "Evil Martians",
+        youtubeId: "TCefxIUTDvA",
+        seconds: 244,
+    },
+];
+
+export const videoFor2026 = (key) => talkVideos2026[key] ?? null;
+
+// "39 min" for a card.
+export const minutes = (seconds) => `${Math.round(seconds / 60)} min`;
+
+// The on-site player: /videos plays the video in place and keeps the list.
+export const watchHref = (youtubeId) => `/videos?v=${youtubeId}`;

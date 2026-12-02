@@ -1,0 +1,59 @@
+---
+// /2026: the 2026 conference as it happened, moved off the homepage when the
+// homepage turned to 2027. The schedule with every speaker card (?speaker=<key>
+// still opens one), the sponsors, the companies in the room and the crew,
+// rendered by the same components the homepage used, so nothing here is
+// copied. /schedule and /speakers redirect here (netlify.toml). Talk videos
+// and photos are not out yet: when they are, link them from the hero.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHero from "../components/PageHero.astro";
+import Schedule from "../components/Schedule.astro";
+import SponsorTiers from "../components/SponsorTiers.astro";
+import CompaniesAttending from "../components/CompaniesAttending.astro";
+import Crew from "../components/Crew.astro";
+import { ticketEventClass } from "../data/conference-2026.js";
+import { SHORT_DATE_2027, ticketLink2027 } from "../data/conference-2027.js";
+---
+
+<BaseLayout
+    title="San Francisco Ruby Conference 2026 - SF Ruby"
+    description="The San Francisco Ruby Conference 2026, Nov 10-12 at SFJAZZ: the schedule with every talk and speaker, the sponsors, the companies in the room and the crew."
+>
+    <PageHero
+        label="Nov 10-12, 2026 · SFJAZZ"
+        title="San Francisco Ruby Conference 2026"
+        lede="Thank you to every speaker, sponsor, volunteer and attendee. Day 1 talks are out. Day 2 talks and photos are coming."
+        next="var(--sky-50)"
+    >
+        <div class="flex flex-wrap justify-center gap-3">
+            <a
+                href={ticketLink2027("2026-page")}
+                target="_blank"
+                rel="noopener noreferrer"
+                class={`px-btn px-btn--gold px-font text-px9 px-5 py-3.5 tap-press ${ticketEventClass("2026-page")}`}
+            >
+                2027 tickets · {SHORT_DATE_2027}
+            </a>
+        </div>
+    </PageHero>
+
+    <Schedule />
+
+    <section id="sponsors-2026" class="py-20 md:py-24 bg-white border-t-4 border-ink">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <span class="px-plate px-plate--gold px-font text-px8 px-3 py-1.5">Sponsors</span>
+            <h2 class="px-font text-lg md:text-2xl text-gray-900 mt-6 mb-2">Backing year two</h2>
+            <p class="text-base md:text-lg text-gray-600 mt-4 mb-10">Thank you to the companies behind the conference.</p>
+            <SponsorTiers />
+        </div>
+    </section>
+
+    <CompaniesAttending
+        eyebrow="Who was in the room"
+        title="Ruby companies at SFJAZZ"
+        subtitle="Every company that brought two or more people."
+        cta={false}
+    />
+
+    <Crew subtitle="Thank you for running the three days." />
+</BaseLayout>
