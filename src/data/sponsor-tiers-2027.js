@@ -77,6 +77,13 @@ export const sponsorTiers2027 = [
   },
 ];
 
+// Who has signed for 2027, by company name as it appears on /jobs, and the
+// tier name from sponsorTiers2027 above. A sponsor on a tier that includes job
+// board postings is pinned on /jobs from the day it is added here
+// (isJobBoardSponsor in sponsors.js) and qualifies for the board under the
+// inclusion policy. Example: { name: "Fin", tier: "Ruby tier" }.
+export const sponsors2027 = [];
+
 // Where a 2027 sponsor writes.
 export const SPONSOR_CONTACT_2027 = {
   email: "vicamelnikova@evilmartians.com",

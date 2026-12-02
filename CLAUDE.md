@@ -162,7 +162,7 @@ Audit URLs monthly alongside the News refresh. Stale listings erode site credibi
 
 A Ruby/Rails role qualifies when it passes **one** of these, and is in California (in-person) or US-remote. The public version is `src/components/PostingRulesModal.astro`; keep the two in sync.
 
-1. **The company supports the community:** a 2026 conference sponsor at Emerald tier or above (`conference2026SponsorTiers`), or an SF Ruby meetup host (`src/data/hosts.js`). Travel, Community and Media sponsorships do not qualify. Late-stage companies get on only this way.
+1. **The company supports the community:** a 2026 conference sponsor at Emerald tier or above (`conference2026SponsorTiers`), a 2027 sponsor on a package with job board postings (`sponsors2027` in `src/data/sponsor-tiers-2027.js`: Pickaxe, Ruby or Emerald), or an SF Ruby meetup host (`src/data/hosts.js`). Travel, Community and Media sponsorships do not qualify. Late-stage companies get on only this way.
 2. **The role is entry-level or junior,** at any company.
 3. **The company is early-stage,** primarily Bay Area: before Series C, under a $1B valuation, and not PE-owned, acquired or public. Hitting any of those makes it late-stage.
 
@@ -172,7 +172,7 @@ A real Ruby/Rails role that fails only this policy goes in the `PENDING SPONSORS
 
 **Entry-level roles are highlighted everywhere a job appears.** `isEntryLevel` (`src/utils/jobFacets.js`) reads the title (intern, new grad, junior, early career) or an explicit `entryLevel: true` on the record, for a role whose title does not say it (Ascend's "Software Engineer" asking 1 to 3 years); `entryLevel: false` overrides the title. /jobs gives them a green "Entry level" badge, sorts them right after sponsors, and puts an "N entry-level roles" button in the hero; `/jobs?level=entry` opens the board filtered to them. The #jobs Slack post lists them first, tagged, with that link. The review job sets the flag.
 
-**/jobs pins this year's sponsors, Emerald and up** (`isJobBoardSponsor` in `src/data/sponsors.js`, read from `conference2026SponsorTiers`). A job's `sponsorId` only names its company record, which lives in the 2025 `sponsors` archive, so it no longer decides pinning.
+**/jobs pins the 2026 sponsors, Emerald and up, and the 2027 sponsors whose package includes job postings** (`isJobBoardSponsor` in `src/data/sponsors.js`, read from `conference2026SponsorTiers` and `sponsors2027`). A 2027 sponsor is pinned from the day it is added to `sponsors2027`; a tier name that is not in `sponsorTiers2027` fails the build. A job's `sponsorId` only names its company record, which lives in the 2025 `sponsors` archive, so it no longer decides pinning.
 
 ### Job matching chips (`chips` on each job record)
 
