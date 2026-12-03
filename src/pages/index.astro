@@ -352,6 +352,47 @@ const DESCRIPTION = `The San Francisco Ruby Conference is back at SFJAZZ on ${CO
                             photos are coming.
                         </p>
                     </div>
+                    <!-- The stage at SFJAZZ: KOJI's projection mapping and
+                         opening scenes, a silent 13-second loop (1.5MB, from
+                         their post on X). Nothing loads until it scrolls into
+                         view; with reduced motion it waits for a press. -->
+                    <figure class="mt-10 max-w-4xl mx-auto">
+                        <video
+                            id="stage-loop"
+                            src="/conf-2026-stage.mp4"
+                            poster="/conf-2026-stage.webp"
+                            width="1280"
+                            height="720"
+                            muted
+                            loop
+                            playsinline
+                            preload="none"
+                            aria-label="The 2026 stage at SFJAZZ with 8-bit projection mapping on every wall"
+                            class="px-card block w-full h-auto aspect-video bg-ink"
+                        ></video>
+                        <figcaption class="text-xs md:text-sm text-gray-600 mt-4 text-center">
+                            Projection mapping and opening scenes by
+                            <a
+                                href="https://www.koji.agency/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="underline hover:text-ruby-600">KOJI</a
+                            >.
+                        </figcaption>
+                    </figure>
+                    <script>
+                        const loop = document.getElementById("stage-loop");
+                        if (loop instanceof HTMLVideoElement) {
+                            if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                                loop.controls = true;
+                            } else {
+                                new IntersectionObserver(([entry]) => {
+                                    if (entry.isIntersecting) loop.play().catch(() => (loop.controls = true));
+                                    else loop.pause();
+                                }, { threshold: 0.25 }).observe(loop);
+                            }
+                        }
+                    </script>
                     {videoDays.map(({ day, videos }) => (
                         <div class="mt-12">
                             <h3 class="px-font text-px10 md:text-xs text-gray-900">
