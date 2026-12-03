@@ -1,4 +1,3 @@
-# Based on https://github.com/PacktPublishing/Layered-Design-for-Ruby-on-Rails-Applications/blob/main/Chapter07/03-invitation-active-model-form.rb
 class ApplicationForm
   include ActiveModel::API
   include ActiveModel::Attributes

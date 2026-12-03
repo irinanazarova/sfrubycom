@@ -10,6 +10,7 @@ its first data from `../src/data` and `../src/content`.
 - The 8-bit design system in cascade layers, every token documented (`config/design_system.yml`).
 - The page shell: header, skyline footer, mobile tab bar with the More sheet, `Shared.PageHero`.
 - `Conference` with `ticket_url(placement)`, the UTM contract of `ticketLink`.
+- No comments in code: names, specs and docs carry the knowledge (the `self-documenting-code` skill), enforced by RuboCop, herb-lint and `script/no-comments.mjs`.
 
 ## Data model
 
@@ -59,4 +60,4 @@ organizer approves them in Avo, and an `after_commit` on approval posts to Slack
 2. **Live data.** Luma sync and the CFP feed as recurring Solid Queue jobs; Avo becomes the place to edit.
 3. **The bots.** The job board scan and Slack posting move to jobs reading the database.
 4. **Twins.** `llms.txt`, `.md` routes as a Markdown format of the same controllers, `Accept: text/markdown`.
-5. **Cutover.** Kamal deploy, DNS switch, redirects from `netlify.toml` into `config/routes.rb`.
+5. **Cutover.** Kamal deploy, DNS switch, redirects from `netlify.toml` into `config/routes.rb`. The images, fonts and sprites move from the repository's `public/` into `rails/public/`, and `config/initializers/astro_public_files.rb` goes.

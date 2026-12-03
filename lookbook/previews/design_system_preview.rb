@@ -1,5 +1,3 @@
-# The design system for designers and developers: each token with its purpose, value, and usage.
-# The pages and their groups come from config/design_system.yml.
 # @label Design System
 class DesignSystemPreview < ApplicationViewComponentPreview
   def typography

@@ -16,17 +16,31 @@ The layout links all files in `app/assets/stylesheets/` in alphabetical order. `
 | Layer | Where | Contents |
 |---|---|---|
 | `reset` | `reset.css` | A small reset of browser defaults |
-| `theme` | `theme.css`, `tokens.css` | The theme and the design tokens |
+| `theme` | `palette.css`, `theme.css`, `tokens.css` | The palette, the theme, and the design tokens |
 | `vendor` | `rich_text.css` | The Lexxy styles (rich text content and editor), with their colors mapped to the tokens |
-| `base` | `base.css`, `forms.css`, `typography.css` | Element styles, icons, the page layout (`.page`), form controls (inputs, `select`, `textarea`, checkboxes and radios), the form layout (`.form`, `.field`, `.field-error`, `.checkbox`, `.form-actions`), the text roles (`.text-*`), and buttons (`.button`, `.button-secondary`, `.button-block`; `.button-github` and `.button-google` for the sign-in buttons). Disabled controls and buttons (`disabled`, `aria-disabled="true"`) use `--opacity-disabled` |
+| `base` | `base.css`, `forms.css`, `pixel.css`, `transitions.css`, `typography.css` | Element styles, icons, the page layout (`.page`), form controls (inputs, `select`, `textarea`, checkboxes and radios), the form layout (`.form`, `.field`, `.field-error`, `.checkbox`, `.form-actions`), the 8-bit components (`.px-card`, `.px-btn`, `.px-plate`, the skies, the crenels), the view transitions between pages, the text roles (`.text-*`), and buttons (`.button`, `.button-secondary`, `.button-block`; `.button-github` and `.button-google` for the sign-in buttons). Disabled controls and buttons (`disabled`, `aria-disabled="true"`) use `--opacity-disabled` |
 | `components` | `<style scoped>` in templates | Styles of one page or partial |
 | `utilities` | `utilities.css` | Small helper classes |
 
-Add a utility class only when a template uses it.
+Add a utility class only when a template uses it. `.tap-press` gives a primary action a pressed state on touch screens. `.tap-hit` gives a small control a 44px tap area on touch screens; do not use it on controls closer than 44px apart: give those real height.
 
 ## Theme and tokens
 
 - `theme.css` has only the values that a new brand changes (the "knobs", `--theme-*`). `tokens.css` makes all other tokens from them.
+- The palette comes from the pixel logo (`public/logo8bit.png`), sampled pixel-exact into `config/palette.yml`. The YAML keeps hex, because the sprite and sky generators need RGB bytes. `bin/rails design:palette` writes `palette.css` (OKLCH) from it: do not edit `palette.css` by hand. Third-party brand colors (Slack, LinkedIn) are in the palette too, so no raw color gets into a template.
+- The knobs of SF Ruby:
+
+  | Knob | For |
+  |---|---|
+  | `--theme-brand`, `--theme-brand-hover`, `--theme-on-brand` | Links, primary buttons, the focus ring: the coral of the logo letters |
+  | `--theme-ink` | Outlines and hard shadows: the logo is drawn in black ink |
+  | `--theme-page`, `--theme-text` | The page background and the text |
+  | `--theme-font-sans` | Body text: Martian Mono, its fixed width matches the pixel grid |
+  | `--theme-font-display` | Long headings: Martian Grotesk |
+  | `--theme-font-pixel` | Short display strings: Press Start 2P. It has one weight: never make it bold or italic |
+  | `--theme-radius` | `0rem`: everything is square. Keep the unit, because the tokens use it in `calc()` |
+  | `--theme-pixel` | The ink border of cards and buttons, and the hard shadow under them |
+  | `--theme-space` | The density: the base unit of spacing and component sizes |
 - Templates use the tokens from `tokens.css`, never the `--theme-*` values.
 - Colors use OKLCH. The theme sets a hue and a chroma for each color. `tokens.css` sets the lightness of each tint, so a new hue gives a full set of light and dark colors. Pick values at https://oklch.com.
 - In components, use the semantic colors (brand, surface, text, border), not the palette (`--color-primary`, `--color-white`, the gray tints). When no semantic color fits, add one to `tokens.css` and to `config/design_system.yml`. Only the customizable components (`shared/_logo`, `layouts/_decorations`) use the palette.
@@ -42,6 +56,7 @@ Add a utility class only when a template uses it.
 - Size tokens have semantic names by component kind (`--avatar-sm`, `--icon-md`), not a general scale. Name a new token by its role, not by its value. Make it from `--space` when it must scale with the density.
 - Exception: the breakpoint `40rem` in `@media (width >= 40rem)`. Custom properties do not work in media conditions.
 - Exception: optional, self-contained components (for example, `layouts/_decorations`) can keep their own values.
+- Exception: scene art keeps its own positions and sizes (the clouds of `shared/_page_hero`), with `<%# herb:disable style-no-literal-values all %>`.
 
 ## Typography
 
@@ -135,7 +150,7 @@ Name a state and its attribute after the thing it is about (`editing_reply`, `ed
 - To change client state, use the `herb_state` action, not a stream that changes the markup.
 - `append` and `prepend` into an element whose content is a Herb slot can put the new markup outside the slot markers (development renders the slot markers as comments). Use them only in a frame that reloads by morphing (the comment thread): the reload puts the markers in order again.
 
-**Page transitions.** Navigations use Turbo's built-in view transitions (`<meta name="view-transition">` in the layout, not in test). To morph an element between pages, give it the same `view-transition-name` on both pages: the root element sets the name in a custom property (`style="--cover-transition: question-<%= question.id %>-cover"`), and the scoped CSS reads it (`view-transition-name: var(--cover-transition)`). A name must be unique among the rendered elements; a hidden layout (`display: none`) does not count. Name the whole block that should move (a cover with its overlay), not only the image inside it: unnamed parts fade with the page and blink. A block that changes its proportions gets a `view-transition-class` with a fill rule in `transitions.css` (`question-cover`). `transitions.css` has the global `::view-transition-*` rules (reduced motion).
+**Page transitions.** Navigations use Turbo's built-in view transitions (`<meta name="view-transition">` in the layout, not in test). A page refresh (a visit to the current URL) skips the transition (`morphing.js`): a transition draws the page as snapshots for a moment, and the snapshots lose live effects such as the header blur. To morph an element between pages, give it the same `view-transition-name` on both pages: the root element sets the name in a custom property (`style="--cover-transition: question-<%= question.id %>-cover"`), and the scoped CSS reads it (`view-transition-name: var(--cover-transition)`). A name must be unique among the rendered elements; a hidden layout (`display: none`) does not count. Name the whole block that should move (a cover with its overlay), not only the image inside it: unnamed parts fade with the page and blink. A block that changes its proportions gets a `view-transition-class` with a fill rule in `transitions.css` (`question-cover`). `transitions.css` has the global `::view-transition-*` rules (reduced motion).
 
 **Active Storage images.** Herb compiles `image_tag` to HTML with `image_path`, which cannot resolve an Active Storage object: pass a full URL, `image_tag polymorphic_url(blob.variant(:thumb))` (not `url_for`: in a view it returns a path, and the imgproxy host is lost).
 
@@ -181,14 +196,24 @@ Name a state and its attribute after the thing it is about (`editing_reply`, `ed
 | `style-no-palette-colors` | No palette colors in templates: the groups with `palette: true` in `config/design_system.yml` |
 | `style-typography-roles` | `font-size`, `line-height`, and `font-weight` in scoped CSS use tokens, not literals or `--text-*` |
 | `erb-no-capture` | No `capture` in templates |
+| `erb-no-comments` | No ERB or HTML comments; strict locals and `herb:` directives stay (AGENTS.md, Code style) |
 
-The built-in rules `erb-strict-locals-required` and `actionview-strict-locals-first-line` are also on, with all the `a11y-*` rules, `html-no-title-attribute`, `html-navigation-has-label`, `html-no-block-inside-inline`, and `html-no-event-handler-attributes`. `.herb.yml` lists the built-in rules that stay off, with the reasons. An optional component that keeps its own values turns rules off for the file: `<%# herb:disable style-no-literal-values all %>`.
+The built-in rules `erb-strict-locals-required` and `actionview-strict-locals-first-line` are also on, with all the `a11y-*` rules, `html-no-title-attribute`, `html-navigation-has-label`, `html-no-block-inside-inline`, and `html-no-event-handler-attributes`. These built-in rules stay off:
+
+- `html-no-style-attributes`: `style="--var: ..."` is the variant pattern of this guide, and `style-attribute-custom-properties-only` checks it.
+- `html-no-style-elements`: `<style scoped>` is how templates keep their styles.
+- `html-no-inline-script-elements`: an inline script that must run before the page draws is allowed.
+- `erb-no-silent-statement`: local variables in templates are fine.
+- `actionview-strict-locals-partial-only`: Lookbook preview templates declare locals too.
+
+`.herb.yml` excludes some files from the style rules: the Design System pages of Lookbook show the primitives and the palette, and the customizable components keep their own colors and values. An optional component that keeps its own values turns rules off for the file: `<%# herb:disable style-no-literal-values all %>`.
 
 herb-lint does not check the global stylesheets: `lookbook/spec/design_system_spec.rb` checks that they use the primitives only in `tokens.css`.
 
 herb-lint 0.11.2 does not see the elements that `link_to` and `image_tag` make (https://github.com/marcoroth/herb/pull/2922). A template with selectors for such elements has a counted disable comment. Set the count to the number of such selectors. The same goes for custom properties set in a `style:` option of such a helper (`style-no-unknown-tokens`, the calendar partials). When the fix is released, the linter reports the comment as out of date; then remove it.
 
 ```erb
-<%# PR: https://github.com/marcoroth/herb/pull/2922 %>
 <%# herb:disable herb-scoped-style-no-unused-selector 2 %>
 ```
+
+The same rule does not see an attribute selector on an attribute whose value is ERB (`&[aria-current]`, `&[data-next="paper"]`). Wrap it in `:is()`: `&:is([aria-current="page"])`.

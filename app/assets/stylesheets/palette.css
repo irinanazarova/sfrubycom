@@ -1,7 +1,3 @@
-/*
- * The palette, generated from config/palette.yml by `bin/rails design:palette`. Do not edit it by hand.
- * Templates do not use these colors: they use the semantic colors of tokens.css (STYLE.md, Theme and tokens).
- */
 @layer theme {
   :root {
     --color-ruby-50: oklch(96.89% 0.0152 22.39);

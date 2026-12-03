@@ -17,11 +17,10 @@ inherit_gem:
 inherit_from:
   - .rubocop/rspec.yml
   - .rubocop/strict.yml
+  - .rubocop/comments.yml
 
 AllCops:
   NewCops: disable
   SuggestExtensions: false
   TargetRubyVersion: 4.0
-  # Bootsnap freezes string literals in the app code (see config/bootsnap.rb).
-  # Keep these two settings in sync.
   StringLiteralsFrozenByDefault: true

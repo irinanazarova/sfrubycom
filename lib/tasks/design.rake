@@ -10,10 +10,6 @@ namespace :design do
     end
 
     css = <<~CSS
-      /*
-       * The palette, generated from config/palette.yml by `bin/rails design:palette`. Do not edit it by hand.
-       * Templates do not use these colors: they use the semantic colors of tokens.css (STYLE.md, Theme and tokens).
-       */
       @layer theme {
         :root {
       #{lines.join("\n")}

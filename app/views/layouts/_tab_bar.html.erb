@@ -1,8 +1,5 @@
 <%# locals: () -%>
 
-<%# The mobile nav (hidden from 64rem): a pixel HUD panel with the main tabs and a More tab that opens a bottom
-    sheet with the other pages, and a detached gold block for the next meetup. Icons: Phosphor, light when idle
-    and fill when active. -%>
 <% here = request.path.delete_suffix("/").presence || "/" %>
 <% active = ->(href) { (href == "/") ? here == "/" : here.start_with?(href) } %>
 <% more_items = [
@@ -15,7 +12,6 @@
 ] %>
 <% more_active = more_items.any? { |_, href, _| active.(href) } %>
 
-<%# PR: https://github.com/marcoroth/herb/pull/2922 %>
 <%# herb:disable herb-scoped-style-no-unused-selector 1 %>
 <style scoped>
   @layer components {

@@ -95,11 +95,17 @@ A component tag renders a partial with the attributes as locals:
 <Shared.Poll interval="30" jitter="30" />
 ```
 
-This renders `shared/_poll` with `interval: "30", jitter: "30"`. We use them for page-level pieces: `<Shared.Poll />`, `<Shared.Lightbox />`.
+This renders `shared/_poll` with `interval: "30", jitter: "30"`. We use them for page-level pieces: `<Shared.PageHero />`, `<Shared.Poll />`, `<Shared.Lightbox />`.
+
+In development, Herb adds `data-herb-debug-*` attributes to a component tag and passes them to the partial as locals. A partial that a component tag renders ends its strict locals with `**` to take them: `<%# locals: (title:, label: nil, **) -%>`.
+
+Write a component tag self-closing, with `<%# herb:disable herb-component-requires-slots, html-attribute-name-valid-characters, html-no-self-closing %>` on the same line: herb-lint 0.11.2 cannot parse a closing `</Shared.X>` tag.
+
+`<Shared.PageHero title="Jobs" label="..." lede="..." />` opens every inner page: the day sky with pixel clouds, an optional plate label, the gold pixel title, a lede, and the page's stats and buttons in its block. It ends in battlements of the next section's color (`next_color`: `page`, `paper`, or `surface-muted`), on a flat ink line with `next_color: nil`, or shorter with `compact: true`. It is short on phones so that a list page shows its content near the top at 390x844: measure the content's top before you make it taller.
 
 ## Linting
 
-`bin/bun herb-lint` checks the templates. Besides the Herb rules, the project has custom rules in `.herb/rules/` that enforce STYLE.md: no literal values in component CSS, scoped styles in `@layer components`, custom properties only in `style` attributes, no `capture`, and the email CSS rules. Lefthook runs the linter on commit.
+`bin/bun herb-lint` checks the templates. Besides the Herb rules, the project has custom rules in `.herb/rules/` that enforce STYLE.md: no literal values in component CSS, scoped styles in `@layer components`, custom properties only in `style` attributes, no `capture`, no comments, and the email CSS rules. Lefthook runs the linter on commit.
 
 ## Dev tools
 

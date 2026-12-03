@@ -7,7 +7,7 @@ module Auth
         )
       end
 
-      def generate_for(user, expires_in: AppConfig.magic_link_ttl.minutes)
+      def generate_for(user, expires_in: AppConfig.magic_link_ttl_minutes.minutes)
         user.regenerate_auth_token if user.auth_token.blank?
         encryptor.encrypt_and_sign({token: user.auth_token}, expires_in:, purpose: :sign_in)
       end

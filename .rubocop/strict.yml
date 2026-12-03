@@ -1,19 +1,19 @@
-Lint/Debugger: # don't leave binding.pry
+Lint/Debugger:
   Enabled: true
   Exclude: []
 
-RSpec/Focus: # run ALL tests on CI
+RSpec/Focus:
   Enabled: true
   Exclude: []
 
-Rails/Output: # Don't leave puts-debugging
+Rails/Output:
   Enabled: true
   Exclude: []
 
-Rails/FindEach: # each could badly affect the performance, use find_each
+Rails/FindEach:
   Enabled: true
   Exclude: []
 
-Rails/UniqBeforePluck: # uniq.pluck and not pluck.uniq
+Rails/UniqBeforePluck:
   Enabled: true
   Exclude: []

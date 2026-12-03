@@ -1,12 +1,7 @@
-/*
- * Design tokens. They come from the knobs of theme.css and the palette of palette.css;
- * change those first. The site has one (light) mode: its skies carry the color.
- */
 @layer theme {
   :root {
     color-scheme: light;
 
-    /* Semantic colors: use these in components (the palette of palette.css is for this file only) */
     --color-brand: var(--theme-brand);
     --color-brand-hover: var(--theme-brand-hover);
     --color-on-brand: var(--theme-on-brand);
@@ -32,7 +27,6 @@
     --color-control-ghost-hover: var(--color-dark-100);
     --color-placeholder: var(--color-dark-100);
 
-    /* The 8-bit set: what the pixel components (pixel.css) and scenes are made of */
     --color-ink: var(--theme-ink);
     --color-ink-shadow: oklch(0% 0 0 / 0.9);
     --color-cloud: var(--color-white);
@@ -58,7 +52,6 @@
     --color-glass: oklch(100% 0 0 / 0.14);
     --color-glass-hover: oklch(100% 0 0 / 0.3);
 
-    /* Third-party brand colors (social buttons), from the brand guidelines */
     --color-github: oklch(27.9% 0.013 253);
     --color-github-hover: oklch(33.8% 0.015 252);
     --color-github-text: var(--color-white);
@@ -73,13 +66,11 @@
     --color-youtube: var(--color-youtube-500);
     --color-youtube-hover: var(--color-youtube-600);
 
-    /* Fonts */
     --font-sans: var(--theme-font-sans);
     --font-display: var(--theme-font-display);
     --font-pixel: var(--theme-font-pixel);
     --font-mono: var(--theme-font-mono);
 
-    /* Text sizes (with line heights): primitives, use them only in this file (components use the typography roles below) */
     --text-xs: 0.75rem;
     --text-xs-leading: 1rem;
     --text-sm: 0.875rem;
@@ -100,7 +91,6 @@
     --text-5xl-leading: 1;
     --text-6xl: 3.75rem;
     --text-6xl-leading: 1;
-    /* Press Start 2P renders on an 8px grid: these are the only pixel sizes */
     --text-px8: 0.5rem;
     --text-px9: 0.5625rem;
     --text-px10: 0.625rem;
@@ -108,8 +98,6 @@
     --text-leading-normal: 1.5;
     --text-leading-relaxed: 1.625;
 
-    /* Spacing: multiples of --theme-space (0.25rem by default), as in --space-4 = 1rem.
-       Primitives: use them only in this file (components use the spacing roles below) */
     --space: var(--theme-space);
     --space-0-5: calc(var(--space) * 0.5);
     --space-1: calc(var(--space) * 1);
@@ -133,8 +121,6 @@
     --space-28: calc(var(--space) * 28);
     --space-32: calc(var(--space) * 32);
 
-    /* Typography roles: size, line height, and weight of each kind of text (STYLE.md, Typography).
-       The .text-* classes of typography.css use them; scoped CSS can use them too */
     --font-weight-light: 300;
     --font-weight-regular: 400;
     --font-weight-medium: 500;
@@ -188,8 +174,6 @@
     --font-pixel-10-leading: var(--text-px-leading);
     --font-pixel-10-weight: var(--font-weight-regular);
 
-    /* Spacing roles: pick the role of the space, never a scale step (STYLE.md, Spacing roles) */
-    /* Gaps between items */
     --gap-icon: var(--space-1);
     --gap-inline: var(--space-2);
     --gap-actions: var(--space-2);
@@ -217,7 +201,6 @@
     --gap-hero-lede-wide: var(--space-4);
     --gap-hero-slot: var(--space-5);
     --gap-hero-slot-wide: var(--space-7);
-    /* Paddings of boxes */
     --padding-page-block: var(--space-8);
     --padding-header-block: var(--space-2);
     --padding-header-block-wide: var(--space-4);
@@ -263,12 +246,10 @@
     --padding-tooltip-inline: var(--space-2);
     --padding-chip-inline: var(--space-2);
     --padding-badge-inline: var(--space-1);
-    /* Indents */
     --indent-thread: var(--space-4);
     --indent-thread-wide: var(--space-6);
     --indent-list: var(--space-6);
     --indent-quote: var(--space-3);
-    /* Offsets and overlaps */
     --offset-popover: var(--space-2);
     --offset-badge: var(--space-1);
     --offset-count: var(--space-2);
@@ -276,21 +257,17 @@
     --offset-floating: var(--space-6);
     --offset-toast: var(--space-3);
     --offset-underline: var(--space-1);
-    /* Where an anchor lands under the sticky header */
     --offset-anchor: var(--space-20);
     --overlap-avatar: var(--space-2);
-    /* Small sizes made from the spacing scale */
     --ring-indicator-width: var(--space-1);
     --arrow-size: var(--space-2);
     --fade-height: var(--space-12);
     --chevron-size: calc(var(--space-1) * 1.5);
 
-    /* Shape */
     --radius: var(--theme-radius);
     --radius-lg: calc(var(--theme-radius) * 1.5);
     --radius-full: 9999px;
 
-    /* Sizes */
     --icon-xs: calc(var(--space) * 3);
     --icon-sm: calc(var(--space) * 4);
     --icon-md: calc(var(--space) * 5);
@@ -316,13 +293,10 @@
     --divider-width: calc(var(--space) * 32);
     --divider-thickness: var(--space-1);
 
-    /* Lines and effects */
     --border-thin: 1px;
     --border-thick: 2px;
-    /* Pixel lines: the ink frame of a card, a plate, a button */
     --border-pixel: var(--theme-pixel);
     --border-pixel-sm: calc(var(--theme-pixel) - 1px);
-    /* Hard "sprite" shadows: ink, no blur */
     --shadow-pixel-sm: var(--theme-pixel) var(--theme-pixel) 0 0 var(--color-ink);
     --shadow-pixel-button: calc(var(--theme-pixel) + 1px) calc(var(--theme-pixel) + 1px) 0 0 var(--color-ink);
     --shadow-pixel-button-hover: calc(var(--theme-pixel) + 2px) calc(var(--theme-pixel) + 2px) 0 0 var(--color-ink);
@@ -335,7 +309,6 @@
     --shadow-lg: 0 10px 15px -3px oklch(0% 0 0 / 0.1), 0 4px 6px -4px oklch(0% 0 0 / 0.1);
     --gradient-media-overlay: linear-gradient(to top, oklch(0% 0 0 / 0.8), oklch(0% 0 0 / 0.4), transparent);
 
-    /* Layout */
     --container-max: 80rem;
     --height-header: calc(var(--space) * 20);
     --height-hero-top: calc(var(--space) * 23);
@@ -352,15 +325,12 @@
     --width-dropdown: 22rem;
     --width-ellipsis: 3ch;
     --height-dropdown: min(70dvh, 32rem);
-    /* The clearance that pages keep above the floating mobile tab bar */
     --height-tabbar-clearance: calc(var(--space) * 21);
     --height-lightbox-image: calc(100dvh - var(--space-16));
     --container-padding: var(--space-4);
 
-    /* Motion */
     --transition-colors: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
 
-    /* States */
     --opacity-disabled: 0.5;
   }
 }

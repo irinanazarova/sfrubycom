@@ -25,7 +25,6 @@ describe "/auth/magic_links" do
 
   describe "GET /:id" do
     let(:token) { Auth::MagicLink.generate_for(user) }
-    # A literal path: after a request into an engine (Avo), the path helpers of the session keep its script name
     let(:request) { get "/auth/magic_links/#{ERB::Util.url_encode(token)}" }
 
     specify do

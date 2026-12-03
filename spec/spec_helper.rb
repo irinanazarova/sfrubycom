@@ -19,15 +19,11 @@ RSpec.configure do |config|
     config.default_formatter = "doc"
   end
 
-  # Exclude certain gems from backtrace
   unless ENV["FULLTRACE"]
     config.filter_gems_from_backtrace "factory_bot"
     config.filter_gems_from_backtrace "test-prof"
   end
 
-  # Always include the spec itself to the backtrace.
-  # That also helps to avoid a full stack printing when
-  # everything have been filtered out.
   config.backtrace_inclusion_patterns << %r{/spec/}
 
   config.order = :random

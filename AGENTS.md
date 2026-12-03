@@ -14,13 +14,14 @@ Run the commands from the project root. For the Docker setup (dip, and how agent
 - **Check previews and the design system**: `bin/rails lookbook:spec` (the specs in `lookbook/spec`: a smoke spec renders every Lookbook preview; a design system spec checks that `config/design_system.yml` describes every token of `tokens.css` and every class of `typography.css`)
 - **Lint Ruby**: `bin/rubocop` (`-A` for autofix)
 - **Lint templates**: `bin/bun herb-lint` (one file: `bin/bun herb-lint app/views/path/to/file.html.erb`)
+- **Check for comments**: `bin/bun script/no-comments.mjs` (JavaScript, CSS, YAML, shell, Dockerfiles, HTML; RuboCop and herb-lint check Ruby and ERB)
 - **Check architecture**: `bundle exec archspec check`
 
-Lefthook runs RuboCop and herb-lint on `pre-commit`, and archspec, the Lookbook previews check, and Brakeman on `pre-push`. A check runs only when the files of its `glob` change. CI runs all of them. In Claude Code, a `Stop` hook (`.claude/hooks/lefthook.sh`) runs all these checks on the changed and the new files (the `validate` hook in `lefthook.yml`) when you finish; fix the problems that it reports. Do not skip the hooks with `--no-verify`.
+Lefthook runs RuboCop, herb-lint, and the comment check on `pre-commit`, and archspec, the Lookbook previews check, and Brakeman on `pre-push`. A check runs only when the files of its `glob` change. CI runs all of them. In Claude Code, a `Stop` hook (`.claude/hooks/lefthook.sh`) runs all these checks on the changed and the new files (the `validate` hook in `lefthook.yml`) when you finish; fix the problems that it reports. Do not skip the hooks with `--no-verify`. While the app lives in `rails/` of the sfrubycom repository, git looks for `lefthook.yml` at the repository root and finds none: run the checks by hand before a commit.
 
 ## Dev URLs
 
-- App: http://localhost:3000. Sign in with "Developer Login" and any email (the seeds have `carol@example.com`, an admin).
+- App: http://localhost:3000. Sign in with "Developer Login" and any email (the seeds have `admin@example.com`, an admin).
 - Avo admin: `/admin` (admins only)
 - Email inbox (letter_opener_web): `/dev/letters`
 - Jobs (Mission Control, admins only): `/dev/jobs`
@@ -75,7 +76,9 @@ The app follows layered architecture (see *Layered Design for Ruby on Rails Appl
 
 **Authentication.** Every page requires a login (the `Authenticated` concern). Users sign in with OAuth (GitHub, Google; each one is optional), magic links, or invitations from an admin; outside production, with the developer login. The config sets who can create an account via OAuth. A user can connect more OAuth accounts on the profile page.
 
-**Configuration.** Typed config classes (`anyway_config`) are in `config/configs/`. `AppConfig` (`config/app.yml`) has the app settings: the app name, the time zone, the host, the advent year and days, the content locales, and the OAuth registration. Read config classes, not `ENV[...]`.
+**Configuration.** Typed config classes (`anyway_config`) are in `config/configs/`. `AppConfig` (`config/app.yml`) has the app settings: the app name, the time zone, the host, the advent year and days, the content locales, and the OAuth registration. Read config classes, not `ENV[...]`. An environment variable overrides a setting (`APP_HOST=sfruby.com`). A setting with a unit has the unit in its name (`magic_link_ttl_minutes`, `invitation_ttl_days`). `CommunityConfig` (`config/community.yml`) has the links of the community outside the site: Slack, Luma, Substack, the talk form, and the social accounts. The Slack invite link expires from time to time: put the new one there.
+
+**Ticket links.** Every link to a Luma ticket page is `conference.ticket_url(placement)` with the class `ticket_event_class(placement)`. The URL puts the placement in `utm_source`, the only UTM that Luma keeps for each registration, and the year in `utm_campaign`. The class makes the `tagged-events` extension of Plausible send a "Ticket click" event with the placement as a property, so a ticket link needs no click script. A placement is a short kebab-case name for where the link is (`header`, `hero`). `Conference.upcoming` is the conference that the site sells.
 
 **Emails.** Mailer templates are in `app/views/mailers/`, styled by `email.css` (values from the design tokens, inlined at delivery). Read `app/views/mailers/email.css.spec.md` before you change them.
 
@@ -93,6 +96,8 @@ Read [STYLE.md](STYLE.md) before you change a template or a stylesheet. Short ve
 - No `capture`: extract reusable markup into a partial (`shared/`). Do not make a helper for logic that only one template uses.
 - Icons: the `svg` helper of `avo-icons` (Tabler set).
 
+**Pages.** A page sets its title and description with `provide :title` and `provide :description`. A page whose top is light (no sky hero) adds `provide :light_top, true`: the header then starts solid with the dark name, and stays solid. Over a sky hero, the header starts transparent and turns solid after the page scrolls 50px (`behaviors/header.js`). An inner page opens with `<Shared.PageHero title="Jobs" />` (see STYLE.md, Component tags).
+
 **Previews.** Lookbook previews live in `lookbook/previews/`, in the folder of the partial (`users/avatar_preview.rb` for `users/_avatar`). A preview class (`ApplicationViewComponentPreview`) has one method for each state, grouped with `# @!group`; each method calls `render_with(...)`, and the `<name>_preview/default.html.erb` template renders the partial with these locals. Build the records in memory with the helpers of `ApplicationViewComponentPreview` (`build_user`, `build_question`, `build_reply`); do not read the development database (an exception: the digest email preview reads it, because its mailer loads the records by id). Email previews inherit `ApplicationMailerPreview` (`render_email`). The core styles (buttons, form controls) have previews in `lookbook/previews/core/`, with one template for each scenario (`core/buttons_preview/variants.html.erb`). The tokens have the Design System section (`lookbook/previews/design_system_preview.rb`): it reads them with `DesignSystem` (`lookbook/lib/design_system.rb`), so a new token shows up there by itself. When you add a global class or a new token group, update these previews. When you add a partial or a new state of it, add or update its preview, and run `bin/rails lookbook:spec`. The "theme" display option in Lookbook switches light and dark, and the "viewport" option shows a preview in a phone-sized frame (mobile). To open a preview with these options from a script (screenshots), pass them as URL-escaped JSON in `_display`: `?_display=%7B%22theme%22%3A%22dark%22%7D` (`{"theme":"dark"}`; add `"viewport":"mobile"`). Lookbook keeps the choice in a cookie. A page (the calendar, the question page, the profile) has a partial with the page body and a whole-page preview with `layout "lookbook/page_preview"` (the app header around the page).
 
 Custom herb-lint rules in `.herb/rules/` enforce STYLE.md. When you change the UI/CSS model (a new token group, a new pattern), update STYLE.md.
@@ -102,8 +107,8 @@ Custom herb-lint rules in `.herb/rules/` enforce STYLE.md. When you change the U
 ## Code style
 
 - [Standard Ruby](https://github.com/standardrb/standard) via RuboCop (`.rubocop.yml`, `.rubocop/`).
-- Do not add `# frozen_string_literal: true`: Bootsnap freezes string literals in app code (`config/bootsnap.rb`).
-- Do not add code comments unless the user asks for them. Exception: a short note on the source of external data (for example, the CLDR note in `CLDRLite`). Comments in `theme.css` are fine.
+- Do not add `# frozen_string_literal: true`: Bootsnap freezes string literals in app code (`config/bootsnap.rb`), and `AllCops/StringLiteralsFrozenByDefault` in `.rubocop.yml` tells RuboCop. Change the two together.
+- **No comments in code.** Ruby, ERB, JavaScript, CSS, YAML, shell, and Dockerfiles carry no comments and no commented-out code; tool directives stay (`rubocop:disable`, strict locals, `herb:disable`, Lookbook tags). Say it with a name, a method, a constant, a validation, or a spec. Put the reason for a decision in the commit message, and how parts work together in this file, STYLE.md, or `docs/`. The `self-documenting-code` skill (`.claude/skills/self-documenting-code`) has the recipes; three checks enforce the rule (see "Commands").
 - Prefer explicit over implicit code. Follow the Rails conventions.
 
 ## Testing
@@ -124,7 +129,7 @@ The `advent-specs` skill (`.claude/skills/advent-specs`) has the details of thes
 
 ### Request specs
 
-- Request specs use the path as the top-level `describe` argument (`describe "/questions"`), and one `describe` for each action (`describe "GET /"`). A shared context signs in `user` for each request spec; tag a spec with `:noauth` to run it as a guest.
+- Request specs use the path as the top-level `describe` argument (`describe "/questions"`), and one `describe` for each action (`describe "GET /"`). A request spec runs as a guest, because the site is public; tag a spec with `:signed_in` to sign in `user` (the shared context in `spec/support/contexts/request.rb`).
 - `user` is a `let`. A record that needs it is a `let` too, not a `let_it_be`.
 - Request specs check the behavior: the status, the redirect, the changes in the database. Check the content of a page in a system spec.
 - `let(:request)` is always the request under test. The subject is the response: use `is_expected` and `expect { request }`.
@@ -185,13 +190,14 @@ Do these steps before you report a feature or a fix as done.
    When Brakeman reports a false positive, add it to `config/brakeman.ignore` with a note.
 2. **Make sure that each new test can fail.** Break the code once, run the test, and restore the code.
 3. **Do a layered review.** Run the `layered-rails` review (the `/layered-rails-review` skill, or the `layered-rails-reviewer` agent) on the changed files. In the request, give the design decisions that the user made, so that the review does not argue against them. Apply the fixes, or tell the user why you did not apply a fix. After large fixes, run the review again.
-4. **Use the checklist of the area:**
+4. **Do a self-documenting review.** Run the `/self-documenting-review` command, or the `self-documenting-reviewer` agent, on the changed files: names, units, magic numbers, Rails conventions, and where the knowledge of each deleted comment went.
+5. **Use the checklist of the area:**
    - live features (Turbo Streams, AnyCable): the checklist of the `anycable-rails` skill;
    - configuration: the `anyway-config` skill;
    - templates and styles: STYLE.md, and the Lookbook previews of the changed partials;
    - emails: `app/views/mailers/email.css.spec.md`;
    - pages with lists: the N+1 tests (see "Testing").
-5. **Report.** Tell the user what you changed, what you checked, what you did not check, and the open questions.
+6. **Report.** Tell the user what you changed, what you checked, what you did not check, and the open questions.
 
 ## Docs style
 

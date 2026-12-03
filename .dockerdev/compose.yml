@@ -6,7 +6,7 @@ x-app: &app
   image: redprints-advent-dev:1.0.1
   working_dir: ${PWD}
   tmpfs:
-    - /tmp:exec # exec is needed for some CLIs (e.g., tailwindcss)
+    - /tmp:exec
     - ${PWD}/tmp/pids
 
 x-backend: &backend
@@ -19,19 +19,11 @@ x-backend: &backend
     - rails_cache:/${PWD}/tmp/cache
     - assets:/${PWD}/public/assets
     - history:/usr/local/hist
-    # SQLite databases (see config/database.yml)
     - db_dev:/${PWD}/db/development
     - db_test:/${PWD}/db/test
-    # Claude state (sessions, settings.json, todos, project data) — named volume.
     - claude:/root/.claude
-    # Claude CLI binaries (~/.local/bin/claude -> ~/.local/share/claude/versions/X).
-    # Seeded from the image on first run; `dip claude:update` writes here, so
-    # updates survive container restarts without rebuilding the image.
-    # NOTE: once created, the volume wins over the image; rebuilding the image doesn't update the CLI.
     - claude_cli:/root/.local
-    # Claude main config (auth tokens, project list)
     - ./.claude.json:/root/.claude.json
-    # XDG data (Claude CLI versions, Chromium's NSS db, etc.) — shared by all checkouts
     - xdg_data:/usr/local/xdg
     - ./.bashrc:/root/.bashrc:ro
     - ./lefthook-local.stub.yml:/${PWD}/lefthook-local.yml:ro
@@ -40,7 +32,6 @@ x-backend: &backend
     WEB_CONCURRENCY: ${WEB_CONCURRENCY:-0}
     SOLID_QUEUE_IN_PUMA: 1
     BOOTSNAP_CACHE_DIR: /usr/local/bundle/_bootsnap
-    # Headless Chromium for system tests (Cuprite/Ferrum)
     BROWSER_PATH: /usr/bin/chromium
     DOCKER: "true"
     XDG_DATA_HOME: /usr/local/xdg
@@ -79,12 +70,10 @@ services:
     environment:
       ANYCABLE_HOST: "0.0.0.0"
 
-  # Optional: resize images with imgproxy (dip compose up -d imgproxy, then restart the app)
   imgproxy:
     image: darthsim/imgproxy:v3.26.1
     environment:
       IMGPROXY_ALLOW_LOOPBACK_SOURCE_ADDRESSES: 1
-      # The Rails server (dip rails s runs the web service with its alias)
       IMGPROXY_BASE_URL: http://web:3000/
       IMGPROXY_LOG_LEVEL: debug
       IMGPROXY_BIND: ":3030"

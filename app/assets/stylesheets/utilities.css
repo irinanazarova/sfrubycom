@@ -1,6 +1,4 @@
-/* Small helper classes. Add a class here only when a template uses it. */
 @layer utilities {
-  /* Hide an element visually, but keep it for screen readers */
   .sr-only {
     position: absolute;
     width: 1px;
@@ -13,7 +11,6 @@
     border-width: 0;
   }
 
-  /* A pressed state for a primary action on touch screens (no hover there) */
   @media (hover: none) {
     .tap-press {
       transition: transform 80ms ease;
@@ -24,8 +21,6 @@
     }
   }
 
-  /* A 44px tap area (iOS HIG) around a control that stays smaller on screen, on touch screens only. Not for
-     controls closer than 44px apart: give those real height */
   .tap-hit {
     position: relative;
 

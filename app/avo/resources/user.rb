@@ -3,7 +3,7 @@ class Avo::Resources::User < Avo::BaseResource
     self.name = "Invite organizer"
     self.standalone = true
     self.visible = -> { view.index? }
-    self.message = -> { "Sends an invitation link (valid for #{AppConfig.invitation_ttl} days). The user is created after they open the link and enter their name." }
+    self.message = -> { "Sends an invitation link (valid for #{AppConfig.invitation_ttl_days} days). The user is created after they open the link and enter their name." }
 
     def fields
       field :email, as: :text, required: true

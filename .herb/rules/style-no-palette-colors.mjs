@@ -6,7 +6,6 @@ import { parse } from "yaml"
 import { ScopedStyleVisitor, eachDeclarationValue, valueParser } from "../lib/scoped_style.mjs"
 import { ROOT } from "../lib/email_css.mjs"
 
-// The palette colors: the tokens of the groups with `palette: true` in config/design_system.yml
 function paletteColors() {
   const config = parse(fs.readFileSync(path.join(ROOT, "config/design_system.yml"), "utf8"))
   return new Set(Object.values(config.colors.groups).filter((group) => group.palette).flatMap((group) => Object.keys(group.tokens)))

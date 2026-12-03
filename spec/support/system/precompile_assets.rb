@@ -1,5 +1,3 @@
-# Precompile assets once before system specs, so that compiling them on the first request
-# does not hit the Capybara timeouts. CI precompiles them in a separate step.
 RSpec.configure do |config|
   config.before(:suite) do
     if ENV["CI"] == "true"

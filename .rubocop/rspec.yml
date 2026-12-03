@@ -1,8 +1,6 @@
 plugins:
   - rubocop-rspec
 
-# Disable all cops by default,
-# only enable those defined explcitly in this configuration file
 RSpec:
   Enabled: false
 

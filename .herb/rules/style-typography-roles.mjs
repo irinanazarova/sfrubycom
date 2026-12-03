@@ -2,8 +2,7 @@ import { ParserRule } from "@herb-tools/linter"
 import { ScopedStyleVisitor, eachDeclarationValue } from "../lib/scoped_style.mjs"
 
 const PROPERTIES = new Set(["font-size", "line-height", "font-weight"])
-// A primitive text size is for tokens.css only; a role token, an icon size, or a component variable is fine
-const PRIMITIVE = /^--text-/
+const PRIMITIVE_TEXT_SIZE = /^--text-/
 const KEYWORDS = new Set(["inherit", "1"])
 
 class StyleTypographyRolesVisitor extends ScopedStyleVisitor {
@@ -19,7 +18,7 @@ class StyleTypographyRolesVisitor extends ScopedStyleVisitor {
         }
       })
 
-      if (vars.length === 0 || vars.some((name) => PRIMITIVE.test(name))) {
+      if (vars.length === 0 || vars.some((name) => PRIMITIVE_TEXT_SIZE.test(name))) {
         this.addOffense(
           `Set \`${declaration.prop}\` with a typography role token (\`var(--font-<role>-size)\`, \`var(--font-weight-medium)\`) or use a \`.text-*\` class (see STYLE.md, Typography).`,
           locationAt(0)

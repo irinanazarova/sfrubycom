@@ -1,11 +1,3 @@
-/*
- * The stylesheet of all emails: plain CSS that the mailer layout puts into a <style> block,
- * and Premailer moves into style attributes. Values mirror the design tokens of the app
- * (theme.css, tokens.css; the light mode). Spec: email.css.spec.md (next to this file).
- */
-
-/* Elements */
-
 a {
   color: #ff5545; /* --color-brand */
 }
@@ -15,8 +7,6 @@ p {
   margin-bottom: 16px; /* --space-4 */
   line-height: 24px; /* --text-base-leading */
 }
-
-/* Components */
 
 .container {
   max-width: 384px; /* --width-form */

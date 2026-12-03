@@ -1,5 +1,3 @@
-// The flash messages (`layouts/_flash`): a popover in the top layer. A message with `data-dismiss-after` (milliseconds)
-// hides by itself (the timer waits while the pointer is over it); the close button hides a message at once
 const timers = new WeakMap()
 
 export default {

@@ -7,8 +7,6 @@ FROM ruby:$RUBY_VERSION-slim-$DISTRO_NAME
 
 ARG DISTRO_NAME
 
-# Common dependencies
-# Using --mount to speed up build with caching, see https://github.com/moby/buildkit/blob/master/frontend/dockerfile/docs/reference.md#run---mount
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
   --mount=type=cache,target=/var/lib/apt,sharing=locked \
   --mount=type=tmpfs,target=/var/log \
@@ -23,8 +21,6 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     less \
     git
 
-# Application dependencies
-# We use an external Aptfile for this, stay tuned
 RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     --mount=type=cache,target=/var/lib/apt,sharing=locked \
     --mount=type=tmpfs,target=/var/log \
@@ -32,32 +28,22 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
     DEBIAN_FRONTEND=noninteractive apt-get install -yq --no-install-recommends \
       $(grep -Ev '^\s*#' /tmp/Aptfile | xargs)
 
-# Install Claude CLI
 RUN curl -fsSL https://claude.ai/install.sh | bash
 ENV PATH /root/.local/bin:$PATH
 ENV IS_SANDBOX 1
 
-# Configure bundler
 ENV LANG=C.UTF-8 \
   BUNDLE_JOBS=4 \
   BUNDLE_RETRY=3
 
-# Store Bundler settings in the project's root
 ENV BUNDLE_APP_CONFIG=.bundle
 
-# Uncomment this line if you want to run binstubs without prefixing with `bin/` or `bundle exec`
-# ENV PATH /app/bin:$PATH
-
-# Upgrade RubyGems and install the latest Bundler version
 RUN gem update --system && \
     gem install bundler
 
-# Create a directory for the app code
 RUN mkdir -p /app
 WORKDIR /app
 
-# Document that we're going to expose port 3000
 EXPOSE 3000
-# Use Bash as the default command
 CMD ["/bin/bash"]
 

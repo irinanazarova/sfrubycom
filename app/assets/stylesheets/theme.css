@@ -1,8 +1,3 @@
-/*
- * The theme: the brand knobs of SF Ruby. The 8-bit language comes from the pixel logo
- * (public/logo8bit.png): its colors are sampled into config/palette.yml (palette.css),
- * and these knobs pick from them. tokens.css makes all other tokens from the knobs.
- */
 @font-face {
   font-family: "Martian Grotesk";
   font-display: swap;
@@ -28,32 +23,24 @@
 
 @layer theme {
   :root {
-    /* Brand: links, primary buttons, the focus ring. The coral of the logo letters */
     --theme-brand: var(--color-ruby-500);
     --theme-brand-hover: var(--color-ruby-600);
     --theme-on-brand: var(--color-white);
 
-    /* Outlines and hard shadows: the logo is drawn in pure black ink */
     --theme-ink: var(--color-black);
 
-    /* Page and text */
     --theme-page: var(--color-white);
     --theme-text: var(--color-dark-900);
 
-    /* Fonts. Body: Martian Mono, its fixed-width rhythm echoes the pixel grid. Long headings:
-       Martian Grotesk. Short display strings: Press Start 2P (one weight; never fake-bold it) */
     --theme-font-sans: "Martian Mono", ui-monospace, monospace;
     --theme-font-display: "Martian Grotesk", ui-sans-serif, system-ui, sans-serif;
     --theme-font-pixel: "Press Start 2P", "Martian Mono", monospace;
     --theme-font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-    /* Shape: everything is square in an 8-bit world. Use a unit for zero: the tokens use it in calc() */
     --theme-radius: 0rem;
 
-    /* Pixel lines: the ink border of cards and buttons, and the hard offset shadow under them */
     --theme-pixel: 4px;
 
-    /* Density: the base unit of spacing and component sizes (see tokens.css) */
     --theme-space: 0.25rem;
   }
 }

@@ -1,6 +1,3 @@
-# Default configuration for request specs:
-#   - a guest (the site is public); tag a spec with `:signed_in` to sign in `user`
-#   - default subject (request; response)
 RSpec.shared_context "shared:request" do
   let(:user) { create(:user) }
 

@@ -3,11 +3,8 @@ import { isLiteralNode } from "@herb-tools/core"
 import { ScopedStyleVisitor, eachDeclarationValue, valueParser } from "../lib/scoped_style.mjs"
 import { tokens } from "../lib/email_css.mjs"
 
-// Stands for an ERB tag in a `style` attribute: a token name with it is built at render time
-const DYNAMIC = "__erb__"
+const BUILT_AT_RENDER_TIME = "__erb__"
 
-// A custom property that a template reads must be a token (tokens.css) or set in the same template:
-// in its <style scoped> block or in a `style` attribute. Catches typos and removed tokens.
 class StyleNoUnknownTokensVisitor extends ScopedStyleVisitor {
   constructor(...args) {
     super(...args)
@@ -26,7 +23,7 @@ class StyleNoUnknownTokensVisitor extends ScopedStyleVisitor {
     for (const attribute of getAttributes(node)) {
       if (getAttributeName(attribute) !== "style") continue
 
-      const text = (attribute.value?.children || []).map((child) => (isLiteralNode(child) ? child.content : DYNAMIC)).join("")
+      const text = (attribute.value?.children || []).map((child) => (isLiteralNode(child) ? child.content : BUILT_AT_RENDER_TIME)).join("")
       for (const declaration of text.split(";")) {
         const [property, ...rest] = declaration.split(":")
         if (property.trim().startsWith("--")) this.defined.add(property.trim())
@@ -42,7 +39,7 @@ class StyleNoUnknownTokensVisitor extends ScopedStyleVisitor {
       if (node.type !== "function" || node.value.toLowerCase() !== "var") return
 
       const name = node.nodes.find((child) => child.type === "word")?.value || ""
-      if (name.startsWith("--") && !name.includes(DYNAMIC)) this.references.push({ name, location: locationAt(node.sourceIndex) })
+      if (name.startsWith("--") && !name.includes(BUILT_AT_RENDER_TIME)) this.references.push({ name, location: locationAt(node.sourceIndex) })
     })
   }
 

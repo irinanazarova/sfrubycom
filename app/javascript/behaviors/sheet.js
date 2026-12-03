@@ -1,7 +1,5 @@
-// A bottom sheet (`layouts/_tab_bar`'s More sheet): a native modal <dialog> opened by an invoker button
-// (`commandfor`, `command="show-modal"`), closed by Escape or a tap on the backdrop (`closedby="any"`). This adds the
-// iOS gestures: drag the grab handle down to dismiss, and close before Turbo renders the next page
-const DISMISS_DISTANCE = 120
+const DISMISS_AFTER_DRAG_PX = 120
+const DISMISS_AFTER_DRAG_SHARE = 0.3
 
 export default {
   connect(element) {
@@ -21,7 +19,7 @@ export default {
     const end = () => {
       element.style.transition = ""
       element.style.transform = ""
-      if (distance > Math.min(DISMISS_DISTANCE, element.offsetHeight * 0.3)) element.close()
+      if (distance > Math.min(DISMISS_AFTER_DRAG_PX, element.offsetHeight * DISMISS_AFTER_DRAG_SHARE)) element.close()
     }
     const closeBeforeVisit = () => element.close()
 

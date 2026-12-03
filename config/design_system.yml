@@ -1,10 +1,3 @@
-# The design system: what each token of app/assets/stylesheets/tokens.css and each text class of
-# typography.css is for. The values are in the CSS; this file has only the purposes, and the order and
-# the groups of the Lookbook pages (Design System). docs/design-system.md explains how to use it.
-# lookbook/spec/design_system_spec.rb checks that this file lists every token once, with a purpose
-# (a group with `primitives: true` is a scale: its tokens need none). A group with `palette: true` is for
-# tokens.css and the customizable components only: the style-no-palette-colors herb rule reads it.
-
 typography:
   classes:
     page-title: The title of a page (h1). Larger from 40rem

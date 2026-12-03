@@ -1,6 +1,3 @@
-/* Typography roles as classes: put one on an element whose text has this role (STYLE.md, Typography).
-   A class sets the size, the line height, and the weight; the color stays with the component.
-   The values are the role tokens of tokens.css */
 @layer base {
   .text-page-title {
     font-size: var(--font-page-title-size);
@@ -85,7 +82,6 @@
     font-weight: var(--font-badge-weight);
   }
 
-  /* Press Start 2P on its 8px grid: the only pixel sizes. Pair with .px-font (the face and the case) */
   .text-pixel-8 {
     font-size: var(--font-pixel-8-size);
     line-height: var(--font-pixel-8-leading);

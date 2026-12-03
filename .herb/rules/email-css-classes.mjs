@@ -1,6 +1,3 @@
-// Herb rule for mailer templates (spec: app/views/mailers/email.css.spec.md): only the classes
-// that email.css defines, written as literal class names; no app partials; each button in a
-// centered paragraph of its own.
 import { AttributeVisitorMixin, ParserRule, findAttributeByName, getStaticAttributeValue, getTagName } from "@herb-tools/linter";
 import { CLASS_OPTION, EMAIL_CSS, MAILER_LAYOUT, MAILER_TEMPLATES, emailStylesheet } from "../lib/email_css.mjs";
 
@@ -51,7 +48,6 @@ class EmailCssClassesVisitor extends AttributeVisitorMixin {
     super.visitERBContentNode(node);
   }
 
-  // <p class="text-center"><%= link_to t(".link"), url, class: "button" %></p>
   checkButtonPlacement(node) {
     const parent = this.elements.at(-1);
     const alone = parent?.body?.every((child) => child === node || (typeof child.content === "string" && !child.content.trim()));

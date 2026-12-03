@@ -6,8 +6,9 @@ namespace :dev do
   mount MissionControl::Jobs::Engine, at: "/jobs"
 
   if Rails.application.config.lookbook_enabled
-    # Don't make ReActionView slot requests 5xx
-    get "/lookbook/*path", to: ->(_env) { [406, {}, []] }, constraints: ->(request) { request.format.symbol == ReActionView::Slots::FORMAT }
+    reactionview_slot_request = ->(request) { request.format.symbol == ReActionView::Slots::FORMAT }
+    not_acceptable = ->(_env) { [406, {}, []] }
+    get "/lookbook/*path", to: not_acceptable, constraints: reactionview_slot_request
 
     mount Lookbook::Engine, at: "/lookbook"
   end

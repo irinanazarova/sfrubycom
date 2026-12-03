@@ -6,8 +6,7 @@ class DesignSystem
   STYLESHEETS = "app/assets/stylesheets"
   TEMPLATES = ["app/views/**/*.html.erb"]
   PRIMITIVE = /\A--(space(-\d+(-5)?)?|text-[\w-]+)\z/
-  # Stands for the unknown part of a token name built at render time: var(--avatar-<%= size %>)
-  BUILT = "__built__"
+  BUILT_AT_RENDER_TIME = "__built__"
   PX_PER_REM = 16
 
   Group = Data.define(:key, :title, :note, :primitives, :tokens)
@@ -65,13 +64,12 @@ class DesignSystem
     end
   end
 
-  # The palette (palette.css, generated from config/palette.yml) is part of the token set
   def token_names = custom_properties("palette.css").keys + custom_properties("tokens.css").keys
 
   def token(name, purpose = nil)
     nodes = declarations[name]&.dig("value", "value") || []
     step = nodes.first.dig("value", "name", "ident") if nodes.size == 1 && nodes.first["type"] == "var"
-    built = usages.select { |pattern, _| pattern.include?(BUILT) && File.fnmatch(pattern.sub(BUILT, "*"), name) }.values.flatten
+    built = usages.select { |pattern, _| pattern.include?(BUILT_AT_RENDER_TIME) && File.fnmatch(pattern.sub(BUILT_AT_RENDER_TIME, "*"), name) }.values.flatten
     used_in = usages.fetch(name, []) + built.map { "#{it} (a built name)" } + referenced_by(name).map { "tokens.css: #{it}" }
     Token.new(name:, purpose:, value: value(name), step:, used_in: used_in.uniq)
   end
@@ -83,7 +81,6 @@ class DesignSystem
     @references.fetch(name, [])
   end
 
-  # The value of a token in rem (a length) or a plain number (a weight); nil for colors and other values
   def value(name)
     declaration = declarations[name]
     evaluate(declaration.dig("value", "value")) if declaration
@@ -158,8 +155,6 @@ class DesignSystem
 
   def var_names(node) = self.class.var_names(node)
 
-  # A template: the custom properties it reads and sets, and the classes it uses. An ERB tag in a
-  # `style` attribute becomes each string literal of its code (`"icon" : "inline"`), or BUILT when it has none
   class Template < Herb::Visitor
     MAX_VARIANTS = 16
 
@@ -184,7 +179,7 @@ class DesignSystem
     def visit_html_attribute_node(node)
       case attribute_name(node)
       when "class" then @class_names.concat(variants(node, " ").first.split)
-      when "style" then variants(node, BUILT).each { read_css(".style { #{it} }") }
+      when "style" then variants(node, BUILT_AT_RENDER_TIME).each { read_css(".style { #{it} }") }
       end
       super
     end

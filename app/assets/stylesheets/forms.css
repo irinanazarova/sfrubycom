@@ -1,4 +1,3 @@
-/* Form controls and buttons: shared by all forms */
 @layer base {
   label {
     font-size: var(--font-label-size);
@@ -53,7 +52,6 @@
     }
   }
 
-  /* A file input: the name of the chosen file, and a button that looks like .button-secondary */
   input[type="file"] {
     color: var(--color-text-secondary);
     font-size: var(--font-body-sm-size);
@@ -107,7 +105,6 @@
     font-weight: var(--font-weight-regular);
   }
 
-  /* The buttons of a form, at its end */
   .form-actions {
     display: flex;
     justify-content: flex-end;

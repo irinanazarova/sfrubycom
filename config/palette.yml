@@ -1,7 +1,3 @@
-# The 8-bit palette, sampled pixel-exact from the pixel logo (public/logo8bit.png).
-# Hex is the source: the sprite and sky generators need RGB bytes. CSS gets oklch:
-# `bin/rails design:palette` writes app/assets/stylesheets/palette.css from this file.
-# Third-party brand colors (slack, linkedin, ...) live here too, so no raw color reaches a template.
 ruby:
   50: "#fff1f0"
   100: "#ffe0dd"

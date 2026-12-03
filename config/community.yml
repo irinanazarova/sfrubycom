@@ -1,5 +1,3 @@
-# Where the community lives outside this site (see config/configs/community_config.rb).
-# The Slack invite link expires now and then: a new one goes here, and every page picks it up.
 default: &default
   slack_url: "https://join.slack.com/t/sf-ruby/shared_invite/zt-3mi22dwb9-MGN_s0j_jNrt7hb4rvqkHg"
   luma_url: "https://lu.ma/sfruby"

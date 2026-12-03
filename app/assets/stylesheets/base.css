@@ -1,4 +1,3 @@
-/* Element styles and the page layout */
 @layer base {
   html {
     font-family: var(--font-sans);
@@ -6,17 +5,14 @@
     color: var(--color-text);
     scroll-behavior: smooth;
     scroll-padding-top: var(--offset-anchor);
-    /* Don't let iOS Safari inflate font sizes on rotation */
     text-size-adjust: 100%;
   }
 
   body {
     overflow-x: hidden;
-    /* Keep scroll momentum in the page (no rubber-banding of a parent) */
     overscroll-behavior-y: none;
   }
 
-  /* Native-app feel on touch: no gray tap flash; controls opt into a pressed state (.tap-press) */
   * {
     -webkit-tap-highlight-color: transparent;
   }
@@ -32,13 +28,11 @@
     outline-offset: 2px;
   }
 
-  /* Press Start 2P ships one weight: never let the browser fake bold or italic (it smears the pixels) */
   .px-font,
   .font-display {
     font-synthesis: none;
   }
 
-  /* The root of a page (the calendar, a question, the profile): its sections in a column */
   .page {
     display: grid;
     gap: var(--gap-page);
@@ -53,9 +47,6 @@
     font-family: var(--font-mono);
   }
 
-  /* Icons from the `svg` helper (avo-icons). Scoped styles do not reach helper output,
-     so an icon takes its size from the font size and its color from the text color
-     of the element around it. */
   svg.icon {
     display: inline-block;
     width: 1em;
@@ -64,8 +55,6 @@
     vertical-align: -0.125em;
   }
 
-  /* The page shell (layouts/application): the footer stays at the bottom of a short page, and on phones the
-     content clears the floating tab bar */
   .shell {
     display: flex;
     flex-direction: column;
@@ -84,13 +73,11 @@
     flex-grow: 1;
   }
 
-  /* The page content goes above the background decorations */
   .main {
     position: relative;
     z-index: 10;
   }
 
-  /* The main column of the page */
   .container {
     width: 100%;
     max-width: var(--container-max);

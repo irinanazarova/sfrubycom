@@ -1,15 +1,7 @@
 <%# locals: (title:, label: nil, lede: nil, next_color: "page", width: "narrow", compact: false, **) -%>
 
-<%# PageHero: the header of every inner page (/jobs, /meetup, /news, /videos, /about, /startups, ...). The
-    homepage's day sky with pixel clouds at two depths, an optional plate label, the gold pixel title with the
-    ink extrusion, a one-line lede, and the block for the page's stats and buttons. It ends in battlements of
-    the next section's color (`next_color`, a semantic color name: page, paper, surface-muted), or on a flat
-    ink rule with `next_color: nil`. Compact on phones on purpose: list pages must start their content near the top
-    at 390x844. Use it as <Shared.PageHero title="Jobs" />. `**` takes the debug attributes that Herb adds to a
-    component tag in development. -%>
 <% bottom = if compact then "compact" elsif next_color.nil? then "flat" else "crenel" end %>
 
-<%# The clouds are scene art: they keep their own positions and sizes (STYLE.md, Values) %>
 <%# herb:disable style-no-literal-values all %>
 <style scoped>
   @layer components {

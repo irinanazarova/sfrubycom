@@ -11,7 +11,7 @@ describe Auth::InvitationToken do
     it "expires after the invitation TTL" do
       token = described_class.generate("alice@example.com")
 
-      travel (AppConfig.invitation_ttl - 1).days
+      travel (AppConfig.invitation_ttl_days - 1).days
       expect(described_class.lookup(token).email).to eq("alice@example.com")
 
       travel 2.days

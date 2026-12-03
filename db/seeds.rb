@@ -1,7 +1,3 @@
-# Development data: bin/rails db:seed (or db:reset). Sign in with the developer login as
-# admin@example.com to open the admin panel (/admin).
-#
-# db:prepare runs the seeds when it sets up an empty database: keep them out of production.
 unless Rails.env.local? || ENV["DISABLE_DATABASE_ENVIRONMENT_CHECK"]
   warn "Seeds are for development, skip in #{Rails.env} (set DISABLE_DATABASE_ENVIRONMENT_CHECK=1 to load them)."
   return

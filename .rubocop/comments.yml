@@ -1,0 +1,7 @@
+require:
+  - ./cops/no_comments.rb
+
+SFRuby/NoComments:
+  Enabled: true
+  Exclude:
+    - "db/*schema.rb"

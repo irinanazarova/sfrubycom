@@ -19,7 +19,7 @@ describe Conference do
   end
 
   describe "#ticket_url" do
-    it "puts the placement in utm_source and the year in utm_campaign" do
+    it "puts the placement in utm_source, the one UTM that Luma keeps for each registration" do
       conference = build(:conference, year: 2027, luma_url: "https://luma.com/sfrubyconf2027")
 
       expect(conference.ticket_url("header")).to eq(
@@ -34,6 +34,18 @@ describe Conference do
 
       expect(conference).not_to be_valid
       expect(conference.errors[:ends_on]).to include("must be on or after the start date")
+    end
+
+    it "takes an https Luma URL only" do
+      expect(build(:conference, luma_url: "http://luma.com/sfrubyconf2027")).not_to be_valid
+      expect(build(:conference, luma_url: "https://luma.com/sfrubyconf2027\njavascript:alert(1)")).not_to be_valid
+    end
+
+    it "reports a missing start date once" do
+      conference = build(:conference, starts_on: nil, ends_on: Date.new(2027, 9, 9))
+
+      expect(conference).not_to be_valid
+      expect(conference.errors[:ends_on]).to be_empty
     end
   end
 end

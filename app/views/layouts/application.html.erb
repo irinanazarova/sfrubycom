@@ -1,5 +1,3 @@
-<%# A page sets its title and description with `provide`. A page whose top is light (no sky hero) adds
-    `provide :light_top, true`, so the header starts solid with the dark name (the darkHero contract) -%>
 <% description = content_for(:description).presence || "Join the SF Ruby community: monthly meetups, talks, jobs, and the annual conference. Connect with founders and engineers building with Ruby." %>
 <!DOCTYPE html>
 <html lang="en">
@@ -22,7 +20,6 @@
     <link rel="preload" href="/fonts/MartianGrotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/MartianMono.woff2" as="font" type="font/woff2" crossorigin>
 
-    <%# Includes all stylesheet files in app/assets/stylesheets (see application.css for the order) %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
     <% if Rails.env.production? %>

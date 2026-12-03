@@ -6,12 +6,12 @@ class AppConfig < ApplicationConfig
     time_zone: "America/Los_Angeles",
     oauth_registration: "closed",
     oauth_registration_domains: [],
-    magic_link_ttl: 60,
-    invitation_ttl: 7
+    magic_link_ttl_minutes: 60,
+    invitation_ttl_days: 7
 
   coerce_types port: :integer,
     oauth_registration_domains: {type: :string, array: true},
-    magic_link_ttl: :integer, invitation_ttl: :integer
+    magic_link_ttl_minutes: :integer, invitation_ttl_days: :integer
 
   on_load do
     raise_validation_error "time_zone must be a time zone name (for example, America/Los_Angeles)" unless ActiveSupport::TimeZone[time_zone]
