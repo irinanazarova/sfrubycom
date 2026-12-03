@@ -306,6 +306,19 @@ export const jobs = {
     url: "https://job-boards.greenhouse.io/gusto/jobs/8244957",
     postedDate: "2026-10-24",
   },
+  "staff-software-engineer-compliance-intelligence-gusto": {
+    id: "staff-software-engineer-compliance-intelligence-gusto",
+    title: "Staff Software Engineer, Compliance Intelligence",
+    sponsorId: "gusto",
+    location: "San Francisco, CA (Hybrid)",
+    type: "Full-time",
+    salary: "$212K - $269K",
+    description:
+      "The Compliance Intelligence team builds the knowledge base and engine that tell each Gusto customer which obligations apply. You own the validation pipelines and LLM evals behind it and work with Legal and Compliance. The posting asks for Rails or a comparable backend framework.",
+    chips: ["Backend", "AI/ML", "Data", "Mentorship"],
+    url: "https://job-boards.greenhouse.io/gusto/jobs/8311020",
+    postedDate: "2026-12-03",
+  },
   "senior-staff-software-engineer-agent-partner-experiences-gusto": {
     id: "senior-staff-software-engineer-agent-partner-experiences-gusto",
     title: "Senior Staff Software Engineer, Gusto Agent & Partner Experiences (API)",
@@ -829,6 +842,21 @@ export const jobs = {
     chips: ["Fullstack", "Payments", "Vue"],
     url: "https://jobs.ashbyhq.com/mudflap/6d599ccc-4566-4cd3-9721-2273601acba6",
     postedDate: "2026-06-19",
+  },
+  "staff-software-engineer-rails-platform-mudflap": {
+    id: "staff-software-engineer-rails-platform-mudflap",
+    title: "Staff Software Engineer, Rails Platform",
+    companyId: "mudflap",
+    companyName: "Mudflap",
+    companyLogo: "/company_mudflap.png",
+    location: "Remote (US, Pacific hours)",
+    type: "Full-time",
+    salary: "$252K - $295K",
+    description:
+      "You own the health of Mudflap's Rails applications: Rails upgrades, Sidekiq reliability, PostgreSQL query performance and CI. The role is hands-on and sets architecture across engineering teams. The posting asks for 8+ years and deep Rails internals.",
+    chips: ["Backend", "Platform", "Sidekiq", "PostgreSQL", "Profitable"],
+    url: "https://jobs.ashbyhq.com/mudflap/36e7b9c8-e551-4953-a4f0-23e841ea9d49",
+    postedDate: "2026-12-03",
   },
   "software-engineer-authorium": {
     id: "software-engineer-authorium",
