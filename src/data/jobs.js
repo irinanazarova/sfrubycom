@@ -488,6 +488,20 @@ export const jobs = {
     url: "https://job-boards.greenhouse.io/gusto/jobs/8168064",
     postedDate: "2026-11-17",
   },
+  "software-engineer-intern-summer-2027-gusto": {
+    id: "software-engineer-intern-summer-2027-gusto",
+    title: "Software Engineer Internship (Summer 2027)",
+    sponsorId: "gusto",
+    location: "San Francisco, CA (Hybrid)",
+    type: "Internship",
+    salary: "$58.65/hr undergraduate, $64.42/hr graduate",
+    description:
+      "A 12-week hybrid summer internship embedded in a Gusto engineering team, with a mentor and a manager. Interns write, test and ship code on the roadmap and join technical design. The posting lists Ruby on Rails, TypeScript, React and GraphQL among the stack, and asks for students graduating between May and December 2028.",
+    chips: ["Fullstack", "Mentorship", "GraphQL", "React"],
+    entryLevel: true,
+    url: "https://job-boards.greenhouse.io/gusto/jobs/8415853",
+    postedDate: "2026-12-02",
+  },
   "principal-web-developer-superconductor": {
     id: "principal-web-developer-superconductor",
     title: "Principal Web Developer (Rails)",
@@ -590,6 +604,19 @@ export const jobs = {
     chips: ["Backend", "Security", "Mentorship"],
     url: "https://job-boards.greenhouse.io/chime/jobs/8875663002",
     postedDate: "2026-10-19",
+  },
+  "tech-lead-manager-growth-chime": {
+    id: "tech-lead-manager-growth-chime",
+    title: "Tech Lead Manager, Growth",
+    sponsorId: "chime",
+    location: "San Francisco, CA (On-site)",
+    type: "Full-time",
+    salary: "$199K - $275K",
+    description:
+      "Chime's Growth squad runs fast experiments on referrals, enrollment and direct deposit. You manage three to five engineers, own the squad's growth metric and still ship production code. The stack is React, TypeScript, Ruby on Rails and Go, and the posting asks for two years of managing engineers.",
+    chips: ["Fullstack", "Product Eng", "Payments", "React", "Go"],
+    url: "https://boards.greenhouse.io/chime/jobs/8788316002?gh_jid=8788316002",
+    postedDate: "2026-12-02",
   },
   "tech-lead-manager-cards-chime": {
     id: "tech-lead-manager-cards-chime",
@@ -1903,6 +1930,7 @@ export const jobs = {
    *     Sr. SWE, Leasing — https://jobs.ashbyhq.com/appfolio/2d0c874a-a67b-4f82-9096-11d7ee5200cd
    *     Staff SWE, Leasing ($167.2K–$229.9K) — https://jobs.ashbyhq.com/appfolio/6185a879-4761-4331-beb6-99fac5300847
    *     Staff SWE, Owner / Investor (Rails or Go; $167.2K–$229.9K) — https://jobs.ashbyhq.com/appfolio/25fa3475-ae8f-4d0f-8292-84ba8757fe2c
+   *     Sr. SWE, Investor/Owner (Rails, React, MySQL; remote hub in SF) — https://jobs.ashbyhq.com/appfolio/3d24c44b-3ba6-400b-8499-a784eadab6ae
    *
    * US-remote, headquartered elsewhere
    *   1Password / Kolide (Series A+ Forbes Cloud 100, $6.8B) — Remote US/Canada, $123K–$172K
