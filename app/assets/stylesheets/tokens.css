@@ -1,97 +1,82 @@
 /*
- * Design tokens. They come from the values in theme.css; change theme.css first.
- *
- * Colors for the two modes use `light-dark()`. The mode follows the system setting,
- * or `data-theme="light|dark"` on the <html> element.
+ * Design tokens. They come from the knobs of theme.css and the palette of palette.css;
+ * change those first. The site has one (light) mode: its skies carry the color.
  */
 @layer theme {
   :root {
-    color-scheme: light dark;
+    color-scheme: light;
 
-    /* Brand palette */
-    --color-primary: oklch(50% var(--theme-primary-chroma) var(--theme-primary-hue));
-    --color-primary-bright: oklch(68% var(--theme-primary-chroma) var(--theme-primary-hue));
-    --color-festive: oklch(42% var(--theme-festive-chroma) var(--theme-festive-hue));
-    --color-festive-bright: oklch(65% var(--theme-festive-chroma) var(--theme-festive-hue));
-    --color-gold: var(--theme-gold);
-    --color-silver: var(--theme-silver);
-    --color-white: oklch(100% 0 0);
-
-    /* Gray scale of the light mode */
-    --color-neutral-50: oklch(98% calc(var(--theme-neutral-chroma) / 2) var(--theme-neutral-hue));
-    --color-neutral-100: oklch(95% calc(var(--theme-neutral-chroma) / 2) var(--theme-neutral-hue));
-    --color-neutral-200: oklch(88% var(--theme-neutral-chroma) var(--theme-neutral-hue));
-    --color-neutral-300: oklch(78% var(--theme-neutral-chroma) var(--theme-neutral-hue));
-    --color-neutral-400: oklch(65% var(--theme-neutral-chroma) var(--theme-neutral-hue));
-    --color-neutral-500: oklch(55% var(--theme-neutral-chroma) var(--theme-neutral-hue));
-    --color-neutral-600: oklch(45% var(--theme-neutral-chroma) var(--theme-neutral-hue));
-    --color-neutral-700: oklch(35% var(--theme-neutral-chroma) var(--theme-neutral-hue));
-    --color-neutral-800: oklch(25% var(--theme-neutral-chroma) var(--theme-neutral-hue));
-    --color-neutral-900: oklch(15% calc(var(--theme-neutral-chroma) / 2) var(--theme-neutral-hue));
-    --color-neutral-950: oklch(10% calc(var(--theme-neutral-chroma) / 2) var(--theme-neutral-hue));
-
-    /* Gray scale of the dark mode */
-    --color-dark-50: oklch(95% var(--theme-dark-chroma) var(--theme-dark-hue));
-    --color-dark-100: oklch(88% var(--theme-dark-chroma) var(--theme-dark-hue));
-    --color-dark-200: oklch(78% var(--theme-dark-chroma) var(--theme-dark-hue));
-    --color-dark-300: oklch(65% var(--theme-dark-chroma) var(--theme-dark-hue));
-    --color-dark-400: oklch(55% var(--theme-dark-chroma) var(--theme-dark-hue));
-    --color-dark-500: oklch(45% var(--theme-dark-chroma) var(--theme-dark-hue));
-    --color-dark-600: oklch(35% var(--theme-dark-chroma) var(--theme-dark-hue));
-    --color-dark-700: oklch(25% var(--theme-dark-chroma) var(--theme-dark-hue));
-    --color-dark-800: oklch(20% var(--theme-dark-chroma) var(--theme-dark-hue));
-    --color-dark-900: oklch(15% var(--theme-dark-chroma) var(--theme-dark-hue));
-    --color-dark-950: oklch(8% var(--theme-dark-chroma) var(--theme-dark-hue));
-
-    /* Semantic colors: use these in components */
-    --color-brand: light-dark(var(--theme-brand-light), var(--theme-brand-dark));
-    --color-brand-hover: light-dark(oklch(from var(--theme-brand-light) calc(l + 0.08) c h), oklch(from var(--theme-brand-dark) calc(l + 0.08) c h));
-    --color-on-brand: light-dark(var(--theme-on-brand-light), var(--theme-on-brand-dark));
-    --color-page: light-dark(var(--theme-page-light), var(--theme-page-dark));
-    --color-surface: light-dark(var(--color-white), var(--color-dark-800));
-    --color-surface-muted: light-dark(var(--color-neutral-50), oklch(18% 0.01 var(--theme-dark-hue)));
-    --color-surface-overlay: light-dark(oklch(100% 0 0 / 0.5), oklch(8% var(--theme-dark-chroma) var(--theme-dark-hue) / 0.5));
-    --color-text: light-dark(var(--color-neutral-900), var(--color-neutral-100));
-    --color-text-secondary: light-dark(var(--color-neutral-600), oklch(65% 0.01 var(--theme-dark-hue)));
-    --color-text-muted: light-dark(var(--color-neutral-500), oklch(58% 0.01 var(--theme-dark-hue)));
-    --color-border: light-dark(var(--color-neutral-200), var(--color-dark-700));
-    --color-border-muted: light-dark(var(--color-neutral-100), var(--color-dark-800));
-    --color-error: oklch(65% 0.18 30);
+    /* Semantic colors: use these in components (the palette of palette.css is for this file only) */
+    --color-brand: var(--theme-brand);
+    --color-brand-hover: var(--theme-brand-hover);
+    --color-on-brand: var(--theme-on-brand);
+    --color-page: var(--theme-page);
+    --color-surface: var(--color-white);
+    --color-surface-muted: var(--color-dark-50);
+    --color-surface-overlay: oklch(100% 0 0 / 0.8);
+    --color-text: var(--theme-text);
+    --color-text-secondary: var(--color-dark-600);
+    --color-text-muted: var(--color-dark-500);
+    --color-text-strong: var(--color-dark-800);
+    --color-text-faint: var(--color-dark-300);
+    --color-current: var(--color-ruby-600);
+    --color-text-on-night: var(--color-dark-300);
+    --color-text-on-night-muted: var(--color-dark-400);
+    --color-control-on-night: var(--color-dark-800);
+    --color-border-on-night: var(--color-dark-800);
+    --color-border: var(--color-dark-200);
+    --color-border-muted: var(--color-dark-100);
+    --color-error: var(--color-ruby-600);
     --color-error-surface: oklch(from var(--color-error) l c h / 0.1);
-    --color-gradient-one: light-dark(oklch(95% 0.05 240), oklch(42% var(--theme-festive-chroma) var(--theme-festive-hue)));
-    --color-gradient-two: light-dark(oklch(95% 0.05 300), oklch(52% var(--theme-festive-chroma) var(--theme-festive-hue)));
-    --color-gradient-three: light-dark(oklch(90% 0.08 85), oklch(65% var(--theme-festive-chroma) var(--theme-festive-hue)));
-    --color-ring: oklch(from var(--color-primary) l c h / 0.2);
-    --color-indicator: light-dark(var(--color-error), var(--color-primary));
-    --color-ring-indicator: oklch(from var(--color-indicator) l c h / 0.2);
-    --color-badge-on-media: oklch(from var(--color-white) l c h / 0.2);
-    --color-backdrop-media: oklch(0% 0 0 / 0.85);
-    --color-control-on-media: oklch(0% 0 0 / 0.5);
-    --color-control-on-media-hover: oklch(0% 0 0 / 0.8);
-    --color-control-muted: light-dark(var(--color-neutral-100), var(--color-dark-700));
-    --color-thread: light-dark(var(--color-festive), var(--color-dark-700));
-    --color-accent: var(--color-primary);
-    --color-ornament: light-dark(var(--color-gold), var(--color-primary));
-    --color-link-hover: light-dark(var(--color-festive), var(--color-white));
-    --color-control-ghost-hover: light-dark(var(--color-neutral-100), var(--color-dark-800));
-    --color-placeholder: light-dark(var(--color-neutral-100), oklch(from var(--color-dark-700) l c h / 0.5));
-    --color-avatar-fallback: light-dark(var(--color-neutral-200), var(--color-dark-800));
-    --color-avatar-fallback-text: light-dark(var(--color-neutral-600), var(--color-neutral-400));
-    --color-text-on-media: var(--color-white);
-    --color-text-on-media-secondary: var(--color-dark-100);
-    --color-control-muted-hover: light-dark(var(--color-neutral-200), var(--color-dark-600));
+    --color-ring: oklch(from var(--color-brand) l c h / 0.2);
+    --color-control-ghost-hover: var(--color-dark-100);
+    --color-placeholder: var(--color-dark-100);
 
-    /* Third-party brand colors (sign-in buttons), from the brand guidelines */
-    --color-github: light-dark(oklch(27.9% 0.013 253), oklch(33.8% 0.015 252));
-    --color-github-hover: light-dark(oklch(33.8% 0.015 252), oklch(27.9% 0.013 253));
+    /* The 8-bit set: what the pixel components (pixel.css) and scenes are made of */
+    --color-ink: var(--theme-ink);
+    --color-ink-shadow: oklch(0% 0 0 / 0.9);
+    --color-cloud: var(--color-white);
+    --color-cloud-shade: var(--color-cloudshade);
+    --color-paper: var(--color-sky-50);
+    --color-sky: var(--color-sky-400);
+    --color-sky-deep: var(--color-sky-500);
+    --color-royal: var(--color-indigo-500);
+    --color-royal-dark: var(--color-indigo-700);
+    --color-night: var(--color-indigo-900);
+    --color-coin: var(--color-gold-500);
+    --color-coin-dark: var(--color-gold-600);
+    --color-ember: var(--color-pumpkin-500);
+    --color-ruby: var(--color-ruby-500);
+    --color-ruby-light: var(--color-ruby-400);
+    --color-ruby-dark: var(--color-ruby-900);
+    --color-grass: var(--color-grass-500);
+    --color-disabled: var(--color-dark-400);
+    --color-text-on-disabled: oklch(0% 0 0 / 0.6);
+    --color-text-on-sky: var(--color-white);
+    --color-title-on-sky: var(--color-gold-400);
+    --color-glow: oklch(100% 0 0 / 0.3);
+    --color-glass: oklch(100% 0 0 / 0.14);
+    --color-glass-hover: oklch(100% 0 0 / 0.3);
+
+    /* Third-party brand colors (social buttons), from the brand guidelines */
+    --color-github: oklch(27.9% 0.013 253);
+    --color-github-hover: oklch(33.8% 0.015 252);
     --color-github-text: var(--color-white);
-    --color-google: light-dark(var(--color-white), oklch(18.7% 0.002 286));
-    --color-google-hover: light-dark(oklch(96.1% 0 0), oklch(23.9% 0 0));
-    --color-google-text: light-dark(oklch(23.9% 0 0), oklch(91.6% 0 0));
-    --color-google-border: light-dark(oklch(56.6% 0.005 157), oklch(65.4% 0.005 157));
+    --color-slack: var(--color-slack-500);
+    --color-slack-hover: var(--color-slack-600);
+    --color-substack: var(--color-substack-500);
+    --color-substack-hover: var(--color-substack-600);
+    --color-bluesky: var(--color-bluesky-500);
+    --color-bluesky-hover: var(--color-bluesky-600);
+    --color-linkedin: var(--color-linkedin-500);
+    --color-linkedin-hover: var(--color-linkedin-600);
+    --color-youtube: var(--color-youtube-500);
+    --color-youtube-hover: var(--color-youtube-600);
 
     /* Fonts */
     --font-sans: var(--theme-font-sans);
+    --font-display: var(--theme-font-display);
+    --font-pixel: var(--theme-font-pixel);
     --font-mono: var(--theme-font-mono);
 
     /* Text sizes (with line heights): primitives, use them only in this file (components use the typography roles below) */
@@ -111,22 +96,46 @@
     --text-3xl-leading: 2.25rem;
     --text-4xl: 2.25rem;
     --text-4xl-leading: 2.5rem;
+    --text-5xl: 3rem;
+    --text-5xl-leading: 1;
+    --text-6xl: 3.75rem;
+    --text-6xl-leading: 1;
+    /* Press Start 2P renders on an 8px grid: these are the only pixel sizes */
+    --text-px8: 0.5rem;
+    --text-px9: 0.5625rem;
+    --text-px10: 0.625rem;
+    --text-px-leading: 1.6;
+    --text-leading-normal: 1.5;
+    --text-leading-relaxed: 1.625;
 
     /* Spacing: multiples of --theme-space (0.25rem by default), as in --space-4 = 1rem.
        Primitives: use them only in this file (components use the spacing roles below) */
     --space: var(--theme-space);
+    --space-0-5: calc(var(--space) * 0.5);
     --space-1: calc(var(--space) * 1);
+    --space-1-5: calc(var(--space) * 1.5);
     --space-2: calc(var(--space) * 2);
+    --space-2-5: calc(var(--space) * 2.5);
     --space-3: calc(var(--space) * 3);
+    --space-3-5: calc(var(--space) * 3.5);
     --space-4: calc(var(--space) * 4);
+    --space-5: calc(var(--space) * 5);
     --space-6: calc(var(--space) * 6);
+    --space-7: calc(var(--space) * 7);
     --space-8: calc(var(--space) * 8);
+    --space-9: calc(var(--space) * 9);
     --space-10: calc(var(--space) * 10);
     --space-12: calc(var(--space) * 12);
+    --space-14: calc(var(--space) * 14);
     --space-16: calc(var(--space) * 16);
+    --space-20: calc(var(--space) * 20);
+    --space-24: calc(var(--space) * 24);
+    --space-28: calc(var(--space) * 28);
+    --space-32: calc(var(--space) * 32);
 
     /* Typography roles: size, line height, and weight of each kind of text (STYLE.md, Typography).
        The .text-* classes of typography.css use them; scoped CSS can use them too */
+    --font-weight-light: 300;
     --font-weight-regular: 400;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
@@ -145,9 +154,18 @@
     --font-lead-size: var(--text-lg);
     --font-lead-leading: var(--text-lg-leading);
     --font-lead-weight: var(--font-weight-regular);
+    --font-hero-title-size: var(--text-lg);
+    --font-hero-title-size-wide: var(--text-2xl);
+    --font-hero-title-leading: var(--text-leading-normal);
+    --font-hero-title-weight: var(--font-weight-regular);
+    --font-hero-lede-size: var(--text-sm);
+    --font-hero-lede-size-sm: var(--text-base);
+    --font-hero-lede-size-wide: var(--text-lg);
+    --font-hero-lede-leading: var(--text-leading-relaxed);
+    --font-hero-lede-weight: var(--font-weight-light);
     --font-body-size: var(--text-base);
     --font-body-leading: var(--text-base-leading);
-    --font-body-weight: var(--font-weight-regular);
+    --font-body-weight: var(--font-weight-light);
     --font-body-sm-size: var(--text-sm);
     --font-body-sm-leading: var(--text-sm-leading);
     --font-body-sm-weight: var(--font-weight-regular);
@@ -160,6 +178,15 @@
     --font-badge-size: var(--text-xs);
     --font-badge-leading: var(--text-xs-leading);
     --font-badge-weight: var(--font-weight-medium);
+    --font-pixel-8-size: var(--text-px8);
+    --font-pixel-8-leading: var(--text-px-leading);
+    --font-pixel-8-weight: var(--font-weight-regular);
+    --font-pixel-9-size: var(--text-px9);
+    --font-pixel-9-leading: var(--text-px-leading);
+    --font-pixel-9-weight: var(--font-weight-regular);
+    --font-pixel-10-size: var(--text-px10);
+    --font-pixel-10-leading: var(--text-px-leading);
+    --font-pixel-10-weight: var(--font-weight-regular);
 
     /* Spacing roles: pick the role of the space, never a scale step (STYLE.md, Spacing roles) */
     /* Gaps between items */
@@ -178,10 +205,45 @@
     --gap-page: var(--space-8);
     --gap-form: var(--space-4);
     --gap-field: var(--space-1);
+    --gap-logo: var(--space-2-5);
+    --gap-nav: var(--space-5);
+    --gap-nav-wide: var(--space-8);
+    --gap-footer: var(--space-12);
+    --gap-footer-blurb: var(--space-6);
+    --gap-sheet-row: var(--space-3-5);
+    --gap-hero-plate: var(--space-5);
+    --gap-hero-plate-wide: var(--space-6);
+    --gap-hero-lede: var(--space-3);
+    --gap-hero-lede-wide: var(--space-4);
+    --gap-hero-slot: var(--space-5);
+    --gap-hero-slot-wide: var(--space-7);
     /* Paddings of boxes */
     --padding-page-block: var(--space-8);
     --padding-header-block: var(--space-2);
     --padding-header-block-wide: var(--space-4);
+    --padding-header-inline: var(--space-4);
+    --padding-header-inline-sm: var(--space-6);
+    --padding-header-inline-lg: var(--space-8);
+    --padding-button-pixel-block: var(--space-3);
+    --padding-button-pixel-inline: var(--space-5);
+    --padding-footer-block: var(--space-16);
+    --padding-footer-legal: var(--space-8);
+    --padding-footer-link-block: var(--space-2-5);
+    --padding-dock-block: var(--space-2);
+    --padding-tab-block: var(--space-1);
+    --padding-tab-inline: var(--space-2);
+    --padding-sheet-inline: var(--space-3);
+    --padding-sheet-row-block: var(--space-3-5);
+    --padding-row-inline-sheet: var(--space-3);
+    --padding-grabber-top: var(--space-2-5);
+    --padding-grabber-bottom: var(--space-1);
+    --padding-hero-bottom: var(--space-9);
+    --padding-hero-bottom-sm: var(--space-14);
+    --padding-hero-bottom-flat: var(--space-8);
+    --padding-hero-bottom-flat-sm: var(--space-12);
+    --padding-hero-bottom-compact: var(--space-6);
+    --padding-plate-block: var(--space-1-5);
+    --padding-plate-inline: var(--space-3);
     --padding-control-inline: var(--space-3);
     --padding-control-block: var(--space-2);
     --padding-button-inline: var(--space-4);
@@ -213,6 +275,9 @@
     --offset-edge: var(--space-4);
     --offset-floating: var(--space-6);
     --offset-toast: var(--space-3);
+    --offset-underline: var(--space-1);
+    /* Where an anchor lands under the sticky header */
+    --offset-anchor: var(--space-20);
     --overlap-avatar: var(--space-2);
     /* Small sizes made from the spacing scale */
     --ring-indicator-width: var(--space-1);
@@ -226,6 +291,7 @@
     --radius-full: 9999px;
 
     /* Sizes */
+    --icon-xs: calc(var(--space) * 3);
     --icon-sm: calc(var(--space) * 4);
     --icon-md: calc(var(--space) * 5);
     --icon-lg: calc(var(--space) * 6);
@@ -235,6 +301,12 @@
     --control-xs: calc(var(--space) * 7);
     --control-sm: calc(var(--space) * 8);
     --control-md: calc(var(--space) * 10);
+    --control-touch: calc(var(--space) * 11);
+    --control-tabbar: calc(var(--space) * 16);
+    --logo-header: calc(var(--space) * 11);
+    --logo-footer: calc(var(--space) * 14);
+    --grabber-width: calc(var(--space) * 9);
+    --grabber-height: calc(var(--space) * 1.5);
     --avatar-sm: calc(var(--space) * 6);
     --avatar-md: calc(var(--space) * 8);
     --avatar-lg: calc(var(--space) * 16);
@@ -247,6 +319,17 @@
     /* Lines and effects */
     --border-thin: 1px;
     --border-thick: 2px;
+    /* Pixel lines: the ink frame of a card, a plate, a button */
+    --border-pixel: var(--theme-pixel);
+    --border-pixel-sm: calc(var(--theme-pixel) - 1px);
+    /* Hard "sprite" shadows: ink, no blur */
+    --shadow-pixel-sm: var(--theme-pixel) var(--theme-pixel) 0 0 var(--color-ink);
+    --shadow-pixel-button: calc(var(--theme-pixel) + 1px) calc(var(--theme-pixel) + 1px) 0 0 var(--color-ink);
+    --shadow-pixel-button-hover: calc(var(--theme-pixel) + 2px) calc(var(--theme-pixel) + 2px) 0 0 var(--color-ink);
+    --shadow-pixel: calc(var(--theme-pixel) * 2) calc(var(--theme-pixel) * 2) 0 0 var(--color-ink);
+    --shadow-text-pixel: 3px 3px 0 var(--color-ink);
+    --shadow-text-pixel-sm: 2px 2px 0 var(--color-ink);
+    --shadow-text-ruby: 3px 3px 0 var(--color-ruby-dark);
     --blur-sm: 4px;
     --shadow-sm: 0 1px 2px oklch(0% 0 0 / 0.05);
     --shadow-lg: 0 10px 15px -3px oklch(0% 0 0 / 0.1), 0 4px 6px -4px oklch(0% 0 0 / 0.1);
@@ -254,12 +337,23 @@
 
     /* Layout */
     --container-max: 80rem;
+    --height-header: calc(var(--space) * 20);
+    --height-hero-top: calc(var(--space) * 23);
+    --height-hero-top-sm: calc(var(--space) * 28);
+    --height-hero-top-lg: calc(var(--space) * 32);
+    --width-hero: 48rem;
+    --width-hero-wide: 56rem;
+    --width-lede: 42rem;
+    --height-sheet: 80dvh;
+    --width-blurb: 24rem;
     --width-content: 56rem;
     --width-form: 24rem;
     --width-tooltip: 12.5rem;
     --width-dropdown: 22rem;
     --width-ellipsis: 3ch;
     --height-dropdown: min(70dvh, 32rem);
+    /* The clearance that pages keep above the floating mobile tab bar */
+    --height-tabbar-clearance: calc(var(--space) * 21);
     --height-lightbox-image: calc(100dvh - var(--space-16));
     --container-padding: var(--space-4);
 
@@ -268,30 +362,5 @@
 
     /* States */
     --opacity-disabled: 0.5;
-  }
-
-  /* Show an element in one mode only: `display: var(--display-in-dark)` */
-  :root {
-    --display-in-light: flex;
-    --display-in-dark: none;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --display-in-light: none;
-      --display-in-dark: flex;
-    }
-  }
-
-  :root[data-theme="light"] {
-    color-scheme: light;
-    --display-in-light: flex;
-    --display-in-dark: none;
-  }
-
-  :root[data-theme="dark"] {
-    color-scheme: dark;
-    --display-in-light: none;
-    --display-in-dark: flex;
   }
 }

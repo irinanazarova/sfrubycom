@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="<%= I18n.locale %>" data-theme="<%= params.dig(:lookbook, :display, :theme) || "light" %>">
+<html lang="en">
   <head>
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="herb-dev-server-port" content="<%= ENV.fetch("HERB_DEV_SERVER_PORT", "8592") %>">
@@ -9,8 +9,7 @@
 
   <body>
     <% if params.dig(:lookbook, :display, :viewport) != "mobile" || params[:_frame].present? %>
-      <%= render "layouts/decorations" %>
-      <%= render "layouts/header" %>
+      <%= render "layouts/header", conference: Conference.upcoming, dark_hero: false %>
     <% end %>
 
     <main class="container main">

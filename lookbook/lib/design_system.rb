@@ -5,7 +5,7 @@ require "prism"
 class DesignSystem
   STYLESHEETS = "app/assets/stylesheets"
   TEMPLATES = ["app/views/**/*.html.erb"]
-  PRIMITIVE = /\A--(space(-\d+)?|text-[\w-]+)\z/
+  PRIMITIVE = /\A--(space(-\d+(-5)?)?|text-[\w-]+)\z/
   # Stands for the unknown part of a token name built at render time: var(--avatar-<%= size %>)
   BUILT = "__built__"
   PX_PER_REM = 16
@@ -65,7 +65,8 @@ class DesignSystem
     end
   end
 
-  def token_names = custom_properties("tokens.css").keys
+  # The palette (palette.css, generated from config/palette.yml) is part of the token set
+  def token_names = custom_properties("palette.css").keys + custom_properties("tokens.css").keys
 
   def token(name, purpose = nil)
     nodes = declarations[name]&.dig("value", "value") || []
@@ -117,7 +118,7 @@ class DesignSystem
 
   def stylesheet(name) = LightningCSS.parse(root.join(STYLESHEETS, name).read)
 
-  def declarations = @declarations ||= custom_properties("theme.css").merge(custom_properties("tokens.css"))
+  def declarations = @declarations ||= custom_properties("palette.css").merge(custom_properties("theme.css"), custom_properties("tokens.css"))
 
   def evaluate(nodes)
     nodes = nodes.reject { it["type"] == "token" && it.dig("value", "type") == "white-space" }

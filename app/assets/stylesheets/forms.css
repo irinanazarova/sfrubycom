@@ -181,13 +181,4 @@
     }
   }
 
-  .button-google {
-    border-color: var(--color-google-border);
-    background-color: var(--color-google);
-    color: var(--color-google-text);
-
-    &:hover {
-      background-color: var(--color-google-hover);
-    }
-  }
 }

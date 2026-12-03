@@ -12,4 +12,33 @@
     white-space: nowrap;
     border-width: 0;
   }
+
+  /* A pressed state for a primary action on touch screens (no hover there) */
+  @media (hover: none) {
+    .tap-press {
+      transition: transform 80ms ease;
+
+      &:active {
+        transform: scale(0.97);
+      }
+    }
+  }
+
+  /* A 44px tap area (iOS HIG) around a control that stays smaller on screen, on touch screens only. Not for
+     controls closer than 44px apart: give those real height */
+  .tap-hit {
+    position: relative;
+
+    @media (pointer: coarse) {
+      &::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: max(100%, var(--control-touch));
+        height: max(100%, var(--control-touch));
+        transform: translate(-50%, -50%);
+      }
+    }
+  }
 }

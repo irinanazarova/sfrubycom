@@ -1,67 +1,57 @@
 /*
- * The theme of the app. Change this file to rebrand it.
- *
- * Colors use OKLCH: a hue (0–360) and a chroma (0–0.37). The lightness of each tint
- * is set in tokens.css, so a new hue gives a full set of light and dark colors.
- * Pick values at https://oklch.com
+ * The theme: the brand knobs of SF Ruby. The 8-bit language comes from the pixel logo
+ * (public/logo8bit.png): its colors are sampled into config/palette.yml (palette.css),
+ * and these knobs pick from them. tokens.css makes all other tokens from the knobs.
  */
+@font-face {
+  font-family: "Martian Grotesk";
+  font-display: swap;
+  src: url("/fonts/MartianGrotesk.woff2") format("woff2");
+  font-weight: 100 800;
+  font-stretch: 150%;
+}
+
+@font-face {
+  font-family: "Martian Mono";
+  font-display: swap;
+  src: url("/fonts/MartianMono.woff2") format("woff2");
+  font-weight: 100 800;
+}
+
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("/fonts/PressStart2P.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 @layer theme {
   :root {
-    /* Primary color: buttons, links, the logo in the dark mode.
-       https://oklch.com/#50,0.147,20.24,100 */
-    --theme-primary-hue: 20.24;
-    --theme-primary-chroma: 0.147;
+    /* Brand: links, primary buttons, the focus ring. The coral of the logo letters */
+    --theme-brand: var(--color-ruby-500);
+    --theme-brand-hover: var(--color-ruby-600);
+    --theme-on-brand: var(--color-white);
 
-    /* Festive color: the logo and highlights in the light mode.
-       https://oklch.com/#42,0.08,195,100 */
-    --theme-festive-hue: 195;
-    --theme-festive-chroma: 0.08;
+    /* Outlines and hard shadows: the logo is drawn in pure black ink */
+    --theme-ink: var(--color-black);
 
-    /* Brand: buttons, links, badges, and highlights, one color for each mode. A saturated color
-       usually needs a lighter version on a dark page: var(--color-primary-bright).
-       Any color works here, for example oklch(55% 0.19 32). */
-    --theme-brand-light: var(--color-festive);
-    --theme-brand-dark: var(--color-primary);
+    /* Page and text */
+    --theme-page: var(--color-white);
+    --theme-text: var(--color-dark-900);
 
-    /* Text and icons on the brand color: check the contrast (4.5:1) in both modes */
-    --theme-on-brand-light: var(--color-white);
-    --theme-on-brand-dark: var(--color-white);
+    /* Fonts. Body: Martian Mono, its fixed-width rhythm echoes the pixel grid. Long headings:
+       Martian Grotesk. Short display strings: Press Start 2P (one weight; never fake-bold it) */
+    --theme-font-sans: "Martian Mono", ui-monospace, monospace;
+    --theme-font-display: "Martian Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --theme-font-pixel: "Press Start 2P", "Martian Mono", monospace;
+    --theme-font-mono: "Martian Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-    /* Page backgrounds (cards, inputs, and popovers use the surface colors of tokens.css) */
-    --theme-page-light: var(--color-white);
-    --theme-page-dark: var(--color-dark-800);
+    /* Shape: everything is square in an 8-bit world. Use a unit for zero: the tokens use it in calc() */
+    --theme-radius: 0rem;
 
-    /* Decoration colors */
-    --theme-gold: oklch(75% 0.12 85);
-    --theme-silver: oklch(79% 0.02 180);
-
-    /* Gray tints of the light mode */
-    --theme-neutral-hue: 180;
-    --theme-neutral-chroma: 0.02;
-
-    /* Gray tints of the dark mode */
-    --theme-dark-hue: 203;
-    --theme-dark-chroma: 0.014;
-
-    /* Fonts */
-    --theme-font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
-    --theme-font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
-    /* A web font: put the file into app/assets/fonts/ (it is served at /<file name>), declare it
-       outside this layer, and put its name first in the list above. A wide font makes the whole UI
-       look bigger: scale it down with size-adjust.
-
-       @font-face {
-         font-family: "My Font";
-         src: url("/MyFont.woff2") format("woff2");
-         size-adjust: 90%;
-         font-weight: 100 900;
-         font-display: swap;
-       }
-    */
-
-    /* Shape: the corner radius of buttons, cards, and inputs. Use a unit for zero (0rem):
-       the tokens use it in calc() */
-    --theme-radius: 0.5rem;
+    /* Pixel lines: the ink border of cards and buttons, and the hard offset shadow under them */
+    --theme-pixel: 4px;
 
     /* Density: the base unit of spacing and component sizes (see tokens.css) */
     --theme-space: 0.25rem;

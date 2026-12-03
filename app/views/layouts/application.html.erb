@@ -1,9 +1,13 @@
+<%# A page sets its title and description with `provide`. A page whose top is light (no sky hero) adds
+    `provide :light_top, true`, so the header starts solid with the dark name (the darkHero contract) -%>
+<% description = content_for(:description).presence || "Join the SF Ruby community: monthly meetups, talks, jobs, and the annual conference. Connect with founders and engineers building with Ruby." %>
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title><%= content_for(:title) || AppConfig.app_name %></title>
+    <title><%= content_for(:title).presence || "SF Ruby - Where Ruby Startups Are Born" %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="application-name" content="<%= AppConfig.app_name %>">
+    <meta name="description" content="<%= description %>">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= tag.meta(name: "view-transition", content: "same-origin") unless Rails.env.test? %>
@@ -12,21 +16,29 @@
 
     <%= yield :head %>
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/icon.png">
+    <link rel="icon" href="/favicon.ico" type="image/x-icon">
+    <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <link rel="preload" href="/fonts/MartianGrotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/MartianMono.woff2" as="font" type="font/woff2" crossorigin>
 
     <%# Includes all stylesheet files in app/assets/stylesheets (see application.css for the order) %>
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
+    <% if Rails.env.production? %>
+      <script defer data-domain="sfruby.com" src="https://plausible.io/js/script.file-downloads.hash.outbound-links.pageview-props.tagged-events.js"></script>
+    <% end %>
   </head>
 
-  <body>
-    <%= render "layouts/header" %>
+  <body class="shell">
+    <%= render "layouts/header", conference: Conference.upcoming, dark_hero: !content_for?(:light_top) %>
     <div id="flash"><%= render "layouts/flash" %></div>
 
-    <main class="container main">
+    <main class="shell-main">
       <%= yield %>
     </main>
+
+    <%= render "layouts/footer" %>
+    <%= render "layouts/tab_bar" %>
   </body>
 </html>

@@ -7,7 +7,7 @@
 /* Elements */
 
 a {
-  color: #005a5b; /* --color-brand */
+  color: #ff5545; /* --color-brand */
 }
 
 p {
@@ -24,13 +24,13 @@ p {
   margin-left: auto;
   padding: 32px 16px; /* --space-8 --space-4 */
   background-color: #ffffff; /* --color-surface */
-  color: #070d0b; /* --color-text */
-  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"; /* --font-sans */
+  color: #111827; /* --color-text */
+  font-family: "Martian Mono", ui-monospace, monospace; /* --font-sans */
   font-size: 16px; /* --text-base */
 }
 
 .brand {
-  color: #005a5b; /* --color-brand */
+  color: #ff5545; /* --color-brand */
   font-size: 18px; /* --text-lg */
   font-weight: 700;
 }
@@ -46,9 +46,9 @@ p {
 .button {
   display: inline-block;
   padding: 8px 16px; /* --space-2 --space-4 */
-  border-radius: 8px; /* --radius */
-  background-color: #005a5b; /* --color-brand */
-  color: #ffffff; /* --color-white */
+  border-radius: 0; /* --radius */
+  background-color: #ff5545; /* --color-brand */
+  color: #ffffff; /* --color-on-brand */
   font-size: 14px; /* --text-sm */
   font-weight: 500;
   line-height: 24px; /* --text-base-leading */
@@ -56,7 +56,7 @@ p {
 }
 
 .muted {
-  color: #4a5956; /* --color-text-secondary */
+  color: #4b5563; /* --color-text-secondary */
   font-size: 14px; /* --text-sm */
   line-height: 20px; /* --text-sm-leading */
 }

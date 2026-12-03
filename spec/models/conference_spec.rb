@@ -1,0 +1,39 @@
+require "rails_helper"
+
+describe Conference do
+  describe ".upcoming" do
+    let_it_be(:past) { create(:conference, year: 2026, starts_on: Date.new(2026, 11, 10), ends_on: Date.new(2026, 11, 12)) }
+    let_it_be(:next_one) { create(:conference, year: 2027, starts_on: Date.new(2027, 9, 9)) }
+
+    it "is the next conference to end" do
+      expect(described_class.upcoming(Date.new(2026, 12, 4))).to eq(next_one)
+    end
+
+    it "is the current one while it runs" do
+      expect(described_class.upcoming(Date.new(2026, 11, 11))).to eq(past)
+    end
+
+    it "is the last one when none is ahead" do
+      expect(described_class.upcoming(Date.new(2028, 1, 1))).to eq(next_one)
+    end
+  end
+
+  describe "#ticket_url" do
+    it "puts the placement in utm_source and the year in utm_campaign" do
+      conference = build(:conference, year: 2027, luma_url: "https://luma.com/sfrubyconf2027")
+
+      expect(conference.ticket_url("header")).to eq(
+        "https://luma.com/sfrubyconf2027?utm_campaign=conf2027&utm_medium=site&utm_source=sfruby-header"
+      )
+    end
+  end
+
+  describe "validations" do
+    it "ends on or after its start" do
+      conference = build(:conference, starts_on: Date.new(2027, 9, 9), ends_on: Date.new(2027, 9, 8))
+
+      expect(conference).not_to be_valid
+      expect(conference.errors[:ends_on]).to include("must be on or after the start date")
+    end
+  end
+end

@@ -12,360 +12,533 @@ typography:
     card-title: The title in a card
     lead: An introduction or a main text that is larger than the body
     body: The body text (the page default)
-    body-sm: "Secondary text: hints, messages, notes"
-    label: "Short emphasized text: names, labels, buttons"
-    meta: "Small details: dates, counts"
+    body-sm: 'Secondary text: hints, messages, notes'
+    label: 'Short emphasized text: names, labels, buttons'
+    meta: 'Small details: dates, counts'
     badge: Text in a badge or a counter
+    pixel-8: 'Press Start 2P at 8px: tab labels, small plates'
+    pixel-9: Press Start 2P at 9px
+    pixel-10: 'Press Start 2P at 10px: nav links, buttons, column headings'
+    hero-title: The pixel title of a PageHero
+    hero-lede: The one-line lede under a hero title
   groups:
     families:
       title: Font families
-      note: Set in theme.css (--theme-font-sans, --theme-font-mono).
+      note: Set in theme.css.
       tokens:
-        --font-sans: All text of the UI
-        --font-mono: Code in rich text
+        "--font-sans": 'Body text and the UI: Martian Mono, its fixed-width rhythm
+          echoes the pixel grid'
+        "--font-display": 'Long headings: Martian Grotesk'
+        "--font-pixel": 'Short display strings (plates, labels, the hero title art):
+          Press Start 2P, in pixel sizes only'
+        "--font-mono": Code
     weights:
       title: Weights
-      note: The text classes set the weight of their role. Use these for a one-off emphasis.
+      note: The text classes set the weight of their role. Use these for a one-off
+        emphasis.
       tokens:
-        --font-weight-regular: Body text
-        --font-weight-medium: Labels, names, buttons
-        --font-weight-semibold: Section titles
-        --font-weight-bold: Page titles, a bold emphasis (an FAQ question)
+        "--font-weight-regular": Body text
+        "--font-weight-medium": Labels, names, buttons
+        "--font-weight-semibold": Section titles
+        "--font-weight-bold": Page titles, a bold emphasis (an FAQ question)
+        "--font-weight-light": Body text (Martian Mono reads light on the pixel pages)
     scale:
       title: Scale
-      note: "The text sizes, each with its line height (-leading). The text roles are made of them. For tokens.css only: templates use the roles."
+      note: 'The text sizes, each with its line height (-leading). The text roles
+        are made of them. For tokens.css only: templates use the roles.'
       primitives: true
       tokens:
-        --text-xs:
-        --text-xs-leading:
-        --text-sm:
-        --text-sm-leading:
-        --text-base:
-        --text-base-leading:
-        --text-lg:
-        --text-lg-leading:
-        --text-xl:
-        --text-xl-leading:
-        --text-2xl:
-        --text-2xl-leading:
-        --text-3xl:
-        --text-3xl-leading:
-        --text-4xl:
-        --text-4xl-leading:
-
+        "--text-xs":
+        "--text-xs-leading":
+        "--text-sm":
+        "--text-sm-leading":
+        "--text-base":
+        "--text-base-leading":
+        "--text-lg":
+        "--text-lg-leading":
+        "--text-xl":
+        "--text-xl-leading":
+        "--text-2xl":
+        "--text-2xl-leading":
+        "--text-3xl":
+        "--text-3xl-leading":
+        "--text-4xl":
+        "--text-4xl-leading":
+        "--text-5xl":
+        "--text-5xl-leading":
+        "--text-6xl":
+        "--text-6xl-leading":
+        "--text-px8":
+        "--text-px9":
+        "--text-px10":
+        "--text-px-leading":
+        "--text-leading-normal":
+        "--text-leading-relaxed":
 spacing:
   groups:
     gap:
-      title: --gap-*
+      title: "--gap-*"
       note: The space between items.
       tokens:
-        --gap-icon: An icon and its text, in a small control
-        --gap-inline: "Items in a line: an avatar and a name, an icon and a label"
-        --gap-row: Parts of a row or a bar
-        --gap-actions: Buttons in a group
-        --gap-actions-wide: Buttons in the header, from 40rem
-        --gap-heading: A title and its subtitle
-        --gap-card-compact: Parts of a small card
-        --gap-card: Parts of a card or a form block
-        --gap-list-compact: Items of a short list
-        --gap-list: Items of a list of cards
-        --gap-feed: Items of the main feed of a page
-        --gap-section: The title and the content of a section
-        --gap-page: The sections of a page (.page)
-        --gap-form: The fields of a form (.form)
-        --gap-field: A label, its input, and its hint (.field)
+        "--gap-icon": An icon and its text, in a small control
+        "--gap-inline": 'Items in a line: an avatar and a name, an icon and a label'
+        "--gap-row": Parts of a row or a bar
+        "--gap-actions": Buttons in a group
+        "--gap-actions-wide": Buttons in the header, from 40rem
+        "--gap-heading": A title and its subtitle
+        "--gap-card-compact": Parts of a small card
+        "--gap-card": Parts of a card or a form block
+        "--gap-list-compact": Items of a short list
+        "--gap-list": Items of a list of cards
+        "--gap-feed": Items of the main feed of a page
+        "--gap-section": The title and the content of a section
+        "--gap-page": The sections of a page (.page)
+        "--gap-form": The fields of a form (.form)
+        "--gap-field": A label, its input, and its hint (.field)
+        "--gap-logo": The logo mark and the name beside it
+        "--gap-nav": Links of the header nav
+        "--gap-nav-wide": Links of the header nav from 80rem
+        "--gap-footer": The columns of the footer, and the footer body and its legal
+          line
+        "--gap-footer-blurb": Under the logo and under the blurb of the footer
+        "--gap-sheet-row": The icon and the label of a row in a bottom sheet
+        "--gap-hero-plate": Under the plate of a hero
+        "--gap-hero-plate-wide": Under the plate of a hero from 48rem
+        "--gap-hero-lede": The hero title and its lede
+        "--gap-hero-lede-wide": The hero title and its lede from 48rem
+        "--gap-hero-slot": Above the stats and buttons of a hero
+        "--gap-hero-slot-wide": Above the stats and buttons of a hero from 48rem
     padding:
-      title: --padding-*
-      note: "The inside of a box. -block: top and bottom; -inline: the sides."
+      title: "--padding-*"
+      note: 'The inside of a box. -block: top and bottom; -inline: the sides.'
       tokens:
-        --padding-page-block: Top and bottom of a page (.page)
-        --padding-header-block: Top and bottom of the app header
-        --padding-header-block-wide: Top and bottom of the app header, from 40rem
-        --padding-control-inline: The sides of an input or a select
-        --padding-control-block: Top and bottom of a textarea
-        --padding-button-inline: The sides of a button
-        --padding-card: A card
-        --padding-card-compact: A small card
-        --padding-hero: Text on a large cover image
-        --padding-row-block: Top and bottom of a row in a list or a panel
-        --padding-row-inline: The sides of a row in a list or a panel
-        --padding-banner-block: Top and bottom of a banner
-        --padding-banner-inline: The sides of a banner
-        --padding-icon-button: A button with only an icon
-        --padding-empty-block: Top and bottom of an empty state
-        --padding-modal: A modal dialog
-        --padding-popover: A popover
-        --padding-menu: A small menu
-        --padding-tooltip-block: Top and bottom of a tooltip
-        --padding-tooltip-inline: The sides of a tooltip
-        --padding-chip-inline: The sides of a chip
-        --padding-badge-inline: The sides of a badge
+        "--padding-page-block": Top and bottom of a page (.page)
+        "--padding-header-block": Top and bottom of the app header
+        "--padding-header-block-wide": Top and bottom of the app header, from 40rem
+        "--padding-control-inline": The sides of an input or a select
+        "--padding-control-block": Top and bottom of a textarea
+        "--padding-button-inline": The sides of a button
+        "--padding-card": A card
+        "--padding-card-compact": A small card
+        "--padding-hero": Text on a large cover image
+        "--padding-row-block": Top and bottom of a row in a list or a panel
+        "--padding-row-inline": The sides of a row in a list or a panel
+        "--padding-banner-block": Top and bottom of a banner
+        "--padding-banner-inline": The sides of a banner
+        "--padding-icon-button": A button with only an icon
+        "--padding-empty-block": Top and bottom of an empty state
+        "--padding-modal": A modal dialog
+        "--padding-popover": A popover
+        "--padding-menu": A small menu
+        "--padding-tooltip-block": Top and bottom of a tooltip
+        "--padding-tooltip-inline": The sides of a tooltip
+        "--padding-chip-inline": The sides of a chip
+        "--padding-badge-inline": The sides of a badge
+        "--padding-header-inline": The sides of the header, the footer and the tab
+          bar on phones
+        "--padding-header-inline-sm": The sides of the header and the footer from
+          40rem
+        "--padding-header-inline-lg": The sides of the header and the footer from
+          64rem
+        "--padding-button-pixel-block": The top and bottom of a pixel button
+        "--padding-button-pixel-inline": The sides of a pixel button
+        "--padding-footer-block": The top and bottom of the footer body
+        "--padding-footer-legal": Above the legal line of the footer
+        "--padding-footer-link-block": 'A footer link on phones: a 44px tap row'
+        "--padding-dock-block": The lift of the tab bar above the home indicator
+        "--padding-tab-block": The top and bottom of a tab label
+        "--padding-tab-inline": The sides of a tab label
+        "--padding-sheet-inline": The sides of a bottom sheet
+        "--padding-sheet-row-block": The top and bottom of a row in a bottom sheet
+        "--padding-row-inline-sheet": The sides of a row in a bottom sheet
+        "--padding-grabber-top": Above the grab handle of a bottom sheet
+        "--padding-grabber-bottom": Under the grab handle of a bottom sheet
+        "--padding-hero-bottom": Under the content of a hero that ends in battlements
+        "--padding-hero-bottom-sm": Under the content of a hero that ends in battlements,
+          from 40rem
+        "--padding-hero-bottom-flat": Under the content of a hero that ends on an
+          ink rule
+        "--padding-hero-bottom-flat-sm": Under a flat or compact hero from 40rem
+        "--padding-hero-bottom-compact": Under a compact hero on phones (/videos,
+          /news)
+        "--padding-plate-block": The top and bottom of a plate label
+        "--padding-plate-inline": The sides of a plate label
     indent:
-      title: --indent-*
+      title: "--indent-*"
       note: How far a nested item moves in.
       tokens:
-        --indent-thread: A nested thread
-        --indent-thread-wide: A nested thread, from 40rem
-        --indent-list: A list with markers
-        --indent-quote: A quote or an original text
+        "--indent-thread": A nested thread
+        "--indent-thread-wide": A nested thread, from 40rem
+        "--indent-list": A list with markers
+        "--indent-quote": A quote or an original text
     offset:
-      title: --offset-*
+      title: "--offset-*"
       note: Where a floating or overlapping element goes.
       tokens:
-        --offset-popover: The space between a control and its popover or menu
-        --offset-badge: How far a dot or a small badge goes out of the corner
-        --offset-count: How far a counter goes out of the corner
-        --offset-edge: The space between a floating control and the edge of the screen
-        --offset-floating: The space between a floating banner and the bottom of the screen
-        --offset-toast: The space between the header and the flash messages
+        "--offset-popover": The space between a control and its popover or menu
+        "--offset-badge": How far a dot or a small badge goes out of the corner
+        "--offset-count": How far a counter goes out of the corner
+        "--offset-edge": The space between a floating control and the edge of the
+          screen
+        "--offset-floating": The space between a floating banner and the bottom of
+          the screen
+        "--offset-toast": The space between the header and the flash messages
+        "--offset-anchor": Where an anchor lands under the sticky header (scroll-padding-top)
+        "--offset-underline": How far the hover underline of a nav link sits under
+          the text
     overlap:
-      title: --overlap-*
+      title: "--overlap-*"
       note: How much items overlap.
       tokens:
-        --overlap-avatar: How much the avatars of a stack overlap
+        "--overlap-avatar": How much the avatars of a stack overlap
     details:
       title: Small details
       note: Small sizes made from the spacing scale that are not spaces.
       tokens:
-        --ring-indicator-width: The ring around an indicator dot
-        --arrow-size: The arrow of a popover
-        --fade-height: The fade at the end of a cut text
-        --chevron-size: The arrow of a select
+        "--ring-indicator-width": The ring around an indicator dot
+        "--arrow-size": The arrow of a popover
+        "--fade-height": The fade at the end of a cut text
+        "--chevron-size": The arrow of a select
     scale:
       title: Scale
-      note: "The steps that the roles are made of: multiples of --space (--theme-space in theme.css). For tokens.css only: templates use the roles."
+      note: 'The steps that the roles are made of: multiples of --space (--theme-space
+        in theme.css). For tokens.css only: templates use the roles.'
       primitives: true
       tokens:
-        --space:
-        --space-1:
-        --space-2:
-        --space-3:
-        --space-4:
-        --space-6:
-        --space-8:
-        --space-10:
-        --space-12:
-        --space-16:
-
+        "--space":
+        "--space-1":
+        "--space-2":
+        "--space-3":
+        "--space-4":
+        "--space-6":
+        "--space-8":
+        "--space-10":
+        "--space-12":
+        "--space-16":
+        "--space-20":
+        "--space-0-5":
+        "--space-1-5":
+        "--space-2-5":
+        "--space-3-5":
+        "--space-5":
+        "--space-7":
+        "--space-9":
+        "--space-14":
+        "--space-24":
+        "--space-28":
+        "--space-32":
 colors:
   groups:
     brand:
       title: Brand and surfaces
       note: Semantic colors. Use these in components.
       tokens:
-        --color-brand: "The main accent: buttons, links, focus outlines, active states"
-        --color-brand-hover: The brand color under the pointer
-        --color-on-brand: Text and icons on the brand color
-        --color-page: The background of the page
-        --color-surface: The background of cards, inputs, and popovers on the page
-        --color-surface-muted: "The background of secondary areas: hovered rows, code, placeholders"
-        --color-surface-overlay: The translucent background of the sticky header
-        --color-accent: "The second accent, from the primary hue: the day number on a calendar card"
-        --color-placeholder: An empty slot (a calendar day without a question)
-        --color-avatar-fallback: The background of an avatar without a photo
-        --color-avatar-fallback-text: The letter of an avatar without a photo
+        "--color-brand": 'The main accent (the coral of the logo letters): links,
+          primary buttons, focus outlines'
+        "--color-brand-hover": The brand color under the pointer
+        "--color-on-brand": Text and icons on the brand color
+        "--color-page": The background of the page
+        "--color-surface": The background of cards, inputs, and popovers on the page
+        "--color-surface-muted": 'The background of secondary areas: hovered rows,
+          code, placeholders'
+        "--color-surface-overlay": The translucent background of the sticky header
+        "--color-placeholder": An empty slot
     text:
       title: Text
       tokens:
-        --color-text: Main text
-        --color-text-secondary: "Secondary text: hints, dates, descriptions"
-        --color-text-muted: "The least important text: placeholders, counters, quoted text"
+        "--color-text": Main text
+        "--color-text-secondary": 'Secondary text: hints, dates, descriptions'
+        "--color-text-muted": 'The least important text: placeholders, counters'
+        "--color-text-on-sky": Text on a sky or a night background (heroes, the footer)
+        "--color-text-on-disabled": Text on a spent button
+        "--color-text-strong": 'Text that needs more weight than the body on white:
+          rows of a menu'
+        "--color-text-faint": 'Faint marks: the caret of a menu row'
+        "--color-text-on-night": Text on the night sky (the footer)
+        "--color-text-on-night-muted": Secondary text and links on the night sky
+        "--color-title-on-sky": A pixel title on the sky (the gold of PageHero and
+          the section headings)
     lines:
       title: Borders and focus
       tokens:
-        --color-border: Borders of cards, inputs, and dividers
-        --color-border-muted: Light dividers inside a panel
-        --color-ring: The focus ring of an input
+        "--color-border": Borders of inputs and quiet dividers
+        "--color-border-muted": Light dividers inside a panel
+        "--color-ring": The focus ring of an input
+        "--color-border-on-night": A divider on the night sky
     states:
       title: States
       tokens:
-        --color-error: Error text and borders
-        --color-error-surface: The background of an error message
-        --color-indicator: "A dot or a count that asks for attention: new notifications, unseen questions"
-        --color-ring-indicator: The ring around an indicator dot
+        "--color-error": Error text and borders
+        "--color-error-surface": The background of an error message
+        "--color-disabled": A spent or unavailable button
     controls:
       title: Controls
       tokens:
-        --color-control-muted: The background of a quiet control (a reaction chip, a tag)
-        --color-control-muted-hover: A quiet control under the pointer
-        --color-control-ghost-hover: A control without a background (an icon button of the header) under the pointer
-        --color-link-hover: A text link under the pointer (the back link of a question)
-    media:
-      title: On images
-      note: Colors for elements over a cover or a photo. They do not change with the mode.
+        "--color-control-ghost-hover": A control without a background under the pointer
+        "--color-glass": A translucent cell on a sky (the fighter grid)
+        "--color-glass-hover": A translucent cell under the pointer
+        "--color-current": The current page in a nav (the active tab, the active row
+          of the More sheet)
+        "--color-control-on-night": A round control on the night sky (the social buttons
+          of the footer)
+    pixel:
+      title: 8-bit set
+      note: What the pixel components (pixel.css) and the scenes are drawn with, named
+        for their role in the art.
       tokens:
-        --color-text-on-media: Text and icons over an image
-        --color-text-on-media-secondary: Secondary text over an image (the repliers of a calendar card)
-        --color-badge-on-media: A badge over an image
-        --color-backdrop-media: The backdrop of the lightbox
-        --color-control-on-media: A control over an image (lightbox buttons)
-        --color-control-on-media-hover: A control over an image under the pointer
-    decoration:
-      title: Decoration
-      tokens:
-        --color-gradient-one: The first color of the decorative background
-        --color-gradient-two: The second color of the decorative background
-        --color-gradient-three: The third color of the decorative background
-        --color-thread: The line of a comment thread
-        --color-ornament: Ornaments (the garland under the calendar title)
-    palette:
-      title: Brand palette
-      palette: true
-      note: "The colors that the semantic colors are made of, from the hues of theme.css. Components use semantic colors; only the customizable components (the logo, the decorations) use the palette."
-      tokens:
-        --color-primary: The primary hue (the accent, the focus ring, the indicator in the dark mode)
-        --color-primary-bright: A lighter primary, for a dark background (an option for --theme-brand-dark in theme.css)
-        --color-festive: The festive hue (the logo, the thread)
-        --color-festive-bright: A lighter festive hue, for a dark background
-        --color-gold: Gold accents (the garland, the ornaments of the decorations)
-        --color-silver: Silver accents (the ornaments of the decorations)
-        --color-white: Pure white (the light-mode surface, text on images)
-    light-grays:
-      title: Gray scale of the light mode
-      palette: true
-      note: Tints of the neutral hue, from light (50) to dark (950). The light-mode semantic colors use them.
-      primitives: true
-      tokens:
-        --color-neutral-50:
-        --color-neutral-100:
-        --color-neutral-200:
-        --color-neutral-300:
-        --color-neutral-400:
-        --color-neutral-500:
-        --color-neutral-600:
-        --color-neutral-700:
-        --color-neutral-800:
-        --color-neutral-900:
-        --color-neutral-950:
-    dark-grays:
-      title: Gray scale of the dark mode
-      palette: true
-      note: Tints of the dark hue, from light (50) to dark (950). The dark-mode semantic colors use them.
-      primitives: true
-      tokens:
-        --color-dark-50:
-        --color-dark-100:
-        --color-dark-200:
-        --color-dark-300:
-        --color-dark-400:
-        --color-dark-500:
-        --color-dark-600:
-        --color-dark-700:
-        --color-dark-800:
-        --color-dark-900:
-        --color-dark-950:
-    third-party:
+        "--color-ink": 'Outlines and hard shadows: the logo is drawn in pure black'
+        "--color-ink-shadow": A hard shadow that lets a little of the background through
+        "--color-cloud": Clouds, paper, white plates and bubbles
+        "--color-cloud-shade": The shade under a cloud
+        "--color-paper": A pale sky-tinted page section
+        "--color-sky": The day sky (the light logo blue)
+        "--color-sky-deep": The deeper sky blue of the dither
+        "--color-royal": 'The royal blue of the SAN FRANCISCO badge: plates, dialogs'
+        "--color-royal-dark": 'The dark royal blue: the inside of a dialog'
+        "--color-night": The night navy of the footer and the skyline
+        "--color-coin": 'Coin gold: gold plates, buttons and frames'
+        "--color-coin-dark": The bevel of a gold frame
+        "--color-ember": The orange of the CONFERENCE bar
+        "--color-ruby": Ruby plates and stamps
+        "--color-ruby-light": A lighter ruby highlight
+        "--color-ruby-dark": The deep ruby of the extruded logo letters
+        "--color-grass": Island grass
+        "--color-glow": A soft white light (the spotlight behind a sprite)
+    brands:
       title: Third-party brands
-      note: The sign-in buttons, from the brand guidelines of each company. Do not change them with the theme.
+      note: Social and sign-in buttons, from the brand guidelines.
       tokens:
-        --color-github: The GitHub button
-        --color-github-hover: The GitHub button under the pointer
-        --color-github-text: Text on the GitHub button
-        --color-google: The Google button
-        --color-google-hover: The Google button under the pointer
-        --color-google-text: Text on the Google button
-        --color-google-border: The border of the Google button
-
+        "--color-github": The GitHub sign-in button
+        "--color-github-hover": The GitHub button under the pointer
+        "--color-github-text": Text on the GitHub button
+        "--color-slack": Slack buttons
+        "--color-slack-hover": A Slack button under the pointer
+        "--color-substack": Substack buttons
+        "--color-substack-hover": A Substack button under the pointer
+        "--color-bluesky": Bluesky buttons
+        "--color-bluesky-hover": A Bluesky button under the pointer
+        "--color-linkedin": LinkedIn buttons
+        "--color-linkedin-hover": A LinkedIn button under the pointer
+        "--color-youtube": YouTube buttons
+        "--color-youtube-hover": A YouTube button under the pointer
+    palette:
+      title: Palette
+      palette: true
+      primitives: true
+      note: Sampled from the pixel logo (config/palette.yml, generated into palette.css).
+        Components use the semantic colors; only tokens.css and theme.css use these.
+      tokens:
+        "--color-black":
+        "--color-white":
+        "--color-cloudshade":
+        "--color-ruby-50":
+        "--color-ruby-100":
+        "--color-ruby-200":
+        "--color-ruby-300":
+        "--color-ruby-400":
+        "--color-ruby-500":
+        "--color-ruby-600":
+        "--color-ruby-700":
+        "--color-ruby-800":
+        "--color-ruby-900":
+        "--color-ruby-950":
+        "--color-sky-50":
+        "--color-sky-100":
+        "--color-sky-200":
+        "--color-sky-300":
+        "--color-sky-400":
+        "--color-sky-500":
+        "--color-sky-600":
+        "--color-sky-700":
+        "--color-sky-800":
+        "--color-sky-900":
+        "--color-sky-950":
+        "--color-indigo-50":
+        "--color-indigo-100":
+        "--color-indigo-200":
+        "--color-indigo-300":
+        "--color-indigo-400":
+        "--color-indigo-500":
+        "--color-indigo-600":
+        "--color-indigo-700":
+        "--color-indigo-800":
+        "--color-indigo-900":
+        "--color-indigo-950":
+        "--color-pink-50":
+        "--color-pink-100":
+        "--color-pink-200":
+        "--color-pink-300":
+        "--color-pink-400":
+        "--color-pink-500":
+        "--color-pink-600":
+        "--color-pink-700":
+        "--color-pink-800":
+        "--color-pink-900":
+        "--color-pink-950":
+        "--color-gold-100":
+        "--color-gold-300":
+        "--color-gold-400":
+        "--color-gold-500":
+        "--color-gold-600":
+        "--color-gold-700":
+        "--color-pumpkin-500":
+        "--color-pumpkin-600":
+        "--color-grass-300":
+        "--color-grass-500":
+        "--color-grass-700":
+        "--color-stone-300":
+        "--color-stone-500":
+        "--color-stone-700":
+        "--color-skin-500":
+        "--color-skin-700":
+        "--color-dark-50":
+        "--color-dark-100":
+        "--color-dark-200":
+        "--color-dark-300":
+        "--color-dark-400":
+        "--color-dark-500":
+        "--color-dark-600":
+        "--color-dark-700":
+        "--color-dark-800":
+        "--color-dark-900":
+        "--color-dark-950":
+        "--color-slack-500":
+        "--color-slack-600":
+        "--color-substack-500":
+        "--color-substack-600":
+        "--color-substack-700":
+        "--color-substack-800":
+        "--color-bluesky-500":
+        "--color-bluesky-600":
+        "--color-bluesky-700":
+        "--color-bluesky-800":
+        "--color-linkedin-500":
+        "--color-linkedin-600":
+        "--color-youtube-500":
+        "--color-youtube-600":
+        "--color-python-blue":
+        "--color-python-yellow":
 sizes:
   groups:
     icon:
-      title: --icon-*
-      note: The size of an icon (the svg helper sizes an icon by the font size of the element around it).
+      title: "--icon-*"
+      note: The size of an icon (the svg helper sizes an icon by the font size of
+        the element around it).
       tokens:
-        --icon-sm: An icon in a button or a small control
-        --icon-md: An icon in the header, the bell
-        --icon-lg: A large icon (an empty state, the logo mark)
+        "--icon-sm": An icon in a button or a small control
+        "--icon-md": An icon in the header, the bell
+        "--icon-lg": A large icon (an empty state, the logo mark)
+        "--icon-xs": A small mark beside text (the external-link arrow)
     control:
-      title: --control-*
+      title: "--control-*"
       note: The height of a control. Buttons and inputs use --control-md.
       tokens:
-        --control-xs: A very small control
-        --control-sm: A small control (a reaction picker button)
-        --control-md: Buttons, inputs, selects
+        "--control-xs": A very small control
+        "--control-sm": A small control (a reaction picker button)
+        "--control-md": Buttons, inputs, selects
+        "--control-touch": A round touch target (44px, iOS HIG)
+        "--control-tabbar": The height of the mobile tab bar and the side of its gold
+          block
+        "--logo-header": The logo mark in the header
+        "--logo-footer": The logo mark in the footer
+        "--grabber-width": The width of the grab handle of a bottom sheet
+        "--grabber-height": The thickness of the grab handle of a bottom sheet
     badge:
-      title: --badge-*
+      title: "--badge-*"
       tokens:
-        --badge-sm: A small counter badge (notifications, reactions)
-        --badge-md: A large badge (the day number on a calendar card)
+        "--badge-sm": A small counter badge (notifications, reactions)
+        "--badge-md": A large badge (the day number on a calendar card)
     indicator:
-      title: --indicator-*
+      title: "--indicator-*"
       tokens:
-        --indicator-dot: A dot that asks for attention
+        "--indicator-dot": A dot that asks for attention
     avatar:
-      title: --avatar-*
+      title: "--avatar-*"
       tokens:
-        --avatar-sm: An avatar next to a comment or in a list
-        --avatar-md: An avatar next to a reply
-        --avatar-lg: A large avatar (a profile)
+        "--avatar-sm": An avatar next to a comment or in a list
+        "--avatar-md": An avatar next to a reply
+        "--avatar-lg": A large avatar (a profile)
     media:
       title: Media
       tokens:
-        --media-card: The height of the cover of a calendar card
-        --media-hero: The height of a question cover and a large image
-        --height-preview: The height of a cut reply preview
+        "--media-card": The height of the cover of a calendar card
+        "--media-hero": The height of a question cover and a large image
+        "--height-preview": The height of a cut reply preview
     divider:
       title: Dividers
       tokens:
-        --divider-width: The length of a decorative divider
-        --divider-thickness: The thickness of a decorative divider
-
+        "--divider-width": The length of a decorative divider
+        "--divider-thickness": The thickness of a decorative divider
 radius:
   groups:
     radius:
       title: Radius
       note: All radii come from one knob, --theme-radius in theme.css.
       tokens:
-        --radius: Cards, inputs, buttons, popovers
-        --radius-lg: Large boxes (a panel, a dialog)
-        --radius-full: Pills and circles (avatars, chips, badges)
-
+        "--radius": Cards, inputs, buttons, popovers
+        "--radius-lg": Large boxes (a panel, a dialog)
+        "--radius-full": Pills and circles (avatars, chips, badges)
 layout:
   groups:
     container:
       title: Container
       tokens:
-        --container-max: The widest the page content gets
-        --container-padding: The space between the content and the edge of the screen
+        "--container-max": The widest the page content gets
+        "--container-padding": The space between the content and the edge of the screen
+        "--height-header": The fixed header; heroes keep this much room at the top
+        "--width-blurb": A short paragraph beside other content (the footer blurb)
+        "--height-hero-top": 'Above a hero title on phones: the header and some sky'
+        "--height-hero-top-sm": Above a hero title from 40rem
+        "--height-hero-top-lg": Above a hero title from 64rem
+        "--width-hero": The content of a hero
+        "--width-hero-wide": The content of a wide hero
+        "--width-lede": A lede under a title
     widths:
       title: Widths
       tokens:
-        --width-content: "A page of text: a question, a person, the about page"
-        --width-form: A page with a form (sign-in, profile settings)
-        --width-tooltip: A tooltip
-        --width-dropdown: A dropdown panel or a toast (notifications, flash messages)
-        --width-ellipsis: The space of the animated "..." of the typing indicator
+        "--width-content": 'A page of text: a question, a person, the about page'
+        "--width-form": A page with a form (sign-in, profile settings)
+        "--width-tooltip": A tooltip
+        "--width-dropdown": A dropdown panel or a toast (notifications, flash messages)
+        "--width-ellipsis": The space of the animated "..." of the typing indicator
     heights:
       title: Heights
       note: Relative to the screen height (dvh), so they have no fixed value.
       tokens:
-        --height-dropdown: The tallest a dropdown panel gets before it scrolls
-        --height-lightbox-image: The tallest an image gets in the lightbox
-
+        "--height-dropdown": The tallest a dropdown panel gets before it scrolls
+        "--height-lightbox-image": The tallest an image gets in the lightbox
+        "--height-tabbar-clearance": The space that a page keeps under its content
+          for the floating mobile tab bar
+        "--height-sheet": The tallest a bottom sheet gets before it scrolls
 effects:
   groups:
     lines:
       title: Lines
       tokens:
-        --border-thin: Borders of cards, inputs, and dividers
-        --border-thick: Emphasized borders (an avatar ring, the active item)
+        "--border-thin": Borders of cards, inputs, and dividers
+        "--border-thick": Emphasized borders (an avatar ring, the active item)
+        "--border-pixel": The ink frame of a pixel card, plate, or button
+        "--border-pixel-sm": The thinner ink frame of a small plate or a grid cell
     shadows:
       title: Shadows, blur, and overlays
       tokens:
-        --shadow-sm: A card that rests on the page
-        --shadow-lg: "Something that floats over the page: popovers, toasts, banners"
-        --blur-sm: The blur behind the translucent header
-        --gradient-media-overlay: The dark fade over an image that keeps its text readable
+        "--shadow-sm": A card that rests on the page
+        "--shadow-lg": 'Something that floats over the page: popovers, toasts, banners'
+        "--blur-sm": The blur behind the translucent header
+        "--gradient-media-overlay": The dark fade over an image that keeps its text
+          readable
+        "--shadow-pixel-sm": The hard shadow of a plate
+        "--shadow-pixel-button": The hard shadow of a pixel button
+        "--shadow-pixel-button-hover": 'A pixel button under the pointer: it lifts'
+        "--shadow-pixel": The hard shadow of a pixel card or dialog
+        "--shadow-text-pixel": Extruded display text in ink
+        "--shadow-text-pixel-sm": Extruded body-size text on a sky
+        "--shadow-text-ruby": Extruded display text in deep ruby, like the logo letters
     motion:
       title: Motion
       tokens:
-        --transition-colors: The change of colors on hover and focus
+        "--transition-colors": The change of colors on hover and focus
     states:
       title: States
       tokens:
-        --opacity-disabled: A disabled control or button
-    modes:
-      title: Light and dark mode
-      note: "Show an element in one mode only: display: var(--display-in-dark). The sample of the other mode is empty: switch the theme option to see it."
-      tokens:
-        --display-in-light: Shown only in the light mode
-        --display-in-dark: Shown only in the dark mode
+        "--opacity-disabled": A disabled control or button

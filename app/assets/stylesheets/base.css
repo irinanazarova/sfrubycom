@@ -4,6 +4,21 @@
     font-family: var(--font-sans);
     background-color: var(--color-page);
     color: var(--color-text);
+    scroll-behavior: smooth;
+    scroll-padding-top: var(--offset-anchor);
+    /* Don't let iOS Safari inflate font sizes on rotation */
+    text-size-adjust: 100%;
+  }
+
+  body {
+    overflow-x: hidden;
+    /* Keep scroll momentum in the page (no rubber-banding of a parent) */
+    overscroll-behavior-y: none;
+  }
+
+  /* Native-app feel on touch: no gray tap flash; controls opt into a pressed state (.tap-press) */
+  * {
+    -webkit-tap-highlight-color: transparent;
   }
 
   *,
@@ -13,8 +28,14 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-brand);
+    outline: 3px solid var(--color-brand);
     outline-offset: 2px;
+  }
+
+  /* Press Start 2P ships one weight: never let the browser fake bold or italic (it smears the pixels) */
+  .px-font,
+  .font-display {
+    font-synthesis: none;
   }
 
   /* The root of a page (the calendar, a question, the profile): its sections in a column */
@@ -41,6 +62,26 @@
     height: 1em;
     flex-shrink: 0;
     vertical-align: -0.125em;
+  }
+
+  /* The page shell (layouts/application): the footer stays at the bottom of a short page, and on phones the
+     content clears the floating tab bar */
+  .shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    background-color: var(--color-page);
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    font-weight: var(--font-body-weight);
+
+    @media (width < 64rem) {
+      padding-bottom: var(--height-tabbar-clearance);
+    }
+  }
+
+  .shell-main {
+    flex-grow: 1;
   }
 
   /* The page content goes above the background decorations */

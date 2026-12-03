@@ -1,0 +1,19 @@
+# Where the community lives outside this site (see config/configs/community_config.rb).
+# The Slack invite link expires now and then: a new one goes here, and every page picks it up.
+default: &default
+  slack_url: "https://join.slack.com/t/sf-ruby/shared_invite/zt-3mi22dwb9-MGN_s0j_jNrt7hb4rvqkHg"
+  luma_url: "https://lu.ma/sfruby"
+  substack_url: "https://sfruby.substack.com"
+  talk_form_url: "https://forms.gle/EZLqENWd5VjiLduq8"
+  x_url: "https://x.com/sfrubyconf"
+  bluesky_url: "https://bsky.app/profile/sfruby.com"
+  linkedin_url: "https://www.linkedin.com/company/sfrubyconf/"
+
+development:
+  <<: *default
+
+test:
+  <<: *default
+
+production:
+  <<: *default

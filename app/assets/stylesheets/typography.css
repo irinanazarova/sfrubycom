@@ -31,6 +31,30 @@
     font-weight: var(--font-lead-weight);
   }
 
+  .text-hero-title {
+    font-size: var(--font-hero-title-size);
+    line-height: var(--font-hero-title-leading);
+    font-weight: var(--font-hero-title-weight);
+
+    @media (width >= 48rem) {
+      font-size: var(--font-hero-title-size-wide);
+    }
+  }
+
+  .text-hero-lede {
+    font-size: var(--font-hero-lede-size);
+    line-height: var(--font-hero-lede-leading);
+    font-weight: var(--font-hero-lede-weight);
+
+    @media (width >= 40rem) {
+      font-size: var(--font-hero-lede-size-sm);
+    }
+
+    @media (width >= 48rem) {
+      font-size: var(--font-hero-lede-size-wide);
+    }
+  }
+
   .text-body {
     font-size: var(--font-body-size);
     line-height: var(--font-body-leading);
@@ -59,5 +83,24 @@
     font-size: var(--font-badge-size);
     line-height: var(--font-badge-leading);
     font-weight: var(--font-badge-weight);
+  }
+
+  /* Press Start 2P on its 8px grid: the only pixel sizes. Pair with .px-font (the face and the case) */
+  .text-pixel-8 {
+    font-size: var(--font-pixel-8-size);
+    line-height: var(--font-pixel-8-leading);
+    font-weight: var(--font-pixel-8-weight);
+  }
+
+  .text-pixel-9 {
+    font-size: var(--font-pixel-9-size);
+    line-height: var(--font-pixel-9-leading);
+    font-weight: var(--font-pixel-9-weight);
+  }
+
+  .text-pixel-10 {
+    font-size: var(--font-pixel-10-size);
+    line-height: var(--font-pixel-10-leading);
+    font-weight: var(--font-pixel-10-weight);
   }
 }

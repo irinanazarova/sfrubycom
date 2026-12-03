@@ -30,7 +30,7 @@ describe DesignSystem do
     specify "each spacing role is a step of the scale" do
       roles = design_system.groups("spacing").select { it.key.in?(%w[gap padding indent offset overlap]) }.flat_map(&:tokens)
 
-      expect(roles.reject { it.step&.match?(/\A--space-\d+\z/) }.map(&:name)).to be_empty
+      expect(roles.reject { it.step&.match?(/\A--space-\d+(-5)?\z/) }.map(&:name)).to be_empty
     end
   end
 

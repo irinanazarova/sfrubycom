@@ -4,12 +4,13 @@
  * so it sets the order of the layers: a later layer wins over an earlier one.
  *
  * - reset.css      — browser defaults (layer `reset`)
- * - theme.css      — the brand: colors, fonts, shape. Change this file to rebrand the app (layer `theme`)
+ * - palette.css    — the 8-bit palette, generated from config/palette.yml (layer `theme`)
+ * - theme.css      — the brand knobs: which palette colors, the fonts, the shape (layer `theme`)
  * - tokens.css     — design tokens made from the theme (layer `theme`)
  * - base.css       — element styles and the page layout (`.page`) (layer `base`)
  * - forms.css      — form controls and buttons (layer `base`)
+ * - pixel.css      — the 8-bit components (px-card, px-btn, px-plate, skies, crenels) (layer `base`)
  * - typography.css — the text roles as classes (.text-page-title, .text-meta, ...) (layer `base`)
-
  * - transitions.css — view transitions between pages: global rules for the `::view-transition-*` pseudo-elements (layer `base`)
  * - utilities.css  — small helper classes (layer `utilities`)
  *

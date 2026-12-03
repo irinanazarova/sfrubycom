@@ -10,7 +10,7 @@ export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "
 export const EMAIL_CSS = "app/views/mailers/email.css";
 export const MAILER_LAYOUT = "app/views/layouts/mailer.html.erb";
 export const MAILER_TEMPLATES = /(^|\/)app\/views\/mailers\/.+\.html\.erb$/;
-export const TOKEN_FILES = ["app/assets/stylesheets/theme.css", "app/assets/stylesheets/tokens.css"];
+export const TOKEN_FILES = ["app/assets/stylesheets/palette.css", "app/assets/stylesheets/theme.css", "app/assets/stylesheets/tokens.css"];
 // The class: option of a helper in Ruby code: a literal ("a b" / 'a b' → group 1 / 2), or anything else
 export const CLASS_OPTION = /\bclass:\s*(?:"([^"]*)"|'([^']*)'|(?=\S))/g;
 

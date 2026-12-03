@@ -13,6 +13,10 @@ en:
         provider: "This provider"
     errors:
       models:
+        conference:
+          attributes:
+            ends_on:
+              before_start: "must be on or after the start date"
         user/oauth_provider:
           attributes:
             uid:
