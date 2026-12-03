@@ -1,0 +1,18 @@
+/* View transitions between pages (Turbo, <meta name="view-transition">).
+   Elements get their names in scoped styles (`view-transition-name: var(--cover-transition)`). */
+@layer base {
+  /* A question cover morphs between boxes of other proportions (a calendar day, the page hero): fill the box */
+  ::view-transition-old(*.question-cover),
+  ::view-transition-new(*.question-cover) {
+    height: 100%;
+    object-fit: cover;
+  }
+
+  @media (prefers-reduced-motion) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+      animation: none !important;
+    }
+  }
+}

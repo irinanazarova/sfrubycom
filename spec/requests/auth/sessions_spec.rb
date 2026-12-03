@@ -1,0 +1,13 @@
+require "rails_helper"
+
+describe "/auth" do
+  describe "DELETE /sign_out" do
+    let(:request) { delete auth_sign_out_path }
+
+    specify do
+      is_expected.to redirect_to(auth_sign_in_path)
+      expect(response).to have_http_status(:see_other)
+      expect(cookies[:session_token]).to be_blank
+    end
+  end
+end

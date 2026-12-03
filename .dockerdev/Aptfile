@@ -1,0 +1,12 @@
+# An editor to work with credentials
+vim
+# Application dependencies
+sqlite3
+libvips-dev
+libyaml-dev
+# System tests deps
+chromium
+fonts-liberation
+# Claude
+bubblewrap
+socat

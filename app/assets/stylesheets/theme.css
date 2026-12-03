@@ -1,0 +1,69 @@
+/*
+ * The theme of the app. Change this file to rebrand it.
+ *
+ * Colors use OKLCH: a hue (0–360) and a chroma (0–0.37). The lightness of each tint
+ * is set in tokens.css, so a new hue gives a full set of light and dark colors.
+ * Pick values at https://oklch.com
+ */
+@layer theme {
+  :root {
+    /* Primary color: buttons, links, the logo in the dark mode.
+       https://oklch.com/#50,0.147,20.24,100 */
+    --theme-primary-hue: 20.24;
+    --theme-primary-chroma: 0.147;
+
+    /* Festive color: the logo and highlights in the light mode.
+       https://oklch.com/#42,0.08,195,100 */
+    --theme-festive-hue: 195;
+    --theme-festive-chroma: 0.08;
+
+    /* Brand: buttons, links, badges, and highlights, one color for each mode. A saturated color
+       usually needs a lighter version on a dark page: var(--color-primary-bright).
+       Any color works here, for example oklch(55% 0.19 32). */
+    --theme-brand-light: var(--color-festive);
+    --theme-brand-dark: var(--color-primary);
+
+    /* Text and icons on the brand color: check the contrast (4.5:1) in both modes */
+    --theme-on-brand-light: var(--color-white);
+    --theme-on-brand-dark: var(--color-white);
+
+    /* Page backgrounds (cards, inputs, and popovers use the surface colors of tokens.css) */
+    --theme-page-light: var(--color-white);
+    --theme-page-dark: var(--color-dark-800);
+
+    /* Decoration colors */
+    --theme-gold: oklch(75% 0.12 85);
+    --theme-silver: oklch(79% 0.02 180);
+
+    /* Gray tints of the light mode */
+    --theme-neutral-hue: 180;
+    --theme-neutral-chroma: 0.02;
+
+    /* Gray tints of the dark mode */
+    --theme-dark-hue: 203;
+    --theme-dark-chroma: 0.014;
+
+    /* Fonts */
+    --theme-font-sans: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    --theme-font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+    /* A web font: put the file into app/assets/fonts/ (it is served at /<file name>), declare it
+       outside this layer, and put its name first in the list above. A wide font makes the whole UI
+       look bigger: scale it down with size-adjust.
+
+       @font-face {
+         font-family: "My Font";
+         src: url("/MyFont.woff2") format("woff2");
+         size-adjust: 90%;
+         font-weight: 100 900;
+         font-display: swap;
+       }
+    */
+
+    /* Shape: the corner radius of buttons, cards, and inputs. Use a unit for zero (0rem):
+       the tokens use it in calc() */
+    --theme-radius: 0.5rem;
+
+    /* Density: the base unit of spacing and component sizes (see tokens.css) */
+    --theme-space: 0.25rem;
+  }
+}

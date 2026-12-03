@@ -1,0 +1,193 @@
+/* Form controls and buttons: shared by all forms */
+@layer base {
+  label {
+    font-size: var(--font-label-size);
+    line-height: var(--font-label-leading);
+    font-weight: var(--font-label-weight);
+    color: var(--color-text-secondary);
+  }
+
+  input:is([type="text"], [type="email"]),
+  select,
+  textarea {
+    width: 100%;
+    min-height: var(--control-md);
+    padding-inline: var(--padding-control-inline);
+    border: var(--border-thin) solid var(--color-border);
+    border-radius: var(--radius);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    font-family: inherit;
+    font-size: var(--font-body-size);
+
+    &:focus-visible {
+      outline-color: var(--color-ring);
+    }
+
+    &[aria-invalid="true"] {
+      border-color: var(--color-error);
+    }
+
+    &:disabled {
+      opacity: var(--opacity-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  textarea {
+    min-height: calc(var(--control-md) * 3);
+    padding-block: var(--padding-control-block);
+    line-height: var(--font-body-leading);
+    resize: vertical;
+  }
+
+  input:is([type="checkbox"], [type="radio"]) {
+    width: var(--icon-sm);
+    height: var(--icon-sm);
+    accent-color: var(--color-brand);
+    cursor: pointer;
+
+    &:disabled {
+      opacity: var(--opacity-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  /* A file input: the name of the chosen file, and a button that looks like .button-secondary */
+  input[type="file"] {
+    color: var(--color-text-secondary);
+    font-size: var(--font-body-sm-size);
+
+    &::file-selector-button {
+      min-height: var(--control-md);
+      margin-inline-end: var(--padding-control-inline);
+      padding-inline: var(--padding-button-inline);
+      border: var(--border-thin) solid var(--color-border);
+      border-radius: var(--radius);
+      background-color: var(--color-surface);
+      color: var(--color-text);
+      font: inherit;
+      font-weight: var(--font-weight-medium);
+      cursor: pointer;
+      transition: var(--transition-colors);
+    }
+
+    &::file-selector-button:hover {
+      background-color: var(--color-surface-muted);
+    }
+
+    &:disabled {
+      opacity: var(--opacity-disabled);
+      cursor: not-allowed;
+    }
+  }
+
+  .form {
+    display: grid;
+    gap: var(--gap-form);
+  }
+
+  .field {
+    display: grid;
+    gap: var(--gap-field);
+  }
+
+  .field-error {
+    color: var(--color-error);
+    font-size: var(--font-body-sm-size);
+    line-height: var(--font-body-sm-leading);
+  }
+
+  .checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--gap-inline);
+    color: var(--color-text);
+    font-size: var(--font-body-size);
+    font-weight: var(--font-weight-regular);
+  }
+
+  /* The buttons of a form, at its end */
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--gap-actions);
+  }
+
+  select {
+    appearance: none;
+    padding-inline-end: calc(var(--padding-control-inline) + var(--chevron-size) * 3);
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-position:
+      right calc(var(--padding-control-inline) + var(--chevron-size)) center,
+      right var(--padding-control-inline) center;
+    background-size: var(--chevron-size) var(--chevron-size);
+    background-repeat: no-repeat;
+    cursor: pointer;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--gap-inline);
+    min-height: var(--control-md);
+    padding-inline: var(--padding-button-inline);
+    border: var(--border-thin) solid transparent;
+    border-radius: var(--radius);
+    background-color: var(--color-brand);
+    color: var(--color-on-brand);
+    font-size: var(--font-label-size);
+    font-weight: var(--font-label-weight);
+    cursor: pointer;
+    transition: var(--transition-colors);
+
+    &:hover {
+      background-color: var(--color-brand-hover);
+    }
+  }
+
+  .button:is(:disabled, [aria-disabled="true"]) {
+    opacity: var(--opacity-disabled);
+    pointer-events: none;
+  }
+
+  .button > .icon {
+    font-size: var(--icon-sm);
+  }
+
+  .button-block {
+    width: 100%;
+  }
+
+  .button-secondary {
+    border-color: var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+
+    &:hover {
+      background-color: var(--color-surface-muted);
+    }
+  }
+
+  .button-github {
+    background-color: var(--color-github);
+    color: var(--color-github-text);
+
+    &:hover {
+      background-color: var(--color-github-hover);
+    }
+  }
+
+  .button-google {
+    border-color: var(--color-google-border);
+    background-color: var(--color-google);
+    color: var(--color-google-text);
+
+    &:hover {
+      background-color: var(--color-google-hover);
+    }
+  }
+}

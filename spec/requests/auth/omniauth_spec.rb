@@ -1,0 +1,39 @@
+require "rails_helper"
+
+describe "/auth/:provider/callback" do
+  let(:auth_email) { "octocat@example.com" }
+  let(:request) { post "/auth/developer/callback" }
+
+  before do
+    OmniAuth.config.mock_auth[:developer] = OmniAuth::AuthHash.new(
+      provider: "developer", uid: "octocat", info: {email: auth_email, name: "Octocat"}
+    )
+    Rails.application.env_config["omniauth.auth"] = OmniAuth.config.mock_auth[:developer]
+  end
+
+  after { Rails.application.env_config.delete("omniauth.auth") }
+
+  specify "an unknown account cannot sign up (registration is closed)" do
+    expect { request }.not_to change(User, :count)
+    is_expected.to redirect_to("/auth/sign_in")
+  end
+
+  context "when the organizer exists" do
+    before { create(:user, email: auth_email) }
+
+    specify "signs in and connects the account" do
+      expect { request }.to change(User::OAuthProvider.where(provider: "developer", uid: "octocat"), :count).by(1)
+        .and not_change(User, :count)
+      is_expected.to redirect_to("/")
+    end
+  end
+
+  context "when registration is open" do
+    around { |ex| AppConfig.with(oauth_registration: "open", &ex) }
+
+    specify do
+      expect { request }.to change(User.where(email: auth_email), :count).by(1)
+      is_expected.to redirect_to("/")
+    end
+  end
+end

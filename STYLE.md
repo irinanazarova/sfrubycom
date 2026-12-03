@@ -1,0 +1,194 @@
+# Style guide: UI and CSS
+
+This document describes how the app is styled. Read it before you change a template or a stylesheet. Emails have their own stylesheet and rules: `app/views/mailers/email.css.spec.md`. The roles of text and space (what each one is for, for designers too) are in [docs/design-system.md](docs/design-system.md). For the values, read the CSS files.
+
+## Overview
+
+- The app uses plain CSS. There is no CSS framework and no build step: Propshaft serves the files as they are.
+- Global styles are in `app/assets/stylesheets/`. Each file puts its rules into a cascade layer.
+- A template (a page or a partial) keeps its own styles in a `<style scoped>` block.
+- Component CSS uses design tokens only.
+
+## Layers
+
+The layout links all files in `app/assets/stylesheets/` in alphabetical order. `application.css` loads first and sets the order of the layers. A later layer wins over an earlier one.
+
+| Layer | Where | Contents |
+|---|---|---|
+| `reset` | `reset.css` | A small reset of browser defaults |
+| `theme` | `theme.css`, `tokens.css` | The theme and the design tokens |
+| `vendor` | `rich_text.css` | The Lexxy styles (rich text content and editor), with their colors mapped to the tokens |
+| `base` | `base.css`, `forms.css`, `typography.css` | Element styles, icons, the page layout (`.page`), form controls (inputs, `select`, `textarea`, checkboxes and radios), the form layout (`.form`, `.field`, `.field-error`, `.checkbox`, `.form-actions`), the text roles (`.text-*`), and buttons (`.button`, `.button-secondary`, `.button-block`; `.button-github` and `.button-google` for the sign-in buttons). Disabled controls and buttons (`disabled`, `aria-disabled="true"`) use `--opacity-disabled` |
+| `components` | `<style scoped>` in templates | Styles of one page or partial |
+| `utilities` | `utilities.css` | Small helper classes |
+
+Add a utility class only when a template uses it.
+
+## Theme and tokens
+
+- `theme.css` has only the values that a new brand changes (the "knobs", `--theme-*`). `tokens.css` makes all other tokens from them.
+- Templates use the tokens from `tokens.css`, never the `--theme-*` values.
+- Colors use OKLCH. The theme sets a hue and a chroma for each color. `tokens.css` sets the lightness of each tint, so a new hue gives a full set of light and dark colors. Pick values at https://oklch.com.
+- In components, use the semantic colors (brand, surface, text, border), not the palette (`--color-primary`, `--color-white`, the gray tints). When no semantic color fits, add one to `tokens.css` and to `config/design_system.yml`. Only the customizable components (`shared/_logo`, `layouts/_decorations`) use the palette.
+- `--color-page` is the page background; `--color-surface` is the background of cards, inputs, and popovers on it. Text and icons on a brand background use `--color-on-brand`, not `--color-white`. The theme sets the brand, the text on it, and the page for each mode (`--theme-brand-light`, `--theme-brand-dark`, and so on).
+- Web fonts are self-hosted in `app/assets/fonts/`; `theme.css` declares them (`@font-face`) and sets `--theme-font-sans` and `--theme-font-mono`.
+- Emails, the admin panel (Avo), and `public/icon.png` cannot read the tokens: they keep copies. After a change to the theme, update `email.css` (see `email.css.spec.md`; the `email-css-stylesheet` lint rule checks its values), the Avo accent colors (`config/initializers/avo.rb`), and `icon.png` (render it from `icon.svg`).
+- `--theme-space` sets the density. Spacing and component sizes are multiples of it. Layout widths, hairlines, blur, and shadows do not scale.
+
+## Values
+
+- Component CSS has no absolute values (`1.5rem`, `12px`, `#fff`, `oklch(...)`). Only `theme.css` and `tokens.css` have them.
+- Templates use roles, never the steps of a scale: spacing roles (`--gap-*`, `--padding-*`, ...) for space and the text classes (`.text-*`) for text. `--space-N` and `--text-*` are primitives for `tokens.css` only (see "Typography" and "Spacing roles").
+- Size tokens have semantic names by component kind (`--avatar-sm`, `--icon-md`), not a general scale. Name a new token by its role, not by its value. Make it from `--space` when it must scale with the density.
+- Exception: the breakpoint `40rem` in `@media (width >= 40rem)`. Custom properties do not work in media conditions.
+- Exception: optional, self-contained components (for example, `layouts/_decorations`) can keep their own values.
+
+## Typography
+
+Each kind of text has a role: a class in `typography.css` that sets the size, the line height, and the weight (not the color). Put the class on the element in the markup:
+
+```erb
+<h1 class="title text-page-title"><%= question.title %></h1>
+<time class="date text-meta" datetime="...">...</time>
+```
+
+| Class | Use for |
+|---|---|
+| `.text-page-title` | The title of a page (larger from 40rem) |
+| `.text-section-title` | The title of a section |
+| `.text-card-title` | The title in a card |
+| `.text-lead` | An introduction or a main text larger than the body |
+| `.text-body`, `.text-body-sm` | Body text, secondary text (hints, messages) |
+| `.text-label` | Names, labels, buttons |
+| `.text-meta` | Small details: dates, counts |
+| `.text-badge` | Text in a badge or a counter |
+
+- Use the class. Scoped CSS can override it for a one-off, with the role tokens (`--font-<role>-size`, `--font-<role>-leading`, `--font-<role>-weight`) or a weight token (`--font-weight-medium`). For example, a date is `.text-meta`, and from 40rem it uses `--font-body-sm-size`.
+- `font-size`, `line-height`, and `font-weight` in scoped CSS take a token (a role, an icon size, a component variable such as `--avatar-size`), never a literal or a `--text-*` primitive. Exceptions: `inherit` and `line-height: 1`.
+- A new kind of text needs a new role: the tokens in `tokens.css`, the class in `typography.css`, and its purpose in `config/design_system.yml`.
+
+## Spacing roles
+
+Space has roles: the token says what the space is for, not how big it is. Pick the role of the space, never a step of the scale (`--space-4`). The roles and their purposes are in `config/design_system.yml`; Lookbook (Design System → Spacing) shows them with their steps.
+
+| Prefix | For | Examples |
+|---|---|---|
+| `--gap-*` | The space between items (`gap`, and margins between stacked items) | `--gap-inline` (avatar and name), `--gap-card`, `--gap-list`, `--gap-page` |
+| `--padding-*` | The inside of a box | `--padding-card`, `--padding-row-block`, `--padding-banner-inline` |
+| `--indent-*` | An indent | `--indent-thread`, `--indent-list` |
+| `--offset-*` | The position of a floating or overlapping element | `--offset-popover`, `--offset-badge` |
+| `--overlap-*` | How much items overlap | `--overlap-avatar` |
+
+- A value that two roles share today can change for one role later. Do not use a role for another purpose because its value fits.
+- Make a derived space from roles and sizes: the footer of a reply lines up with the text after the avatar, `calc(var(--avatar-sm) + var(--gap-inline))`.
+- A new role needs a token in `tokens.css` (from a `--space-N`) and its purpose in `config/design_system.yml`. The same goes for any new token (a color, a size): `lookbook/spec/design_system_spec.rb` checks that the YAML lists every token of `tokens.css`. Lookbook (Design System) shows the roles with their purpose and the templates that use them.
+- Global layout classes: `.page` (the root of a page: a column of sections, centered, with the page padding; the page sets its `max-width`) and `.form-actions` (the buttons at the end of a form). Use them instead of copies in scoped CSS.
+
+## Scoped styles
+
+Herb (`config/initializers/reactionview.rb`) adds a `data-herb-scope-*` attribute to each element that a template writes, and the same attribute to each selector of its `<style scoped>` block. Herb writes each block once per page, in `<head>`. A Turbo Frame response brings the blocks of what it renders, and `app/javascript/turbo-herb.js` adds them to the page. A Turbo Stream response has no `<head>`, so its blocks are lost: a stream renders only partials that are already on the page. For new content, reload the frame (`refresh_frame`).
+
+### Rules
+
+1. Put one `<style scoped>` block at the top level of a template, after the strict locals.
+2. Put all rules of the block in `@layer components { ... }`. Rules outside a layer win over all layers, utilities too.
+3. Write static CSS. Herb does not scope a block with ERB in it.
+4. Use class selectors. CSS nesting is available (`&:hover`, `@media` inside a rule).
+5. Do not use a scoped block for markup inside rich text (the partials of Action Text attachments, such as a mention): Action Text removes the scope attributes when it renders an attachment, and Lexxy stores the editor markup as it is. Style it in `rich_text.css` by the content type of the attachment (`action-text-attachment[content-type="application/vnd.actiontext.mention"]`).
+
+### What a scope reaches
+
+Only the markup that the template writes. These do not get the scope attribute:
+
+- The markup of a rendered partial (it has its own scope).
+- Markup that a helper returns as a ready string, for example the `<svg>` from `svg`.
+- The output of `raw`, `html_safe`, and `yield`.
+
+Herb compiles some helpers (`link_to`, `image_tag`) to HTML, and these get the scope attribute. Form helpers (`form_with`, `button_to`) do not: use the global classes from `forms.css` (`form_with ..., class: "form"`), or style an element inside the form.
+
+Herb adds the attribute only to the last part of a selector (the element that you style). An ancestor in a selector can be outside the template.
+
+### Patterns
+
+**Style a child partial: use a wrapper.** You cannot style the root element of a rendered partial from the parent. Put a wrapper element around the render call, and style the wrapper.
+
+**React to the context: use `:is()`.** Write the condition in the component, not in the parent. For example, the logo changes its color in a hovered link:
+
+```css
+.logo:is(a:hover *) {
+  color: var(--color-brand-hover);
+}
+```
+
+Do not couple two templates with a custom property that one sets and the other reads.
+
+**Show and hide with client state.** For a part that a button shows or hides (a form, an editor), render it always and bind the state to an attribute of the root: `data-open-comments="<%= open_comments %>"` with `herb:state (open_comments: false)` and `data-herb-set="open_comments=true"` on the button. Hide the part in scoped CSS: `.panel:is([data-open-comments="false"] *) { display: none; }`.
+
+Name a state and its attribute after the thing it is about (`editing_reply`, `editing_comment`, `open_comments`), never a bare `open` or `editing`. Stateful partials nest (a comment in a reply): an action with a state name that an outer partial also declares changes the outer state, and the `:is([data-…] *)` selector also matches an outer element with the same attribute.
+
+**Client state and page refreshes.** The question page refreshes by morphing (`turbo_refreshes_with(method: :morph, scroll: :preserve)`), and a frame with `refresh="morph"` (a comment thread) morphs when it reloads. A morph sets each state attribute to the value from the server. To keep a state that the server does not know (an open thread, an open editor), list its attribute on the element: `data-turbo-morph-permanent-attrs="data-open-comments"`. When a save must reset a kept state, the response sets it with the `herb_state` Turbo Stream action (`turbo_stream.herb_state(dom_id(comment), editing_comment: false)`). `app/javascript/morphing.js` keeps the listed attributes and keeps active Lexxy editors (focused, or with changes that are not submitted); it replaces the other editors. `app/javascript/turbo-herb.js` restarts the Herb runtime around page and frame morphs (ReActionView does not follow a morph yet).
+
+**Turbo Streams and client state.** Herb marks the regions and the slots of a template with HTML comments around the rendered markup, not only on its root element. A Turbo Stream must not cut through these markers:
+
+- Do not `replace` the root element of a partial: the old markers stay and collide with the new ones. Render the partial in a wrapper that has the id, and `update` the wrapper: `<div id="<%= dom_id(reply, :reactions) %>"><%= render "reactions/reactions", reactable: reply %></div>` with `turbo_stream.update(dom_id(reply, :reactions), partial: "reactions/reactions", …)`.
+- A partial that a Turbo Stream or a Turbo Frame renders on its own declares `<%# herb:region record %>`, if it has client state. Its region ids then do not collide with the regions of the page.
+- To change client state, use the `herb_state` action, not a stream that changes the markup.
+- `append` and `prepend` into an element whose content is a Herb slot can put the new markup outside the slot markers (development renders the slot markers as comments). Use them only in a frame that reloads by morphing (the comment thread): the reload puts the markers in order again.
+
+**Page transitions.** Navigations use Turbo's built-in view transitions (`<meta name="view-transition">` in the layout, not in test). To morph an element between pages, give it the same `view-transition-name` on both pages: the root element sets the name in a custom property (`style="--cover-transition: question-<%= question.id %>-cover"`), and the scoped CSS reads it (`view-transition-name: var(--cover-transition)`). A name must be unique among the rendered elements; a hidden layout (`display: none`) does not count. Name the whole block that should move (a cover with its overlay), not only the image inside it: unnamed parts fade with the page and blink. A block that changes its proportions gets a `view-transition-class` with a fill rule in `transitions.css` (`question-cover`). `transitions.css` has the global `::view-transition-*` rules (reduced motion).
+
+**Active Storage images.** Herb compiles `image_tag` to HTML with `image_path`, which cannot resolve an Active Storage object: pass a full URL, `image_tag polymorphic_url(blob.variant(:thumb))` (not `url_for`: in a view it returns a path, and the imgproxy host is lost).
+
+**Icons.** The `svg` helper (avo-icons, Tabler set) returns markup without the scope. `base.css` gives icons the size `1em` and the color `currentColor`. To size or color an icon, set `font-size` and `color` on a scoped element around it. A button sizes its icon (`--icon-sm`).
+
+**Brand logos.** Third-party logos (GitHub, Google) are SVG files in `app/assets/svgs/brands/`, with `class="icon"`; render them with the same helper (`svg "brands/github"`). Keep the brand colors of a logo in its file. The colors of the brand buttons are tokens in `tokens.css` (`--color-github*`, `--color-google*`), from the brand guidelines.
+
+**Variants: pass a name, map it to a token.** herb-lint cannot match a selector to a dynamic class or attribute value. So a partial takes a variant name in its strict locals and sets a custom property from a token:
+
+```erb
+<%# locals: (user:, size: :md) -%>
+<span class="avatar" style="--avatar-size: var(--avatar-<%= size %>)">
+```
+
+## Light and dark mode
+
+- Colors for the two modes use `light-dark()` in `tokens.css`. Components that use the semantic colors get both modes.
+- The mode follows the system setting, or `data-theme="light|dark"` on `<html>` (the theme toggle).
+- To show an element in one mode only, use `display: var(--display-in-dark)` or `display: var(--display-in-light)`.
+- Stop animations when the user asks for reduced motion (`prefers-reduced-motion`).
+
+## Templates
+
+- Every partial declares strict locals, also `<%# locals: () -%>` when it takes none.
+- Extract reusable markup into a partial (for example, `shared/_logo`). Do not use `capture`.
+- Keep the view logic in the view when nothing else uses it. Do not make a helper for one template.
+- No `title` attributes: they are invisible on touch screens and to most keyboard users. A control with only an icon gets its name as `<span class="sr-only">` text inside it (`<%= svg "tabler/outline/trash" %><span class="sr-only"><%= t(".delete") %></span>`). Extra information (a hint, a time) goes into sr-only text, or on the page.
+- An image has `alt`; a picture made of text (the letter of an avatar without a photo) has `role="img"` and `aria-label`.
+
+## Linting
+
+`bin/bun herb-lint` checks the templates (also on `pre-commit` and in CI). Our own rules in `.herb/rules/` enforce this guide:
+
+| Rule | Checks |
+|---|---|
+| `style-no-literal-values` | No color or length literals in `<style scoped>` |
+| `style-no-theme-variables` | No `var(--theme-*)` in templates |
+| `style-require-layer` | All rules of a `<style scoped>` block are in a layer |
+| `style-require-scoped` | No `<style>` without `scoped` in templates (except the mailer layout) |
+| `style-attribute-custom-properties-only` | A `style` attribute sets only custom properties |
+| `style-no-primitive-tokens` | No `var(--space-*)` or `var(--text-*)` in templates (use the roles) |
+| `style-no-unknown-tokens` | A custom property that a template reads is a token of `tokens.css` or is set in the same template (catches typos and removed tokens). Coupling to a parent is allowed only with a disable comment that gives the reason |
+| `style-no-palette-colors` | No palette colors in templates: the groups with `palette: true` in `config/design_system.yml` |
+| `style-typography-roles` | `font-size`, `line-height`, and `font-weight` in scoped CSS use tokens, not literals or `--text-*` |
+| `erb-no-capture` | No `capture` in templates |
+
+The built-in rules `erb-strict-locals-required` and `actionview-strict-locals-first-line` are also on, with all the `a11y-*` rules, `html-no-title-attribute`, `html-navigation-has-label`, `html-no-block-inside-inline`, and `html-no-event-handler-attributes`. `.herb.yml` lists the built-in rules that stay off, with the reasons. An optional component that keeps its own values turns rules off for the file: `<%# herb:disable style-no-literal-values all %>`.
+
+herb-lint does not check the global stylesheets: `lookbook/spec/design_system_spec.rb` checks that they use the primitives only in `tokens.css`.
+
+herb-lint 0.11.2 does not see the elements that `link_to` and `image_tag` make (https://github.com/marcoroth/herb/pull/2922). A template with selectors for such elements has a counted disable comment. Set the count to the number of such selectors. The same goes for custom properties set in a `style:` option of such a helper (`style-no-unknown-tokens`, the calendar partials). When the fix is released, the linter reports the comment as out of date; then remove it.
+
+```erb
+<%# PR: https://github.com/marcoroth/herb/pull/2922 %>
+<%# herb:disable herb-scoped-style-no-unused-selector 2 %>
+```

@@ -1,0 +1,66 @@
+require "rails_helper"
+
+describe "/auth/registrations" do
+  let(:email) { "invited@example.com" }
+  let(:token) { Auth::InvitationToken.generate(email) }
+
+  describe "GET /new" do
+    let(:params) { {token:} }
+    let(:request) { get new_auth_registration_path, params: }
+
+    specify do
+      is_expected.to have_http_status(:ok)
+      expect(response.body).to include("invited@example.com")
+    end
+
+    context "when user exists" do
+      before { create(:user, email:) }
+
+      specify do
+        is_expected.to redirect_to("/auth/sign_in")
+        expect(flash[:alert]).to eq("An account with this email exists. Sign in to continue.")
+      end
+    end
+
+    specify "?token=invalid" do
+      params[:token] = "invalid"
+
+      is_expected.to redirect_to("/auth/sign_in")
+      expect(flash[:alert]).to eq("The invitation link is not valid or has expired")
+    end
+  end
+
+  describe "POST /" do
+    let(:form_params) { {token:, name: "Invited User"} }
+    let(:params) { {auth_registration: form_params} }
+    let(:request) { post auth_registrations_path, params: }
+
+    specify do
+      expect { request }.to change(User.where(email:, name: "Invited User"), :count).by(1)
+      is_expected.to redirect_to("/")
+    end
+
+    specify "without name" do
+      form_params[:name] = ""
+
+      expect { request }.not_to change(User, :count)
+      is_expected.to have_http_status(:unprocessable_content)
+    end
+
+    specify "with invalid token" do
+      form_params[:token] = "invalid"
+
+      expect { request }.not_to change(User, :count)
+      is_expected.to redirect_to("/auth/sign_in")
+    end
+
+    context "when user exists" do
+      before { create(:user, email:) }
+
+      specify do
+        expect { request }.not_to change(User, :count)
+        is_expected.to redirect_to("/auth/sign_in")
+      end
+    end
+  end
+end

@@ -1,0 +1,15 @@
+module Auth
+  class RegistrationForm < ApplicationForm
+    self.model_name = "Auth::Registration"
+
+    attribute :token
+    attribute :email
+    attribute :name
+
+    validates :email, :name, presence: true
+
+    def submit!
+      User.create!(email:, name:)
+    end
+  end
+end

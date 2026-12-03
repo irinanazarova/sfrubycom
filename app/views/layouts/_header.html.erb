@@ -1,0 +1,22 @@
+<%# locals: () -%>
+
+<style scoped>
+  @layer components {
+    .header {
+      border-bottom: var(--border-thin) solid var(--color-border);
+    }
+
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block: var(--padding-header-block);
+    }
+  }
+</style>
+
+<header class="header">
+  <div class="container bar">
+    <%= render partial: "shared/logo" %>
+  </div>
+</header>

@@ -1,0 +1,3 @@
+templates:
+  bundle: "dip bundle exec"
+  bun: "dip bun"

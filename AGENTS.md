@@ -1,0 +1,199 @@
+# Advent Development Guidelines
+
+This is an **advent calendar** app: each day of December opens a question, and users reply, comment, and react. The app is a redprint (a template app): a custom version changes the theme, the config, and the customizable components.
+
+Stack: Rails 8.2, Ruby 4, SQLite, Hotwire (Turbo + Stimulus), import maps + Propshaft, ERB with Herb and ReActionView, plain CSS, Avo 4 (admin), Kamal (deploy).
+
+## Commands
+
+Run the commands from the project root. For the Docker setup (dip, and how agents run in the container), see [.dockerdev/README.md](.dockerdev/README.md).
+
+- **Set up**: `bin/setup`
+- **Run the server**: `bin/rails s` (http://localhost:3000). In development, Solid Queue (jobs and recurring tasks) runs inside Puma in async mode (only if Puma runs in a single mode).
+- **Run tests**: `bundle exec rspec`; one file or example: `bundle exec rspec spec/path/to/file_spec.rb:LINE_NUMBER`
+- **Check previews and the design system**: `bin/rails lookbook:spec` (the specs in `lookbook/spec`: a smoke spec renders every Lookbook preview; a design system spec checks that `config/design_system.yml` describes every token of `tokens.css` and every class of `typography.css`)
+- **Lint Ruby**: `bin/rubocop` (`-A` for autofix)
+- **Lint templates**: `bin/bun herb-lint` (one file: `bin/bun herb-lint app/views/path/to/file.html.erb`)
+- **Check architecture**: `bundle exec archspec check`
+
+Lefthook runs RuboCop and herb-lint on `pre-commit`, and archspec, the Lookbook previews check, and Brakeman on `pre-push`. A check runs only when the files of its `glob` change. CI runs all of them. In Claude Code, a `Stop` hook (`.claude/hooks/lefthook.sh`) runs all these checks on the changed and the new files (the `validate` hook in `lefthook.yml`) when you finish; fix the problems that it reports. Do not skip the hooks with `--no-verify`.
+
+## Dev URLs
+
+- App: http://localhost:3000. Sign in with "Developer Login" and any email (the seeds have `carol@example.com`, an admin).
+- Avo admin: `/admin` (admins only)
+- Email inbox (letter_opener_web): `/dev/letters`
+- Jobs (Mission Control, admins only): `/dev/jobs`
+- Lookbook (UI previews): `/dev/lookbook`
+
+## Architecture principles
+
+The app follows layered architecture (see *Layered Design for Ruby on Rails Applications* and the `layered-rails` skill). Data flows top-down: **Presentation → Application → Domain → Infrastructure**. Lower layers never depend on higher ones. `Archspec.rb` defines the layers, and `archspec check` enforces them:
+
+| Layer | Folders |
+|---|---|
+| Presentation | `app/controllers`, `app/helpers`, `app/avo` |
+| Application | `app/agents`, `app/forms`, `app/jobs`, `app/mailers`, `app/notifiers` |
+| Domain | `app/models`, `config/configs` |
+| Infrastructure | `app/lib` |
+
+**Where to put new code:**
+
+| Kind of work | Goes in | Example |
+|---|---|---|
+| Business logic on one model | A method on the model | `Question.december` |
+| Shared model behavior | A model concern, named `-able` | `Localizable` |
+| Shared controller behavior | A controller concern, named `-ed` | `Personalized` |
+| A value object stored in a JSON column | A StoreModel class under the model namespace | `User::UISettings` |
+| Code that is not a model (data lookups, wrappers) | `app/lib/`, with a general name | `CLDRLite` |
+| Static reference data | A YAML file in `config/` | `config/cldr.yml` |
+| Typed config | An `ApplicationConfig` subclass in `config/configs/` | `AppConfig` |
+| A write that is more than one model update (sign-in, registration) | An `ApplicationForm` subclass in `app/forms/` | `Auth::OAuthForm` |
+| Admin panel code (resources, actions, custom fields and their components) | `app/avo/`; an action is a class nested in its resource | `Avo::Resources::User::InviteAction`, `app/avo/fields/translations_field/` |
+
+**Anti-patterns to avoid:**
+
+- Models do not read `Current` and do not get the `request` or `params`. The controller extracts plain values from the request and passes them as explicit arguments (`User::UISettings.from_locale(locale)`, `question.localized_title(current_ui.content_locale)`).
+- Do not put business logic in controllers. Controllers are HTTP glue.
+- Do not invent methods on existing classes when Rails has a convention for it (attribute defaults, `normalizes`, model validations, `find_or_create_by`). Inline a private method that only one caller uses.
+- A form object does one operation and follows the form object pattern of the `layered-rails` skill (`.claude/skills/layered-rails/references/patterns/form-objects.md`), as `Replies::CreateForm` does. It does not answer questions for controllers (no `registered?`) and does not switch between operations (no `connecting?`). A different operation gets its own form or its own controller action, or a plain model call when one model update is enough (connect an OAuth account: `current_user.oauth_providers.find_or_create_by`).
+- Models keep data, not presentation. Store raw values (for example, a day number, not a day name).
+- Fix an archspec violation in the code. Do not suppress it.
+
+## High-level architecture
+
+**Questions and replies.** Each day of December (24 or 31 days, set in the config) has a question: a title, a rich text body, and a cover. An admin writes questions in the admin panel; a recurring job opens the questions of the day at midnight in the app time zone (`Question::PublishJob`). Users see only open questions; admins see all and can open one at once. A user writes one reply for each question, as rich text with images (Lexxy), and can edit or delete it. Images that nothing uses anymore are purged by a daily job.
+
+**Localization.** There are two kinds of locales:
+
+- **Content locales** (`AppConfig.content_locales`): the languages that questions, replies, and comments can be translated into. A record keeps its original text and its translations (`Localizable`: `localized_<field>(locale)`, `localized_rich_<field>(locale)` for rich text). Always pass the locale explicitly. The original language (`original_locale`) is empty until it is known: the translator detects it, an admin sets it for a question. The "Translate" button runs `TranslationJob`, and the job sends the result to the user's stream (`[record, user]`).
+- **UI locales**: Rails I18n, `config.i18n.available_locales` in `config/application.rb`, a file in `config/locales` for each one (`rails-i18n` has the Rails strings). Add a key to every locale file.
+
+**User settings.** A user has a UI locale, a content locale (empty: the UI locale), a first day of the week, a time zone (empty: automatic), and the choice to show translations automatically. Views read them through `current_ui`: the settings of the current user, or, for guests, the settings from the `Accept-Language` header. A new user gets the settings from the request.
+
+**Time zones.** Each request runs in the user's time zone (`Personalized`): the zone from the profile, else the browser zone (`app/javascript/time_zone.js` writes it to the `time_zone` cookie), else the app zone (`AppConfig.time_zone`). Times that belong to the advent (a question opens at midnight in the app zone) use `AppConfig.time_zone` explicitly. Jobs, broadcasts, and mailers run outside a request, in the app zone. A broadcast to a shared stream (`[question, :live]`, `[reply, :comments]`) renders no absolute times: it sends a refresh (`refresh_frame`), so each client fetches the times in its own zone, or it renders zone-free times (`time_ago_in_words`). A per-user broadcast or an email that renders an absolute time sets the zone of its recipient (`Time.use_zone`).
+
+**Authentication.** Every page requires a login (the `Authenticated` concern). Users sign in with OAuth (GitHub, Google; each one is optional), magic links, or invitations from an admin; outside production, with the developer login. The config sets who can create an account via OAuth. A user can connect more OAuth accounts on the profile page.
+
+**Configuration.** Typed config classes (`anyway_config`) are in `config/configs/`. `AppConfig` (`config/app.yml`) has the app settings: the app name, the time zone, the host, the advent year and days, the content locales, and the OAuth registration. Read config classes, not `ENV[...]`.
+
+**Emails.** Mailer templates are in `app/views/mailers/`, styled by `email.css` (values from the design tokens, inlined at delivery). Read `app/views/mailers/email.css.spec.md` before you change them.
+
+**Admin.** The admin panel is Avo at `/admin`: questions (with translations), replies, and users (invite, impersonate).
+
+## UI and CSS
+
+Read [STYLE.md](STYLE.md) before you change a template or a stylesheet. Short version:
+
+- Plain CSS in cascade layers. `theme.css` has the brand knobs, `tokens.css` derives the design tokens from them. Colors use OKLCH.
+- A template keeps its styles in a `<style scoped>` block, in `@layer components`.
+- Component CSS has no absolute values: use semantic tokens (`--icon-md`, `--avatar-sm`).
+- Text: a role class (`.text-page-title`, `.text-meta`). Space: a role token (`--gap-inline`, `--padding-card`), never `--space-N` or `--text-*`. `docs/design-system.md` explains the roles; a new token or text class needs its purpose in `config/design_system.yml`.
+- Every partial declares strict locals, also `<%# locals: () -%>` when it takes none.
+- No `capture`: extract reusable markup into a partial (`shared/`). Do not make a helper for logic that only one template uses.
+- Icons: the `svg` helper of `avo-icons` (Tabler set).
+
+**Previews.** Lookbook previews live in `lookbook/previews/`, in the folder of the partial (`users/avatar_preview.rb` for `users/_avatar`). A preview class (`ApplicationViewComponentPreview`) has one method for each state, grouped with `# @!group`; each method calls `render_with(...)`, and the `<name>_preview/default.html.erb` template renders the partial with these locals. Build the records in memory with the helpers of `ApplicationViewComponentPreview` (`build_user`, `build_question`, `build_reply`); do not read the development database (an exception: the digest email preview reads it, because its mailer loads the records by id). Email previews inherit `ApplicationMailerPreview` (`render_email`). The core styles (buttons, form controls) have previews in `lookbook/previews/core/`, with one template for each scenario (`core/buttons_preview/variants.html.erb`). The tokens have the Design System section (`lookbook/previews/design_system_preview.rb`): it reads them with `DesignSystem` (`lookbook/lib/design_system.rb`), so a new token shows up there by itself. When you add a global class or a new token group, update these previews. When you add a partial or a new state of it, add or update its preview, and run `bin/rails lookbook:spec`. The "theme" display option in Lookbook switches light and dark, and the "viewport" option shows a preview in a phone-sized frame (mobile). To open a preview with these options from a script (screenshots), pass them as URL-escaped JSON in `_display`: `?_display=%7B%22theme%22%3A%22dark%22%7D` (`{"theme":"dark"}`; add `"viewport":"mobile"`). Lookbook keeps the choice in a cookie. A page (the calendar, the question page, the profile) has a partial with the page body and a whole-page preview with `layout "lookbook/page_preview"` (the app header around the page).
+
+Custom herb-lint rules in `.herb/rules/` enforce STYLE.md. When you change the UI/CSS model (a new token group, a new pattern), update STYLE.md.
+
+**Customizable components.** A customizable or optional component (`theme.css`, `shared/_logo`, `layouts/_decorations`; the icon files `public/icon.svg` and `public/icon.png`, made from the logo mark) keeps everything about it in one place (markup, styles, logic), so that a custom version of the app can replace it easily. Do not couple it to other templates.
+
+## Code style
+
+- [Standard Ruby](https://github.com/standardrb/standard) via RuboCop (`.rubocop.yml`, `.rubocop/`).
+- Do not add `# frozen_string_literal: true`: Bootsnap freezes string literals in app code (`config/bootsnap.rb`).
+- Do not add code comments unless the user asks for them. Exception: a short note on the source of external data (for example, the CLDR note in `CLDRLite`). Comments in `theme.css` are fine.
+- Prefer explicit over implicit code. Follow the Rails conventions.
+
+## Testing
+
+The `advent-specs` skill (`.claude/skills/advent-specs`) has the details of these rules: which layer to test, each spec type with examples, the test tooling, data setup with test-prof, and how to debug flaky system specs.
+
+### General rules
+
+- Use `describe`, not `RSpec.describe`. Do not add type tags.
+- Use FactoryBot factories (`spec/factories/`). Prefer `let_it_be` over `let!` when you create records. Use factory traits for attachments (`:with_cover`, `:with_avatar`).
+- A spec other than a request spec has the class under test as the top-level `describe` argument and groups examples by method name (`describe ".december"`, `describe "#localized_title"`).
+- Specs for a controller concern are controller specs of the class that includes it, with an anonymous controller that renders plain text or JSON (see `spec/controllers/application_controller_spec.rb`).
+- Specs for a model concern use `with_model` (see `spec/models/concerns/localizable_spec.rb`).
+- The `test` section of `config/app.yml` has its own values (it does not inherit `default`), so a customized app keeps the config that the specs assume. To test another config value, use `around { |ex| AppConfig.with(advent_days: 24, &ex) }`.
+- Set the time with `travel_to`. A record that a spec compares with a traveled time gets an explicit timestamp before that time (`created_at: Time.zone.local(AppConfig.advent_year, 11, 30)`): `let_it_be` creates records at the real time, and the spec must pass on any day of the year.
+- Create notifications with the `deliver` strategy: `deliver(:reaction, reactable:)` creates the record and delivers its notifier (`ReactionNotifier`; another one with `via: MentionNotifier`), and returns the Noticed event. A factory of a record with a notifier includes the `notifiable` trait (`spec/factories/notifiable.rb`).
+- Make sure that a new test can fail: break the code once and run the test.
+
+### Request specs
+
+- Request specs use the path as the top-level `describe` argument (`describe "/questions"`), and one `describe` for each action (`describe "GET /"`). A shared context signs in `user` for each request spec; tag a spec with `:noauth` to run it as a guest.
+- `user` is a `let`. A record that needs it is a `let` too, not a `let_it_be`.
+- Request specs check the behavior: the status, the redirect, the changes in the database. Check the content of a page in a system spec.
+- `let(:request)` is always the request under test. The subject is the response: use `is_expected` and `expect { request }`.
+- Put the query params in `let(:params)`. A context or an example changes them (`params[:filter] = "active"`, `specify "?filter=active"`).
+- For a request with a payload, put the form fields in `let(:form_params)`, and wrap them in `let(:params) { {cable: form_params} }`. A context or an example changes `form_params`.
+
+  ```ruby
+  describe "POST /" do
+    let(:form_params) { {name: "My Cable"} }
+    let(:params) { {cable: form_params} }
+
+    let(:request) { post "/cables", params: }
+
+    specify do
+      expect { request }.to change(user.cables, :count).by(1)
+      is_expected.to have_http_status(:created)
+    end
+
+    specify "without name" do
+      form_params[:name] = ""
+
+      is_expected.to have_http_status(:unprocessable_content)
+    end
+  end
+  ```
+
+### N+1 tests
+
+- `n_plus_one_control`: a request spec of a page with lists (the calendar `GET /`, the question page `GET /questions/:id`, the notifications `GET /notifications`) has an `N+1` context (`:n_plus_one`) with a `populate` block.
+- When a page shows a new resource (an association, an attachment, a count), add it to the `populate` block, so that the test catches a new N+1 query. Give some users avatars (`:with_avatar`) to cover the attachment queries.
+- Write the request in the expectation block (`expect { get root_path }.to perform_constant_number_of_queries`). The block runs once for each scale factor, so `let(:request)` (memoized) does not work there.
+
+### System specs
+
+- System specs (`require "system_helper"`, Cuprite) run only when you give their path: `bundle exec rspec spec/system`. Before them, a suite hook (`spec/support/system/precompile_assets.rb`) precompiles the assets into `public/assets-test`, so that compiling does not hit the timeouts (CI precompiles in its own step).
+- Keep them as high-level as possible: start a flow from the user action (for example, call the Avo action, not the mailer). Use `sign_in_as(user)` to skip the sign-in steps. Drive the rich text editor with the Lexxy helpers (`with_editor`, `have_editor`, `have_no_editor` in `spec/support/system/editor_helpers.rb`).
+- After an action that reloads or morphs the page, wait for the new page before the next action (for example, `expect(page).to have_no_editor`). The old page can still show the same button.
+- Check client state (Herb) through its attributes (`aria-pressed`, `data-open-comments`) or through what the user sees.
+- Headless Chrome has no hover capability: `@media (hover: hover)` does not apply. Check hover-only styles in a real browser.
+
+### Don'ts
+
+- Do not define helper methods (`def`) in spec files. Write the setup in the example or in `before_all`, or use `let`, `let_it_be`, and factory traits.
+- Do not check HTML in request specs.
+- Do not change the window size to make a test pass; change the test data (for example, more text to make a page scroll).
+- Do not test Avo itself in the browser.
+- Do not add pending examples.
+- Do not add custom spec helpers for config.
+
+## Reviewing a change
+
+Do these steps before you report a feature or a fix as done.
+
+1. **Run the specs.** The Stop hook does not run them:
+   - `bundle exec rspec`;
+   - `bundle exec rspec spec/system`, when you change a user flow or a page.
+
+   When Brakeman reports a false positive, add it to `config/brakeman.ignore` with a note.
+2. **Make sure that each new test can fail.** Break the code once, run the test, and restore the code.
+3. **Do a layered review.** Run the `layered-rails` review (the `/layered-rails-review` skill, or the `layered-rails-reviewer` agent) on the changed files. In the request, give the design decisions that the user made, so that the review does not argue against them. Apply the fixes, or tell the user why you did not apply a fix. After large fixes, run the review again.
+4. **Use the checklist of the area:**
+   - live features (Turbo Streams, AnyCable): the checklist of the `anycable-rails` skill;
+   - configuration: the `anyway-config` skill;
+   - templates and styles: STYLE.md, and the Lookbook previews of the changed partials;
+   - emails: `app/views/mailers/email.css.spec.md`;
+   - pages with lists: the N+1 tests (see "Testing").
+5. **Report.** Tell the user what you changed, what you checked, what you did not check, and the open questions.
+
+## Docs style
+
+- ASD-STE100 Simplified Technical English + NN/g readability.
+- Keep temporary and personal documents in `*.local.md` files (git-ignored). Use another location only when the user tells you to.

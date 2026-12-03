@@ -1,0 +1,66 @@
+/*
+ * The stylesheet of all emails: plain CSS that the mailer layout puts into a <style> block,
+ * and Premailer moves into style attributes. Values mirror the design tokens of the app
+ * (theme.css, tokens.css; the light mode). Spec: email.css.spec.md (next to this file).
+ */
+
+/* Elements */
+
+a {
+  color: #005a5b; /* --color-brand */
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 16px; /* --space-4 */
+  line-height: 24px; /* --text-base-leading */
+}
+
+/* Components */
+
+.container {
+  max-width: 384px; /* --width-form */
+  margin-right: auto;
+  margin-left: auto;
+  padding: 32px 16px; /* --space-8 --space-4 */
+  background-color: #ffffff; /* --color-surface */
+  color: #070d0b; /* --color-text */
+  font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol"; /* --font-sans */
+  font-size: 16px; /* --text-base */
+}
+
+.brand {
+  color: #005a5b; /* --color-brand */
+  font-size: 18px; /* --text-lg */
+  font-weight: 700;
+}
+
+.heading {
+  margin-top: 0;
+  margin-bottom: 24px; /* --space-6 */
+  font-size: 24px; /* --text-2xl */
+  line-height: 32px; /* --text-2xl-leading */
+  font-weight: 700;
+}
+
+.button {
+  display: inline-block;
+  padding: 8px 16px; /* --space-2 --space-4 */
+  border-radius: 8px; /* --radius */
+  background-color: #005a5b; /* --color-brand */
+  color: #ffffff; /* --color-white */
+  font-size: 14px; /* --text-sm */
+  font-weight: 500;
+  line-height: 24px; /* --text-base-leading */
+  text-decoration: none;
+}
+
+.muted {
+  color: #4a5956; /* --color-text-secondary */
+  font-size: 14px; /* --text-sm */
+  line-height: 20px; /* --text-sm-leading */
+}
+
+.text-center {
+  text-align: center;
+}

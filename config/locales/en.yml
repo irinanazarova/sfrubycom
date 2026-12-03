@@ -1,0 +1,76 @@
+en:
+  activemodel:
+    errors:
+      models:
+        auth/oauth:
+          attributes:
+            base:
+              registration_closed: "Sign up with this account is not available. Ask an organizer for an invitation"
+  activerecord:
+    attributes:
+      user/oauth_provider:
+        uid: "This account"
+        provider: "This provider"
+    errors:
+      models:
+        user/oauth_provider:
+          attributes:
+            uid:
+              taken: "is connected to another user"
+            provider:
+              taken: "has another connected account. Disconnect it first"
+  auth:
+    signed_in: "Signed in successfully"
+    providers:
+      developer: "Developer Login"
+      github: "GitHub"
+    oauth_buttons:
+      sign_in_with: "Sign in with %{provider}"
+    sessions:
+      new:
+        title: "Organizer sign-in"
+        subtitle: "For SF Ruby organizers: edit jobs, talks, sponsors and the schedule."
+        or: "or get a sign-in link by email"
+    magic_links:
+      form:
+        email: "Email"
+        submit: "Email me a link"
+      sent:
+        title: "Check your inbox"
+        body: "We sent you an email with a sign-in link."
+        note: "We send it only if an account with this email exists."
+      show:
+        invalid: "The sign-in link is not valid or has expired"
+    registrations:
+      invalid: "The invitation link is not valid or has expired"
+      registered: "An account with this email exists. Sign in to continue."
+      new:
+        title: "Welcome to %{app}!"
+        subtitle: "You are invited as %{email}. Tell us your name to finish."
+        name: "Name"
+        submit: "Join"
+      create:
+        welcome: "Welcome! You can connect a GitHub account to sign in later."
+    omniauth:
+      create:
+        failed: "Authentication failed: %{errors}"
+  application_mailer:
+    check:
+      subject: "Test email from %{app} [%{env}]"
+      title: "This is a test email"
+      link: "Open the site"
+  user_mailer:
+    magic_link:
+      subject: "Your %{app} sign-in link"
+      title: "Sign in"
+      greeting: "Hi %{name},"
+      body: "Click the link below to sign in. The link is valid for %{minutes} minutes."
+      link: "Sign in"
+    invitation:
+      subject: "You are invited to edit %{app}"
+      title: "Welcome to %{app}!"
+      body: "You are invited to help run sfruby.com. Click the link below to create your account. The link is valid for %{days} days."
+      link: "Accept the invitation"
+  layouts:
+    flash:
+      close: "Close"

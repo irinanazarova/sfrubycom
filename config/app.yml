@@ -1,0 +1,43 @@
+# Global app settings (see config/configs/app_config.rb).
+# You can override them with env vars: APP_HOST=sfruby.com
+default: &default
+  # The name of the site (page titles, emails, the admin panel)
+  app_name: "SF Ruby"
+
+  # Meetups and the conference happen in San Francisco: dates and times are shown in this zone
+  time_zone: "America/Los_Angeles"
+
+  # The host and port of the app: links in emails and absolute URLs.
+  # Port 443 means HTTPS. Set asset_host to serve the assets from another host (a CDN).
+  host: "localhost"
+  port: 3000
+
+  # Who can create an account via OAuth (GitHub): open, domains (oauth_registration_domains), or closed.
+  # Organizers get an invitation from the admin panel; existing users can always sign in.
+  oauth_registration: closed
+
+  # How long a sign-in link is valid (in minutes)
+  magic_link_ttl: 60
+
+  # How long an invitation link is valid (in days)
+  invitation_ttl: 7
+
+development:
+  <<: *default
+
+# The specs assume these values: keep them when you customize the settings above.
+# A spec that needs another value sets it with AppConfig.with.
+test:
+  app_name: "SF Ruby"
+  time_zone: "America/Los_Angeles"
+  host: "localhost"
+  port: 3000
+  oauth_registration: closed
+  oauth_registration_domains: []
+  magic_link_ttl: 60
+  invitation_ttl: 7
+
+production:
+  <<: *default
+  host: "sfruby.com"
+  port: 443

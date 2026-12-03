@@ -1,0 +1,15 @@
+/* Small helper classes. Add a class here only when a template uses it. */
+@layer utilities {
+  /* Hide an element visually, but keep it for screen readers */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border-width: 0;
+  }
+}

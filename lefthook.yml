@@ -1,0 +1,43 @@
+templates:
+  bundle: "bundle exec"
+  bun: "bin/bun"
+
+pre-commit:
+  parallel: true
+  files: "git diff --name-only --cached --diff-filter=d"
+  commands: &pre_commit
+    rubocop:
+      tags: ruby style
+      glob: "*.{rb,rake}"
+      run: "{bundle} rubocop --parallel --force-exclusion {files}"
+    herb_lint:
+      tags: html style
+      glob: "*.erb"
+      run: "{bun} herb-lint {files}"
+    email_css:
+      tags: html style
+      glob: "{app/views/mailers/email.css,app/assets/stylesheets/theme.css,app/assets/stylesheets/tokens.css,.herb/lib/email_css.mjs}"
+      run: "{bun} herb-lint app/views/layouts/mailer.html.erb"
+
+pre-push:
+  commands: &pre_push
+    archspec:
+      tags: ruby architecture
+      run: "{bundle} archspec check"
+    lookbook:
+      tags: html previews
+      glob: "{app/views/**/*,app/helpers/**/*,app/assets/stylesheets/**/*,config/locales/**/*,config/design_system.yml,lookbook/**/*}"
+      run: "{bundle} rails lookbook:spec"
+    brakeman:
+      tags: ruby security
+      glob: "{app/**/*,config/**/*,lib/**/*,Gemfile.lock}"
+      run: "{bundle} brakeman --no-pager --quiet"
+
+# All checks in one hook for AI agents (the Claude Code Stop hook, `.claude/hooks/lefthook.sh`), as in https://lefthook.dev/configuration/ai/.
+# Not pre-commit: it hides the unstaged changes of partially staged files.
+validate:
+  parallel: true
+  # The changed and the new files (the globs of the commands select their checks)
+  files: "git diff --name-only --diff-filter=d HEAD; git ls-files --others --exclude-standard"
+  commands:
+    <<: [*pre_commit, *pre_push]

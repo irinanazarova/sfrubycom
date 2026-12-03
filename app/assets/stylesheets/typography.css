@@ -1,0 +1,63 @@
+/* Typography roles as classes: put one on an element whose text has this role (STYLE.md, Typography).
+   A class sets the size, the line height, and the weight; the color stays with the component.
+   The values are the role tokens of tokens.css */
+@layer base {
+  .text-page-title {
+    font-size: var(--font-page-title-size);
+    line-height: var(--font-page-title-leading);
+    font-weight: var(--font-page-title-weight);
+
+    @media (width >= 40rem) {
+      font-size: var(--font-page-title-size-wide);
+      line-height: var(--font-page-title-leading-wide);
+    }
+  }
+
+  .text-section-title {
+    font-size: var(--font-section-title-size);
+    line-height: var(--font-section-title-leading);
+    font-weight: var(--font-section-title-weight);
+  }
+
+  .text-card-title {
+    font-size: var(--font-card-title-size);
+    line-height: var(--font-card-title-leading);
+    font-weight: var(--font-card-title-weight);
+  }
+
+  .text-lead {
+    font-size: var(--font-lead-size);
+    line-height: var(--font-lead-leading);
+    font-weight: var(--font-lead-weight);
+  }
+
+  .text-body {
+    font-size: var(--font-body-size);
+    line-height: var(--font-body-leading);
+    font-weight: var(--font-body-weight);
+  }
+
+  .text-body-sm {
+    font-size: var(--font-body-sm-size);
+    line-height: var(--font-body-sm-leading);
+    font-weight: var(--font-body-sm-weight);
+  }
+
+  .text-label {
+    font-size: var(--font-label-size);
+    line-height: var(--font-label-leading);
+    font-weight: var(--font-label-weight);
+  }
+
+  .text-meta {
+    font-size: var(--font-meta-size);
+    line-height: var(--font-meta-leading);
+    font-weight: var(--font-meta-weight);
+  }
+
+  .text-badge {
+    font-size: var(--font-badge-size);
+    line-height: var(--font-badge-leading);
+    font-weight: var(--font-badge-weight);
+  }
+}

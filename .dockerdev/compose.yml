@@ -1,0 +1,109 @@
+x-app: &app
+  build:
+    context: .
+    args:
+      RUBY_VERSION: '4.0.10'
+  image: redprints-advent-dev:1.0.1
+  working_dir: ${PWD}
+  tmpfs:
+    - /tmp:exec # exec is needed for some CLIs (e.g., tailwindcss)
+    - ${PWD}/tmp/pids
+
+x-backend: &backend
+  <<: *app
+  stdin_open: true
+  tty: true
+  volumes:
+    - ${PWD}:/${PWD}:cached
+    - bundle:/usr/local/bundle
+    - rails_cache:/${PWD}/tmp/cache
+    - assets:/${PWD}/public/assets
+    - history:/usr/local/hist
+    # SQLite databases (see config/database.yml)
+    - db_dev:/${PWD}/db/development
+    - db_test:/${PWD}/db/test
+    # Claude state (sessions, settings.json, todos, project data) — named volume.
+    - claude:/root/.claude
+    # Claude CLI binaries (~/.local/bin/claude -> ~/.local/share/claude/versions/X).
+    # Seeded from the image on first run; `dip claude:update` writes here, so
+    # updates survive container restarts without rebuilding the image.
+    # NOTE: once created, the volume wins over the image; rebuilding the image doesn't update the CLI.
+    - claude_cli:/root/.local
+    # Claude main config (auth tokens, project list)
+    - ./.claude.json:/root/.claude.json
+    # XDG data (Claude CLI versions, Chromium's NSS db, etc.) — shared by all checkouts
+    - xdg_data:/usr/local/xdg
+    - ./.bashrc:/root/.bashrc:ro
+    - ./lefthook-local.stub.yml:/${PWD}/lefthook-local.yml:ro
+  environment: &backend_environment
+    MALLOC_ARENA_MAX: 2
+    WEB_CONCURRENCY: ${WEB_CONCURRENCY:-0}
+    SOLID_QUEUE_IN_PUMA: 1
+    BOOTSNAP_CACHE_DIR: /usr/local/bundle/_bootsnap
+    # Headless Chromium for system tests (Cuprite/Ferrum)
+    BROWSER_PATH: /usr/bin/chromium
+    DOCKER: "true"
+    XDG_DATA_HOME: /usr/local/xdg
+    HISTFILE: /usr/local/hist/.bash_history
+    IRB_HISTFILE: /usr/local/hist/.irb_history
+    EDITOR: vi
+    CLAUDE_CODE_TMPDIR: /root/.claude/__tmp__
+    ANYCABLE_HTTP_BROADCAST_URL: http://ws:8080/_broadcast
+    IMGPROXY_PRIVATE_ENDPOINT: http://imgproxy:3030
+
+services:
+  rails:
+    <<: *backend
+    command: bundle exec rails
+
+  web:
+    <<: *backend
+    command: bundle exec rails server -b 0.0.0.0 -p 3000
+    ports:
+      - '${RAILS_PORT:-3000}:3000'
+    environment:
+      <<: *backend_environment
+      HERB_DEV_SERVER_PORT: "${HERB_PORT:-8592}"
+    depends_on:
+      herb:
+        condition: service_started
+      ws:
+        condition: service_started
+
+  ws:
+    image: anycable/anycable-go:1.6.22
+    ports:
+      - '${ANYCABLE_PORT:-8080}:8080'
+    volumes:
+      - ${PWD}/anycable.toml:/etc/anycable/anycable.toml:ro
+    environment:
+      ANYCABLE_HOST: "0.0.0.0"
+
+  # Optional: resize images with imgproxy (dip compose up -d imgproxy, then restart the app)
+  imgproxy:
+    image: darthsim/imgproxy:v3.26.1
+    environment:
+      IMGPROXY_ALLOW_LOOPBACK_SOURCE_ADDRESSES: 1
+      # The Rails server (dip rails s runs the web service with its alias)
+      IMGPROXY_BASE_URL: http://web:3000/
+      IMGPROXY_LOG_LEVEL: debug
+      IMGPROXY_BIND: ":3030"
+    ports:
+      - '${IMGPROXY_PORT:-3030}:3030'
+
+  herb:
+    <<: *backend
+    command: bundle exec herb dev
+    ports:
+      - '${HERB_PORT:-8592}:8592'
+
+volumes:
+  bundle:
+  history:
+  xdg_data:
+  rails_cache:
+  assets:
+  db_dev:
+  db_test:
+  claude:
+  claude_cli:
