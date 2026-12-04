@@ -500,6 +500,33 @@ export const hosts = {
       { name: "isolator", url: "https://github.com/palkan/isolator", desc: "Detect non-atomic interactions in DB transactions (1.1K stars)" },
     ],
   },
+  mux: {
+    id: "mux",
+    name: "Mux",
+    logo: "/sponsor_mux.svg",
+    url: "https://www.mux.com",
+    summary:
+      "Video infrastructure for developers: one API to upload, encode, stream, and analyze video.",
+    rubyConnection:
+      "Official mux_ruby gem, 1.27M downloads. CEO Jon Dahl ran a Rails shop and spoke at RubyConf and RailsConf",
+    tag: "Ruby SDK",
+    founded: "2016",
+    founders: "Jon Dahl, Steve Heffernan, Matt McClure, Adam Brown",
+    leadership: "Jon Dahl, co-founder & CEO. Adam Brown, co-founder & CTO",
+    product:
+      "An API for live and on-demand video: Mux Video encodes, stores, and streams it, Mux Data measures playback quality and engagement, and Mux Player embeds it in a web app. Customers include Patreon, Substack, Shopify, Paramount, Vercel, and Dropbox, and HubSpot runs video for 170,000+ of its own customers on Mux.",
+    history:
+      "Jon Dahl and Steve Heffernan co-founded Zencoder, a cloud video encoding service, in 2010, the same year Heffernan created Video.js, the open-source HTML5 player. Brightcove bought Zencoder in 2012. In 2016 the two started Mux with Brightcove alumni Matt McClure and Adam Brown, went through Y Combinator's Winter 2016 batch, and launched with video performance analytics, opening the video API in late 2017. A $37M Series C in 2020 and a $105M Series D led by Coatue in 2021 valued Mux at more than $1B.",
+    rubyEcosystem:
+      "Mux's own backend runs on Elixir and Go with a React frontend. Ruby teams reach it through mux_ruby, the official gem generated from Mux's OpenAPI spec, which wraps assets, live streams, and Mux Data queries. The Ruby roots go back to the founders: before Zencoder, Jon Dahl ran a Ruby on Rails development shop and blogged at railspikes.com, and he spoke at RubyConf 2010 and 2011 and RailsConf 2013. Mux sponsored the SF Ruby Conference in 2025 and 2026, and in November 2026 opened its office at 585 Market St for Rails Girls and SF Ruby 2026 Wrapped.",
+    rubySource: {
+      url: "https://www.mux.com/docs/integrations/mux-ruby-sdk",
+      label: "Mux docs: the Ruby SDK",
+    },
+    openSource: [
+      { name: "mux-ruby", url: "https://github.com/muxinc/mux-ruby", desc: "Official Ruby SDK for Mux Video and Mux Data (the mux_ruby gem, 1.27M downloads)" },
+    ],
+  },
 };
 
 export function getAllHosts() {
