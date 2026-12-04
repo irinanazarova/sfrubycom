@@ -1,5 +1,6 @@
 class Astro::HostsImport
-  NOT_PRODUCT_COMPANIES = %w[evilmartians ycombinator].freeze
+  ORGANIZERS = %w[evilmartians].freeze
+  NOT_PRODUCT_COMPANIES = %w[ycombinator].freeze
   RUBY_PRODUCT_TAG = /\ABuilt with (?:Rails|Ruby)\z/
 
   def initialize(astro: AstroData.new)
@@ -7,7 +8,8 @@ class Astro::HostsImport
   end
 
   def call
-    hosts = astro.read("src/data/hosts.js", export: "hosts").values
+    hosts = astro.read("src/data/hosts.js", export: "hosts").values.reject { ORGANIZERS.include?(it["id"]) }
+    HostProfile.joins(:company).where(company: {slug: ORGANIZERS}).destroy_all
     companies = hosts.map { import(it) }
     Astro::CompanyAliases.new.call
     companies

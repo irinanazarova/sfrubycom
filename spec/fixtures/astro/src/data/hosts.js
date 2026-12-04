@@ -37,4 +37,13 @@ export const hosts = {
     tag: "Built with Rails",
     founded: "2001",
   },
+  evilmartians: {
+    id: "evilmartians",
+    name: "Evil Martians",
+    logo: "/host_railsco.jpeg",
+    url: "https://evilmartians.com",
+    summary: "Organizes SF Ruby.",
+    tag: "Organizer",
+    founded: "2006",
+  },
 };

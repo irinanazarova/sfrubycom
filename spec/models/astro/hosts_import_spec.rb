@@ -15,6 +15,15 @@ describe Astro::HostsImport do
     expect(railsco.logo).to be_attached
   end
 
+  it "gives the organizers no host profile, since they host no meetups" do
+    martians = create(:company, slug: "evilmartians", name: "Evil Martians")
+    martians.create_host_profile!(summary: "Organizes SF Ruby.")
+
+    import.call
+
+    expect(martians.reload.host_profile).to be_nil
+  end
+
   it "turns an SVG logo into a PNG, so it can be resized" do
     import.call
 
