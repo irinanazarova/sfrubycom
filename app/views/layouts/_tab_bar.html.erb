@@ -54,6 +54,10 @@
       cursor: pointer;
       user-select: none;
       -webkit-touch-callout: none;
+
+      &:focus-visible {
+        outline-offset: calc(-1 * var(--focus-ring-width));
+      }
     }
 
     .label {

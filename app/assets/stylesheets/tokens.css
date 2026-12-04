@@ -297,6 +297,7 @@
     --border-thick: 2px;
     --border-pixel: var(--theme-pixel);
     --border-pixel-sm: calc(var(--theme-pixel) - 1px);
+    --focus-ring-width: var(--border-pixel-sm);
     --shadow-pixel-sm: var(--theme-pixel) var(--theme-pixel) 0 0 var(--color-ink);
     --shadow-pixel-button: calc(var(--theme-pixel) + 1px) calc(var(--theme-pixel) + 1px) 0 0 var(--color-ink);
     --shadow-pixel-button-hover: calc(var(--theme-pixel) + 2px) calc(var(--theme-pixel) + 2px) 0 0 var(--color-ink);

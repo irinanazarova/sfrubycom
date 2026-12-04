@@ -512,6 +512,7 @@ effects:
         "--border-thick": Emphasized borders (an avatar ring, the active item)
         "--border-pixel": The ink frame of a pixel card, plate, or button
         "--border-pixel-sm": The thinner ink frame of a small plate or a grid cell
+        "--focus-ring-width": The keyboard focus outline; a control inside a clipped container draws it inset
     shadows:
       title: Shadows, blur, and overlays
       tokens:
