@@ -63,7 +63,7 @@ In the order of [port-plan.md](port-plan.md):
 4. `/news`.
 5. The CFP sync into `talks.cfp_id`, `cfp_title` and `cfp_abstract`.
 6. Sponsors, with the 2025 archive as rows.
-7. CI: `.github/workflows/ci.yml` is now at the root and runs on GitHub. It needs a check after the first push.
+7. Sponsors and the rest of the pages; CI already runs on every push to `main` and every pull request (Brakeman, the linters, the specs, the Lookbook and system specs) and passed on December 4.
 
 ## Things that cost time
 
@@ -73,4 +73,6 @@ In the order of [port-plan.md](port-plan.md):
 - **Infrastructure code may not read config classes.** archspec puts `config/configs` in the domain layer, so `Luma::Client` takes its key and calendar id as arguments and `Event::LumaSync` passes them from `LumaConfig`.
 - **A Luma date is the event's local date.** A 7 pm Pacific meetup starts on the next UTC day, so match by `Event#local_date`.
 - **Active Storage cannot resize an SVG.** `AstroData#public_image` turns an SVG into a PNG before any import attaches it. An attach that fails the resizable check saves nothing and raises nothing.
+- **The imports need the `vips` command,** not only the libvips library. Inside the app, Rails blocks the libvips SVG loader, so `AstroData#public_image` runs `vips copy` as a separate process. CI installs `libvips-tools` for it.
+- **The specs delete their uploads when the suite ends** (`spec/support/active_storage.rb`); before that, `tmp/storage` grew with every run.
 - **Load the Luma key from the Astro `.env` for local runs:** `set -a; . ~/Projects/sfrubycom/.env; set +a`.
