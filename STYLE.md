@@ -18,7 +18,7 @@ The layout links all files in `app/assets/stylesheets/` in alphabetical order. `
 | `reset` | `reset.css` | A small reset of browser defaults |
 | `theme` | `palette.css`, `theme.css`, `tokens.css` | The palette, the theme, and the design tokens |
 | `vendor` | `rich_text.css` | The Lexxy styles (rich text content and editor), with their colors mapped to the tokens |
-| `base` | `base.css`, `forms.css`, `pixel.css`, `transitions.css`, `typography.css` | Element styles, icons, the page layout (`.page`), form controls (inputs, `select`, `textarea`, checkboxes and radios), the form layout (`.form`, `.field`, `.field-error`, `.checkbox`, `.form-actions`), the 8-bit components (`.px-card`, `.px-btn`, `.px-plate`, the skies, the crenels), the view transitions between pages, the text roles (`.text-*`), and buttons (`.button`, `.button-secondary`, `.button-block`; `.button-github` and `.button-google` for the sign-in buttons). Disabled controls and buttons (`disabled`, `aria-disabled="true"`) use `--opacity-disabled` |
+| `base` | `base.css`, `forms.css`, `pixel.css`, `transitions.css`, `typography.css` | Element styles, icons, the page layout (`.page`), form controls (inputs, `select`, `textarea`, checkboxes and radios), the form layout (`.form`, `.field`, `.field-error`, `.checkbox`, `.form-actions`), the 8-bit components (`.px-card`, `.px-btn`, `.px-plate`, the skies, the crenels), the view transitions between pages, the text roles (`.text-*`), and buttons (`.button`, `.button-secondary`, `.button-block`; `.button-github` and `.button-google` for the sign-in buttons). A `.button` is a smaller `.px-btn`: gold with ink text, an ink frame and a pixel shadow, 44px tall like every input. Disabled controls and buttons (`disabled`, `aria-disabled="true"`) use `--opacity-disabled` |
 | `components` | `<style scoped>` in templates | Styles of one page or partial |
 | `utilities` | `utilities.css` | Small helper classes |
 
@@ -32,7 +32,7 @@ Add a utility class only when a template uses it. `.tap-press` gives a primary a
 
   | Knob | For |
   |---|---|
-  | `--theme-brand`, `--theme-brand-hover`, `--theme-on-brand` | Links, primary buttons, the focus ring: the coral of the logo letters |
+  | `--theme-brand`, `--theme-brand-hover`, `--theme-on-brand` | Links and the focus ring: the coral of the logo letters. On the sky, where coral has no contrast, a focus ring is ink |
   | `--theme-ink` | Outlines and hard shadows: the logo is drawn in black ink |
   | `--theme-page`, `--theme-text` | The page background and the text |
   | `--theme-font-sans` | Body text: Martian Mono, its fixed width matches the pixel grid |

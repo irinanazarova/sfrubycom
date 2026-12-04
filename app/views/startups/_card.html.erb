@@ -51,6 +51,7 @@
       align-items: center;
       justify-content: center;
       height: var(--height-card-logo);
+      margin-block: var(--gap-inline);
 
       .logo-image {
         max-width: min(100%, var(--width-card-logo));
@@ -71,7 +72,7 @@
 
       &:focus-visible {
         outline: var(--focus-ring-width) solid var(--color-brand);
-        outline-offset: var(--focus-ring-width);
+        outline-offset: calc(var(--border-pixel) + var(--focus-ring-width));
       }
     }
 

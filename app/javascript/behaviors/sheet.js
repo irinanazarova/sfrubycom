@@ -22,20 +22,34 @@ export default {
       if (distance > Math.min(DISMISS_AFTER_DRAG_PX, element.offsetHeight * DISMISS_AFTER_DRAG_SHARE)) element.close()
     }
     const closeBeforeVisit = () => element.close()
+    let invoker = null
+    const rememberInvoker = (event) => { invoker = event.source ?? event.detail?.source ?? null }
+    const stopMediaAndRefocus = () => {
+      element.querySelectorAll("iframe").forEach((frame) => { frame.src = frame.src })
+      if (invoker && (document.activeElement === document.body || element.contains(document.activeElement))) {
+        invoker.focus({ focusVisible: false })
+      }
+    }
 
     grabber?.addEventListener("touchstart", start, { passive: true })
     grabber?.addEventListener("touchmove", move, { passive: true })
     grabber?.addEventListener("touchend", end)
     document.addEventListener("turbo:before-cache", closeBeforeVisit)
-    handlers.set(element, { grabber, start, move, end, closeBeforeVisit })
+    element.addEventListener("command", rememberInvoker)
+    element.addEventListener("invoker:open", rememberInvoker)
+    element.addEventListener("close", stopMediaAndRefocus)
+    handlers.set(element, { grabber, start, move, end, closeBeforeVisit, rememberInvoker, stopMediaAndRefocus })
   },
 
   disconnect(element) {
-    const { grabber, start, move, end, closeBeforeVisit } = handlers.get(element) ?? {}
+    const { grabber, start, move, end, closeBeforeVisit, rememberInvoker, stopMediaAndRefocus } = handlers.get(element) ?? {}
     grabber?.removeEventListener("touchstart", start)
     grabber?.removeEventListener("touchmove", move)
     grabber?.removeEventListener("touchend", end)
     document.removeEventListener("turbo:before-cache", closeBeforeVisit)
+    element.removeEventListener("command", rememberInvoker)
+    element.removeEventListener("invoker:open", rememberInvoker)
+    element.removeEventListener("close", stopMediaAndRefocus)
   }
 }
 

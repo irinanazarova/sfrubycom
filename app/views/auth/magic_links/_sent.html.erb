@@ -14,10 +14,9 @@
   }
 </style>
 
-<%= turbo_frame_tag :magic_link do %>
+<%= turbo_frame_tag :magic_link, aria: {live: "polite"} do %>
   <div class="sent">
-    <p class="title text-section-title"><%= t(".title") %></p>
-    <p><%= t(".body") %></p>
-    <p class="note text-body-sm"><%= t(".note") %></p>
+    <h2 class="title text-section-title"><%= t(".title") %></h2>
+    <p class="note text-body-sm"><%= t(".body") %></p>
   </div>
 <% end %>

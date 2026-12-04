@@ -1,11 +1,21 @@
+<% title = content_for(:title).presence || "SF Ruby - Where Ruby Startups Are Born" %>
 <% description = content_for(:description).presence || "Join the SF Ruby community: monthly meetups, talks, jobs, and the annual conference. Connect with founders and engineers building with Ruby." %>
+<% og_image = content_for(:og_image).presence || "/og/home.png" %>
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title><%= content_for(:title).presence || "SF Ruby - Where Ruby Startups Are Born" %></title>
+    <title><%= title %></title>
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="application-name" content="<%= AppConfig.app_name %>">
     <meta name="description" content="<%= description %>">
+    <meta name="theme-color" content="#62bbee">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SF Ruby">
+    <meta property="og:title" content="<%= title %>">
+    <meta property="og:description" content="<%= description %>">
+    <meta property="og:url" content="<%= request.original_url %>">
+    <meta property="og:image" content="<%= URI.join(request.base_url, og_image) %>">
+    <meta name="twitter:card" content="summary_large_image">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
     <%= tag.meta(name: "view-transition", content: "same-origin") unless Rails.env.test? %>
@@ -28,10 +38,11 @@
   </head>
 
   <body class="shell">
+    <a href="#main" class="skip-link">Skip to content</a>
     <%= render "layouts/header", conference: Conference.upcoming, dark_hero: !content_for?(:light_top) %>
     <div id="flash"><%= render "layouts/flash" %></div>
 
-    <main class="shell-main">
+    <main id="main" class="shell-main" tabindex="-1">
       <%= yield %>
     </main>
 

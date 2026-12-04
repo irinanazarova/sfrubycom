@@ -21,6 +21,16 @@ describe "/auth/magic_links" do
         expect(response.body).to include("Check your inbox")
       end
     end
+
+    context "without an email" do
+      before { form_params[:email] = "" }
+
+      it "shows the form again with the error, so the frame can render it" do
+        expect { request }.not_to have_enqueued_mail
+        is_expected.to have_http_status(:unprocessable_content)
+        expect(response.body).to include('aria-invalid="true"', "magic-link-email-error")
+      end
+    end
   end
 
   describe "GET /:id" do

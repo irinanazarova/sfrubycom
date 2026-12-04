@@ -21,7 +21,7 @@
     --color-border-on-night: var(--color-dark-800);
     --color-border: var(--color-dark-200);
     --color-border-muted: var(--color-dark-100);
-    --color-error: var(--color-ruby-600);
+    --color-error: var(--color-ruby-700);
     --color-error-surface: oklch(from var(--color-error) l c h / 0.1);
     --color-ring: oklch(from var(--color-brand) l c h / 0.2);
     --color-control-ghost-hover: var(--color-dark-100);
@@ -39,7 +39,7 @@
     --color-night: var(--color-indigo-900);
     --color-coin: var(--color-gold-500);
     --color-coin-dark: var(--color-gold-600);
-    --color-ember: var(--color-pumpkin-500);
+    --color-ember: var(--color-pumpkin-600);
     --color-ruby: var(--color-ruby-500);
     --color-ruby-light: var(--color-ruby-400);
     --color-ruby-dark: var(--color-ruby-900);
@@ -149,10 +149,10 @@
     --font-hero-lede-size-wide: var(--text-lg);
     --font-hero-lede-leading: var(--text-leading-relaxed);
     --font-hero-lede-weight: var(--font-weight-light);
-    --font-hero-stat-size: var(--text-base);
-    --font-hero-stat-size-wide: var(--text-lg);
-    --font-hero-stat-leading: var(--text-leading-normal);
-    --font-hero-stat-weight: var(--font-weight-regular);
+    --font-pixel-title-size: var(--text-base);
+    --font-pixel-title-size-wide: var(--text-lg);
+    --font-pixel-title-leading: var(--text-leading-normal);
+    --font-pixel-title-weight: var(--font-weight-regular);
     --font-body-size: var(--text-base);
     --font-body-leading: var(--text-base-leading);
     --font-body-weight: var(--font-weight-light);
@@ -205,7 +205,7 @@
     --gap-hero-lede-wide: var(--space-4);
     --gap-hero-slot: var(--space-5);
     --gap-hero-slot-wide: var(--space-7);
-    --gap-hero-stats: var(--space-10);
+    --gap-pixel-titles: var(--space-10);
     --padding-page-block: var(--space-8);
     --padding-header-block: var(--space-2);
     --padding-header-block-wide: var(--space-4);

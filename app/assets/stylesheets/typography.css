@@ -38,13 +38,13 @@
     }
   }
 
-  .text-hero-stat {
-    font-size: var(--font-hero-stat-size);
-    line-height: var(--font-hero-stat-leading);
-    font-weight: var(--font-hero-stat-weight);
+  .text-pixel-title {
+    font-size: var(--font-pixel-title-size);
+    line-height: var(--font-pixel-title-leading);
+    font-weight: var(--font-pixel-title-weight);
 
     @media (width >= 48rem) {
-      font-size: var(--font-hero-stat-size-wide);
+      font-size: var(--font-pixel-title-size-wide);
     }
   }
 

@@ -28,6 +28,12 @@ describe Conference do
     end
   end
 
+  describe "#edition" do
+    it "counts from the first conference in 2025" do
+      expect(build(:conference, year: 2027).edition).to eq(3)
+    end
+  end
+
   describe "validations" do
     it "ends on or after its start" do
       conference = build(:conference, starts_on: Date.new(2027, 9, 9), ends_on: Date.new(2027, 9, 8))

@@ -6,7 +6,7 @@ module Auth
       if @magic_link_form.save
         render partial: "sent"
       else
-        redirect_to auth_sign_in_path, alert: @magic_link_form.errors.full_messages.to_sentence
+        render partial: "form", locals: {form: @magic_link_form}, status: :unprocessable_content
       end
     end
 

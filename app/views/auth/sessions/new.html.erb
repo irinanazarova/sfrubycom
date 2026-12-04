@@ -1,19 +1,18 @@
-<% content_for :title, t(".title") %>
+<% content_for :title, "#{t(".title")} - SF Ruby" %>
 
 <style scoped>
   @layer components {
     .auth {
-      max-width: var(--width-form);
+      padding-block: var(--padding-page-block);
     }
 
-    .heading {
+    .panel {
       display: grid;
-      gap: var(--gap-heading);
-      text-align: center;
-    }
-
-    .subtitle {
-      color: var(--color-text-secondary);
+      gap: var(--gap-form);
+      max-width: var(--width-form);
+      margin-inline: auto;
+      padding: var(--padding-card);
+      background-color: var(--color-surface);
     }
 
     .separator {
@@ -23,16 +22,14 @@
   }
 </style>
 
-<section class="auth page">
-  <div class="heading">
-    <h1 class="title text-page-title"><%= t(".title") %></h1>
-    <p class="subtitle"><%= t(".subtitle") %></p>
+<%= render "shared/page_hero", title: t(".title"), lede: t(".subtitle"), compact: true %>
+
+<section class="auth container">
+  <div class="panel px-card">
+    <%= render "auth/oauth_buttons" %>
+
+    <p class="separator text-body-sm"><%= t(".or") %></p>
+
+    <%= render "auth/magic_links/form", form: @magic_link_form %>
   </div>
-
-  <%= render "auth/oauth_buttons" %>
-
-  <p class="separator text-body-sm"><%= t(".or") %></p>
-
-  <%= render "auth/magic_links/form", form: @magic_link_form %>
-
 </section>

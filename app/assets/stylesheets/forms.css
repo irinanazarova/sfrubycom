@@ -10,18 +10,14 @@
   select,
   textarea {
     width: 100%;
-    min-height: var(--control-md);
+    min-height: var(--control-touch);
     padding-inline: var(--padding-control-inline);
-    border: var(--border-thin) solid var(--color-border);
-    border-radius: var(--radius);
+    border: var(--border-thick) solid var(--color-ink);
+    border-radius: 0;
     background-color: var(--color-surface);
     color: var(--color-text);
     font-family: inherit;
     font-size: var(--font-body-size);
-
-    &:focus-visible {
-      outline-color: var(--color-ring);
-    }
 
     &[aria-invalid="true"] {
       border-color: var(--color-error);
@@ -130,19 +126,26 @@
     align-items: center;
     justify-content: center;
     gap: var(--gap-inline);
-    min-height: var(--control-md);
+    min-height: var(--control-touch);
     padding-inline: var(--padding-button-inline);
-    border: var(--border-thin) solid transparent;
-    border-radius: var(--radius);
-    background-color: var(--color-brand);
-    color: var(--color-on-brand);
+    border: var(--border-pixel-sm) solid var(--color-ink);
+    border-radius: 0;
+    background-color: var(--color-coin);
+    box-shadow: var(--shadow-pixel-sm);
+    color: var(--color-ink);
     font-size: var(--font-label-size);
-    font-weight: var(--font-label-weight);
+    font-weight: var(--font-weight-semibold);
     cursor: pointer;
-    transition: var(--transition-colors);
+    transition: translate 60ms ease-out, box-shadow 60ms ease-out;
 
     &:hover {
-      background-color: var(--color-brand-hover);
+      translate: calc(-1 * var(--border-thin)) calc(-1 * var(--border-thin));
+      box-shadow: var(--shadow-pixel-button);
+    }
+
+    &:active {
+      translate: var(--border-pixel) var(--border-pixel);
+      box-shadow: none;
     }
   }
 
@@ -160,22 +163,13 @@
   }
 
   .button-secondary {
-    border-color: var(--color-border);
-    background-color: var(--color-surface);
-    color: var(--color-text);
-
-    &:hover {
-      background-color: var(--color-surface-muted);
-    }
+    background-color: var(--color-cloud);
+    color: var(--color-ink);
   }
 
   .button-github {
     background-color: var(--color-github);
     color: var(--color-github-text);
-
-    &:hover {
-      background-color: var(--color-github-hover);
-    }
   }
 
 }

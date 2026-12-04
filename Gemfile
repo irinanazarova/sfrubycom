@@ -15,6 +15,7 @@ gem "stimulus-rails"
 gem "reactionview", "~> 0.6.1"
 gem "lightningcss"
 gem "image_processing", "~> 2.0", ">= 2.0.3"
+gem "ruby-vips", "~> 2.2"
 
 gem "avo", "~> 4.4"
 gem "avo-icons"

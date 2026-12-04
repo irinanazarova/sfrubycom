@@ -74,7 +74,7 @@
       justify-content: center;
       width: var(--control-touch);
       height: var(--control-touch);
-      border-radius: var(--radius-full);
+      border-radius: 0;
       background-color: var(--color-control-on-night);
       color: var(--color-text-on-night-muted);
       font-size: var(--icon-md);
@@ -157,7 +157,7 @@
           <span class="name px-font text-body">SF Ruby</span>
         </a>
         <p class="blurb text-body">
-          Let's build the new generation of Ruby success stories. Join founders and engineers at monthly meetups, talks, and the annual SF Ruby conference.
+          Let's build the new generation of Ruby success stories. Join founders and engineers at monthly meetups, talks, and the annual San Francisco Ruby Conference.
         </p>
         <div class="socials">
           <% [
@@ -180,7 +180,7 @@
         "About" => [["About SF Ruby", "/about"], ["Scholarship Program", "/scholarship"], ["Sponsor 2027", "/sponsor-2027"], ["Code of Conduct", "/cc"], ["Contact", "/contact"]]
       }.each do |title, links| %>
         <div>
-          <h3 class="heading px-font text-pixel-10"><%= title %></h3>
+          <h2 class="heading px-font text-pixel-10"><%= title %></h2>
           <ul class="links">
             <% links.each do |name, href, external| %>
               <li>
@@ -201,7 +201,7 @@
 
     <div class="legal">
       <p class="text-body-sm">
-        &copy; <%= Date.current.year %> SF Ruby. Organized by <a href="https://evilmartians.com" target="_blank" rel="noopener noreferrer" class="credit">Evil Martians</a>.
+        &copy; <%= Date.current.year %> SF Ruby. Organized by <a href="https://evilmartians.com" target="_blank" rel="noopener noreferrer" class="credit tap-hit">Evil Martians</a>.
       </p>
     </div>
   </div>

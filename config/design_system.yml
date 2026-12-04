@@ -14,7 +14,7 @@ typography:
     pixel-10: 'Press Start 2P at 10px: nav links, buttons, column headings'
     hero-title: The pixel title of a PageHero
     hero-lede: The one-line lede under a hero title
-    hero-stat: A number in a hero's stats (Press Start 2P). Larger from 48rem
+    pixel-title: 'Press Start 2P for a section heading or a number in a hero''s stats. Larger from 48rem'
   groups:
     families:
       title: Font families
@@ -102,7 +102,7 @@ spacing:
         "--gap-hero-lede-wide": The hero title and its lede from 48rem
         "--gap-hero-slot": Above the stats and buttons of a hero
         "--gap-hero-slot-wide": Above the stats and buttons of a hero from 48rem
-        "--gap-hero-stats": Between the stats of a hero
+        "--gap-pixel-titles": Between the stats of a hero
     padding:
       title: "--padding-*"
       note: 'The inside of a box. -block: top and bottom; -inline: the sides.'
@@ -261,7 +261,7 @@ colors:
       tokens:
         "--color-border": Borders of inputs and quiet dividers
         "--color-border-muted": Light dividers inside a panel
-        "--color-ring": The focus ring of an input
+        "--color-ring": A soft ring around a highlighted element
         "--color-border-on-night": A divider on the night sky
     states:
       title: States

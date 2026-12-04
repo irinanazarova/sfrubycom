@@ -21,4 +21,15 @@ describe "Home" do
     expect(link[:href]).to eq(conference.ticket_url("header"))
     expect(link[:class]).to include("plausible-event-placement=header")
   end
+
+  it "names the conference in the hero, with a ticket button phones can reach" do
+    get "/"
+
+    page = Capybara.string(response.body)
+    expect(page).to have_css("h1", text: conference.name)
+    expect(page).to have_css("main", text: "Year 3")
+    expect(page.find("main a", text: "Buy Tickets")[:href]).to eq(conference.ticket_url("hero"))
+    expect(page).to have_css("a.skip-link[href='#main']")
+    expect(page).to have_css("meta[property='og:image'][content$='/og/conference.png']", visible: :all)
+  end
 end

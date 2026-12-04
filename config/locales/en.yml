@@ -33,16 +33,16 @@ en:
     sessions:
       new:
         title: "Organizer sign-in"
-        subtitle: "For SF Ruby organizers: edit jobs, talks, sponsors and the schedule."
-        or: "or get a sign-in link by email"
+        subtitle: "Edit jobs, talks, sponsors and the schedule."
+        or: "or"
     magic_links:
       form:
         email: "Email"
         submit: "Email me a link"
+        sending: "Sending…"
       sent:
         title: "Check your inbox"
-        body: "We sent you an email with a sign-in link."
-        note: "We send it only if an account with this email exists."
+        body: "If that address has an organizer account, a sign-in link is on its way."
       show:
         invalid: "The sign-in link is not valid or has expired"
     registrations:

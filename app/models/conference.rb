@@ -1,4 +1,6 @@
 class Conference < ApplicationRecord
+  FIRST_YEAR = 2025
+
   validates :year, :name, :starts_on, :ends_on, :venue, :luma_url, presence: true
   validates :year, uniqueness: true
   validates :luma_url, format: {with: %r{\Ahttps://\S+\z}}
@@ -9,6 +11,8 @@ class Conference < ApplicationRecord
   def self.upcoming(today = Date.current) = not_over(today).order(:starts_on).first || latest
 
   def self.latest = order(:starts_on).last
+
+  def edition = year - FIRST_YEAR + 1
 
   def ticket_url(placement) = "#{luma_url}?#{luma_tracking_params(placement).to_query}"
 

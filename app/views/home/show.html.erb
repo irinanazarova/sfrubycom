@@ -1,5 +1,20 @@
 <%# locals: () -%>
 
-<% provide :title, "SF Ruby - Where Ruby Startups Are Born" %>
+<% if @conference %>
+  <% provide :title, "#{@conference.name} - SF Ruby" %>
+  <% provide :og_image, "/og/conference.png" %>
 
-<Shared.PageHero title="SF Ruby" label="Year Three" lede="Monthly meetups, talks, jobs, and the San Francisco Ruby Conference." /> <%# herb:disable herb-component-requires-slots, html-attribute-name-valid-characters, html-no-self-closing %>
+  <style scoped>
+    @layer components {
+      .tickets {
+        padding: var(--padding-button-pixel-block) var(--padding-button-pixel-inline);
+      }
+    }
+  </style>
+
+  <%= render layout: "shared/page_hero", locals: {title: @conference.name, label: "Year #{@conference.edition} · #{@conference.starts_on.strftime("%b %-d, %Y")} · #{@conference.venue}", lede: "Monthly meetups, talks, jobs, and the San Francisco Ruby Conference."} do %>
+    <a href="<%= @conference.ticket_url("hero") %>" target="_blank" rel="noopener noreferrer" class="tickets px-btn px-btn--gold px-font text-pixel-10 tap-press <%= ticket_event_class("hero") %>">Buy Tickets</a>
+  <% end %>
+<% else %>
+  <%= render "shared/page_hero", title: "SF Ruby", lede: "Monthly meetups, talks, jobs, and the San Francisco Ruby Conference." %>
+<% end %>

@@ -52,10 +52,13 @@
 
     .close {
       position: absolute;
-      top: var(--padding-modal);
-      right: var(--padding-modal);
-      display: none;
-      padding: var(--padding-icon-button);
+      top: var(--offset-edge);
+      right: var(--offset-edge);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-width: var(--control-touch);
+      min-height: var(--control-touch);
       border: 0;
       background: transparent;
       color: var(--color-text-muted);
@@ -64,10 +67,6 @@
 
       &:hover {
         color: var(--color-text-strong);
-      }
-
-      @media (width >= 48rem) {
-        display: flex;
       }
     }
 
@@ -130,6 +129,14 @@
       flex-direction: column-reverse;
     }
 
+    .source {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--gap-icon);
+      text-decoration: underline;
+      text-underline-offset: var(--offset-underline);
+    }
+
     .stat-value {
       margin: 0;
       color: var(--color-text-strong);
@@ -165,6 +172,10 @@
       padding: var(--padding-card-compact);
       background-color: var(--color-surface-muted);
       color: var(--color-text-secondary);
+    }
+
+    .news .source {
+      display: inline;
     }
 
     .news-icon {
@@ -206,7 +217,7 @@
       <% stats.each do |label, (value, source)| %>
         <div class="stat">
           <dt class="stat-label text-meta"><%= label %></dt>
-          <dd class="stat-value text-body"><%= source ? link_to(value, source, target: "_blank", rel: "noopener noreferrer") : value %></dd>
+          <dd class="stat-value text-body"><% if source %><a href="<%= source %>" target="_blank" rel="noopener noreferrer" class="source"><%= value %> <%= svg "ph/arrow-square-out-light" %></a><% else %><%= value %><% end %></dd>
         </div>
       <% end %>
     </dl>
@@ -224,7 +235,7 @@
   <% if company.news %>
     <p class="news text-body-sm">
       <span class="news-icon"><%= svg "ph/info-light" %></span>
-      <span><%= company.news_url ? link_to(company.news, company.news_url, target: "_blank", rel: "noopener noreferrer") : company.news %></span>
+      <span><% if company.news_url %><a href="<%= company.news_url %>" target="_blank" rel="noopener noreferrer" class="source"><%= company.news %> <%= svg "ph/arrow-square-out-light" %></a><% else %><%= company.news %><% end %></span>
     </p>
   <% end %>
 </dialog>

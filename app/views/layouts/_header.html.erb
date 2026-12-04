@@ -72,17 +72,23 @@
       }
     }
 
+    .home,
+    .link,
+    .tickets {
+      &:focus-visible {
+        outline-color: var(--color-ink);
+      }
+    }
+
     .link {
       position: relative;
-      color: oklch(from var(--color-text-on-sky) l c h / 0.9);
+      color: var(--color-text-on-sky);
+      text-shadow: var(--shadow-text-pixel-sm);
       transition: color 300ms ease;
-
-      &:hover {
-        color: var(--color-text-on-sky);
-      }
 
       &:is([data-solid="true"] *) {
         color: var(--color-text-secondary);
+        text-shadow: none;
 
         &:hover {
           color: var(--color-brand);
