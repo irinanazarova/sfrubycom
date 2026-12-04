@@ -26,7 +26,7 @@ Company.listed_startups.count             # => 33
 
 ## Getting started
 
-1. Install Ruby 4.0, SQLite 3 and libvips (`brew install vips` on macOS). Bun comes with the gems.
+1. Install Ruby 4.0, SQLite 3 and libvips with its `vips` command (`brew install vips` on macOS, `libvips-tools` on Debian and Ubuntu). Bun comes with the gems.
 
 2. Clone this repository and, next to it, `sfrubycom`, which holds the data and images the app imports for now:
 
