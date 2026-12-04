@@ -86,6 +86,7 @@ bin/rails lookbook:spec        # every preview renders, every token is documente
 ## Documentation
 
 - [docs/port-plan.md](docs/port-plan.md): what has moved from Astro, the data model and the order of the rest.
+- [docs/handoff.md](docs/handoff.md): where the work stands, the decisions behind it and the known problems.
 - [AGENTS.md](AGENTS.md): the architecture, the commands and the rules, for people and AI agents.
 - [STYLE.md](STYLE.md): the UI and CSS guide.
 - [docs/design-system.md](docs/design-system.md): the roles of text and space, for designers.
