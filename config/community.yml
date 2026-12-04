@@ -3,6 +3,7 @@ default: &default
   luma_url: "https://lu.ma/sfruby"
   substack_url: "https://sfruby.substack.com"
   talk_form_url: "https://forms.gle/EZLqENWd5VjiLduq8"
+  startup_interview_url: "https://cal.com/inazarova/feedback"
   x_url: "https://x.com/sfrubyconf"
   bluesky_url: "https://bsky.app/profile/sfruby.com"
   linkedin_url: "https://www.linkedin.com/company/sfrubyconf/"

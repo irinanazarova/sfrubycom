@@ -78,11 +78,15 @@ The app follows layered architecture (see *Layered Design for Ruby on Rails Appl
 
 **Configuration.** Typed config classes (`anyway_config`) are in `config/configs/`. `AppConfig` (`config/app.yml`) has the app settings: the app name, the time zone, the host, the advent year and days, the content locales, and the OAuth registration. Read config classes, not `ENV[...]`. An environment variable overrides a setting (`APP_HOST=sfruby.com`). A setting with a unit has the unit in its name (`magic_link_ttl_minutes`, `invitation_ttl_days`). `CommunityConfig` (`config/community.yml`) has the links of the community outside the site: Slack, Luma, Substack, the talk form, and the social accounts. The Slack invite link expires from time to time: put the new one there.
 
+**Startups.** `/startups` lists `Company.startups` (`startup: true`), the ones with a demo video first. A card opens the startup's details in a native `<dialog>` (a bottom sheet on phones), with no JavaScript of its own. A valuation is a number of dollars (`valuation_usd`; `unicorn?` from $1B), and funding is a phrase as the source puts it ("$4.4M seed", "Bootstrapped"). The logo is the `startup_logo` attachment, shown through its `:card` variant; a logo must be a format Active Storage can resize, so an SVG is turned into a PNG first.
+
+**Astro data.** Until each part of the site moves, its records come from the Astro site in the parent folder: `AstroData` runs `script/astro-export.mjs` with bun to read an export of a data file as JSON, and an import class writes the records (`Company::StartupsImport`, run by `bin/rails astro:import:startups` and by `db:seed`). An import updates the records it finds by slug, so it can run again. Edit the Astro file, not the record, until the part moves; then Avo becomes the place to edit.
+
 **Ticket links.** Every link to a Luma ticket page is `conference.ticket_url(placement)` with the class `ticket_event_class(placement)`. The URL puts the placement in `utm_source`, the only UTM that Luma keeps for each registration, and the year in `utm_campaign`. The class makes the `tagged-events` extension of Plausible send a "Ticket click" event with the placement as a property, so a ticket link needs no click script. A placement is a short kebab-case name for where the link is (`header`, `hero`). `Conference.upcoming` is the conference that the site sells.
 
 **Emails.** Mailer templates are in `app/views/mailers/`, styled by `email.css` (values from the design tokens, inlined at delivery). Read `app/views/mailers/email.css.spec.md` before you change them.
 
-**Admin.** The admin panel is Avo at `/admin`: questions (with translations), replies, and users (invite, impersonate).
+**Admin.** The admin panel is Avo at `/admin`: companies and users (invite).
 
 ## UI and CSS
 

@@ -149,6 +149,10 @@
     --font-hero-lede-size-wide: var(--text-lg);
     --font-hero-lede-leading: var(--text-leading-relaxed);
     --font-hero-lede-weight: var(--font-weight-light);
+    --font-hero-stat-size: var(--text-base);
+    --font-hero-stat-size-wide: var(--text-lg);
+    --font-hero-stat-leading: var(--text-leading-normal);
+    --font-hero-stat-weight: var(--font-weight-regular);
     --font-body-size: var(--text-base);
     --font-body-leading: var(--text-base-leading);
     --font-body-weight: var(--font-weight-light);
@@ -201,6 +205,7 @@
     --gap-hero-lede-wide: var(--space-4);
     --gap-hero-slot: var(--space-5);
     --gap-hero-slot-wide: var(--space-7);
+    --gap-hero-stats: var(--space-10);
     --padding-page-block: var(--space-8);
     --padding-header-block: var(--space-2);
     --padding-header-block-wide: var(--space-4);
@@ -263,6 +268,9 @@
     --arrow-size: var(--space-2);
     --fade-height: var(--space-12);
     --chevron-size: calc(var(--space-1) * 1.5);
+    --height-card-logo: var(--space-28);
+    --width-card-logo: calc(var(--space) * 50);
+    --size-dialog-logo: var(--space-20);
 
     --radius: var(--theme-radius);
     --radius-lg: calc(var(--theme-radius) * 1.5);
@@ -321,6 +329,7 @@
     --height-sheet: 80dvh;
     --width-blurb: 24rem;
     --width-content: 56rem;
+    --width-dialog: 42rem;
     --width-form: 24rem;
     --width-tooltip: 12.5rem;
     --width-dropdown: 22rem;

@@ -10,6 +10,7 @@ its first data from `../src/data` and `../src/content`.
 - The 8-bit design system in cascade layers, every token documented (`config/design_system.yml`).
 - The page shell: header, skyline footer, mobile tab bar with the More sheet, `Shared.PageHero`.
 - `Conference` with `ticket_url(placement)`, the UTM contract of `ticketLink`.
+- `/startups`: `Company` with the startup columns and the `startup_logo` attachment, imported from `startups.js` and the demo talks of `talks.js` (`bin/rails astro:import:startups`), the page with a details dialog for each startup, the Avo resource, the request spec with the N+1 check, a system spec and the card previews. Still on the Astro side: the "Hiring" badge and the open roles (with `Job`), and the presenter in the dialog (with `Person`). The demo video is `demo_youtube_id` on the company until talks move to `Talk` and `Video`.
 - No comments in code: names, specs and docs carry the knowledge (the `self-documenting-code` skill), enforced by RuboCop, herb-lint and `script/no-comments.mjs`.
 
 ## Data model

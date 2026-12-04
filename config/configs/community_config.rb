@@ -1,5 +1,5 @@
 class CommunityConfig < ApplicationConfig
-  attr_config :slack_url, :luma_url, :substack_url, :talk_form_url,
+  attr_config :slack_url, :luma_url, :substack_url, :talk_form_url, :startup_interview_url,
     :x_url, :bluesky_url, :linkedin_url
 
   required :slack_url, :luma_url

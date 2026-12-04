@@ -20,5 +20,7 @@ Rails.application.routes.draw do
 
   mount_avo
 
+  resources :startups, only: :index
+
   root "home#show"
 end

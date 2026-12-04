@@ -14,6 +14,7 @@ typography:
     pixel-10: 'Press Start 2P at 10px: nav links, buttons, column headings'
     hero-title: The pixel title of a PageHero
     hero-lede: The one-line lede under a hero title
+    hero-stat: A number in a hero's stats (Press Start 2P). Larger from 48rem
   groups:
     families:
       title: Font families
@@ -101,6 +102,7 @@ spacing:
         "--gap-hero-lede-wide": The hero title and its lede from 48rem
         "--gap-hero-slot": Above the stats and buttons of a hero
         "--gap-hero-slot-wide": Above the stats and buttons of a hero from 48rem
+        "--gap-hero-stats": Between the stats of a hero
     padding:
       title: "--padding-*"
       note: 'The inside of a box. -block: top and bottom; -inline: the sides.'
@@ -192,6 +194,9 @@ spacing:
         "--arrow-size": The arrow of a popover
         "--fade-height": The fade at the end of a cut text
         "--chevron-size": The arrow of a select
+        "--height-card-logo": The logo box of a card in a grid of companies
+        "--width-card-logo": The widest a logo gets in that box
+        "--size-dialog-logo": The logo tile at the top of a details dialog
     scale:
       title: Scale
       note: 'The steps that the roles are made of: multiples of --space (--theme-space
@@ -491,6 +496,7 @@ layout:
       tokens:
         "--width-content": 'A page of text: a question, a person, the about page'
         "--width-form": A page with a form (sign-in, profile settings)
+        "--width-dialog": "A details dialog on a wide screen (a startup); a bottom sheet on phones"
         "--width-tooltip": A tooltip
         "--width-dropdown": A dropdown panel or a toast (notifications, flash messages)
         "--width-ellipsis": The space of the animated "..." of the typing indicator

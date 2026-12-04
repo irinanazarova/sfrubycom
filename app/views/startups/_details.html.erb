@@ -1,0 +1,230 @@
+<%# locals: (company:) -%>
+
+<%# herb:disable herb-scoped-style-no-unused-selector 1 %>
+<style scoped>
+  @layer components {
+    .details {
+      width: 100%;
+      max-width: none;
+      max-height: var(--height-sheet);
+      margin: auto 0 0;
+      padding: 0 var(--padding-modal) calc(var(--padding-modal) + env(safe-area-inset-bottom));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border: 0;
+      border-top: var(--border-pixel) solid var(--color-ink);
+      background-color: var(--color-surface);
+      color: var(--color-text);
+
+      &::backdrop {
+        background-color: oklch(from var(--color-text) l c h / 0.45);
+      }
+
+      @media (width >= 48rem) {
+        max-width: var(--width-dialog);
+        margin: auto;
+        padding-top: var(--padding-modal);
+        border: var(--border-pixel) solid var(--color-ink);
+        box-shadow: var(--shadow-pixel);
+      }
+    }
+
+    .grabber {
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: center;
+      padding: var(--padding-grabber-top) 0 var(--padding-grabber-bottom);
+      background-color: var(--color-surface);
+      touch-action: none;
+
+      &::before {
+        content: "";
+        width: var(--grabber-width);
+        height: var(--grabber-height);
+        background-color: var(--color-ink);
+      }
+
+      @media (width >= 48rem) {
+        display: none;
+      }
+    }
+
+    .close {
+      position: absolute;
+      top: var(--padding-modal);
+      right: var(--padding-modal);
+      display: none;
+      padding: var(--padding-icon-button);
+      border: 0;
+      background: transparent;
+      color: var(--color-text-muted);
+      font-size: var(--icon-lg);
+      cursor: pointer;
+
+      &:hover {
+        color: var(--color-text-strong);
+      }
+
+      @media (width >= 48rem) {
+        display: flex;
+      }
+    }
+
+    .header {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--gap-card);
+    }
+
+    .logo {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      width: var(--size-dialog-logo);
+      height: var(--size-dialog-logo);
+      padding: var(--padding-card-compact);
+      border: var(--border-thin) solid var(--color-border);
+      background-color: var(--color-surface-muted);
+
+      .logo-image {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+      }
+    }
+
+    .title {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--gap-icon);
+      margin: 0;
+    }
+
+    .badge {
+      padding: var(--padding-plate-block) var(--padding-badge-inline);
+    }
+
+    .site {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--gap-icon);
+      margin-top: var(--gap-icon);
+      color: var(--color-brand);
+      font-weight: var(--font-weight-medium);
+    }
+
+    .stats {
+      display: flex;
+      justify-content: space-around;
+      margin-top: var(--gap-section);
+      padding-block: var(--padding-row-block);
+      border-block: var(--border-thin) solid var(--color-border);
+      text-align: center;
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+
+    .stat-value {
+      margin: 0;
+      color: var(--color-text-strong);
+      font-weight: var(--font-weight-bold);
+    }
+
+    .stat-label {
+      color: var(--color-text-muted);
+    }
+
+    .about {
+      margin-block: var(--gap-section);
+    }
+
+    .heading {
+      margin-bottom: var(--gap-heading);
+      color: var(--color-text-muted);
+    }
+
+    .video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      background-color: var(--color-ink);
+    }
+
+    .news {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--gap-inline);
+      margin-top: var(--gap-section);
+      padding: var(--padding-card-compact);
+      background-color: var(--color-surface-muted);
+      color: var(--color-text-secondary);
+    }
+
+    .news-icon {
+      display: flex;
+      flex-shrink: 0;
+      color: var(--color-text-muted);
+      font-size: var(--icon-lg);
+    }
+  }
+</style>
+
+<dialog id="startup-<%= company.slug %>" class="details" aria-labelledby="startup-<%= company.slug %>-name" closedby="any" data-sheet>
+  <div class="grabber" data-sheet-grabber></div>
+  <button type="button" class="close" commandfor="startup-<%= company.slug %>" command="close">
+    <%= svg "ph/x-light" %>
+    <span class="sr-only">Close</span>
+  </button>
+
+  <div class="header">
+    <% if company.startup_logo.attached? %>
+      <div class="logo"><%= image_tag polymorphic_url(company.startup_logo.variant(:card)), class: "logo-image", alt: "", loading: "lazy" %></div>
+    <% end %>
+    <div>
+      <h2 id="startup-<%= company.slug %>-name" class="title text-section-title">
+        <%= company.name %>
+        <% if company.yc? %>
+          <span class="badge px-plate px-plate--orange px-font text-pixel-8">YC</span>
+        <% end %>
+      </h2>
+      <a href="<%= company.url %>" target="_blank" rel="noopener noreferrer" class="site text-body-sm">
+        <%= display_host(company.url) %> <%= svg "ph/arrow-square-out-light" %>
+      </a>
+    </div>
+  </div>
+
+  <% stats = {"Founded" => [company.founded_year, nil], "Funding" => [company.funding, company.funding_url], "Valuation" => [company.valuation_usd && short_usd(company.valuation_usd), company.valuation_url]}.select { |_, (value, _)| value } %>
+  <% if stats.any? %>
+    <dl class="stats">
+      <% stats.each do |label, (value, source)| %>
+        <div class="stat">
+          <dt class="stat-label text-meta"><%= label %></dt>
+          <dd class="stat-value text-body"><%= source ? link_to(value, source, target: "_blank", rel: "noopener noreferrer") : value %></dd>
+        </div>
+      <% end %>
+    </dl>
+  <% end %>
+
+  <% if company.description %>
+    <p class="about text-body"><%= company.description %></p>
+  <% end %>
+
+  <% if company.demo? %>
+    <h3 class="heading px-font text-pixel-8">Demo</h3>
+    <iframe class="video" src="https://www.youtube-nocookie.com/embed/<%= company.demo_youtube_id %>" title="<%= company.name %> demo" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  <% end %>
+
+  <% if company.news %>
+    <p class="news text-body-sm">
+      <span class="news-icon"><%= svg "ph/info-light" %></span>
+      <span><%= company.news_url ? link_to(company.news, company.news_url, target: "_blank", rel: "noopener noreferrer") : company.news %></span>
+    </p>
+  <% end %>
+</dialog>

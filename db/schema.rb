@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_04_000003) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_04_000004) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -37,6 +37,26 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_04_000003) do
     t.bigint "blob_id", null: false
     t.string "variation_digest", null: false
     t.index ["blob_id", "variation_digest"], name: "index_active_storage_variant_records_uniqueness", unique: true
+  end
+
+  create_table "companies", force: :cascade do |t|
+    t.string "slug", null: false
+    t.string "name", null: false
+    t.string "url", null: false
+    t.boolean "startup", default: false, null: false
+    t.text "description"
+    t.integer "founded_year"
+    t.string "funding"
+    t.string "funding_url"
+    t.bigint "valuation_usd"
+    t.string "valuation_url"
+    t.string "news"
+    t.string "news_url"
+    t.boolean "yc", default: false, null: false
+    t.string "demo_youtube_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["slug"], name: "index_companies_on_slug", unique: true
   end
 
   create_table "conferences", force: :cascade do |t|

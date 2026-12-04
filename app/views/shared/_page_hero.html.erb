@@ -1,4 +1,4 @@
-<%# locals: (title:, label: nil, lede: nil, next_color: "page", width: "narrow", compact: false, **) -%>
+<%# locals: (title:, subtitle: nil, label: nil, lede: nil, next_color: "page", width: "narrow", compact: false, **) -%>
 
 <% bottom = if compact then "compact" elsif next_color.nil? then "flat" else "crenel" end %>
 
@@ -146,6 +146,11 @@
       color: var(--color-title-on-sky);
     }
 
+    .subtitle {
+      display: block;
+      color: var(--color-text-on-sky);
+    }
+
     .lede {
       max-width: var(--width-lede);
       margin: var(--gap-hero-lede) auto 0;
@@ -192,7 +197,7 @@
     <% if label %>
       <span class="plate px-plate px-font text-pixel-8"><%= label %></span>
     <% end %>
-    <h1 class="title px-font px-shadow-ink text-hero-title"><%= title %></h1>
+    <h1 class="title px-font px-shadow-ink text-hero-title"><%= title %><% if subtitle %> <span class="subtitle"><%= subtitle %></span><% end %></h1>
     <% if lede %>
       <p class="lede text-hero-lede"><%= lede %></p>
     <% end %>

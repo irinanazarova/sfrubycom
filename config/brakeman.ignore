@@ -68,6 +68,50 @@
         89
       ],
       "note": "False negative (.from calls no SQL)"
+    },
+    {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 4,
+      "fingerprint": "8c3151e5f9ff6893edd893deb511c3afca084adb2a3795e52fdbf51ef99dcbd8",
+      "check_name": "LinkToHref",
+      "message": "Potentially unsafe model attribute in `link_to` href",
+      "file": "app/views/startups/_details.html.erb",
+      "line": 227,
+      "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
+      "code": "link_to(Company.new.news, Company.new.news_url, :target => \"_blank\", :rel => \"noopener noreferrer\")",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "StartupsController",
+          "method": "index",
+          "line": 4,
+          "file": "app/controllers/startups_controller.rb",
+          "rendered": {
+            "name": "startups/index",
+            "file": "app/views/startups/index.html.erb"
+          }
+        },
+        {
+          "type": "template",
+          "name": "startups/index",
+          "line": 117,
+          "file": "app/views/startups/index.html.erb",
+          "rendered": {
+            "name": "startups/_details",
+            "file": "app/views/startups/_details.html.erb"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "startups/_details"
+      },
+      "user_input": "Company.new.news_url",
+      "confidence": "Weak",
+      "cwe_id": [
+        79
+      ],
+      "note": "Company validates news_url as an http(s) URL (format \\Ahttps?://\\S+\\z), so a javascript: URL never reaches the view"
     }
   ],
   "brakeman_version": "8.1.1"

@@ -38,6 +38,16 @@
     }
   }
 
+  .text-hero-stat {
+    font-size: var(--font-hero-stat-size);
+    line-height: var(--font-hero-stat-leading);
+    font-weight: var(--font-hero-stat-weight);
+
+    @media (width >= 48rem) {
+      font-size: var(--font-hero-stat-size-wide);
+    }
+  }
+
   .text-hero-lede {
     font-size: var(--font-hero-lede-size);
     line-height: var(--font-hero-lede-leading);
