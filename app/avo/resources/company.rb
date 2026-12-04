@@ -2,18 +2,19 @@ class Avo::Resources::Company < Avo::BaseResource
   self.icon = "tabler/outline/building"
   self.title = :name
   self.includes = []
-  self.attachments = [:startup_logo]
+  self.attachments = [:logo]
 
   def fields
     field :id, as: :id
-    field :startup_logo, as: :file, is_image: true, accept: "image/png,image/jpeg,image/webp"
+    field :logo, as: :file, is_image: true, accept: "image/png,image/jpeg,image/webp"
     field :name, as: :text, link_to_record: true
     field :slug, as: :text, help: "The address of the company on the site: lowercase words joined by dashes"
     field :url, as: :text
-    field :startup, as: :boolean, help: "Listed on /startups"
+    field :ruby_product, as: :boolean, name: "Ruby product", help: "A product company whose product runs on Ruby"
     field :yc, as: :boolean, name: "YC"
     field :description, as: :textarea, hide_on: :index
     field :founded_year, as: :number, hide_on: :index
+    field :funding_stage, as: :select, options: Company::FUNDING_STAGES.index_by(&:humanize), include_blank: true
     field :funding, as: :text, help: "As the source puts it: \"$4.4M seed\", \"$56M total\", \"Bootstrapped\""
     field :funding_url, as: :text, hide_on: :index
     field :valuation_usd, as: :number, name: "Valuation (USD)", help: "1000000000 is $1B, a unicorn"

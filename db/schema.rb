@@ -42,21 +42,32 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_04_000004) do
   create_table "companies", force: :cascade do |t|
     t.string "slug", null: false
     t.string "name", null: false
-    t.string "url", null: false
-    t.boolean "startup", default: false, null: false
+    t.string "url"
+    t.boolean "ruby_product", default: false, null: false
+    t.boolean "yc", default: false, null: false
     t.text "description"
     t.integer "founded_year"
+    t.string "funding_stage"
     t.string "funding"
     t.string "funding_url"
     t.bigint "valuation_usd"
     t.string "valuation_url"
     t.string "news"
     t.string "news_url"
-    t.boolean "yc", default: false, null: false
     t.string "demo_youtube_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["slug"], name: "index_companies_on_slug", unique: true
+    t.check_constraint "funding_stage IN ('pre_seed', 'seed', 'series_a', 'series_b', 'series_c_plus', 'bootstrapped', 'public', 'acquired', 'pe_owned')", name: "companies_funding_stage"
+  end
+
+  create_table "company_aliases", force: :cascade do |t|
+    t.integer "company_id", null: false
+    t.string "name", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_company_aliases_on_company_id"
+    t.index ["name"], name: "index_company_aliases_on_name", unique: true
   end
 
   create_table "conferences", force: :cascade do |t|
@@ -64,6 +75,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_04_000004) do
     t.string "name", null: false
     t.date "starts_on", null: false
     t.date "ends_on", null: false
+    t.string "time_zone", default: "America/Los_Angeles", null: false
     t.string "venue", null: false
     t.string "luma_url", null: false
     t.datetime "created_at", null: false
@@ -95,5 +107,6 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_04_000004) do
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
+  add_foreign_key "company_aliases", "companies"
   add_foreign_key "user_oauth_providers", "users"
 end

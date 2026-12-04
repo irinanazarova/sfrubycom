@@ -17,14 +17,47 @@ describe Company do
     last = create(:company, :startup)
     create(:company)
 
-    expect(Company.startups.demos_first).to eq([with_demo, first, last])
+    expect(Company.ruby_products.demos_first).to eq([with_demo, first, last])
   end
 
   it "takes a logo only in a format it can resize" do
     company = build(:company)
-    company.startup_logo.attach(io: StringIO.new("<svg xmlns='http://www.w3.org/2000/svg'/>"), filename: "logo.svg", content_type: "image/svg+xml")
+    company.logo.attach(io: StringIO.new("<svg xmlns='http://www.w3.org/2000/svg'/>"), filename: "logo.svg", content_type: "image/svg+xml")
 
     expect(company).not_to be_valid
-    expect(company.errors).to be_added(:startup_logo, :not_resizable)
+    expect(company.errors).to be_added(:logo, :not_resizable)
+  end
+
+  describe ".identify" do
+    let_it_be(:cisco) { create(:company, slug: "cisco", name: "Cisco") }
+
+    it "finds a company by its slug, whatever the legal suffix or punctuation" do
+      expect(described_class.identify("Cisco, Inc.")).to eq(cisco)
+      expect(described_class.identify("  cisco ")).to eq(cisco)
+    end
+
+    it "finds a company by an alias, the way other sources spell it" do
+      cisco.aliases.create!(name: "Cisco Meraki")
+
+      expect(described_class.identify("Cisco Meraki HQ".delete_suffix(" HQ"))).to eq(cisco)
+      expect(described_class.identify("cisco meraki")).to eq(cisco)
+    end
+
+    it "drops a parenthetical, so a former name does not hide the company" do
+      fin = create(:company, slug: "fin", name: "Fin")
+
+      expect(described_class.identify("Fin (ex Intercom)")).to eq(fin)
+    end
+
+    it "finds nothing for a blank or an unknown name" do
+      expect(described_class.identify("")).to be_nil
+      expect(described_class.identify("Nobody Labs")).to be_nil
+    end
+  end
+
+  it "keeps a funding stage only from the list" do
+    expect(build(:company, funding_stage: "series_a")).to be_valid
+    expect(build(:company, funding_stage: "series_z")).not_to be_valid
+    expect(build(:company, url: nil)).to be_valid
   end
 end

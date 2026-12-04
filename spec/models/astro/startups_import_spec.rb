@@ -1,6 +1,6 @@
 require "rails_helper"
 
-describe Company::StartupsImport do
+describe Astro::StartupsImport do
   subject(:import) { described_class.new(astro:) }
 
   let(:astro) { AstroData.new(root: Rails.root.join("spec/fixtures/astro")) }
@@ -8,7 +8,7 @@ describe Company::StartupsImport do
   it "imports the startups of the Astro site, without the cancelled ones" do
     import.call
 
-    expect(Company.startups.pluck(:slug)).to contain_exactly("unicorn-co", "vector-labs")
+    expect(Company.ruby_products.pluck(:slug)).to contain_exactly("unicorn-co", "vector-labs")
   end
 
   it "reads the valuation into dollars and links the demo talk" do
@@ -22,7 +22,7 @@ describe Company::StartupsImport do
   it "turns an SVG logo into a PNG, because Active Storage resizes no SVG" do
     import.call
 
-    logo = Company.find_by!(slug: "vector-labs").startup_logo
+    logo = Company.find_by!(slug: "vector-labs").logo
     expect(logo.content_type).to eq("image/png")
     expect(logo).to be_variable
   end

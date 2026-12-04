@@ -5,12 +5,12 @@ FactoryBot.define do
     url { "https://#{slug}.example.com" }
 
     trait :startup do
-      startup { true }
+      ruby_product { true }
       description { "Builds a product on Rails." }
     end
 
     trait :with_logo do
-      startup_logo { Rack::Test::UploadedFile.new(Rails.root.join("spec/fixtures/images/pixel.jpeg"), "image/jpeg") }
+      logo { Rack::Test::UploadedFile.new(Rails.root.join("spec/fixtures/images/pixel.jpeg"), "image/jpeg") }
     end
   end
 end

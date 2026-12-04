@@ -115,8 +115,8 @@
   </div>
 
   <div class="logo">
-    <% if company.startup_logo.attached? %>
-      <%= image_tag polymorphic_url(company.startup_logo.variant(:card)), class: "logo-image", alt: "", loading: "lazy" %>
+    <% if company.logo.attached? %>
+      <%= image_tag polymorphic_url(company.logo.variant(:card)), class: "logo-image", alt: "", loading: "lazy" %>
     <% end %>
   </div>
 

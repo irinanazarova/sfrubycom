@@ -195,8 +195,8 @@
   </button>
 
   <div class="header">
-    <% if company.startup_logo.attached? %>
-      <div class="logo"><%= image_tag polymorphic_url(company.startup_logo.variant(:card)), class: "logo-image", alt: "", loading: "lazy" %></div>
+    <% if company.logo.attached? %>
+      <div class="logo"><%= image_tag polymorphic_url(company.logo.variant(:card)), class: "logo-image", alt: "", loading: "lazy" %></div>
     <% end %>
     <div>
       <h2 id="startup-<%= company.slug %>-name" class="title text-section-title">

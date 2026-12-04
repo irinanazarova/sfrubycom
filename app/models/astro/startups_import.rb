@@ -1,6 +1,6 @@
 require "tempfile"
 
-class Company::StartupsImport
+class Astro::StartupsImport
   CANCELLED = %w[corepilot].freeze
   VALUATION = /\A\$(?<amount>\d+(?:\.\d+)?)(?<unit>[MB])\z/
   USD_PER_UNIT = {"M" => 1_000_000, "B" => 1_000_000_000}.freeze
@@ -28,7 +28,7 @@ class Company::StartupsImport
     company.update!(
       name: startup["name"],
       url: startup["url"],
-      startup: true,
+      ruby_product: true,
       description: startup["description"],
       founded_year: startup["founded"],
       funding: startup["funding"],
@@ -54,9 +54,9 @@ class Company::StartupsImport
   def attach_logo(company, path)
     file = astro.public_file(path)
     filename = svg?(file) ? "#{file.basename(".svg")}.png" : file.basename.to_s
-    return if company.startup_logo.attached? && company.startup_logo.filename == filename
+    return if company.logo.attached? && company.logo.filename == filename
 
-    company.startup_logo.attach(io: raster(file), filename:)
+    company.logo.attach(io: raster(file), filename:)
   end
 
   def raster(file)
