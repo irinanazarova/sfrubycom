@@ -31,9 +31,11 @@ describe "/admin resources", :signed_in do
     company = create(:company, slug: "railsco")
     company.aliases.create!(name: "Rails Co HQ")
     company.create_host_profile!(summary: "Payroll for small teams.", tag: "Built with Rails")
+    talk = create(:talk, event: create(:event, host_company: company))
+    talk.speakers.create!(person: create(:person), company:)
   end
 
-  %w[companies host_profiles company_aliases].each do |resource|
+  %w[companies host_profiles company_aliases events talks people].each do |resource|
     it "lists the #{resource}" do
       get "/admin/resources/#{resource}"
 

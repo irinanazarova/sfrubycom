@@ -8,6 +8,9 @@ class Company < ApplicationRecord
 
   has_many :aliases, class_name: "Company::Alias", dependent: :delete_all
   has_one :host_profile, dependent: :destroy
+  has_many :hosted_events, class_name: "Event", foreign_key: :host_company_id, dependent: :nullify, inverse_of: :host_company
+  has_many :demo_talks, class_name: "Talk", dependent: :nullify
+  has_many :talk_speakers, class_name: "Talk::Speaker", dependent: :nullify
   has_many :open_source_projects, -> { order(:position) }, dependent: :delete_all, inverse_of: :company
 
   enum :funding_stage, FUNDING_STAGES.index_with(&:itself), prefix: true, validate: {allow_nil: true}
@@ -22,6 +25,9 @@ class Company < ApplicationRecord
   validate :logo_resizable, if: -> { logo.attached? }
 
   scope :ruby_products, -> { where(ruby_product: true) }
+  scope :hosts, -> { where(id: Event.select(:host_company_id)) }
+  scope :spoke, -> { where(id: Talk::Speaker.select(:company_id)).or(where(id: Talk.select(:company_id))) }
+  scope :listed_startups, -> { ruby_products.spoke }
   scope :demos_first, -> { order(arel_table[:demo_youtube_id].eq(nil), :id) }
 
   def self.identify(name)

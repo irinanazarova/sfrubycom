@@ -1,0 +1,20 @@
+class Avo::Resources::Event < Avo::BaseResource
+  self.icon = "tabler/outline/calendar-event"
+  self.title = :name
+  self.includes = [:host_company, :conference]
+  self.default_sort_column = :starts_at
+  self.default_sort_direction = :desc
+
+  def fields
+    field :id, as: :id
+    field :name, as: :text, readonly: true, help: "From Luma"
+    field :starts_at, as: :date_time, readonly: true, timezone: "America/Los_Angeles"
+    field :venue, as: :text, readonly: true, hide_on: :index
+    field :luma_url, as: :text, readonly: true, hide_on: :index
+    field :kind, as: :select, enum: ::Event.kinds
+    field :host_company, as: :belongs_to, help: "The company that hosted it. A host gets the jobs board, and its profile shows on /meetup"
+    field :conference, as: :belongs_to
+    field :featured, as: :boolean
+    field :talks, as: :has_many
+  end
+end

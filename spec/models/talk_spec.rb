@@ -1,0 +1,20 @@
+require "rails_helper"
+
+describe Talk do
+  it "shows the CFP title once the speaker published one, and the placeholder until then" do
+    talk = build(:talk, title: "Placeholder from the schedule")
+
+    expect(talk.display_title).to eq("Placeholder from the schedule")
+    talk.cfp_title = "TBD"
+    expect(talk.display_title).to eq("Placeholder from the schedule")
+    talk.cfp_title = "Multiplayer Rails"
+    expect(talk.display_title).to eq("Multiplayer Rails")
+  end
+
+  it "belongs to a conference or an event" do
+    talk = build(:talk, event: nil)
+
+    expect(talk).not_to be_valid
+    expect(talk.errors[:base]).to include("A talk belongs to a conference or an event")
+  end
+end

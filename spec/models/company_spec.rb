@@ -60,4 +60,27 @@ describe Company do
     expect(build(:company, funding_stage: "series_z")).not_to be_valid
     expect(build(:company, url: nil)).to be_valid
   end
+
+  describe ".listed_startups" do
+    it "lists a Ruby product company once someone from it spoke, or a talk was its demo" do
+      speaker_company = create(:company, ruby_product: true)
+      demo_company = create(:company, ruby_product: true)
+      create(:company, ruby_product: true)
+      consultancy = create(:company, ruby_product: false)
+      talk = create(:talk)
+      talk.speakers.create!(person: create(:person), company: speaker_company)
+      talk.speakers.create!(person: create(:person), company: consultancy)
+      create(:talk, kind: "demo", company: demo_company)
+
+      expect(described_class.listed_startups).to contain_exactly(speaker_company, demo_company)
+    end
+  end
+
+  it "is a host once it hosted an event" do
+    host = create(:company)
+    create(:company)
+    create(:event, host_company: host)
+
+    expect(described_class.hosts).to eq([host])
+  end
 end

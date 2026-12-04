@@ -6,6 +6,8 @@ FactoryBot.define do
 
     trait :startup do
       ruby_product { true }
+
+      after(:create) { |company| create(:talk, kind: "demo", company:) }
       description { "Builds a product on Rails." }
     end
 

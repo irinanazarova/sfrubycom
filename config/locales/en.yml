@@ -13,6 +13,14 @@ en:
         provider: "This provider"
     errors:
       models:
+        company:
+          attributes:
+            logo:
+              not_resizable: "must be a PNG, JPEG or WebP, so it can be resized"
+        talk:
+          attributes:
+            base:
+              held_nowhere: "A talk belongs to a conference or an event"
         conference:
           attributes:
             ends_on:

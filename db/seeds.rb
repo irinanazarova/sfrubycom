@@ -8,6 +8,14 @@ User.find_or_create_by!(email: "admin@example.com") do |user|
   user.admin = true
 end
 
+Conference.find_or_create_by!(year: 2025) do |conference|
+  conference.name = "San Francisco Ruby Conference 2025"
+  conference.starts_on = Date.new(2025, 11, 19)
+  conference.ends_on = Date.new(2025, 11, 21)
+  conference.venue = "Fort Mason Center"
+  conference.luma_url = "https://luma.com/sfrubyconf2025"
+end
+
 Conference.find_or_create_by!(year: 2026) do |conference|
   conference.name = "San Francisco Ruby Conference 2026"
   conference.starts_on = Date.new(2026, 11, 10)
@@ -27,4 +35,6 @@ end
 if AstroData.new.root.join("src/data").exist?
   Astro::StartupsImport.new.call
   Astro::HostsImport.new.call
+  Event::LumaSync.new.call if LumaConfig.configured?
+  Astro::TalksImport.new.call
 end

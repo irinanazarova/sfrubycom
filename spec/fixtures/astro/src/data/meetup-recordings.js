@@ -1,0 +1,11 @@
+const recordings = [
+  { id: "meetup-2026-02", date: "2026-02-26", venue: "Sentry", talks: [
+    { title: "Error budgets", speaker: "Grace Hopper", company: "Sentry, Inc.", timestamp: 60 },
+    { title: "Announcements", speaker: "Ada Lovelace & Alan Turing", timestamp: 900 },
+  ] },
+  { id: "meetup-2024-07", date: "2024-07-18", venue: "Nowhere HQ", talks: [{ title: "Lost talk", speaker: "Nobody" }] },
+];
+
+export function getAllMeetupRecordings() {
+  return recordings;
+}

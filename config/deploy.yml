@@ -17,6 +17,7 @@ env:
   secret:
     - RAILS_MASTER_KEY
     - LUMA_API_KEY
+    - LUMA_CALENDAR_ID
   clear:
     SOLID_QUEUE_IN_PUMA: true
 

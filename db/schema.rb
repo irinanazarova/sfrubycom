@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_04_000005) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_04_000006) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -83,6 +83,29 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_04_000005) do
     t.index ["year"], name: "index_conferences_on_year", unique: true
   end
 
+  create_table "events", force: :cascade do |t|
+    t.string "luma_id", null: false
+    t.string "luma_url", null: false
+    t.string "name", null: false
+    t.datetime "starts_at", null: false
+    t.datetime "ends_at", null: false
+    t.string "time_zone", null: false
+    t.string "venue"
+    t.string "address"
+    t.string "kind", null: false
+    t.integer "host_company_id"
+    t.integer "conference_id"
+    t.boolean "featured", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["conference_id"], name: "index_events_on_conference_id"
+    t.index ["host_company_id"], name: "index_events_on_host_company_id"
+    t.index ["luma_id"], name: "index_events_on_luma_id", unique: true
+    t.index ["luma_url"], name: "index_events_on_luma_url", unique: true
+    t.check_constraint "ends_at >= starts_at", name: "events_ends_after_start"
+    t.check_constraint "kind IN ('meetup', 'workshop', 'hackathon', 'social', 'community')", name: "events_kind"
+  end
+
   create_table "host_profiles", force: :cascade do |t|
     t.integer "company_id", null: false
     t.string "summary", null: false
@@ -112,6 +135,52 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_04_000005) do
     t.index ["company_id"], name: "index_open_source_projects_on_company_id"
   end
 
+  create_table "people", force: :cascade do |t|
+    t.string "slug", null: false
+    t.string "name", null: false
+    t.json "socials", default: [], null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["slug"], name: "index_people_on_slug", unique: true
+  end
+
+  create_table "talk_speakers", force: :cascade do |t|
+    t.integer "talk_id", null: false
+    t.integer "person_id", null: false
+    t.integer "company_id"
+    t.string "role"
+    t.text "bio"
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_talk_speakers_on_company_id"
+    t.index ["person_id"], name: "index_talk_speakers_on_person_id"
+    t.index ["talk_id", "person_id"], name: "index_talk_speakers_on_talk_id_and_person_id", unique: true
+    t.index ["talk_id"], name: "index_talk_speakers_on_talk_id"
+  end
+
+  create_table "talks", force: :cascade do |t|
+    t.string "slug", null: false
+    t.string "title", null: false
+    t.string "kind", null: false
+    t.text "description"
+    t.string "cfp_id"
+    t.string "cfp_title"
+    t.text "cfp_abstract"
+    t.integer "conference_id"
+    t.integer "event_id"
+    t.integer "company_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["cfp_id"], name: "index_talks_on_cfp_id", unique: true
+    t.index ["company_id"], name: "index_talks_on_company_id"
+    t.index ["conference_id"], name: "index_talks_on_conference_id"
+    t.index ["event_id"], name: "index_talks_on_event_id"
+    t.index ["slug"], name: "index_talks_on_slug", unique: true
+    t.check_constraint "conference_id IS NOT NULL OR event_id IS NOT NULL", name: "talks_held_somewhere"
+    t.check_constraint "kind IN ('keynote', 'talk', 'lightning', 'workshop', 'panel', 'demo')", name: "talks_kind"
+  end
+
   create_table "user_oauth_providers", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "provider", null: false
@@ -137,7 +206,15 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_04_000005) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "company_aliases", "companies"
+  add_foreign_key "events", "companies", column: "host_company_id"
+  add_foreign_key "events", "conferences"
   add_foreign_key "host_profiles", "companies"
   add_foreign_key "open_source_projects", "companies"
+  add_foreign_key "talk_speakers", "companies"
+  add_foreign_key "talk_speakers", "people"
+  add_foreign_key "talk_speakers", "talks"
+  add_foreign_key "talks", "companies"
+  add_foreign_key "talks", "conferences"
+  add_foreign_key "talks", "events"
   add_foreign_key "user_oauth_providers", "users"
 end

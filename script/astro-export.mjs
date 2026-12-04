@@ -9,4 +9,5 @@ if (!(exportName in module)) {
   process.exit(1)
 }
 
-process.stdout.write(JSON.stringify(module[exportName]))
+const value = module[exportName]
+process.stdout.write(JSON.stringify(typeof value === "function" ? value() : value))

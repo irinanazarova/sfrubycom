@@ -10,7 +10,11 @@ its first data from `../src/data` and `../src/content`.
 - The 8-bit design system in cascade layers, every token documented (`config/design_system.yml`).
 - The page shell: header, skyline footer, mobile tab bar with the More sheet, `Shared.PageHero`.
 - `Conference` with `ticket_url(placement)`, the UTM contract of `ticketLink`.
-- `/startups`: `Company` with the startup columns and the `startup_logo` attachment, imported from `startups.js` and the demo talks of `talks.js` (`bin/rails astro:import:startups`), the page with a details dialog for each startup, the Avo resource, the request spec with the N+1 check, a system spec and the card previews. Still on the Astro side: the "Hiring" badge and the open roles (with `Job`), and the presenter in the dialog (with `Person`). The demo video is `demo_youtube_id` on the company until talks move to `Talk` and `Video`.
+- `/startups`: the page with a details dialog for each startup, the request spec with the N+1 check, a system spec and the card previews. It lists `Company.listed_startups`: a company whose product runs on Ruby (`ruby_product`), once someone from it spoke at a meetup or the conference, or a talk was its demo. Big product companies such as GitHub and Gusto qualify the same way. Still on the Astro side: the "Hiring" badge and the open roles (with `Job`), and the presenter in the dialog. The demo video is `demo_youtube_id` on the company until `Video` exists.
+- `Company` with one `logo`, `Company::Alias` for the other spellings and `Company.identify(name)`; `funding_stage` is a nullable enum.
+- Hosts: a host is a company that hosted an event (`Company.hosts`), and every host has a `HostProfile` with its `OpenSourceProject` rows, imported from `hosts.js`.
+- `Event`, synced hourly from the Luma calendar by `luma_id` (`LumaSyncJob`, `bin/rails luma:sync`). The sync writes the columns Luma owns and fills kind, host and conference only while they are blank.
+- `Person`, `Talk` and `Talk::Speaker`, imported from the 2025 program, the meetup recordings and the 2026 schedule (`bin/rails astro:import:talks`). The affiliation, bio, role and sprite are per talk, on `Talk::Speaker`, so next year's sprite style does not overwrite this year's. The 2025 conference is a row like 2026.
 - No comments in code: names, specs and docs carry the knowledge (the `self-documenting-code` skill), enforced by RuboCop, herb-lint and `script/no-comments.mjs`.
 
 ## Data model
@@ -20,13 +24,12 @@ the joins between them are by name.
 
 | Model | From | Notes |
 |---|---|---|
-| `Company` | 2025 `sponsors`, `hosts`, `startups`, `COMPANY_META`, job `companyId`/`companyName`, `job-watchlist` | `slug`, name, url, logo attachments per context (sponsor, host, startup, ticker), industry, stage. Host prose and startup funding as columns; open-source projects as child rows. |
+| `Company` | 2025 `sponsors`, `hosts`, `startups`, `COMPANY_META`, job `companyId`/`companyName`, `job-watchlist` | Done: one `logo`, aliases, startup funding as columns, host prose on `HostProfile`. |
 | `Conference` | `conference-2026.js`, `conference-2027.js`, events.js conferences | Done. Ticket tiers as `TicketTier`. |
-| `SponsorTier`, `Sponsorship` | `sponsorTiers*`, `conference2026SponsorTiers`, `sponsors2027` | Company x conference x tier. Display size and order on the tier. `isJobBoardSponsor` and `isBoostedSponsor` become scopes on ids instead of name prefixes. |
-| `Person`, `Appearance` | `speakers.js`, `conferenceSpeakers`, CFP speakers, crew | Bio, track, keynote and sprite are per conference, on `Appearance`. `speaker_key` stays as a column so CFP matching keeps working. |
-| `Talk` | `talks.js`, schedule-2026 sessions, CFP talks, meetup recording sub-talks | Speakers many-to-many. A demo links to its startup by id instead of `<id>-demo`. `cfp_id` for the CFP feed. |
+| `SponsorTier`, `Sponsorship` | `sponsorTiers*`, `conference2026SponsorTiers`, `sponsors2027` | Company x tier, unique on the pair, so a company can hold two tiers in one year (Ruby and Travel). Display size and order on the tier. The 2025 archive becomes rows. `isJobBoardSponsor` and `isBoostedSponsor` become scopes on ids instead of name prefixes. |
+| `Person`, `Talk`, `Talk::Speaker` | `speakers.js`, `talks.js`, `conferenceSpeakers`, schedule-2026 sessions, meetup recordings | Done, without the CFP sync: `cfp_id`, `cfp_title` and `cfp_abstract` are there for it. `display_title` is the CFP title once it is real and the placeholder until then. No `status` column. Crew comes later. |
 | `ScheduleBlock`, `ConversationGroup` | `schedule.js`, `schedule-2026.js` | Times as Pacific timestamps, not "9:10" strings. |
-| `Event` | `events.js`, `meetups.json`, Day 3 community events | `kind`, `luma_id`, `luma_url`, host company. Luma sync upserts by `luma_id`. |
+| `Event` | the Luma calendar | Done. The three 2024 events in `events.js` that are not on the calendar are not imported. |
 | `Video` | talk `youtubeId`, `meetup-recordings`, `em-videos`, `videos-2026`, `youtube-dates.json`, `talk-summaries.json` | One table, optional `talk_id`, `published_on`, `summary`. Meetup sub-talks are chapters with a timestamp, so summaries stop depending on array order. |
 | `Job` | `jobs.js`, including the commented PENDING / ARCHIVED / OUT OF SCOPE blocks | `status`, `archived_at`, `archive_reason`, `replaced_by`. Chips as a string array checked against the `CHIP_KIND` vocabulary. |
 | `NewsItem` | `news.json` | Optional company; reactions as child rows. |

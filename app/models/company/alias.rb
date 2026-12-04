@@ -1,10 +1,10 @@
 class Company::Alias < ApplicationRecord
-  LEGAL_SUFFIX = /[,\s]+(?:inc|llc|ltd|corp|corporation|co|gmbh)\.?\z/i
+  LEGAL_SUFFIX = /[,\s]+(?:inc|llc|ltd|corp|corporation|gmbh)\.?\z/i
   PARENTHETICAL = /\s*\([^)]*\)/
 
   belongs_to :company
 
-  normalizes :name, with: -> { it.gsub(PARENTHETICAL, "").sub(LEGAL_SUFFIX, "").squish.downcase }
+  normalizes :name, with: -> { it.gsub(PARENTHETICAL, "").gsub(/\p{Extended_Pictographic}/, "").squish.sub(LEGAL_SUFFIX, "").downcase }
 
   validates :name, presence: true, uniqueness: true
 end
