@@ -7,6 +7,8 @@ class Company < ApplicationRecord
   end
 
   has_many :aliases, class_name: "Company::Alias", dependent: :delete_all
+  has_one :host_profile, dependent: :destroy
+  has_many :open_source_projects, -> { order(:position) }, dependent: :delete_all, inverse_of: :company
 
   enum :funding_stage, FUNDING_STAGES.index_with(&:itself), prefix: true, validate: {allow_nil: true}
 

@@ -24,6 +24,24 @@ describe "/admin" do
   end
 end
 
+describe "/admin resources", :signed_in do
+  let(:user) { create(:user, :admin) }
+
+  before do
+    company = create(:company, slug: "railsco")
+    company.aliases.create!(name: "Rails Co HQ")
+    company.create_host_profile!(summary: "Payroll for small teams.", tag: "Built with Rails")
+  end
+
+  %w[companies host_profiles company_aliases].each do |resource|
+    it "lists the #{resource}" do
+      get "/admin/resources/#{resource}"
+
+      expect(response).to have_http_status(:ok)
+    end
+  end
+end
+
 describe "/dev/jobs" do
   describe "GET /" do
     let(:request) { get "/dev/jobs" }

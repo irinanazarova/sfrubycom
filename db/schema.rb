@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_04_000004) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_04_000005) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -83,6 +83,35 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_04_000004) do
     t.index ["year"], name: "index_conferences_on_year", unique: true
   end
 
+  create_table "host_profiles", force: :cascade do |t|
+    t.integer "company_id", null: false
+    t.string "summary", null: false
+    t.string "ruby_connection"
+    t.string "tag"
+    t.string "founders"
+    t.string "leadership"
+    t.text "product"
+    t.text "history"
+    t.text "ruby_ecosystem"
+    t.string "ruby_source_url"
+    t.string "ruby_source_label"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_host_profiles_on_company_id", unique: true
+  end
+
+  create_table "open_source_projects", force: :cascade do |t|
+    t.integer "company_id", null: false
+    t.string "name", null: false
+    t.string "url", null: false
+    t.string "description"
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id", "name"], name: "index_open_source_projects_on_company_id_and_name", unique: true
+    t.index ["company_id"], name: "index_open_source_projects_on_company_id"
+  end
+
   create_table "user_oauth_providers", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "provider", null: false
@@ -108,5 +137,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_04_000004) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "company_aliases", "companies"
+  add_foreign_key "host_profiles", "companies"
+  add_foreign_key "open_source_projects", "companies"
   add_foreign_key "user_oauth_providers", "users"
 end
