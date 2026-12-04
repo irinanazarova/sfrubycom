@@ -4,7 +4,6 @@ class Astro::StartupsImport
   CANCELLED = %w[corepilot].freeze
   VALUATION = /\A\$(?<amount>\d+(?:\.\d+)?)(?<unit>[MB])\z/
   USD_PER_UNIT = {"M" => 1_000_000, "B" => 1_000_000_000}.freeze
-  SVG_RASTER_SCALE = 4
 
   def initialize(astro: AstroData.new)
     @astro = astro
@@ -52,20 +51,9 @@ class Astro::StartupsImport
   end
 
   def attach_logo(company, path)
-    file = astro.public_file(path)
-    filename = svg?(file) ? "#{file.basename(".svg")}.png" : file.basename.to_s
-    return if company.logo.attached? && company.logo.filename == filename
+    image = astro.public_image(path) or return
+    return if company.logo.attached? && company.logo.filename == image.filename
 
-    company.logo.attach(io: raster(file), filename:)
+    company.logo.attach(io: image.io, filename: image.filename)
   end
-
-  def raster(file)
-    return file.open unless svg?(file)
-
-    png = Tempfile.new(["logo", ".png"])
-    system("vips", "copy", "#{file}[scale=#{SVG_RASTER_SCALE}]", png.path, exception: true)
-    png
-  end
-
-  def svg?(file) = file.extname == ".svg"
 end

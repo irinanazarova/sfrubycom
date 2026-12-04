@@ -9,6 +9,7 @@ describe Event::LumaSync do
       luma_event("evt-1", "SF Ruby Meetup, May @ Checkr", "2026-05-23T01:00:00.000Z", venue: "Checkr Inc"),
       luma_event("evt-2", "SF Ruby 2026 Wrapped with Mux", "2026-11-13T02:00:00.000Z", venue: "MUX HQ"),
       luma_event("evt-3", "AI and Writing in the Park", "2026-11-12T20:00:00.000Z", venue: "Salesforce Park"),
+      luma_event("evt-6", "Rails Girls 2026 @ Mux HQ", "2026-11-12T17:00:00.000Z"),
       luma_event("evt-4", "San Francisco Ruby Conference", "2026-11-10T16:00:00.000Z", url: "https://luma.com/sfrubyconf2026")
     ]
   end
@@ -24,7 +25,7 @@ describe Event::LumaSync do
   it "creates an event for each Luma event, skipping the conferences themselves" do
     sync.call
 
-    expect(Event.pluck(:luma_id)).to contain_exactly("evt-1", "evt-2", "evt-3")
+    expect(Event.pluck(:luma_id)).to contain_exactly("evt-1", "evt-2", "evt-3", "evt-6")
   end
 
   it "guesses the host, the kind and the conference of a new event" do
@@ -33,6 +34,7 @@ describe Event::LumaSync do
     expect(Event.find_by!(luma_id: "evt-1")).to have_attributes(host_company: checkr, kind: "meetup", conference: nil)
     expect(Event.find_by!(luma_id: "evt-2")).to have_attributes(host_company: mux, kind: "social", conference:)
     expect(Event.find_by!(luma_id: "evt-3")).to have_attributes(host_company: nil, kind: "community", conference:)
+    expect(Event.find_by!(luma_id: "evt-6")).to have_attributes(host_company: mux, kind: "workshop")
   end
 
   it "reads the Pacific date for the conference, not the UTC one" do

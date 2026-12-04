@@ -1,6 +1,9 @@
 namespace :astro do
-  desc "Import everything that still lives in the Astro site, in order: startups, hosts, talks"
-  task import: %w[import:startups import:hosts import:talks]
+  desc "Import everything that still lives in the Astro site, in order: startups, hosts, the Luma events (when LUMA_API_KEY is set), talks"
+  task import: %w[import:startups import:hosts] do
+    Rake::Task["luma:sync"].invoke if LumaConfig.configured?
+    Rake::Task["astro:import:talks"].invoke
+  end
 
   namespace :import do
     desc "Import the startups from the Astro site (src/data/startups.js and the demo videos of src/data/talks.js)"
@@ -15,7 +18,7 @@ namespace :astro do
       $stdout.puts "### Imported #{companies.size} hosts"
     end
 
-    desc "Import the talks and speakers: the 2025 program, the meetup recordings and the 2026 schedule. Run luma:sync first"
+    desc "Import the talks and speakers: the 2025 program, the meetup recordings and the 2026 schedule. Needs the events: run luma:sync first"
     task talks: :environment do
       result = Astro::TalksImport.new.call
       $stdout.puts "### Imported #{result.talks.size} talks"

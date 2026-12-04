@@ -25,7 +25,7 @@ class Company < ApplicationRecord
   validate :logo_resizable, if: -> { logo.attached? }
 
   scope :ruby_products, -> { where(ruby_product: true) }
-  scope :hosts, -> { where(id: Event.select(:host_company_id)) }
+  scope :hosts, -> { where(id: Event.hosted.select(:host_company_id)) }
   scope :spoke, -> { where(id: Talk::Speaker.select(:company_id)).or(where(id: Talk.select(:company_id))) }
   scope :listed_startups, -> { ruby_products.spoke }
   scope :demos_first, -> { order(arel_table[:demo_youtube_id].eq(nil), :id) }

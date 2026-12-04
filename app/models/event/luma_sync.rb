@@ -2,7 +2,7 @@ class Event::LumaSync
   HOST_MARKER = /\s(?:@|at|by|with)\s/
   HOST_SUFFIX = /\s+HQ\z/i
   KIND_PATTERNS = {
-    "workshop" => /workshop/i,
+    "workshop" => /workshop|rails girls/i,
     "hackathon" => /hack/i,
     "meetup" => /meetup|\ASF Ruby (?:in|presents)\b/i,
     "social" => /dinner|after ?party|happy hour|wrapped|gather/i

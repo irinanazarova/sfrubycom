@@ -15,6 +15,12 @@ describe Astro::HostsImport do
     expect(railsco.logo).to be_attached
   end
 
+  it "turns an SVG logo into a PNG, so it can be resized" do
+    import.call
+
+    expect(Company.find_by!(slug: "sdkco").logo).to have_attributes(attached?: true, filename: ActiveStorage::Filename.new("startup_vector.png"))
+  end
+
   it "marks a host as a Ruby product only when the product runs on Ruby" do
     import.call
 

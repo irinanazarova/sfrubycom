@@ -5,7 +5,11 @@ class Event < ApplicationRecord
   belongs_to :conference, optional: true
   has_many :talks, dependent: :restrict_with_error
 
+  HOSTED_KINDS = %w[meetup workshop].freeze
+
   enum :kind, KINDS.index_with(&:itself), validate: true
+
+  scope :hosted, -> { where(kind: HOSTED_KINDS) }
 
   validates :luma_id, :luma_url, :name, :starts_at, :ends_at, :time_zone, presence: true
   validates :luma_id, :luma_url, uniqueness: true

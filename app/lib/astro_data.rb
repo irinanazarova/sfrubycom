@@ -3,7 +3,10 @@ require "open3"
 class AstroData
   Error = Class.new(StandardError)
 
+  Image = Data.define(:io, :filename)
+
   EXPORT_SCRIPT = Rails.root.join("script/astro-export.mjs")
+  SVG_RASTER_SCALE = 4
   BUN = Rails.root.join("bin/bun")
 
   attr_reader :root
@@ -20,4 +23,14 @@ class AstroData
   end
 
   def public_file(path) = root.join("public", path.delete_prefix("/"))
+
+  def public_image(path)
+    file = public_file(path)
+    return unless file.exist?
+    return Image.new(io: file.open, filename: file.basename.to_s) unless file.extname == ".svg"
+
+    png = Tempfile.new(["image", ".png"])
+    system("vips", "copy", "#{file}[scale=#{SVG_RASTER_SCALE}]", png.path, exception: true)
+    Image.new(io: png, filename: "#{file.basename(".svg")}.png")
+  end
 end

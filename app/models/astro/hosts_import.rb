@@ -64,7 +64,7 @@ class Astro::HostsImport
   def attach_logo(company, path)
     return if company.logo.attached? || path.blank?
 
-    file = astro.public_file(path)
-    company.logo.attach(io: file.open, filename: file.basename.to_s) if file.exist?
+    image = astro.public_image(path) or return
+    company.logo.attach(io: image.io, filename: image.filename)
   end
 end

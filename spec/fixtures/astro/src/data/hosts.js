@@ -22,7 +22,7 @@ export const hosts = {
   sdkco: {
     id: "sdkco",
     name: "SDK Co",
-    logo: "/host_missing.png",
+    logo: "/startup_vector.svg",
     url: "https://sdkco.example.com",
     summary: "Error tracking.",
     tag: "Ruby SDK",

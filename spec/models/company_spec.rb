@@ -76,11 +76,14 @@ describe Company do
     end
   end
 
-  it "is a host once it hosted an event" do
-    host = create(:company)
-    create(:company)
-    create(:event, host_company: host)
+  it "is a host once it hosted a meetup or a workshop, and a party does not count" do
+    meetup_host = create(:company)
+    workshop_host = create(:company)
+    party_host = create(:company)
+    create(:event, kind: "meetup", host_company: meetup_host)
+    create(:event, kind: "workshop", host_company: workshop_host)
+    create(:event, kind: "social", host_company: party_host)
 
-    expect(described_class.hosts).to eq([host])
+    expect(described_class.hosts).to contain_exactly(meetup_host, workshop_host)
   end
 end
