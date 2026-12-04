@@ -265,7 +265,8 @@ for (const h of getAllHosts()) {
         }
 
         // Tag color
-        let tagClass = "bg-red-50 text-red-700";
+        let tagClass = "bg-amber-50 text-amber-700";
+        if (host.tag === "Built with Rails" || host.tag === "Built with Ruby") tagClass = "bg-red-50 text-red-700";
         if (host.tag === "Ruby SDK") tagClass = "bg-purple-50 text-purple-700";
 
         let leadershipHtml = "";

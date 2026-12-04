@@ -500,6 +500,85 @@ export const hosts = {
       { name: "isolator", url: "https://github.com/palkan/isolator", desc: "Detect non-atomic interactions in DB transactions (1.1K stars)" },
     ],
   },
+  mux: {
+    id: "mux",
+    name: "Mux",
+    logo: "/sponsor_mux.svg",
+    url: "https://www.mux.com",
+    summary:
+      "Video infrastructure for developers: one API to upload, encode, stream, and analyze video.",
+    rubyConnection:
+      "Official mux_ruby gem, 1.27M downloads. CEO Jon Dahl ran a Rails shop and spoke at RubyConf and RailsConf",
+    tag: "Ruby SDK",
+    founded: "2016",
+    founders: "Jon Dahl, Steve Heffernan, Matt McClure, Adam Brown",
+    leadership: "Jon Dahl, co-founder & CEO. Adam Brown, co-founder & CTO",
+    product:
+      "An API for live and on-demand video: Mux Video encodes, stores, and streams it, Mux Data measures playback quality and engagement, and Mux Player embeds it in a web app. Customers include Patreon, Substack, Shopify, Paramount, Vercel, and Dropbox, and HubSpot runs video for 170,000+ of its own customers on Mux.",
+    history:
+      "Jon Dahl and Steve Heffernan co-founded Zencoder, a cloud video encoding service, in 2010, the same year Heffernan created Video.js, the open-source HTML5 player. Brightcove bought Zencoder in 2012. In 2016 the two started Mux with Brightcove alumni Matt McClure and Adam Brown, went through Y Combinator's Winter 2016 batch, and launched with video performance analytics, opening the video API in late 2017. A $37M Series C in 2020 and a $105M Series D led by Coatue in 2021 valued Mux at more than $1B.",
+    rubyEcosystem:
+      "Mux's own backend runs on Elixir and Go with a React frontend. Ruby teams reach it through mux_ruby, the official gem generated from Mux's OpenAPI spec, which wraps assets, live streams, and Mux Data queries. The Ruby roots go back to the founders: before Zencoder, Jon Dahl ran a Ruby on Rails development shop and blogged at railspikes.com, and he spoke at RubyConf 2010 and 2011 and RailsConf 2013. Mux sponsored the SF Ruby Conference in 2025 and 2026, and in November 2026 opened its office at 585 Market St for Rails Girls and SF Ruby 2026 Wrapped.",
+    rubySource: {
+      url: "https://www.mux.com/docs/integrations/mux-ruby-sdk",
+      label: "Mux docs: the Ruby SDK",
+    },
+    openSource: [
+      { name: "mux-ruby", url: "https://github.com/muxinc/mux-ruby", desc: "Official Ruby SDK for Mux Video and Mux Data (the mux_ruby gem, 1.27M downloads)" },
+    ],
+  },
+  coderabbit: {
+    id: "coderabbit",
+    name: "CodeRabbit",
+    logo: "/sponsor_coderabbit.svg",
+    url: "https://www.coderabbit.ai",
+    summary:
+      "AI code review for pull requests on GitHub and GitLab, used by 17,000+ customers.",
+    rubyConnection:
+      "Reviews Ruby pull requests with RuboCop and Brakeman built in. Free for open source",
+    tag: "Community host",
+    founded: "2023",
+    founders: "Harjot Gill, Gur Singh",
+    leadership: "Harjot Gill, co-founder & CEO",
+    product:
+      "An AI reviewer that installs on GitHub and GitLab, reads each pull request with the context of the whole codebase, and comments within minutes, alongside the results of the linters and security scanners it runs. It handles more than 2 million reviews a week for customers including NVIDIA, BMW, Adyen, and Indeed. The product line now spans Review, Triage, Explain, Secure, Verify, and Agent, which CodeRabbit groups as Agentic Change Management.",
+    history:
+      "Harjot Gill sold his first startup, Netsil, to Nutanix in 2018, then ran FluxNinja, an observability startup that CodeRabbit later acquired. He started CodeRabbit in early 2023 with Gur Singh, who had led engineering and product teams at Alegeus. Its first users came from Japan, where developers wrote 50+ articles about it on Zenn. A $16M Series A led by CRV came in 2024, a $60M Series B led by Scale Venture Partners in 2025, and a $143M Series C co-led by Atomico and Smash Capital in August 2026 at a $1.5B valuation.",
+    rubyEcosystem:
+      "CodeRabbit's own product is TypeScript and Node.js, and it ships no Ruby SDK. Its Ruby connection is the code it reads: on a Ruby pull request it runs RuboCop in a locked-down sandbox and Brakeman on the Gemfile, .rb, and .erb files, then folds their findings into the review. Reviews are free for open-source projects, and the company has committed $10M+ over 12 months to keep them free. CodeRabbit sponsored the 2026 SF Ruby Conference speaker dinner and hosted the speakers and friends evening on Nov 10, 2026.",
+    rubySource: {
+      url: "https://docs.coderabbit.ai/tools/brakeman",
+      label: "CodeRabbit docs: Brakeman on Rails pull requests",
+    },
+  },
+  gitbutler: {
+    id: "gitbutler",
+    name: "GitButler",
+    logo: "/sponsor_gitbutler.png",
+    url: "https://gitbutler.com",
+    summary:
+      "A Git client for working on several branches at once, built by a GitHub co-founder for developers and their coding agents.",
+    rubyConnection:
+      "CEO Scott Chacon wrote the git gem (216M+ downloads) and co-wrote Grit. 14 Ruby conference talks",
+    tag: "Community host",
+    founded: "2023",
+    founders: "Scott Chacon, Kiril Videlov",
+    leadership: "Scott Chacon, co-founder & CEO. Kiril Videlov, co-founder & CTO",
+    product:
+      "A desktop Git client and a CLI, but, that run several branches side by side in one working directory and stack branches on top of each other. The client is written in Rust with Tauri and Svelte, and its source is public under the Functional Source License (FSL-1.1-MIT), with 22K+ GitHub stars. GitButler now builds for AI coding agents too, with agent-specific commands and a Claude Code plugin.",
+    history:
+      "Scott Chacon co-founded GitHub, wrote the book Pro Git, and later co-founded the language-learning startup Chatterbug. He started GitButler in 2023 with Kiril Videlov, a YC alum who became CTO, and the company hires in Berlin and San Francisco. In April 2026 GitButler raised a $17M Series A led by a16z, with seed investors Fly Ventures and A Capital following on.",
+    rubyEcosystem:
+      "GitButler itself has no Ruby: the client is Rust, TypeScript, and Svelte, and its backend job posting asks for Rust, Go, or TypeScript. The Ruby connection is its CEO. Scott Chacon wrote the git gem, which Ruby apps still use to drive Git, co-wrote the Grit library with Tom Preston-Werner, and gave 14 talks at Ruby events, from \"Using Git in Ruby Applications\" at RubyConf 2008 to EuRuKo 2023. GitButler sponsored the 2025 SF Ruby Conference and hosted its afterparty at San Francisco Brewing Co. on Nov 20, 2025.",
+    rubySource: {
+      url: "https://rubygems.org/gems/git",
+      label: "RubyGems: the git gem, by Scott Chacon and others",
+    },
+    openSource: [
+      { name: "ruby-git", url: "https://github.com/ruby-git/ruby-git", desc: "The git gem: read and write Git repos from Ruby (written by co-founder Scott Chacon, 216M+ downloads)" },
+      { name: "grit", url: "https://github.com/mojombo/grit", desc: "Object-oriented Git access in Ruby, by Tom Preston-Werner and Scott Chacon (no longer maintained)" },
+    ],
+  },
 };
 
 export function getAllHosts() {
