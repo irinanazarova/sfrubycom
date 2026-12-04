@@ -11,7 +11,7 @@ The SF Ruby website rebuilt as a Rails app, replacing the Astro static site one 
 ![The /startups page: 33 Ruby startups on a pixel sky](docs/images/startups.webp)
 
 > [!NOTE]
-> The Astro site in the parent folder stays in production until every page has a Rails twin that matches it in screenshots at 390x844 and 1440x900. `/startups` is done. [docs/port-plan.md](docs/port-plan.md) lists the rest.
+> The Astro site ([irinanazarova/sfrubycom](https://github.com/irinanazarova/sfrubycom)) stays in production until every page has a Rails twin that matches it in screenshots at 390x844 and 1440x900. `/startups` is done. [docs/port-plan.md](docs/port-plan.md) lists the rest.
 
 In `bin/rails console`:
 
@@ -28,12 +28,15 @@ Company.listed_startups.count             # => 33
 
 1. Install Ruby 4.0, SQLite 3 and libvips (`brew install vips` on macOS). Bun comes with the gems.
 
-2. Clone the repository. The app is in `rails/`, and it reads its first data from the Astro site around it:
+2. Clone this repository and, next to it, the Astro site, which the app imports its first data and images from:
 
    ```sh
+   git clone git@github.com:irinanazarova/sfrubycom.git
    git clone git@github.com:irinanazarova/sfrubycom-rails.git
-   cd sfrubycom-rails/rails
+   cd sfrubycom-rails
    ```
+
+   To keep the Astro site somewhere else, set `ASTRO_ROOT` to its folder.
 
 3. Optional: to import the events and the meetup talks, give the app the Luma key and calendar id. Without them, you get the startups, hosts and conference talks only.
 
@@ -56,7 +59,7 @@ Company.listed_startups.count             # => 33
 
 6. Open [localhost:3000/startups](http://localhost:3000/startups). To edit records, sign in at [localhost:3000/auth/sign_in](http://localhost:3000/auth/sign_in) with "Developer Login" as `admin@example.com`, then open [localhost:3000/admin](http://localhost:3000/admin).
 
-When the Astro data changes (after merging `main` into `rails-rebuild`), import it again:
+When the Astro data changes, pull the Astro checkout and import again:
 
 ```sh
 bin/rails astro:import

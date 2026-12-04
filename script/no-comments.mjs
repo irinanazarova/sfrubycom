@@ -9,6 +9,7 @@ const SKIPPED = /^(vendor|node_modules|\.claude|log|tmp|storage|public\/assets)\
 const TOKEN_ANNOTATION = /^\s*(--[\w-]+\s*)+$/
 const YAML_MARKERS = /^[\x02\x18\x1f﻿]$/
 const DOCKERFILE_DIRECTIVE = /^# (syntax|check)=/
+const THIS_IS_RUBY_MARKER = /^# --- this_is_ruby: (begin|end) ---$/
 const LOOKS_LIKE_RUBY = /\.(rb|rake|erb)$|^(Gemfile|Rakefile|config\.ru)$/
 
 function lineAt(source, offset) {
@@ -51,7 +52,8 @@ function hashComments(source) {
   return lines.flatMap((line, index) => {
     const shebang = index === 0 && line.startsWith("#!")
     const dockerfileDirective = index < headerEnd && DOCKERFILE_DIRECTIVE.test(line)
-    return /^\s*#/.test(line) && !shebang && !dockerfileDirective ? [index + 1] : []
+    const toolMarker = THIS_IS_RUBY_MARKER.test(line)
+    return /^\s*#/.test(line) && !shebang && !dockerfileDirective && !toolMarker ? [index + 1] : []
   })
 }
 

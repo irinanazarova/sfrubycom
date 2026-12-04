@@ -1,8 +1,8 @@
 # Porting sfruby.com from Astro to Rails
 
 The Astro site stays in production until every route has a Rails twin that matches it in screenshots at 390x844 and
-1440x900. The Rails app lives in `rails/` on the `rails-rebuild` branch, serves `../public` for images, and imports
-its first data from `../src/data` and `../src/content`.
+1440x900. The Rails app is the private repository `irinanazarova/sfrubycom-rails`. It imports its first data from a
+checkout of the Astro site next to it (`../sfrubycom/src/data`, or `ASTRO_ROOT`) and serves that checkout's `public/` for images.
 
 ## Done
 

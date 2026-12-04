@@ -3,3 +3,7 @@ db/schema.rb linguist-generated
 vendor/* linguist-vendored
 config/credentials/*.yml.enc diff=rails_credentials
 config/credentials.yml.enc diff=rails_credentials
+
+# --- this_is_ruby: begin ---
+app/javascript/** linguist-vendored
+# --- this_is_ruby: end ---

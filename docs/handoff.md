@@ -4,23 +4,25 @@ This document is for whoever picks up the Rails port next. It covers where the w
 
 ## Where the code is
 
-- **The app is in `rails/` on the `rails-rebuild` branch.** That branch lives in the private repo `irinanazarova/sfrubycom-rails` (its default branch). Locally, it is a git worktree of the public sfrubycom repo at `~/Projects/sfrubycom-rails`, with the remote named `private`.
-- **The app reads Astro data from its own branch.** The imports read `../src/data` and `../public` from the `rails-rebuild` checkout. A change merged to `main` in the public repo reaches the app only after `main` is merged into `rails-rebuild` and `bin/rails astro:import` runs again.
+- **The app is the private repo `irinanazarova/sfrubycom-rails`, on `main`,** checked out at `~/Projects/sfrubycom-rails`. It holds only the Rails app. Until December 4 the app lived in `rails/` of a branch of the public sfrubycom repo; the history was split out, so the 14 commits here are the Rails ones.
+- **The app reads Astro data from a checkout next to it.** The imports read `../sfrubycom/src/data` and serve `../sfrubycom/public` (`AstroConfig`; set `ASTRO_ROOT` for another folder). A change merged to `main` in the public repo reaches the app after a `git pull` there and `bin/rails astro:import`.
 - **Nothing is deployed.** sfruby.com is still the Astro site on Netlify.
 
 ## What is done
 
 | Commit | What it did |
 |---|---|
-| `7dca5c8` | `/startups`, the first page ported from Astro |
-| `1bbf1ed` | Fixes from a UI review of home, `/startups` and sign-in: pixel buttons, 44px touch targets, the sheet dialog's focus and video reset, a fallback for invoker commands in older Safari |
-| `3bd05e6` | `Company` with one `logo`, `ruby_product`, a nullable `funding_stage` enum and `Company::Alias`; a time zone on `Conference` |
-| `f60ab78` | `HostProfile` and `OpenSourceProject`, imported from `hosts.js` |
-| `9e1f68e` | `Event` (hourly Luma sync), `Person`, `Talk`, `Talk::Speaker`; `/startups` derived from talks |
-| `52676d1` | Hosts are companies that hosted a meetup or a workshop; SVG logos turned into PNGs on import; import order fixed |
-| `4731e55` | The README rewritten for this app; organizers get no host profile |
+| `399eefb` | `/startups`, the first page ported from Astro |
+| `d7f14ba` | Fixes from a UI review of home, `/startups` and sign-in: pixel buttons, 44px touch targets, the sheet dialog's focus and video reset, a fallback for invoker commands in older Safari |
+| `fd59203` | `Company` with one `logo`, `ruby_product`, a nullable `funding_stage` enum and `Company::Alias`; a time zone on `Conference` |
+| `e4c17b3` | `HostProfile` and `OpenSourceProject`, imported from `hosts.js` |
+| `05b0be7` | `Event` (hourly Luma sync), `Person`, `Talk`, `Talk::Speaker`; `/startups` derived from talks |
+| `898328f` | Hosts are companies that hosted a meetup or a workshop; SVG logos turned into PNGs on import; import order fixed |
+| `c7d6a14` | The README rewritten for this app; organizers get no host profile |
 
-In the public repo, PR #198 added the Mux host profile to `hosts.js` and was merged into `main` and then into `rails-rebuild`.
+In the public repo, PR #198 added the Mux host profile to `hosts.js`, merged into `main`.
+
+The repo also has the `this_is_ruby` gem in development, and the `.gitattributes` block it wrote marks `app/javascript/` as vendored, so GitHub reports the repository as Ruby. Run `bundle exec this_is_ruby` again when the frontend folders change.
 
 With the Luma key set, a fresh `bin/setup` gives 44 events, 241 talks, 139 people, about 105 companies, 18 hosts with 18 profiles, and 33 companies on `/startups`.
 
@@ -43,7 +45,6 @@ These came out of the data design review on December 4. The design is also in a 
 - **Six startups left `/startups` because nobody from them has spoken:** Patch, Reset, Koah Labs, Checkr, New Relic and Productboard. A talk linked to the company brings it back.
 - **13 events have no host.** These are mostly the 2025 workshops, the dinners and the 2026 Day 3 events. Set the host in Avo where one exists; the sync keeps it.
 - **One meetup recording has no event.** The July 2024 meetup at Cisco is not on the Luma calendar, so its talks are not imported (`meetup-2024-07`). The Astro `events.js` has two more 2024 events missing from Luma (May and June 2024).
-- **The pre-commit checks do not run.** `lefthook.yml` is in `rails/`, while git hooks look for it at the worktree root, so every commit prints "No config files" and skips the linters. Run the checks by hand (the list is in AGENTS.md) until the config moves or is linked.
 - **Three docs still describe the advent calendar app this was built from:** `setup.md`, `anycable.md` and `production.md`. The README does not link them. `setup.md` and `anycable.md` can go; `production.md` needs a rewrite before the first deploy.
 
 ## Before the first deploy
@@ -62,7 +63,7 @@ In the order of [port-plan.md](port-plan.md):
 4. `/news`.
 5. The CFP sync into `talks.cfp_id`, `cfp_title` and `cfp_abstract`.
 6. Sponsors, with the 2025 archive as rows.
-7. CI and Lefthook at the repository root.
+7. CI: `.github/workflows/ci.yml` is now at the root and runs on GitHub. It needs a check after the first push.
 
 ## Things that cost time
 

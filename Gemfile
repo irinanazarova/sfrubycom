@@ -54,6 +54,7 @@ group :development, :test do
 end
 
 group :development do
+  gem "this_is_ruby", require: false
   gem "bundlebun", "~> 0.5", require: false
 
   gem "letter_opener_web"
