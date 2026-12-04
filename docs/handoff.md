@@ -6,6 +6,7 @@ This document is for whoever picks up the Rails port next. It covers where the w
 
 - **The app is the private repo `irinanazarova/sfrubycom-rails`, on `main`,** checked out at `~/Projects/sfrubycom-rails`. It holds only the Rails app. Until December 4 the app lived in `rails/` of a branch of the public sfrubycom repo; the history was split out, so the 14 commits here are the Rails ones.
 - **The app reads Astro data from a checkout next to it.** The imports read `../sfrubycom/src/data` and serve `../sfrubycom/public` (`AstroConfig`; set `ASTRO_ROOT` for another folder). A change merged to `main` in the public repo reaches the app after a `git pull` there and `bin/rails astro:import`.
+- **CI runs on every push to `main` and every pull request:** Brakeman, the linters, the specs, the Lookbook specs and the system specs. It passed on December 4.
 - **Nothing is deployed.** sfruby.com is still the Astro site on Netlify.
 
 ## What is done
@@ -63,7 +64,7 @@ In the order of [port-plan.md](port-plan.md):
 4. `/news`.
 5. The CFP sync into `talks.cfp_id`, `cfp_title` and `cfp_abstract`.
 6. Sponsors, with the 2025 archive as rows.
-7. Sponsors and the rest of the pages; CI already runs on every push to `main` and every pull request (Brakeman, the linters, the specs, the Lookbook and system specs) and passed on December 4.
+7. The rest of the pages in [port-plan.md](port-plan.md), then the cutover.
 
 ## Things that cost time
 
