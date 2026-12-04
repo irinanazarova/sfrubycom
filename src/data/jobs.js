@@ -1865,6 +1865,10 @@ export const jobs = {
    * Calendly are still open; Flexport is dropped because Rails is only "a
    * plus" behind Java/Spring.
    *
+   * Added December 4, 2026
+   *   Affinity (Series C+)
+   *     Staff SWE — SF hybrid, Ruby and PostgreSQL back end with React, $193.8K–$280K — https://jobs.ashbyhq.com/affinity.co/2fe0aaee-21c3-4dac-914b-59161cc044d3
+   *
    * Added November 26, 2026
    *   Affinity (Series C+)
    *     Senior Engineering Manager, Core — SF hybrid or US remote, hands-on, Ruby and PostgreSQL back end, $190K–$275K — https://jobs.ashbyhq.com/affinity.co/e21e7884-1325-4d08-8739-dd89ff273c2a
