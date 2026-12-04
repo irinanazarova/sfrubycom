@@ -11,7 +11,7 @@ class AstroData
 
   attr_reader :root
 
-  def initialize(root: Rails.root.join(".."))
+  def initialize(root:)
     @root = Pathname(root)
   end
 

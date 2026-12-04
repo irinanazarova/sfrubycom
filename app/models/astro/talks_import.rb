@@ -5,7 +5,7 @@ class Astro::TalksImport
   SPEAKER_SEPARATOR = /\s*(?:&|,|\band\b)\s*/
   MEETUP_MATCH_WINDOW = 31.days
 
-  def initialize(astro: AstroData.new)
+  def initialize(astro: AstroData.new(root: AstroConfig.root_path))
     @astro = astro
   end
 

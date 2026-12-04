@@ -32,7 +32,7 @@ Conference.find_or_create_by!(year: 2027) do |conference|
   conference.luma_url = "https://luma.com/sfrubyconf2027"
 end
 
-if AstroData.new.root.join("src/data").exist?
+if AstroConfig.root_path.join("src/data").exist?
   Astro::StartupsImport.new.call
   Astro::HostsImport.new.call
   Event::LumaSync.new.call if LumaConfig.configured?

@@ -5,7 +5,7 @@ class Astro::StartupsImport
   VALUATION = /\A\$(?<amount>\d+(?:\.\d+)?)(?<unit>[MB])\z/
   USD_PER_UNIT = {"M" => 1_000_000, "B" => 1_000_000_000}.freeze
 
-  def initialize(astro: AstroData.new)
+  def initialize(astro: AstroData.new(root: AstroConfig.root_path))
     @astro = astro
   end
 

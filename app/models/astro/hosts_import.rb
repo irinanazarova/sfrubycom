@@ -3,7 +3,7 @@ class Astro::HostsImport
   NOT_PRODUCT_COMPANIES = %w[ycombinator].freeze
   RUBY_PRODUCT_TAG = /\ABuilt with (?:Rails|Ruby)\z/
 
-  def initialize(astro: AstroData.new)
+  def initialize(astro: AstroData.new(root: AstroConfig.root_path))
     @astro = astro
   end
 
