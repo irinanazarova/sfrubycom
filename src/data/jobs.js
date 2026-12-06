@@ -748,6 +748,19 @@ export const jobs = {
     url: "https://boards.greenhouse.io/chime/jobs/8922481002?gh_jid=8922481002",
     postedDate: "2026-10-31",
   },
+  "software-engineer-deposits-insights-chime": {
+    id: "software-engineer-deposits-insights-chime",
+    title: "Software Engineer, Deposits & Insights",
+    sponsorId: "chime",
+    location: "San Francisco, CA (On-site)",
+    type: "Full-time",
+    salary: "$156K - $184K",
+    description:
+      "Chime's Deposits & Insights team builds Spending Insights, Planner, Sweepstakes and in-app tax filing from members' transaction data. This backend engineer ships APIs and services end to end and runs experiments behind feature flags. The posting asks for 3+ years and Ruby on Rails or a comparable framework. Chime is an Emerald sponsor of the SF Ruby Conference.",
+    chips: ["Backend", "Product Eng", "GraphQL"],
+    url: "https://boards.greenhouse.io/chime/jobs/8944925002?gh_jid=8944925002",
+    postedDate: "2026-12-05",
+  },
   "software-engineer-i-promotions-handshake": {
     id: "software-engineer-i-promotions-handshake",
     title: "Software Engineer I, Promotions",
@@ -1864,6 +1877,10 @@ export const jobs = {
    * one of "Java, Ruby, Python, or similar"). Handshake, Flexport and
    * Calendly are still open; Flexport is dropped because Rails is only "a
    * plus" behind Java/Spring.
+   *
+   * Added December 4, 2026
+   *   Affinity (Series C+)
+   *     Staff SWE — SF hybrid, Ruby and PostgreSQL back end with React, $193.8K–$280K — https://jobs.ashbyhq.com/affinity.co/2fe0aaee-21c3-4dac-914b-59161cc044d3
    *
    * Added November 26, 2026
    *   Affinity (Series C+)
