@@ -1,0 +1,38 @@
+require "rails_helper"
+
+describe "/jobs" do
+  describe "GET /" do
+    let(:params) { {} }
+    let(:request) { get "/jobs", params: }
+
+    it { is_expected.to have_http_status(:ok) }
+
+    context "with jobs" do
+      before do
+        create(:job, company: create(:company, :with_logo, industry: "Fintech", growth_stage: "growth"))
+        create(:job, title: "Software Engineer, New Grad", location: "San Francisco, CA", salary: nil)
+      end
+
+      it { is_expected.to have_http_status(:ok) }
+
+      specify "?level=entry&salary=150&q=rails" do
+        params.merge!(level: "entry", salary: "150", q: "rails")
+
+        is_expected.to have_http_status(:ok)
+      end
+    end
+
+    context "N+1", :n_plus_one do
+      populate do |n|
+        create_list(:company, n, :with_logo, industry: "Fintech").each do |company|
+          create(:job, company:)
+          create(:sponsorship, company:)
+        end
+      end
+
+      specify do
+        expect { get "/jobs" }.to perform_constant_number_of_queries
+      end
+    end
+  end
+end

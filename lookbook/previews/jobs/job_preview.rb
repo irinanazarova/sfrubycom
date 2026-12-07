@@ -1,0 +1,18 @@
+module Jobs
+  class JobPreview < ApplicationViewComponentPreview
+    self.default_preview_template = "jobs/job_preview/default"
+
+    # @!group States
+    def sponsor_promoted = render_with(job: build_job, promoted: true)
+
+    def entry_level = render_with(job: build_job(title: "Software Engineer Internship (Summer 2027)", entry_level: true, salary: "$58.65/hr undergraduate, $64.42/hr graduate",
+      chips: ["Fullstack", "GraphQL", "React", "Mentorship"]), promoted: true)
+
+    def yc_backed_without_logo_or_salary
+      company = Company.new(name: "Koah Labs", yc: true, industry: "AI / Dev Tools", growth_stage: "seed")
+      render_with(job: build_job(title: "Founding Engineer", company:, location: "San Francisco, CA", salary: nil, chips: ["Fullstack", "AI-native", "Founding role"]),
+        promoted: false)
+    end
+    # @!endgroup
+  end
+end

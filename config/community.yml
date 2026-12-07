@@ -5,6 +5,7 @@ default: &default
   talk_form_url: "https://forms.gle/EZLqENWd5VjiLduq8"
   startup_demo_form_url: "https://docs.google.com/forms/d/e/1FAIpQLSdTg1VZIMOyWqffBZgsQxxWbSWYOKmp_kFVnQhtJvlgvdabyw/viewform"
   startup_interview_url: "https://cal.com/inazarova/feedback"
+  contact_email: "irina@evilmartians.com"
   x_url: "https://x.com/sfrubyconf"
   bluesky_url: "https://bsky.app/profile/sfruby.com"
   linkedin_url: "https://www.linkedin.com/company/sfrubyconf/"

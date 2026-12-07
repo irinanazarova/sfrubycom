@@ -93,3 +93,32 @@ en:
   layouts:
     flash:
       close: "Close"
+  jobs:
+    filters:
+      facets:
+        worktype: "Work"
+        geo: "Location"
+        level: "Level"
+        industry: "Industry"
+        stage: "Stage"
+        salary: "Min salary"
+      salary_floor: "$%{thousand_usd}k+"
+      worktype:
+        remote: "Remote"
+        hybrid: "Hybrid"
+        onsite: "On-site"
+      geo:
+        sf-bay: "SF Bay Area"
+        california: "Elsewhere in California"
+        remote-us: "Remote (US)"
+      level:
+        entry: "Entry level"
+        mid: "Mid-level"
+        senior: "Senior"
+        staff: "Staff / Principal"
+        manager: "Management"
+      stage:
+        seed: "Seed"
+        early: "Early-stage"
+        growth: "Growth"
+        large: "Public / Large"

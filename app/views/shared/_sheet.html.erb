@@ -71,7 +71,7 @@
   }
 </style>
 
-<dialog id="<%= id %>" class="sheet" aria-labelledby="<%= labelled_by %>" closedby="any" data-sheet>
+<dialog id="<%= id %>" class="sheet" aria-labelledby="<%= labelled_by %>" closedby="any" data-sheet data-turbo-morph-permanent-attrs="open">
   <div class="grabber" data-sheet-grabber></div>
   <button type="button" class="close" commandfor="<%= id %>" command="close">
     <%= svg "ph/x-light" %>

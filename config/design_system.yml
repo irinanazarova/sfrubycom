@@ -199,6 +199,7 @@ spacing:
         "--size-dialog-logo": The logo tile at the top of a details dialog
         "--height-event-cover": The least height of an event's cover beside its details, on wide screens
         "--height-host-logo": The tallest a logo gets in a host card, so wide and square logos look the same size
+        "--size-row-logo": The logo tile of a row in a list (a job)
     scale:
       title: Scale
       note: 'The steps that the roles are made of: multiples of --space (--theme-space
@@ -303,6 +304,17 @@ colors:
         "--color-ruby-light": A lighter ruby highlight
         "--color-ruby-dark": The deep ruby of the extruded logo letters
         "--color-grass": Island grass
+        "--color-tag-focus": 'The text of a "focus" chip of a job (Backend, Payments): what kind of work the role is'
+        "--color-tag-focus-surface": The background of a focus chip
+        "--color-tag-focus-border": The border of a focus chip
+        "--color-tag-stack": 'The text of a "stack" chip of a job (Hotwire, GraphQL): the tools of the role'
+        "--color-tag-stack-surface": The background of a stack chip
+        "--color-tag-stack-border": The border of a stack chip
+        "--color-tag-signal-surface": 'The background of a "signal" chip of a job (Founding role, Mentorship): a deal-maker or a deal-breaker'
+        "--color-tag-signal-border": The border of a signal chip
+        "--color-badge-entry": The "Entry level" badge of a job
+        "--color-badge-yc": The "YC" badge of a company backed by Y Combinator
+        "--color-salary": The salary of a job
         "--color-glow": A soft white light (the spotlight behind a sprite)
     brands:
       title: Third-party brands
@@ -499,6 +511,7 @@ layout:
         "--width-content": 'A page of text: a question, a person, the about page'
         "--width-form": A page with a form (sign-in, profile settings)
         "--width-dialog": "A details dialog on a wide screen (a startup); a bottom sheet on phones"
+        "--width-filters": The filter column beside a list on wide screens (the job board)
         "--width-tooltip": A tooltip
         "--width-dropdown": A dropdown panel or a toast (notifications, flash messages)
         "--width-ellipsis": The space of the animated "..." of the typing indicator
@@ -508,6 +521,7 @@ layout:
       tokens:
         "--height-dropdown": The tallest a dropdown panel gets before it scrolls
         "--height-lightbox-image": The tallest an image gets in the lightbox
+        "--height-filters": The tallest the sticky filter sidebar of the job board gets, so it scrolls on its own under the header
         "--height-tabbar-clearance": The space that a page keeps under its content
           for the floating mobile tab bar
         "--height-sheet": The tallest a bottom sheet gets before it scrolls
