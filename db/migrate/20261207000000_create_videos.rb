@@ -10,7 +10,8 @@ class CreateVideos < ActiveRecord::Migration[8.2]
     create_table :video_chapters do |t|
       t.references :video, null: false, foreign_key: true
       t.references :talk, null: false, foreign_key: true, index: {unique: true}
-      t.integer :start_second, null: false, default: 0
+      t.integer :position, null: false, default: 0
+      t.integer :start_second
       t.timestamps
       t.check_constraint "start_second >= 0", name: "video_chapters_start_second_not_negative"
     end

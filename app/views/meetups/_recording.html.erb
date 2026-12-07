@@ -110,10 +110,11 @@
 </style>
 
 <% place = video.event.host_company&.name || video.event.venue %>
+<% thumbnail_url = "https://img.youtube.com/vi/#{video.youtube_id}/mqdefault.jpg" %>
 
 <article class="recording px-card">
   <a href="<%= video.watch_url %>" target="_blank" rel="noopener noreferrer" class="thumbnail" tabindex="-1" aria-hidden="true">
-    <%= image_tag video_thumbnail_url(video), alt: "", class: "thumbnail-image", loading: "lazy" %>
+    <%= image_tag thumbnail_url, alt: "", class: "thumbnail-image", loading: "lazy" %>
     <span class="play"><%= svg "ph/play-fill" %></span>
   </a>
 
@@ -127,9 +128,13 @@
     <ol class="chapters">
       <% video.chapters.each do |chapter| %>
         <li>
+          <% speakers = chapter.talk.speakers %>
+          <% companies = speakers.filter_map(&:company).map(&:name).uniq %>
           <a href="<%= chapter.watch_url %>" target="_blank" rel="noopener noreferrer" class="chapter text-body-sm">
-            <time class="timestamp" datetime="PT<%= chapter.start_second %>S"><%= video_timestamp(chapter.start_second) %></time>
-            <span><span class="speaker"><%= talk_byline(chapter.talk) %></span> · <%= chapter.talk.display_title %></span>
+            <% if (start_second = chapter.start_second) %>
+              <time class="timestamp" datetime="PT<%= start_second %>S"><%= Time.at(start_second).utc.strftime((start_second >= 1.hour) ? "%-H:%M:%S" : "%-M:%S") %></time>
+            <% end %>
+            <span><span class="speaker"><%= speakers.map { it.person.name }.join(" & ") %><% if companies.any? %> (<%= companies.join(", ") %>)<% end %></span> · <%= chapter.talk.display_title %></span>
           </a>
         </li>
       <% end %>

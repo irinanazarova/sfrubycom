@@ -2,12 +2,12 @@ require "rails_helper"
 
 describe Video do
   describe ".meetup_recordings" do
-    it "lists the videos of meetups" do
+    it "lists the videos recorded at an event, a special meetup that Luma files as community included" do
       recording = create(:video)
-      create(:video, event: create(:event, kind: "workshop"))
+      special = create(:video, event: create(:event, name: "SF Ruby & Elixir Special", kind: "community"))
       create(:video, event: nil)
 
-      expect(described_class.meetup_recordings).to eq([recording])
+      expect(described_class.meetup_recordings).to contain_exactly(recording, special)
     end
   end
 

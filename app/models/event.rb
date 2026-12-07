@@ -7,6 +7,7 @@ class Event < ApplicationRecord
   has_many :videos, dependent: :nullify
 
   HOSTED_KINDS = %w[meetup workshop].freeze
+  COVER_URL_FORMAT = %r{\Ahttps://\S+\z}
 
   enum :kind, KINDS.index_with(&:itself), validate: true
 
@@ -16,7 +17,7 @@ class Event < ApplicationRecord
   validates :luma_id, :luma_url, :name, :starts_at, :ends_at, :time_zone, presence: true
   validates :luma_id, :luma_url, uniqueness: true
   validates :time_zone, inclusion: {in: TZInfo::Timezone.all_identifiers}
-  validates :cover_url, format: {with: %r{\Ahttps://\S+\z}}, allow_blank: true
+  validates :cover_url, format: {with: COVER_URL_FORMAT}, allow_blank: true
   validates :spots_remaining, numericality: {only_integer: true, greater_than_or_equal_to: 0}, allow_nil: true
   validates :ends_at, comparison: {greater_than_or_equal_to: :starts_at}, if: -> { starts_at && ends_at }
 

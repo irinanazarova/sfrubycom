@@ -46,7 +46,17 @@ describe Astro::TalksImport do
 
     video = Video.find_by!(youtube_id: "9-PWz9nbrT8")
     expect(video).to have_attributes(title: "SF Bay Area Ruby Meetup - February 2026", event: sentry_meetup)
-    expect(video.chapters.map { [it.talk.title, it.start_second] }).to eq([["Error budgets", 60], ["Announcements", 900]])
+    expect(video.chapters.map { [it.talk.title, it.start_second] }).to eq([["Error budgets", 60], ["Announcements", 900], ["Lightning round", nil]])
+  end
+
+  it "drops the chapter of a talk that left the recording" do
+    import.call
+    video = Video.find_by!(youtube_id: "9-PWz9nbrT8")
+    gone = video.chapters.create!(talk: create(:talk, event: sentry_meetup), position: 9)
+
+    import.call
+
+    expect(video.chapters.reload).not_to include(gone)
   end
 
   it "skips an affiliation that names no company" do

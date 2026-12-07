@@ -209,7 +209,8 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_07_000000) do
   create_table "video_chapters", force: :cascade do |t|
     t.integer "video_id", null: false
     t.integer "talk_id", null: false
-    t.integer "start_second", default: 0, null: false
+    t.integer "position", default: 0, null: false
+    t.integer "start_second"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["talk_id"], name: "index_video_chapters_on_talk_id", unique: true

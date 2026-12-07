@@ -10,7 +10,7 @@ describe "Meetup" do
   let_it_be(:past_meetup) { create(:event, name: "SF Ruby Meetup, July @ Sentry", host_company: sentry, starts_at: Time.zone.local(2026, 7, 23, 1)) }
   let_it_be(:next_meetup) do
     create(:event, name: "SF Ruby Meetup, December @ Sentry", host_company: sentry, venue: "Sentry HQ",
-      starts_at: 1.week.from_now, spots_remaining: 12)
+      starts_at: 1.week.from_now, registration_open: true, spots_remaining: 12)
   end
   let_it_be(:talk) do
     create(:talk, title: "Error budgets", event: past_meetup).tap do |talk|

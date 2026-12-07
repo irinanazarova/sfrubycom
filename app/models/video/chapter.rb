@@ -5,7 +5,8 @@ class Video::Chapter < ApplicationRecord
   belongs_to :talk
 
   validates :talk, uniqueness: true
-  validates :start_second, numericality: {only_integer: true, greater_than_or_equal_to: 0}
+  validates :position, numericality: {only_integer: true, greater_than_or_equal_to: 0}
+  validates :start_second, numericality: {only_integer: true, greater_than_or_equal_to: 0}, allow_nil: true
 
-  def watch_url = video.watch_url(start_second:)
+  def watch_url = video.watch_url(start_second: start_second.to_i)
 end

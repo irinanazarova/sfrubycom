@@ -16,6 +16,12 @@ describe "/meetup" do
       it { is_expected.to have_http_status(:ok) }
     end
 
+    context "with a meetup host that has no profile yet" do
+      before { create(:event, host_company: create(:company)) }
+
+      it { is_expected.to have_http_status(:ok) }
+    end
+
     context "N+1", :n_plus_one do
       populate do |n|
         create_list(:event, n, starts_at: 1.week.from_now)

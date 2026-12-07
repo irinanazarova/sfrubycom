@@ -74,13 +74,18 @@
       </li>
     <% end %>
     <% if conference %>
+      <% starts_on, ends_on = conference.starts_on, conference.ends_on %>
+      <% last_day = if ends_on == starts_on then nil
+                    elsif ends_on.month == starts_on.month then "–#{ends_on.day}"
+                    else "–#{l(ends_on, format: :month_day)}"
+                    end %>
       <li>
         <a href="<%= root_path %>" class="row tap-press">
           <span class="what">
             <span class="kind px-plate px-plate--gold px-font text-pixel-8">Conf</span>
             <span class="name text-body"><%= conference.name %></span>
           </span>
-          <time class="date text-body-sm" datetime="<%= conference.starts_on.iso8601 %>"><%= short_date_range(conference.starts_on, conference.ends_on) %></time>
+          <time class="date text-body-sm" datetime="<%= starts_on.iso8601 %>"><%= l(starts_on, format: :month_day) %><%= last_day %></time>
         </a>
       </li>
     <% end %>
