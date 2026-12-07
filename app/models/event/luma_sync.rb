@@ -40,7 +40,10 @@ class Event::LumaSync
       ends_at: luma.fetch("end_at"),
       time_zone: luma.fetch("timezone"),
       venue: address["description"].presence || address["address"],
-      address: address["full_address"]
+      address: address["full_address"],
+      cover_url: luma["cover_url"].presence,
+      registration_open: luma["registration_open"] == true,
+      spots_remaining: luma["spots_remaining"]
     }
   end
 

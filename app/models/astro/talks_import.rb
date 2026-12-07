@@ -45,14 +45,28 @@ class Astro::TalksImport
         next []
       end
 
+      video = save_video(recording, event)
       recording["talks"].map do |entry|
         talk = save_talk("#{recording["id"]}-#{entry["title"].parameterize.first(60)}", title: entry["title"], kind: "talk", event:)
         company = company_for(entry["company"])
         names = entry["speaker"].split(SPEAKER_SEPARATOR).map { {"name" => it} }
         attach_speakers(talk, names) { {company:} }
+        save_chapter(video, talk, entry["timestamp"])
         talk
       end
     end
+  end
+
+  def save_video(recording, event)
+    return if recording["youtubeId"].blank?
+
+    Video.find_or_initialize_by(youtube_id: recording["youtubeId"]).tap { it.update!(title: recording["title"], event:) }
+  end
+
+  def save_chapter(video, talk, start_second)
+    return unless video
+
+    Video::Chapter.find_or_initialize_by(talk:).update!(video:, start_second: start_second.to_i)
   end
 
   def conference_2026_talks

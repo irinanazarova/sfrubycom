@@ -271,6 +271,8 @@
     --height-card-logo: var(--space-28);
     --width-card-logo: calc(var(--space) * 50);
     --size-dialog-logo: var(--space-20);
+    --height-event-cover: calc(var(--space) * 75);
+    --height-host-logo: var(--space-10);
 
     --radius: var(--theme-radius);
     --radius-lg: calc(var(--theme-radius) * 1.5);

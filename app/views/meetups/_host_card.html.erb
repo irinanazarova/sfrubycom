@@ -1,0 +1,85 @@
+<%# locals: (company:) -%>
+
+<%# herb:disable herb-scoped-style-no-unused-selector 1 %>
+<style scoped>
+  @layer components {
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap-card-compact);
+      padding: var(--padding-card);
+      background-color: var(--color-surface);
+      transition: translate 150ms;
+
+      &:has(.open:hover) {
+        translate: 0 calc(-1 * var(--border-thick));
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    .tag {
+      align-self: flex-start;
+      padding: var(--padding-plate-block) var(--padding-badge-inline);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-block: var(--padding-card-compact);
+
+      .logo-image {
+        max-width: min(100%, var(--width-card-logo));
+        max-height: var(--height-host-logo);
+        object-fit: contain;
+      }
+    }
+
+    .name {
+      display: contents;
+    }
+
+    .open {
+      all: unset;
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+
+      &:focus-visible {
+        outline: var(--focus-ring-width) solid var(--color-brand);
+        outline-offset: calc(var(--border-pixel) + var(--focus-ring-width));
+      }
+    }
+
+    .connection {
+      margin: auto 0 0;
+      color: var(--color-text-secondary);
+    }
+  }
+</style>
+
+<% profile = company.host_profile %>
+
+<article class="card px-card">
+  <% if profile.tag %>
+    <span class="tag px-plate <%= host_tag_plate_class(profile) %> px-font text-pixel-8"><%= profile.tag %></span>
+  <% end %>
+
+  <div class="logo">
+    <% if company.logo.attached? %>
+      <%= image_tag polymorphic_url(company.logo.variant(:card)), class: "logo-image", alt: "", loading: "lazy" %>
+    <% end %>
+  </div>
+
+  <h3 class="name">
+    <button type="button" class="open" commandfor="host-<%= company.slug %>" command="show-modal" aria-haspopup="dialog"><span class="sr-only"><%= company.name %></span></button>
+  </h3>
+
+  <% if profile.ruby_connection %>
+    <p class="connection text-body-sm"><%= profile.ruby_connection %></p>
+  <% end %>
+</article>

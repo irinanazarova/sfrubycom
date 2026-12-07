@@ -41,6 +41,14 @@ describe Astro::TalksImport do
     expect(result.unmatched_recordings).to eq(["meetup-2024-07"])
   end
 
+  it "keeps a meetup recording as a video of its meetup, each talk a chapter at its timestamp" do
+    import.call
+
+    video = Video.find_by!(youtube_id: "9-PWz9nbrT8")
+    expect(video).to have_attributes(title: "SF Bay Area Ruby Meetup - February 2026", event: sentry_meetup)
+    expect(video.chapters.map { [it.talk.title, it.start_second] }).to eq([["Error budgets", 60], ["Announcements", 900]])
+  end
+
   it "skips an affiliation that names no company" do
     import.call
 
@@ -61,6 +69,6 @@ describe Astro::TalksImport do
   it "runs again without duplicates" do
     import.call
 
-    expect { import.call }.not_to change { [Talk.count, Person.count, Talk::Speaker.count, Company.count] }
+    expect { import.call }.not_to change { [Talk.count, Person.count, Talk::Speaker.count, Company.count, Video.count, Video::Chapter.count] }
   end
 end

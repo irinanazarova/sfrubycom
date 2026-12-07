@@ -3,73 +3,6 @@
 <%# herb:disable herb-scoped-style-no-unused-selector 1 %>
 <style scoped>
   @layer components {
-    .details {
-      width: 100%;
-      max-width: none;
-      max-height: var(--height-sheet);
-      margin: auto 0 0;
-      padding: 0 var(--padding-modal) calc(var(--padding-modal) + env(safe-area-inset-bottom));
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      border: 0;
-      border-top: var(--border-pixel) solid var(--color-ink);
-      background-color: var(--color-surface);
-      color: var(--color-text);
-
-      &::backdrop {
-        background-color: oklch(from var(--color-text) l c h / 0.45);
-      }
-
-      @media (width >= 48rem) {
-        max-width: var(--width-dialog);
-        margin: auto;
-        padding-top: var(--padding-modal);
-        border: var(--border-pixel) solid var(--color-ink);
-        box-shadow: var(--shadow-pixel);
-      }
-    }
-
-    .grabber {
-      position: sticky;
-      top: 0;
-      display: flex;
-      justify-content: center;
-      padding: var(--padding-grabber-top) 0 var(--padding-grabber-bottom);
-      background-color: var(--color-surface);
-      touch-action: none;
-
-      &::before {
-        content: "";
-        width: var(--grabber-width);
-        height: var(--grabber-height);
-        background-color: var(--color-ink);
-      }
-
-      @media (width >= 48rem) {
-        display: none;
-      }
-    }
-
-    .close {
-      position: absolute;
-      top: var(--offset-edge);
-      right: var(--offset-edge);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-width: var(--control-touch);
-      min-height: var(--control-touch);
-      border: 0;
-      background: transparent;
-      color: var(--color-text-muted);
-      font-size: var(--icon-lg);
-      cursor: pointer;
-
-      &:hover {
-        color: var(--color-text-strong);
-      }
-    }
-
     .header {
       display: flex;
       align-items: flex-start;
@@ -187,13 +120,7 @@
   }
 </style>
 
-<dialog id="startup-<%= company.slug %>" class="details" aria-labelledby="startup-<%= company.slug %>-name" closedby="any" data-sheet>
-  <div class="grabber" data-sheet-grabber></div>
-  <button type="button" class="close" commandfor="startup-<%= company.slug %>" command="close">
-    <%= svg "ph/x-light" %>
-    <span class="sr-only">Close</span>
-  </button>
-
+<%= render layout: "shared/sheet", locals: {id: "startup-#{company.slug}", labelled_by: "startup-#{company.slug}-name"} do %>
   <div class="header">
     <% if company.logo.attached? %>
       <div class="logo"><%= image_tag polymorphic_url(company.logo.variant(:card)), class: "logo-image", alt: "", loading: "lazy" %></div>
@@ -238,4 +165,4 @@
       <span><% if company.news_url %><a href="<%= company.news_url %>" target="_blank" rel="noopener noreferrer" class="source"><%= company.news %> <%= svg "ph/arrow-square-out-light" %></a><% else %><%= company.news %><% end %></span>
     </p>
   <% end %>
-</dialog>
+<% end %>
