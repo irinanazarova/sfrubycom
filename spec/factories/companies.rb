@@ -18,6 +18,13 @@ FactoryBot.define do
       end
     end
 
+    trait :with_demo_video do
+      after(:create) do |company|
+        talk = company.demo_talks.first || create(:talk, kind: "demo", company:)
+        create(:video_chapter, talk:, video: create(:video, :conference_talk, conference: talk.conference || create(:conference)))
+      end
+    end
+
     trait :with_logo do
       logo { Rack::Test::UploadedFile.new(Rails.root.join("spec/fixtures/images/pixel.jpeg"), "image/jpeg") }
     end

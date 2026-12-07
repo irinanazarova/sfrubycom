@@ -12,11 +12,12 @@ describe Video do
   end
 
   describe ".newest_first" do
-    it "orders the videos by the start of their event" do
-      older = create(:video, event: create(:event, starts_at: Time.zone.local(2026, 1, 22, 19)))
-      newer = create(:video, event: create(:event, starts_at: Time.zone.local(2026, 8, 25, 18)))
+    it "orders the videos by the day they were recorded, then by their place on that day" do
+      older = create(:video, recorded_on: Date.new(2026, 1, 22))
+      second_talk = create(:video, :conference_talk, recorded_on: Date.new(2026, 11, 10), position: 1)
+      first_talk = create(:video, :conference_talk, recorded_on: Date.new(2026, 11, 10), position: 0)
 
-      expect(described_class.newest_first).to eq([newer, older])
+      expect(described_class.newest_first).to eq([first_talk, second_talk, older])
     end
   end
 
@@ -29,6 +30,15 @@ describe Video do
 
     it "links to a second in the video" do
       expect(video.watch_url(start_second: 275)).to eq("https://www.youtube.com/watch?t=275&v=9-PWz9nbrT8")
+    end
+  end
+
+  describe "#embed_url" do
+    subject(:video) { build(:video, youtube_id: "9-PWz9nbrT8") }
+
+    it "embeds the video without related videos from other channels, at a second, playing at once when asked" do
+      expect(video.embed_url).to eq("https://www.youtube-nocookie.com/embed/9-PWz9nbrT8?rel=0")
+      expect(video.embed_url(start_second: 275, autoplay: true)).to eq("https://www.youtube-nocookie.com/embed/9-PWz9nbrT8?autoplay=1&rel=0&start=275")
     end
   end
 

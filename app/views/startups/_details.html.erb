@@ -156,7 +156,7 @@
 
   <% if company.demo? %>
     <h3 class="heading px-font text-pixel-8">Demo</h3>
-    <iframe class="video" src="https://www.youtube-nocookie.com/embed/<%= company.demo_youtube_id %>" title="<%= company.name %> demo" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    <iframe class="video" src="<%= company.demo_video.embed_url %>" title="<%= company.name %> demo" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
   <% end %>
 
   <% if company.news %>

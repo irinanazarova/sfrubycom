@@ -11,11 +11,11 @@ describe Astro::StartupsImport do
     expect(Company.ruby_products.pluck(:slug)).to contain_exactly("unicorn-co", "vector-labs")
   end
 
-  it "reads the valuation into dollars and links the demo talk" do
+  it "reads the valuation into dollars" do
     import.call
 
     expect(Company.find_by!(slug: "unicorn-co")).to have_attributes(
-      valuation_usd: 1_275_000_000, funding: "$135M total", yc: true, founded_year: 2017, demo_youtube_id: "lsYyTPKoHEM"
+      valuation_usd: 1_275_000_000, funding: "$135M total", yc: true, founded_year: 2017
     )
   end
 

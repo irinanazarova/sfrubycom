@@ -3,6 +3,7 @@ default: &default
   luma_url: "https://lu.ma/sfruby"
   substack_url: "https://sfruby.substack.com"
   talk_form_url: "https://forms.gle/EZLqENWd5VjiLduq8"
+  cfp_url: "https://cfp.sfruby.com"
   startup_demo_form_url: "https://docs.google.com/forms/d/e/1FAIpQLSdTg1VZIMOyWqffBZgsQxxWbSWYOKmp_kFVnQhtJvlgvdabyw/viewform"
   startup_interview_url: "https://cal.com/inazarova/feedback"
   contact_email: "irina@evilmartians.com"

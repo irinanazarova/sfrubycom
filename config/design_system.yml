@@ -314,6 +314,13 @@ colors:
         "--color-tag-signal-border": The border of a signal chip
         "--color-badge-entry": The "Entry level" badge of a job
         "--color-badge-yc": The "YC" badge of a company backed by Y Combinator
+        "--color-video-studio": The dot of an interview on /videos
+        "--color-video-meetups": The dot of a meetup talk or a full meetup recording on /videos
+        "--color-video-openmic": The dot of an open mic slot of a meetup on /videos
+        "--color-video-keynotes": The dot of a conference keynote on /videos
+        "--color-video-talks": The dot of a conference talk on /videos
+        "--color-video-workshops": The dot of a conference workshop on /videos
+        "--color-video-demos": The dot of a startup demo on /videos
         "--color-salary": The salary of a job
         "--color-glow": A soft white light (the spotlight behind a sprite)
     brands:
@@ -463,6 +470,7 @@ sizes:
     indicator:
       title: "--indicator-*"
       tokens:
+        "--category-dot": The dot that marks the category of a video in the playlist
         "--indicator-dot": A dot that asks for attention
     avatar:
       title: "--avatar-*"
@@ -511,6 +519,7 @@ layout:
         "--width-content": 'A page of text: a question, a person, the about page'
         "--width-form": A page with a form (sign-in, profile settings)
         "--width-dialog": "A details dialog on a wide screen (a startup); a bottom sheet on phones"
+        "--width-playlist": The width of the playlist column beside the player on /videos
         "--width-filters": The filter column beside a list on wide screens (the job board)
         "--width-tooltip": A tooltip
         "--width-dropdown": A dropdown panel or a toast (notifications, flash messages)

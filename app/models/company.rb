@@ -11,6 +11,7 @@ class Company < ApplicationRecord
   has_one :host_profile, dependent: :destroy
   has_many :hosted_events, class_name: "Event", foreign_key: :host_company_id, dependent: :nullify, inverse_of: :host_company
   has_many :demo_talks, class_name: "Talk", dependent: :nullify
+  has_many :presented_videos, class_name: "Video", foreign_key: :presenter_company_id, dependent: :nullify, inverse_of: :presenter_company
   has_many :talk_speakers, class_name: "Talk::Speaker", dependent: :nullify
   has_many :open_source_projects, -> { order(:position) }, dependent: :delete_all, inverse_of: :company
   has_many :sponsorships, dependent: :delete_all
@@ -33,8 +34,10 @@ class Company < ApplicationRecord
   scope :most_hosting_first, -> { joins(:hosted_events).merge(Event.hosted).group(:id).order(Event.arel_table[:id].count.desc, :name) }
   scope :spoke, -> { where(id: Talk::Speaker.select(:company_id)).or(where(id: Talk.select(:company_id))) }
   scope :listed_startups, -> { ruby_products.spoke }
-  scope :demos_first, -> { order(arel_table[:demo_youtube_id].eq(nil), :id) }
+  scope :demos_first, -> { order(Talk.joins(:video_chapter).where(Talk.arel_table[:company_id].eq(arel_table[:id])).arel.exists.desc, :id) }
   scope :job_board_sponsors, -> { where(id: Sponsorship.joins(:sponsor_tier).merge(SponsorTier.job_board).select(:company_id)) }
+
+  def self.identify_or_create!(name) = identify(name) || create!(slug: Company::Alias.normalize_value_for(:name, name).parameterize, name:)
 
   def self.identify(name)
     key = Company::Alias.normalize_value_for(:name, name.to_s)
@@ -47,7 +50,9 @@ class Company < ApplicationRecord
 
   def unicorn? = valuation_usd.to_i >= UNICORN_VALUATION_USD
 
-  def demo? = demo_youtube_id.present?
+  def demo_video = demo_talks.filter_map { it.video_chapter&.video }.first
+
+  def demo? = demo_video.present?
 
   private
 

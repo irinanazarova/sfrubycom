@@ -55,6 +55,13 @@
     --color-badge-entry: var(--color-grass-300);
     --color-badge-yc: var(--color-pumpkin-500);
     --color-salary: var(--color-grass-700);
+    --color-video-studio: var(--color-pink-500);
+    --color-video-meetups: var(--color-sky-500);
+    --color-video-openmic: var(--color-grass-500);
+    --color-video-keynotes: var(--color-ruby-500);
+    --color-video-talks: var(--color-indigo-500);
+    --color-video-workshops: var(--color-pumpkin-500);
+    --color-video-demos: var(--color-gold-500);
     --color-disabled: var(--color-dark-400);
     --color-text-on-disabled: oklch(0% 0 0 / 0.6);
     --color-text-on-sky: var(--color-white);
@@ -297,6 +304,7 @@
     --badge-sm: calc(var(--space) * 4);
     --badge-md: calc(var(--space) * 8);
     --indicator-dot: calc(var(--space) * 3);
+    --category-dot: var(--space-2);
     --control-xs: calc(var(--space) * 7);
     --control-sm: calc(var(--space) * 8);
     --control-md: calc(var(--space) * 10);
@@ -345,6 +353,7 @@
     --width-content: 56rem;
     --width-dialog: 42rem;
     --width-filters: calc(var(--space) * 64);
+    --width-playlist: calc(var(--space) * 100);
     --width-form: 24rem;
     --width-tooltip: 12.5rem;
     --width-dropdown: 22rem;
