@@ -56,7 +56,7 @@ function parseAccept(header: string) {
 // Markdown only when the client names text/markdown and rates it at least as
 // high as HTML. A browser's */* never selects it; `text/html,
 // text/markdown;q=0.5` gets HTML.
-export function prefersMarkdown(accept: string): boolean {
+function prefersMarkdown(accept: string): boolean {
   const entries = parseAccept(accept);
   const md = entries.find((e) => e.type === "text/markdown")?.q ?? 0;
   if (md <= 0) return false;
@@ -79,13 +79,20 @@ export default async (request: Request, context: Context) => {
 
   const mdRoute = BY_MD.get(url.pathname);
   if (mdRoute) {
-    // The static .md file, or the twin behind the /index.md alias. The alias
-    // fetch comes back through here on the .md path, which serves the file.
-    const res =
-      url.pathname === mdRoute.md
-        ? await context.next()
-        : await fetch(new URL(mdRoute.md, url.origin));
-    if (!res.ok) return res;
+    if (url.pathname === mdRoute.md) {
+      // The static file: keep Netlify's headers and add the canonical link.
+      const res = await context.next();
+      if (!res.ok) return res;
+      const out = new Response(res.body, res);
+      out.headers.set("Content-Type", "text/markdown; charset=utf-8");
+      out.headers.set("Link", `<${url.origin}${mdRoute.html}>; rel="canonical"`);
+      return out;
+    }
+    // The /index.md alias. fetch() has already decoded the body, so its
+    // headers (Content-Encoding among them) are not reused. The fetch comes
+    // back through here on the .md path, which serves the file.
+    const res = await fetch(new URL(mdRoute.md, url.origin));
+    if (!res.ok) return;
     return markdownResponse(res.body, url.origin, mdRoute, false);
   }
 
