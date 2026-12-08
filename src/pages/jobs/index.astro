@@ -328,15 +328,15 @@ const facetGroups = [
                                             </p>
                                         </div>
 
-                                        <a
-                                            href={`#${job.id}`}
+                                        <button
+                                            type="button"
                                             class="copy-link tap-hit shrink-0 mt-1"
                                             data-job-id={job.id}
                                             aria-label="Copy link to this role"
                                             title="Copy link to this role"
                                         >
                                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 010 5.656l-3 3a4 4 0 01-5.656-5.656l1.5-1.5M10.172 13.828a4 4 0 010-5.656l3-3a4 4 0 015.656 5.656l-1.5 1.5"></path></svg>
-                                        </a>
+                                        </button>
                                     </div>
 
                                     <!-- where, level, pay + Apply -->
@@ -386,15 +386,6 @@ const facetGroups = [
 
                                 <div class="more-panel hidden border-t-2 border-dark-100 px-3 sm:px-5 py-4 sm:pl-[5.25rem]">
                                     <p class="font-display text-sm sm:text-base text-dark-800 leading-relaxed">{job.description}</p>
-                                    <a
-                                        href={job.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        class="inline-flex items-center gap-1 mt-3 text-sm font-semibold text-ruby-700 underline underline-offset-4 hover:text-ruby-800"
-                                    >
-                                        View full posting
-                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                                    </a>
                                 </div>
                             </article>
                         ))}
@@ -1095,7 +1086,7 @@ const facetGroups = [
         }
 
         // Per-card anchor links: scroll + highlight, and copy a shareable URL.
-        for (const link of Array.from(document.querySelectorAll<HTMLAnchorElement>(".copy-link"))) {
+        for (const link of Array.from(document.querySelectorAll<HTMLButtonElement>(".copy-link"))) {
             link.addEventListener("click", (e) => {
                 const id = link.dataset.jobId!;
                 e.preventDefault();
