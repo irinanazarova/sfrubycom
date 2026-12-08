@@ -35,6 +35,12 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
       chips: ["Backend", "Payments", "Sidekiq", "Mentorship"], url: "https://jobs.example.com/gusto", posted_on: Date.new(2026, 11, 1), **attributes)
   end
 
+  def build_news_item(headline: "Gusto raises $200M Series F at a $10B valuation", **attributes)
+    NewsItem.new(slug: headline.parameterize, headline:, published_on: Date.new(2026, 11, 3), category: "funding", source: "TechCrunch",
+      summary: "Gusto raised $200M led by Fidelity, at a $10B valuation. The round funds its payroll platform and 300 hires.",
+      url: "https://news.example.com/gusto", **attributes)
+  end
+
   def build_host(name: "Sentry", profile: {}, open_source: [])
     Company.new(slug: name.parameterize, name:, url: "https://#{name.parameterize}.example.com", founded_year: 2008,
       host_profile: HostProfile.new(summary: "Application monitoring that helps developers see what actually matters.",

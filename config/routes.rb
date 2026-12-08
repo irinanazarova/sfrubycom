@@ -8,7 +8,7 @@ Rails.application.routes.draw do
       get :revisions, on: :member
     end
 
-    resources :companies, :company_aliases, :host_profiles, :open_source_projects, :conferences, :people, :talks,
+    resources :companies, :company_aliases, :host_profiles, :open_source_projects, :conferences, :people, :talks, :news_items, :news_item_reactions,
       only: %i[index show create update], concerns: :revisable
     resources :events, only: %i[index show update], concerns: :revisable
   end
@@ -35,6 +35,8 @@ Rails.application.routes.draw do
   resource :meetup, only: :show
   resources :jobs, only: :index
   resources :videos, only: :index
+  resources :news, only: :index
+  get "news/rss.xml", to: "news#rss", as: :news_rss, defaults: {format: :rss}
   resources :startups, only: :index
 
   root "home#show"

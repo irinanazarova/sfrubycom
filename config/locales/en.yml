@@ -3,6 +3,7 @@ en:
     formats:
       month_day: "%b %-d"
       month_year: "%b %Y"
+      month_day_year: "%b %-d, %Y"
   time:
     formats:
       clock: "%-l:%M %p"
@@ -94,6 +95,18 @@ en:
   layouts:
     flash:
       close: "Close"
+  news:
+    all: "All"
+    reactions: "Reactions:"
+    categories:
+      funding: "Funding"
+      acquisition: "Acquisition"
+      product: "Product"
+      traction: "Traction"
+      community: "Community"
+    feed:
+      title: "SF Ruby News"
+      description: "The latest from the Ruby ecosystem: funding rounds, product launches, acquisitions, and community events, curated by the San Francisco Ruby community."
   videos:
     full_recording: "Full recording"
     hosted_by: "Hosted by %{name}"
