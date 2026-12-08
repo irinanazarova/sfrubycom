@@ -1,4 +1,6 @@
 class Conference < ApplicationRecord
+  include Revisable
+
   FIRST_YEAR = 2025
 
   has_many :sponsor_tiers, -> { order(:position) }, dependent: :destroy, inverse_of: :conference

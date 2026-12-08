@@ -1,4 +1,6 @@
 class HostProfile < ApplicationRecord
+  include Revisable
+
   RUBY_TAG = /\ABuilt with (?:Rails|Ruby)\z/
 
   belongs_to :company

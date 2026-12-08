@@ -1,4 +1,6 @@
 class Company < ApplicationRecord
+  include Revisable
+
   UNICORN_VALUATION_USD = 1_000_000_000
   FUNDING_STAGES = %w[pre_seed seed series_a series_b series_c_plus bootstrapped public acquired pe_owned].freeze
   GROWTH_STAGES = %w[seed early growth large].freeze

@@ -1,4 +1,6 @@
 class Person < ApplicationRecord
+  include Revisable
+
   has_one_attached :photo
   has_many :talk_speakers, class_name: "Talk::Speaker", dependent: :restrict_with_error
   has_many :talks, through: :talk_speakers

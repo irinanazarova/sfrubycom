@@ -1,4 +1,6 @@
 class OpenSourceProject < ApplicationRecord
+  include Revisable
+
   belongs_to :company
 
   validates :name, :url, presence: true

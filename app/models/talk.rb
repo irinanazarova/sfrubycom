@@ -1,4 +1,6 @@
 class Talk < ApplicationRecord
+  include Revisable
+
   KINDS = %w[keynote talk lightning workshop panel demo].freeze
   PLACEHOLDER_TITLE = /\A\s*(?:tbd|tba|to be (?:announced|decided|confirmed))\.?\s*\z/i
 

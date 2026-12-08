@@ -1,0 +1,59 @@
+class Api::RecordsController < Api::BaseController
+  DEFAULT_LIMIT = 100
+  MAX_LIMIT = 500
+
+  class_attribute :model
+  class_attribute :key_attribute, default: :id
+  class_attribute :writable_attributes, default: []
+
+  before_action :set_record, only: %i[show update revisions]
+  before_action :reject_unknown_attributes, only: %i[create update]
+
+  def index
+    render json: model.where(request.query_parameters.slice(*model.column_names)).order(:id).limit(limit).offset(offset)
+  end
+
+  def show
+    render json: @record
+  end
+
+  def create
+    save_and_render model.new(record_params), status: :created
+  end
+
+  def update
+    @record.assign_attributes(record_params)
+    save_and_render @record, status: :ok
+  end
+
+  def revisions
+    render json: @record.revisions.newest_first.includes(:api_token).as_json(only: %i[id action changeset created_at], methods: :api_token_name)
+  end
+
+  private
+
+  def set_record
+    @record = model.find_by!(key_attribute => params[:id])
+  end
+
+  def record_params = params.expect(attributes: writable_attributes)
+
+  def reject_unknown_attributes
+    unknown = params.fetch(:attributes, {}).try(:keys).to_a - writable_attributes.map(&:to_s)
+    return if unknown.empty?
+
+    render json: {error: "Not writable: #{unknown.join(", ")}", writable: writable_attributes}, status: :unprocessable_content
+  end
+
+  def save_and_render(record, status:)
+    if record.save_with_revision(api_token:)
+      render json: record, status:
+    else
+      render json: {errors: record.errors.group_by_attribute.transform_values { it.map(&:full_message) }}, status: :unprocessable_content
+    end
+  end
+
+  def limit = params.fetch(:limit, DEFAULT_LIMIT).to_i.clamp(1, MAX_LIMIT)
+
+  def offset = params[:offset].to_i.clamp(0..)
+end

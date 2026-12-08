@@ -1,0 +1,4 @@
+#!/usr/bin/env ruby
+require_relative "../lib/sfruby/command_line"
+
+exit SFRuby::CommandLine.new.run(ARGV)

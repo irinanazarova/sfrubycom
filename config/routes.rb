@@ -1,6 +1,18 @@
 Rails.application.routes.draw do
   get "up", to: "rails/health#show", as: :rails_health_check
 
+  namespace :api do
+    resource :schema, only: :show
+
+    concern :revisable do
+      get :revisions, on: :member
+    end
+
+    resources :companies, :company_aliases, :host_profiles, :open_source_projects, :conferences, :people, :talks,
+      only: %i[index show create update], concerns: :revisable
+    resources :events, only: %i[index show update], concerns: :revisable
+  end
+
   namespace :auth do
     get "sign_in", to: "sessions#new"
     delete "sign_out", to: "sessions#destroy"
