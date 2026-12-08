@@ -144,7 +144,7 @@ export const jobs = {
     description:
       "Checkr is hiring a senior backend engineer for motor vehicle record screenings, from ordering and retrieving records to delivering them in reports. You own features from design to release, improve reliability and turnaround time, and mentor engineers. The posting asks for 5+ years on scalable backend systems. Checkr has hosted the SF Ruby meetup.",
     chips: ["Backend", "Mentorship", "High compliance"],
-    url: "https://job-boards.greenhouse.io/checkr/jobs/8393424",
+    url: "https://job-boards.greenhouse.io/checkr/jobs/8457905",
     postedDate: "2026-10-23",
   },
   "software-engineer-early-career-koah": {
