@@ -22,7 +22,12 @@ class Avo::Resources::Company < Avo::BaseResource
     field :news, as: :text, hide_on: :index
     field :news_url, as: :text, hide_on: :index
     field :demo_youtube_id, as: :text, name: "Demo YouTube ID", hide_on: :index
+    field :industry, as: :text, hide_on: :index, help: "The industry filter of the job board: \"Fintech\", \"AI / Dev Tools\""
+    field :growth_stage, as: :select, options: Company::GROWTH_STAGES.index_by(&:humanize), include_blank: true, hide_on: :index,
+      help: "The stage filter of the job board"
     field :host_profile, as: :has_one
     field :aliases, as: :has_many, use_resource: Avo::Resources::CompanyAlias
+    field :jobs, as: :has_many
+    field :sponsorships, as: :has_many
   end
 end

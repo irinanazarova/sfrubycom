@@ -44,6 +44,17 @@
     --color-ruby-light: var(--color-ruby-400);
     --color-ruby-dark: var(--color-ruby-900);
     --color-grass: var(--color-grass-500);
+    --color-tag-focus: var(--color-ruby-800);
+    --color-tag-focus-surface: var(--color-ruby-50);
+    --color-tag-focus-border: var(--color-ruby-300);
+    --color-tag-stack: var(--color-sky-900);
+    --color-tag-stack-surface: var(--color-sky-50);
+    --color-tag-stack-border: var(--color-sky-300);
+    --color-tag-signal-surface: var(--color-gold-100);
+    --color-tag-signal-border: var(--color-gold-600);
+    --color-badge-entry: var(--color-grass-300);
+    --color-badge-yc: var(--color-pumpkin-500);
+    --color-salary: var(--color-grass-700);
     --color-disabled: var(--color-dark-400);
     --color-text-on-disabled: oklch(0% 0 0 / 0.6);
     --color-text-on-sky: var(--color-white);
@@ -273,6 +284,7 @@
     --size-dialog-logo: var(--space-20);
     --height-event-cover: calc(var(--space) * 75);
     --height-host-logo: var(--space-10);
+    --size-row-logo: var(--space-12);
 
     --radius: var(--theme-radius);
     --radius-lg: calc(var(--theme-radius) * 1.5);
@@ -332,6 +344,7 @@
     --width-blurb: 24rem;
     --width-content: 56rem;
     --width-dialog: 42rem;
+    --width-filters: calc(var(--space) * 64);
     --width-form: 24rem;
     --width-tooltip: 12.5rem;
     --width-dropdown: 22rem;
@@ -339,6 +352,7 @@
     --height-dropdown: min(70dvh, 32rem);
     --height-tabbar-clearance: calc(var(--space) * 21);
     --height-lightbox-image: calc(100dvh - var(--space-16));
+    --height-filters: calc(100dvh - var(--height-header) - var(--gap-section));
     --container-padding: var(--space-4);
 
     --transition-colors: color 150ms ease, background-color 150ms ease, border-color 150ms ease;

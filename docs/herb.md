@@ -81,11 +81,11 @@ export default {
 
 | Attribute | What it does |
 |---|---|
-| `data-poll` | Refreshes the page from time to time (the calendar) |
-| `data-reaction-pick` | The reaction picker |
-| `data-lightbox` | Shows the images of rich text at a larger size |
+| `data-autosubmit` | Submits its form after the user stops typing (the job board search) |
+| `data-copy` | Copies the value of the attribute to the clipboard and sets `data-copied` for a moment |
+| `data-header` | Makes the header solid after the page scrolls |
+| `data-sheet` | Stops a playing video and returns focus when a sheet dialog closes; keeps a sheet open through a refresh of the same page |
 | `data-toast` | Hides the flash messages |
-| `data-typing` | The typing indicator of comment threads |
 
 ## Component tags
 

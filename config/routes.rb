@@ -21,6 +21,7 @@ Rails.application.routes.draw do
   mount_avo
 
   resource :meetup, only: :show
+  resources :jobs, only: :index
   resources :startups, only: :index
 
   root "home#show"

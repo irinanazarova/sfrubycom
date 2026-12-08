@@ -23,6 +23,12 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
     Video.new(youtube_id: "9-PWz9nbrT8", title:, event: build_event(host_company: Company.new(name: host)), chapters:)
   end
 
+  def build_job(title: "Staff Software Engineer, Payroll Platform", company: Company.new(name: "Gusto", industry: "HR / Payroll", growth_stage: "large"), **attributes)
+    Job.new(slug: title.parameterize, title:, company:, location: "San Francisco, CA (Hybrid)", employment_type: "Full-time", salary: "$212K - $269K",
+      description: "Gusto runs payroll for 400,000 small businesses on one of the largest Rails monoliths. This engineer owns the payroll platform.",
+      chips: ["Backend", "Payments", "Sidekiq", "Mentorship"], url: "https://jobs.example.com/gusto", posted_on: Date.new(2026, 11, 1), **attributes)
+  end
+
   def build_host(name: "Sentry", profile: {}, open_source: [])
     Company.new(slug: name.parameterize, name:, url: "https://#{name.parameterize}.example.com", founded_year: 2008,
       host_profile: HostProfile.new(summary: "Application monitoring that helps developers see what actually matters.",

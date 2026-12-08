@@ -1,8 +1,10 @@
 namespace :astro do
-  desc "Import everything that still lives in the Astro site, in order: startups, hosts, the Luma events (when LUMA_API_KEY is set), talks"
+  desc "Import everything that still lives in the Astro site, in order: startups, hosts, the Luma events (when LUMA_API_KEY is set), talks, sponsors, jobs"
   task import: %w[import:startups import:hosts] do
     Rake::Task["luma:sync"].invoke if LumaConfig.configured?
     Rake::Task["astro:import:talks"].invoke
+    Rake::Task["astro:import:sponsors"].invoke
+    Rake::Task["astro:import:jobs"].invoke
   end
 
   namespace :import do
@@ -23,6 +25,18 @@ namespace :astro do
       result = Astro::TalksImport.new.call
       $stdout.puts "### Imported #{result.talks.size} talks"
       $stdout.puts "### No meetup event for the recordings #{result.unmatched_recordings.join(", ")}" if result.unmatched_recordings.any?
+    end
+
+    desc "Import the sponsor tiers and sponsors of the 2026 and 2027 conferences from the Astro site (src/data/sponsors.js, src/data/sponsor-tiers-2027.js)"
+    task sponsors: :environment do
+      tiers = Astro::SponsorsImport.new.call
+      $stdout.puts "### Imported #{tiers.size} sponsor tiers"
+    end
+
+    desc "Import the job board from the Astro site (src/data/jobs.js, with the industry and stage of src/utils/jobFacets.js). Needs the sponsors: run astro:import:sponsors first"
+    task jobs: :environment do
+      jobs = Astro::JobsImport.new.call
+      $stdout.puts "### Imported #{jobs.size} jobs"
     end
   end
 end

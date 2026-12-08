@@ -1,6 +1,7 @@
 class Company < ApplicationRecord
   UNICORN_VALUATION_USD = 1_000_000_000
   FUNDING_STAGES = %w[pre_seed seed series_a series_b series_c_plus bootstrapped public acquired pe_owned].freeze
+  GROWTH_STAGES = %w[seed early growth large].freeze
 
   has_one_attached :logo do |logo|
     logo.variant :card, resize_to_limit: [480, 224], format: :webp, process: :later
@@ -12,8 +13,11 @@ class Company < ApplicationRecord
   has_many :demo_talks, class_name: "Talk", dependent: :nullify
   has_many :talk_speakers, class_name: "Talk::Speaker", dependent: :nullify
   has_many :open_source_projects, -> { order(:position) }, dependent: :delete_all, inverse_of: :company
+  has_many :sponsorships, dependent: :delete_all
+  has_many :jobs, dependent: :destroy
 
   enum :funding_stage, FUNDING_STAGES.index_with(&:itself), prefix: true, validate: {allow_nil: true}
+  enum :growth_stage, GROWTH_STAGES.index_with(&:itself), prefix: true, validate: {allow_nil: true}
 
   normalizes :slug, with: -> { it.strip.downcase.tr("_", "-") }
 
@@ -30,6 +34,7 @@ class Company < ApplicationRecord
   scope :spoke, -> { where(id: Talk::Speaker.select(:company_id)).or(where(id: Talk.select(:company_id))) }
   scope :listed_startups, -> { ruby_products.spoke }
   scope :demos_first, -> { order(arel_table[:demo_youtube_id].eq(nil), :id) }
+  scope :job_board_sponsors, -> { where(id: Sponsorship.joins(:sponsor_tier).merge(SponsorTier.job_board).select(:company_id)) }
 
   def self.identify(name)
     key = Company::Alias.normalize_value_for(:name, name.to_s)

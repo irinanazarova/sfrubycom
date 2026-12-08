@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_07_000000) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_08_000000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -55,10 +55,13 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_07_000000) do
     t.string "news"
     t.string "news_url"
     t.string "demo_youtube_id"
+    t.string "industry"
+    t.string "growth_stage"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["slug"], name: "index_companies_on_slug", unique: true
     t.check_constraint "funding_stage IN ('pre_seed', 'seed', 'series_a', 'series_b', 'series_c_plus', 'bootstrapped', 'public', 'acquired', 'pe_owned')", name: "companies_funding_stage"
+    t.check_constraint "growth_stage IN ('seed', 'early', 'growth', 'large')", name: "companies_growth_stage"
   end
 
   create_table "company_aliases", force: :cascade do |t|
@@ -126,6 +129,25 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_07_000000) do
     t.index ["company_id"], name: "index_host_profiles_on_company_id", unique: true
   end
 
+  create_table "jobs", force: :cascade do |t|
+    t.integer "company_id", null: false
+    t.string "slug", null: false
+    t.string "title", null: false
+    t.string "location", null: false
+    t.string "employment_type", null: false
+    t.string "salary"
+    t.text "description", null: false
+    t.json "chips", default: [], null: false
+    t.string "url", null: false
+    t.date "posted_on", null: false
+    t.boolean "entry_level"
+    t.boolean "featured", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_jobs_on_company_id"
+    t.index ["slug"], name: "index_jobs_on_slug", unique: true
+  end
+
   create_table "open_source_projects", force: :cascade do |t|
     t.integer "company_id", null: false
     t.string "name", null: false
@@ -145,6 +167,28 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_07_000000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["slug"], name: "index_people_on_slug", unique: true
+  end
+
+  create_table "sponsor_tiers", force: :cascade do |t|
+    t.integer "conference_id", null: false
+    t.string "name", null: false
+    t.integer "position", default: 0, null: false
+    t.boolean "job_board", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["conference_id", "name"], name: "index_sponsor_tiers_on_conference_id_and_name", unique: true
+    t.index ["conference_id"], name: "index_sponsor_tiers_on_conference_id"
+  end
+
+  create_table "sponsorships", force: :cascade do |t|
+    t.integer "sponsor_tier_id", null: false
+    t.integer "company_id", null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_sponsorships_on_company_id"
+    t.index ["sponsor_tier_id", "company_id"], name: "index_sponsorships_on_sponsor_tier_id_and_company_id", unique: true
+    t.index ["sponsor_tier_id"], name: "index_sponsorships_on_sponsor_tier_id"
   end
 
   create_table "talk_speakers", force: :cascade do |t|
@@ -234,7 +278,11 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_07_000000) do
   add_foreign_key "events", "companies", column: "host_company_id"
   add_foreign_key "events", "conferences"
   add_foreign_key "host_profiles", "companies"
+  add_foreign_key "jobs", "companies"
   add_foreign_key "open_source_projects", "companies"
+  add_foreign_key "sponsor_tiers", "conferences"
+  add_foreign_key "sponsorships", "companies"
+  add_foreign_key "sponsorships", "sponsor_tiers"
   add_foreign_key "talk_speakers", "companies"
   add_foreign_key "talk_speakers", "people"
   add_foreign_key "talk_speakers", "talks"

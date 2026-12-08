@@ -1,6 +1,8 @@
 class Conference < ApplicationRecord
   FIRST_YEAR = 2025
 
+  has_many :sponsor_tiers, -> { order(:position) }, dependent: :destroy, inverse_of: :conference
+
   validates :year, :name, :starts_on, :ends_on, :venue, :luma_url, presence: true
   validates :year, uniqueness: true
   validates :time_zone, inclusion: {in: TZInfo::Timezone.all_identifiers}
