@@ -38,3 +38,5 @@ db/test
 bin/dist
 
 .DS_Store
+
+/astro/

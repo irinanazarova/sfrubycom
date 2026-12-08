@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 # check=error=true
 
-ARG RUBY_VERSION
+ARG RUBY_VERSION=4.0.10
 FROM docker.io/library/ruby:$RUBY_VERSION-slim AS base
 
 WORKDIR /rails
@@ -25,6 +25,7 @@ RUN apt-get update -qq && \
 
 COPY vendor/* ./vendor/
 COPY Gemfile Gemfile.lock ./
+COPY gemfiles ./gemfiles/
 
 ARG BOOTSNAP_JOBS_SAFE_UNDER_QEMU=1
 
