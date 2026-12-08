@@ -15,6 +15,8 @@ checkout of the Astro site next to it (`../sfrubycom/src/data`, or `ASTRO_ROOT`)
 - Hosts: a host is a company that hosted a meetup or a workshop (`Company.hosts`; a party does not count), and every host has a `HostProfile` with its `OpenSourceProject` rows, imported from `hosts.js`.
 - `Event`, synced hourly from the Luma calendar by `luma_id` (`LumaSyncJob`, `bin/rails luma:sync`). The sync writes the columns Luma owns and fills kind, host and conference only while they are blank.
 - `Person`, `Talk` and `Talk::Speaker`, imported from the 2025 program, the meetup recordings and the 2026 schedule (`bin/rails astro:import:talks`). The affiliation, bio, role and sprite are per talk, on `Talk::Speaker`, so next year's sprite style does not overwrite this year's. The 2025 conference is a row like 2026.
+- `/meetup`: the next meetup and the other upcoming events from `Event`, the two newest meetup recordings, the hosts grid with a details dialog for each host, the request spec with the N+1 check, a system spec and the previews. Still on the Astro side: the "Hiring" badges and open roles of a host (with `Job`).
+- `Video` and `Video::Chapter` for the meetup recordings: a recording belongs to its event, and each talk is a chapter at its start second. The other videos come with `/videos`.
 - No comments in code: names, specs and docs carry the knowledge (the `self-documenting-code` skill), enforced by RuboCop, herb-lint and `script/no-comments.mjs`.
 
 ## Data model
@@ -30,7 +32,7 @@ the joins between them are by name.
 | `Person`, `Talk`, `Talk::Speaker` | `speakers.js`, `talks.js`, `conferenceSpeakers`, schedule-2026 sessions, meetup recordings | Done, without the CFP sync: `cfp_id`, `cfp_title` and `cfp_abstract` are there for it. `display_title` is the CFP title once it is real and the placeholder until then. No `status` column. Crew comes later. |
 | `ScheduleBlock`, `ConversationGroup` | `schedule.js`, `schedule-2026.js` | Times as Pacific timestamps, not "9:10" strings. |
 | `Event` | the Luma calendar | Done. The three 2024 events in `events.js` that are not on the calendar are not imported. |
-| `Video` | talk `youtubeId`, `meetup-recordings`, `em-videos`, `videos-2026`, `youtube-dates.json`, `talk-summaries.json` | One table, optional `talk_id`, `published_on`, `summary`. Meetup sub-talks are chapters with a timestamp, so summaries stop depending on array order. |
+| `Video` | talk `youtubeId`, `meetup-recordings`, `em-videos`, `videos-2026`, `youtube-dates.json`, `talk-summaries.json` | Started: the meetup recordings, with each talk a `Video::Chapter` at its start second. Still to add with `/videos`: the conference talks (a video with one chapter), the interviews (no talk), `published_on` and `summary`. |
 | `Job` | `jobs.js`, including the commented PENDING / ARCHIVED / OUT OF SCOPE blocks | `status`, `archived_at`, `archive_reason`, `replaced_by`. Chips as a string array checked against the `CHIP_KIND` vocabulary. |
 | `NewsItem` | `news.json` | Optional company; reactions as child rows. |
 | `PhotoAlbum`, `Place` | `events.js` albums, `lunch-2026.js` | Small, last. |

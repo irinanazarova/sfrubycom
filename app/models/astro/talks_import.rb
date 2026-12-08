@@ -45,14 +45,31 @@ class Astro::TalksImport
         next []
       end
 
-      recording["talks"].map do |entry|
+      video = save_video(recording, event)
+      talks = recording["talks"].each_with_index.map do |entry, position|
         talk = save_talk("#{recording["id"]}-#{entry["title"].parameterize.first(60)}", title: entry["title"], kind: "talk", event:)
         company = company_for(entry["company"])
         names = entry["speaker"].split(SPEAKER_SEPARATOR).map { {"name" => it} }
         attach_speakers(talk, names) { {company:} }
+        save_chapter(video, talk, position:, timestamp: entry["timestamp"].to_i)
         talk
       end
+      video.chapters.where.not(talk: talks).delete_all if video
+      talks
     end
+  end
+
+  def save_video(recording, event)
+    return if recording["youtubeId"].blank?
+
+    Video.find_or_initialize_by(youtube_id: recording["youtubeId"]).tap { it.update!(title: recording["title"], event:) }
+  end
+
+  def save_chapter(video, talk, position:, timestamp:)
+    return unless video
+
+    start_second = timestamp if timestamp.positive? || position.zero?
+    Video::Chapter.find_or_initialize_by(talk:).update!(video:, position:, start_second:)
   end
 
   def conference_2026_talks

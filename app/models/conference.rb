@@ -9,7 +9,9 @@ class Conference < ApplicationRecord
 
   scope :not_over, ->(today = Date.current) { where(ends_on: today..) }
 
-  def self.upcoming(today = Date.current) = not_over(today).order(:starts_on).first || latest
+  def self.upcoming(today = Date.current) = soonest(today) || latest
+
+  def self.soonest(today = Date.current) = not_over(today).order(:starts_on).first
 
   def self.latest = order(:starts_on).last
 

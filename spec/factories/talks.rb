@@ -10,4 +10,9 @@ FactoryBot.define do
     kind { "talk" }
     event
   end
+
+  factory :talk_speaker, class: "Talk::Speaker" do
+    talk
+    person
+  end
 end

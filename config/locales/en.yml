@@ -1,4 +1,11 @@
 en:
+  date:
+    formats:
+      month_day: "%b %-d"
+  time:
+    formats:
+      clock: "%-l:%M %p"
+      weekday_day: "%a, %b %-d"
   activemodel:
     errors:
       models:

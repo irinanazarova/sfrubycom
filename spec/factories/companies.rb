@@ -11,6 +11,13 @@ FactoryBot.define do
       description { "Builds a product on Rails." }
     end
 
+    trait :host do
+      after(:create) do |company|
+        create(:host_profile, company:)
+        create(:event, host_company: company)
+      end
+    end
+
     trait :with_logo do
       logo { Rack::Test::UploadedFile.new(Rails.root.join("spec/fixtures/images/pixel.jpeg"), "image/jpeg") }
     end

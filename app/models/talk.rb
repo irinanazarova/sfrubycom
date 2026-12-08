@@ -7,6 +7,7 @@ class Talk < ApplicationRecord
   belongs_to :company, optional: true
   has_many :speakers, -> { order(:position) }, class_name: "Talk::Speaker", dependent: :delete_all, inverse_of: :talk
   has_many :people, through: :speakers
+  has_one :video_chapter, class_name: "Video::Chapter", dependent: :delete
 
   enum :kind, KINDS.index_with(&:itself), validate: true
 

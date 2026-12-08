@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_04_000006) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_07_000000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -92,6 +92,9 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_04_000006) do
     t.string "time_zone", null: false
     t.string "venue"
     t.string "address"
+    t.string "cover_url"
+    t.boolean "registration_open", default: false, null: false
+    t.integer "spots_remaining"
     t.string "kind", null: false
     t.integer "host_company_id"
     t.integer "conference_id"
@@ -203,6 +206,28 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_04_000006) do
     t.index ["email"], name: "index_users_on_email", unique: true
   end
 
+  create_table "video_chapters", force: :cascade do |t|
+    t.integer "video_id", null: false
+    t.integer "talk_id", null: false
+    t.integer "position", default: 0, null: false
+    t.integer "start_second"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["talk_id"], name: "index_video_chapters_on_talk_id", unique: true
+    t.index ["video_id"], name: "index_video_chapters_on_video_id"
+    t.check_constraint "start_second >= 0", name: "video_chapters_start_second_not_negative"
+  end
+
+  create_table "videos", force: :cascade do |t|
+    t.string "youtube_id", null: false
+    t.string "title", null: false
+    t.integer "event_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["event_id"], name: "index_videos_on_event_id"
+    t.index ["youtube_id"], name: "index_videos_on_youtube_id", unique: true
+  end
+
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "company_aliases", "companies"
@@ -217,4 +242,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_04_000006) do
   add_foreign_key "talks", "conferences"
   add_foreign_key "talks", "events"
   add_foreign_key "user_oauth_providers", "users"
+  add_foreign_key "video_chapters", "talks"
+  add_foreign_key "video_chapters", "videos"
+  add_foreign_key "videos", "events"
 end

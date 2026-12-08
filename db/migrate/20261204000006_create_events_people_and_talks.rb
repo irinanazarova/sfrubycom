@@ -12,6 +12,9 @@ class CreateEventsPeopleAndTalks < ActiveRecord::Migration[8.2]
       t.string :time_zone, null: false
       t.string :venue
       t.string :address
+      t.string :cover_url
+      t.boolean :registration_open, null: false, default: false
+      t.integer :spots_remaining
       t.string :kind, null: false
       t.references :host_company, foreign_key: {to_table: :companies}
       t.references :conference, foreign_key: true

@@ -1,7 +1,6 @@
 class Astro::HostsImport
   ORGANIZERS = %w[evilmartians].freeze
   NOT_PRODUCT_COMPANIES = %w[ycombinator].freeze
-  RUBY_PRODUCT_TAG = /\ABuilt with (?:Rails|Ruby)\z/
 
   def initialize(astro: AstroData.new(root: AstroConfig.root_path))
     @astro = astro
@@ -38,7 +37,7 @@ class Astro::HostsImport
     }
   end
 
-  def ruby_product?(host) = RUBY_PRODUCT_TAG.match?(host["tag"].to_s) && NOT_PRODUCT_COMPANIES.exclude?(host["id"])
+  def ruby_product?(host) = HostProfile::RUBY_TAG.match?(host["tag"].to_s) && NOT_PRODUCT_COMPANIES.exclude?(host["id"])
 
   def profile_attributes(host)
     {

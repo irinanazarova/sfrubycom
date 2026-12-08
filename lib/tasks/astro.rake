@@ -18,7 +18,7 @@ namespace :astro do
       $stdout.puts "### Imported #{companies.size} hosts"
     end
 
-    desc "Import the talks and speakers: the 2025 program, the meetup recordings and the 2026 schedule. Needs the events: run luma:sync first"
+    desc "Import the talks and speakers: the 2025 program, the meetup recordings with their videos and the 2026 schedule. Needs the events: run luma:sync first"
     task talks: :environment do
       result = Astro::TalksImport.new.call
       $stdout.puts "### Imported #{result.talks.size} talks"

@@ -53,6 +53,23 @@ describe Event::LumaSync do
     expect(Event.find_by!(luma_id: "evt-5").host_company).to eq(gitbutler)
   end
 
+  it "keeps the cover and the registration state of each event" do
+    luma_events.first.merge!("cover_url" => "https://images.lumacdn.com/cover.png", "registration_open" => true, "spots_remaining" => 12)
+
+    sync.call
+
+    expect(Event.find_by!(luma_id: "evt-1")).to have_attributes(cover_url: "https://images.lumacdn.com/cover.png", registration_open: true, spots_remaining: 12)
+    expect(Event.find_by!(luma_id: "evt-2")).to have_attributes(cover_url: nil, registration_open: false, spots_remaining: nil)
+  end
+
+  it "drops a cover that is not https and counts an overbooked event as full" do
+    luma_events.first.merge!("cover_url" => "http://images.lumacdn.com/cover.png", "registration_open" => true, "spots_remaining" => -3)
+
+    sync.call
+
+    expect(Event.find_by!(luma_id: "evt-1")).to have_attributes(cover_url: nil, spots_remaining: 0)
+  end
+
   it "updates what Luma owns and keeps what an organizer set" do
     sync.call
     Event.find_by!(luma_id: "evt-1").update!(host_company: mux, kind: "social", featured: true)

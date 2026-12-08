@@ -197,6 +197,8 @@ spacing:
         "--height-card-logo": The logo box of a card in a grid of companies
         "--width-card-logo": The widest a logo gets in that box
         "--size-dialog-logo": The logo tile at the top of a details dialog
+        "--height-event-cover": The least height of an event's cover beside its details, on wide screens
+        "--height-host-logo": The tallest a logo gets in a host card, so wide and square logos look the same size
     scale:
       title: Scale
       note: 'The steps that the roles are made of: multiples of --space (--theme-space
