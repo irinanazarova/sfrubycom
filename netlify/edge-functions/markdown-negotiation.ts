@@ -1,47 +1,109 @@
 import type { Context, Config } from "@netlify/edge-functions";
 import { TWINS } from "../../src/lib/markdown-twins.js";
 
-// Content negotiation for AI agents: when a client explicitly prefers Markdown
-// (Accept: text/markdown), serve the page's .md twin instead of the HTML.
-// The site stays fully static; this only rewrites the response at the edge.
+// How agents find and get the Markdown twin of a page. The site stays fully
+// static; this only shapes responses at the edge. Checked by the Agent
+// Visibility Check (agent-visibility-check.netlify.app):
 //
-// Runs only on the HTML page routes (see `config.path`), never on *.md, so the
-// internal fetch for the twin can't loop back through this function.
+// - HTML URL, Accept prefers text/markdown: the twin, with `Vary: Accept` and a
+//   canonical Link header back to the page.
+// - HTML URL, anything else: the page, with `Vary: Accept` and a Link header
+//   pointing at the twin (some agents read headers and never parse the HTML).
+// - /<slug>.md: the twin, with the canonical Link header.
+// - /<page>/index.md: the same twin. Netlify serves /jobs as /jobs/, and agents
+//   append index.md to a URL that ends in a slash.
 
 // The routes with a twin come from the same list the site builds from, so a
 // new twin needs no change here.
-const TWIN: Record<string, string> = Object.fromEntries(
-  TWINS.map((t) => [t.path, `/${t.slug}.md`]),
-);
+type Route = { html: string; md: string };
+const routes: Route[] = TWINS.map((t) => ({
+  html: t.path === "/" ? "/" : `${t.path}/`,
+  md: `/${t.slug}.md`,
+}));
 
-function prefersMarkdown(accept: string): boolean {
-  // Only honor an explicit markdown preference; a plain browser sends text/html.
-  return /text\/markdown/i.test(accept);
+const BY_HTML = new Map<string, Route>();
+const BY_MD = new Map<string, Route>();
+for (const r of routes) {
+  BY_HTML.set(r.html, r);
+  BY_HTML.set(r.html.replace(/\/$/, "") || "/", r);
+  BY_MD.set(r.md, r);
+  if (r.html !== "/") BY_MD.set(`${r.html}index.md`, r);
+}
+
+// q-value of the most specific Accept entry that matches `type`, or 0.
+function quality(entries: { type: string; q: number }[], type: string): number {
+  const [major] = type.split("/");
+  const exact = entries.find((e) => e.type === type);
+  if (exact) return exact.q;
+  const group = entries.find((e) => e.type === `${major}/*`);
+  if (group) return group.q;
+  const any = entries.find((e) => e.type === "*/*");
+  return any ? any.q : 0;
+}
+
+function parseAccept(header: string) {
+  return header
+    .split(",")
+    .map((part) => {
+      const [type, ...params] = part.trim().toLowerCase().split(";");
+      const q = params.map((p) => p.trim()).find((p) => p.startsWith("q="));
+      const value = q ? Number(q.slice(2)) : 1;
+      return { type: type.trim(), q: Number.isFinite(value) ? value : 0 };
+    })
+    .filter((e) => e.type);
+}
+
+// Markdown only when the client names text/markdown and rates it at least as
+// high as HTML. A browser's */* never selects it; `text/html,
+// text/markdown;q=0.5` gets HTML.
+export function prefersMarkdown(accept: string): boolean {
+  const entries = parseAccept(accept);
+  const md = entries.find((e) => e.type === "text/markdown")?.q ?? 0;
+  if (md <= 0) return false;
+  return md >= quality(entries, "text/html");
+}
+
+function markdownResponse(body: BodyInit | null, origin: string, route: Route, negotiated: boolean) {
+  const headers = new Headers({
+    "Content-Type": "text/markdown; charset=utf-8",
+    Link: `<${origin}${route.html}>; rel="canonical"`,
+    "Cache-Control": "public, max-age=3600",
+  });
+  // Caches must key on Accept so HTML and Markdown at one URL don't get crossed.
+  if (negotiated) headers.set("Vary", "Accept");
+  return new Response(body, { status: 200, headers });
 }
 
 export default async (request: Request, context: Context) => {
-  const accept = request.headers.get("accept") || "";
-  if (!prefersMarkdown(accept)) return; // fall through to the static HTML
-
   const url = new URL(request.url);
-  const path = url.pathname.replace(/\/+$/, "") || "/";
-  const twin = TWIN[path];
-  if (!twin) return;
 
-  const mdResponse = await fetch(new URL(twin, url.origin));
-  if (!mdResponse.ok) return; // no twin built: serve the HTML
+  const mdRoute = BY_MD.get(url.pathname);
+  if (mdRoute) {
+    // The static .md file, or the twin behind the /index.md alias. The alias
+    // fetch comes back through here on the .md path, which serves the file.
+    const res =
+      url.pathname === mdRoute.md
+        ? await context.next()
+        : await fetch(new URL(mdRoute.md, url.origin));
+    if (!res.ok) return res;
+    return markdownResponse(res.body, url.origin, mdRoute, false);
+  }
 
-  return new Response(mdResponse.body, {
-    status: 200,
-    headers: {
-      "Content-Type": "text/markdown; charset=utf-8",
-      // Caches must key on Accept so HTML and Markdown don't get crossed.
-      Vary: "Accept",
-      "Cache-Control": "public, max-age=3600",
-    },
-  });
+  const route = BY_HTML.get(url.pathname);
+  if (!route) return;
+
+  if (prefersMarkdown(request.headers.get("accept") || "")) {
+    const res = await fetch(new URL(route.md, url.origin));
+    if (res.ok) return markdownResponse(res.body, url.origin, route, true);
+  }
+
+  const res = await context.next();
+  const out = new Response(res.body, res);
+  out.headers.append("Vary", "Accept");
+  out.headers.append("Link", `<${url.origin}${route.md}>; rel="alternate"; type="text/markdown"`);
+  return out;
 };
 
 export const config: Config = {
-  path: TWINS.map((t) => t.path),
+  path: [...BY_HTML.keys(), ...BY_MD.keys()],
 };
