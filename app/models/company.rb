@@ -33,7 +33,7 @@ class Company < ApplicationRecord
   scope :hosts, -> { where(id: Event.hosted.select(:host_company_id)) }
   scope :most_hosting_first, -> { joins(:hosted_events).merge(Event.hosted).group(:id).order(Event.arel_table[:id].count.desc, :name) }
   scope :spoke, -> { where(id: Talk::Speaker.select(:company_id)).or(where(id: Talk.select(:company_id))) }
-  scope :listed_startups, -> { ruby_products.spoke }
+  scope :listed_startups, -> { ruby_products.and(spoke.or(where(startups_on_rails_interview: true))) }
   scope :demos_first, -> { order(Talk.joins(:video_chapter).where(Talk.arel_table[:company_id].eq(arel_table[:id])).arel.exists.desc, :id) }
   scope :job_board_sponsors, -> { where(id: Sponsorship.joins(:sponsor_tier).merge(SponsorTier.job_board).select(:company_id)) }
 

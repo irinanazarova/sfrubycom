@@ -11,6 +11,14 @@ describe Astro::StartupsImport do
     expect(Company.ruby_products.pluck(:slug)).to contain_exactly("unicorn-co", "vector-labs")
   end
 
+  it "marks the startups that gave a Startups on Rails interview" do
+    stub_const("#{described_class}::STARTUPS_ON_RAILS_INTERVIEWS", %w[vector-labs])
+
+    import.call
+
+    expect(Company.where(startups_on_rails_interview: true).pluck(:slug)).to eq(["vector-labs"])
+  end
+
   it "reads the valuation into dollars" do
     import.call
 

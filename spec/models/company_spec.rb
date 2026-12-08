@@ -62,9 +62,11 @@ describe Company do
   end
 
   describe ".listed_startups" do
-    it "lists a Ruby product company once someone from it spoke, or a talk was its demo" do
+    it "lists a Ruby product company once someone from it spoke, a talk was its demo, or it gave a Startups on Rails interview" do
       speaker_company = create(:company, ruby_product: true)
       demo_company = create(:company, ruby_product: true)
+      interviewed = create(:company, ruby_product: true, startups_on_rails_interview: true)
+      create(:company, ruby_product: false, startups_on_rails_interview: true)
       create(:company, ruby_product: true)
       consultancy = create(:company, ruby_product: false)
       talk = create(:talk)
@@ -72,7 +74,7 @@ describe Company do
       talk.speakers.create!(person: create(:person), company: consultancy)
       create(:talk, kind: "demo", company: demo_company)
 
-      expect(described_class.listed_startups).to contain_exactly(speaker_company, demo_company)
+      expect(described_class.listed_startups).to contain_exactly(speaker_company, demo_company, interviewed)
     end
   end
 

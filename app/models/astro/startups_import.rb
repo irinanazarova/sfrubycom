@@ -2,6 +2,7 @@ require "tempfile"
 
 class Astro::StartupsImport
   CANCELLED = %w[corepilot].freeze
+  STARTUPS_ON_RAILS_INTERVIEWS = %w[koah-labs patch reset].freeze
   VALUATION = /\A\$(?<amount>\d+(?:\.\d+)?)(?<unit>[MB])\z/
   USD_PER_UNIT = {"M" => 1_000_000, "B" => 1_000_000_000}.freeze
 
@@ -20,6 +21,7 @@ class Astro::StartupsImport
 
   def import(startup)
     company = Company.find_or_initialize_by(slug: Company.normalize_value_for(:slug, startup["id"]))
+    company.startups_on_rails_interview = true if STARTUPS_ON_RAILS_INTERVIEWS.include?(company.slug)
     company.update!(
       name: startup["name"],
       url: startup["url"],

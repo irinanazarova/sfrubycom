@@ -11,6 +11,8 @@ class Avo::Resources::Company < Avo::BaseResource
     field :slug, as: :text, help: "The address of the company on the site: lowercase words joined by dashes"
     field :url, as: :text
     field :ruby_product, as: :boolean, name: "Ruby product", help: "A product company whose product runs on Ruby"
+    field :startups_on_rails_interview, as: :boolean, name: "Startups on Rails interview", hide_on: :index,
+      help: "Someone from it gave a Startups on Rails interview: a Ruby product with an interview is on /startups"
     field :yc, as: :boolean, name: "YC"
     field :description, as: :textarea, hide_on: :index
     field :founded_year, as: :number, hide_on: :index
