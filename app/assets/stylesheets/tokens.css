@@ -69,6 +69,8 @@
     --color-tier-community: var(--color-indigo-500);
     --color-tier-emerald: var(--color-grass-500);
     --color-tier-muted: var(--color-dark-500);
+    --color-package-available: var(--color-grass-700);
+    --color-package-available-surface: oklch(from var(--color-grass-300) l c h / 0.3);
     --color-disabled: var(--color-dark-400);
     --color-text-on-disabled: oklch(0% 0 0 / 0.6);
     --color-text-on-sky: var(--color-white);
@@ -362,6 +364,7 @@
     --sponsor-logo-tall: calc(var(--space) * 12);
     --sponsor-logo-tall-wide: calc(var(--space) * 20);
     --sponsor-logo-wide-max: calc(var(--space) * 64);
+    --sponsor-logo-roster: calc(var(--space) * 16);
 
     --border-thin: 1px;
     --border-thick: 2px;

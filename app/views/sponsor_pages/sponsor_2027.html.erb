@@ -1,0 +1,415 @@
+<%# locals: () -%>
+
+<% year = @conference.year %>
+<% date = l(@conference.starts_on, format: :long_month_day_year) %>
+<% attendance_target = 450 %>
+<% attendance_target_2026 = 400 %>
+<% place = "#{@conference.venue}, San Francisco" %>
+<% provide :title, "Sponsor the San Francisco Ruby Conference #{year} - SF Ruby" %>
+<% provide :description, "Sponsor the San Francisco Ruby Conference #{year}: one day of talks at #{@conference.venue} on #{date} and a community day, with an attendance target of #{attendance_target} Ruby engineers from household names and the startups building on Ruby." %>
+<% provide :og_image, "/og/sponsor.png" %>
+<% inquiry_id = "sponsor-#{year}" %>
+<% inquiry_labels = @packages.index_with { |package| package.price_usd ? "Ask about #{package.name.delete_suffix(" tier")}" : "Request a quote" } %>
+
+<%# herb:disable herb-scoped-style-no-unused-selector 1 %>
+<style scoped>
+  @layer components {
+    .when {
+      margin: 0 0 var(--gap-hero-slot);
+      color: var(--color-text-on-sky);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--gap-list);
+      margin: 0 0 var(--gap-hero-slot);
+
+      @media (width >= 40rem) {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--gap-inline);
+      padding: var(--padding-plate-block) var(--padding-plate-inline);
+      text-align: center;
+    }
+
+    .stat-value {
+      color: var(--color-title-on-sky);
+    }
+
+    .stat-label {
+      color: var(--color-text-on-sky);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--gap-actions-wide);
+    }
+
+    .action {
+      padding: var(--padding-button-pixel-block) var(--padding-button-pixel-inline);
+    }
+
+    .prospectus {
+      display: inline-block;
+      margin-top: var(--gap-hero-slot);
+      color: var(--color-text-on-sky);
+      text-decoration: underline;
+      text-underline-offset: var(--border-thick);
+    }
+
+    .offer {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap-page);
+      padding-block: var(--gap-page) var(--padding-page-block);
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--gap-page);
+      width: 100%;
+      max-width: var(--width-content);
+      margin-inline: auto;
+    }
+
+    .wide-column {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+    }
+
+    .panel {
+      padding: var(--padding-modal);
+      background-color: var(--color-surface);
+    }
+
+    .hiring-plan {
+      background-color: var(--color-sponsor-accent-surface);
+    }
+
+    .program {
+      background-color: var(--color-surface-muted);
+    }
+
+    .wall-panel {
+      padding: var(--padding-card);
+
+      @media (width >= 40rem) {
+        padding: var(--padding-modal);
+      }
+    }
+
+    .heading {
+      margin: 0 0 var(--gap-feed);
+      color: var(--color-text-strong);
+    }
+
+    .centered {
+      text-align: center;
+    }
+
+    .text {
+      margin: 0 0 var(--gap-list);
+      color: var(--color-text-secondary);
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    .strong {
+      color: var(--color-text-strong);
+    }
+
+    .muted {
+      color: var(--color-text-muted);
+    }
+
+    .accent-link {
+      color: var(--color-sponsor-accent);
+      text-decoration: underline;
+      text-underline-offset: var(--border-thick);
+
+      &:hover {
+        color: var(--color-ruby);
+      }
+    }
+
+    .reasons {
+      display: grid;
+      gap: var(--gap-feed);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      @media (width >= 40rem) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .reason {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--gap-list);
+      padding: var(--padding-card);
+      background-color: var(--color-surface);
+    }
+
+    .reason-icon {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: center;
+      width: var(--control-md);
+      height: var(--control-md);
+      border-radius: var(--radius-lg);
+      background-color: var(--color-sponsor-accent-surface);
+      color: var(--color-sponsor-accent);
+      font-size: var(--icon-md);
+    }
+
+    .reason-title {
+      margin: 0;
+      color: var(--color-text-strong);
+    }
+
+    .reason-text {
+      margin: 0;
+      color: var(--color-text-secondary);
+    }
+
+    .callout {
+      padding-inline-start: var(--padding-card);
+      border-inline-start: var(--border-pixel) solid var(--color-sponsor-accent);
+    }
+
+    .eyebrow {
+      margin: 0 0 var(--gap-inline);
+      color: var(--color-sponsor-accent);
+    }
+
+    .format {
+      display: grid;
+      gap: var(--gap-feed);
+      margin: 0;
+
+      @media (width >= 40rem) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .format-label {
+      color: var(--color-sponsor-accent);
+    }
+
+    .format-text {
+      margin: var(--gap-inline) 0 0;
+      color: var(--color-text-secondary);
+    }
+
+    .disclosure-toggle {
+      margin-bottom: var(--gap-feed);
+      color: var(--color-sponsor-accent);
+      text-align: center;
+      text-decoration: underline;
+      text-underline-offset: var(--border-thick);
+      cursor: pointer;
+    }
+
+    .packages {
+      display: grid;
+      gap: var(--gap-feed);
+
+      @media (width >= 40rem) {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .anchor {
+      scroll-margin-top: var(--offset-anchor);
+    }
+
+    .question {
+      padding-block: var(--padding-row-block);
+      border-bottom: var(--border-thin) solid var(--color-border);
+    }
+
+    .question-title {
+      color: var(--color-text-strong);
+      cursor: pointer;
+    }
+
+    .answer {
+      margin: var(--gap-list) 0 0;
+      color: var(--color-text-secondary);
+    }
+
+    .closing {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--gap-list);
+    }
+
+    .closing-button {
+      max-width: 100%;
+      padding: var(--padding-button-pixel-block) var(--padding-button-pixel-inline);
+      text-align: center;
+      text-wrap: balance;
+    }
+  }
+</style>
+
+<%= render layout: "shared/page_hero", locals: {label: "SF Ruby #{year} · Sponsorship", title: "Meet the Ruby engineers you want on your team.",
+  lede: "Connect with senior and staff engineers, open-source authors, and founders in the Bay Area Ruby community and beyond.", width: "wide"} do %>
+  <p class="when text-body-sm"><%= date %> · <%= place %><br>One day of talks, followed by a community day.</p>
+  <ul class="stats" aria-label="The <%= year %> audience">
+    <% [
+      {value: attendance_target.to_s, label: "#{year} attendance target"},
+      {value: "~25%", label: "Founders & founding engineers"},
+      {value: "3,000+", label: "Luma subscribers"},
+      {value: "800", label: "Slack members"}
+    ].each do |stat| %>
+      <li class="stat px-plate">
+        <span class="stat-value px-font text-pixel-10"><%= stat[:value] %></span>
+        <span class="stat-label text-meta"><%= stat[:label] %></span>
+      </li>
+    <% end %>
+  </ul>
+  <div class="actions">
+    <a href="#tiers" class="action px-btn px-btn--gold px-font text-pixel-9 tap-press">Explore packages</a>
+    <button type="button" class="action px-btn px-btn--white px-font text-pixel-9 tap-press" commandfor="<%= inquiry_id %>" command="show-modal">Discuss your hiring goals</button>
+  </div>
+  <%= link_to "Download the PDF prospectus", "/sfruby-#{year}-prospectus.pdf", download: true,
+    class: "prospectus text-body-sm plausible-event-name=Prospectus+download plausible-event-year=#{year}" %>
+<% end %>
+
+<div class="offer">
+  <div class="column container">
+    <section class="panel hiring-plan px-card" aria-labelledby="hiring-plan-title">
+      <h2 id="hiring-plan-title" class="heading text-section-title">Put SF Ruby in your <%= year %> hiring plan</h2>
+      <p class="text text-body"><%= year %> packages are held at 2026 prices, with invoicing scheduled around your finance team's needs. Start the conversation now to plan your team's participation and discuss the right package.</p>
+      <% if (lowest_price_usd = @packages.filter_map(&:price_usd).min) %>
+        <a href="#tiers" class="accent-link text-label">Packages from <%= number_to_currency(lowest_price_usd, precision: 0) %> USD</a>
+      <% end %>
+    </section>
+
+    <section id="audience" class="anchor" aria-labelledby="audience-title">
+      <h2 id="audience-title" class="heading text-section-title">People who build with Ruby</h2>
+      <p class="text strong text-lead">About 25% of attendees are founders or founding engineers.</p>
+      <p class="text text-body">Senior and staff engineers, open-source authors, and founders come together here. Meet people who build and maintain production systems, lead teams, and take ownership of new products.</p>
+      <p class="text text-body-sm">The 2026 program includes Rosa Gutiérrez (Solid Queue), Chris Oliver (GoRails), and Carmine Paolino (RubyLLM). These are examples from the 2026 program; the <%= year %> lineup is still to come.</p>
+      <p class="text muted text-meta">Approximate audience mix provided by SF Ruby organizers; not a forecast of <%= year %> registrations. Attendance targets: <%= attendance_target_2026 %> in 2026; <%= attendance_target %> in <%= year %>.</p>
+    </section>
+
+    <section id="why-sponsor" class="anchor" aria-labelledby="why-sponsor-title">
+      <h2 id="why-sponsor-title" class="heading text-section-title">Meet your future teammates</h2>
+      <ul class="reasons">
+        <% [
+          {icon: "tabler/outline/briefcase", title: "Hire Ruby engineers", text: "Meet senior and staff engineers, open-source authors, and builders with experience taking products from an idea to production. Bring your engineers and recruiters into the conversations."},
+          {icon: "tabler/outline/star", title: "Build your engineering brand", text: "Help Ruby engineers get to know the team behind your company: the systems you build, the problems you solve, and the people they could work with."}
+        ].each do |reason| %>
+          <li class="reason px-card">
+            <span class="reason-icon"><%= svg reason[:icon] %></span>
+            <div>
+              <h3 class="reason-title text-body"><%= reason[:title] %></h3>
+              <p class="reason-text text-body-sm"><%= reason[:text] %></p>
+            </div>
+          </li>
+        <% end %>
+      </ul>
+    </section>
+
+    <section class="callout" aria-labelledby="stack-title">
+      <p class="eyebrow text-label">For developer tools &amp; infrastructure sponsors</p>
+      <h2 id="stack-title" class="heading text-section-title">Meet the people choosing the stack</h2>
+      <p class="text text-body">Founders and founding engineers build products and choose the tools behind them. For developer tools and infrastructure teams, SF Ruby is a place for product conversations, demos at your exhibition space, and technical feedback.</p>
+      <p class="text text-body-sm">WorkOS, Typesense, and Laravel Cloud are among our 2026 sponsors.</p>
+    </section>
+
+    <section id="the-day" class="panel program px-card anchor" aria-labelledby="the-day-title">
+      <h2 id="the-day-title" class="heading text-section-title">The <%= year %> conference</h2>
+      <dl class="format">
+        <% [
+          {label: "One day of talks", text: "#{date} at #{@conference.venue}, one stage, with a community day after it."},
+          {label: "Two audiences", text: "Small teams and big teams, served on purpose. Ruby runs the startup and the public company in the same room."},
+          {label: "Organized networking", text: "Attendees tell us what they are working on when they register, and we group them. This is the part people come back for."},
+          {label: "The same venue", text: "#{@conference.venue} in Hayes Valley, the same room as the 2026 conference."}
+        ].each do |item| %>
+          <div>
+            <dt class="format-label px-font text-pixel-9"><%= item[:label] %></dt>
+            <dd class="format-text text-body-sm"><%= item[:text] %></dd>
+          </div>
+        <% end %>
+      </dl>
+    </section>
+  </div>
+
+  <% if @previous_conference %>
+    <div class="wide-column container">
+      <section class="panel wall-panel px-card" aria-labelledby="sponsors-title">
+        <h2 id="sponsors-title" class="heading centered text-section-title">Companies supporting SF Ruby in <%= @previous_conference.year %></h2>
+        <p class="text centered text-body">Buildkite, Figma, Gusto, Persona, Chime, WorkOS, Typesense, Laravel Cloud, and more.</p>
+        <details>
+          <summary class="disclosure-toggle text-body">See all <%= @previous_conference.year %> sponsors</summary>
+          <%= render "sponsor_tiers/wall", tiers: @previous_tiers %>
+        </details>
+        <%= render "sponsor_pages/sold_out_2025", sponsors_count: @sponsors_count_2025 %>
+      </section>
+    </div>
+  <% end %>
+
+  <div class="column container">
+    <section id="tiers" class="anchor" aria-labelledby="tiers-title">
+      <h2 id="tiers-title" class="heading text-section-title">Choose your <%= year %> package</h2>
+      <p class="text text-body-sm">All prices are in USD, held at 2026 rates. We agree availability, reservation terms, and invoicing with you before confirmation.</p>
+      <div class="packages">
+        <% @packages.each do |package| %>
+          <%= render "sponsor_packages/package", package:, contact_id: dom_id(package, :inquiry), contact_label: inquiry_labels.fetch(package) %>
+        <% end %>
+      </div>
+    </section>
+
+    <section aria-labelledby="planning-title">
+      <h2 id="planning-title" class="heading text-section-title">Planning &amp; approval</h2>
+      <% [
+        {question: "What does an inquiry reserve?", answer: "An inquiry starts a conversation. Availability, any hold period, and the steps to confirm your sponsorship are agreed with you in writing."},
+        {question: "Can we use our #{year} budget?", answer: "We can schedule invoicing around your finance team's needs. Include your budget timing and procurement requirements in your inquiry."},
+        {question: "What should we plan for on site?", answer: "Pickaxe and Ruby include exhibition space. Ask us to confirm placement, dimensions, equipment, staffing access, and exhibition hours as part of your proposal. The #{year} program is one day of talks followed by a community day."},
+        {question: "When do job-board benefits start?", answer: "We'll agree the start date with you. Pickaxe includes unlimited postings for a year; Ruby includes three postings; Emerald includes one."},
+        {question: "How do we choose the right package?", answer: "Tell us which roles and locations you're hiring for, how many colleagues will attend, and whether you want exhibition space. For product sponsors, tell us who uses your product and what you'd like to demonstrate."}
+      ].each do |item| %>
+        <details class="question">
+          <summary class="question-title text-body"><%= item[:question] %></summary>
+          <p class="answer text-body-sm"><%= item[:answer] %></p>
+        </details>
+      <% end %>
+    </section>
+
+    <p class="text text-body">Tell us your hiring goals, preferred package, and budget timing. We'll discuss availability, confirm deliverables and reservation terms, and agree an invoicing schedule with you.</p>
+
+    <div class="closing">
+      <button type="button" class="closing-button px-btn px-btn--gold px-font text-pixel-9 tap-press" commandfor="<%= inquiry_id %>" command="show-modal">Plan your <%= year %> sponsorship</button>
+      <p class="text muted centered text-body-sm">Write to <%= CommunityConfig.sponsorship_email %>.<br>Attendance targets: <%= attendance_target_2026 %> in 2026 and <%= attendance_target %> in <%= year %>.</p>
+    </div>
+  </div>
+</div>
+
+<%= render "sponsor_packages/inquiry_sheet", id: inquiry_id, year:, inquiry: "#{year} sponsorship", title: "Email us about sponsoring #{year}" %>
+<% @packages.each do |package| %>
+  <% price = package.price_usd ? number_to_currency(package.price_usd, precision: 0) : "custom quote" %>
+  <%= render "sponsor_packages/inquiry_sheet", id: dom_id(package, :inquiry), year:, inquiry: "#{package.name} (#{price})", title: inquiry_labels.fetch(package),
+    lede: "#{package.name}: #{package.price_usd ? "#{price} USD" : price}. Email #{CommunityConfig.sponsorship_contact_name} to discuss availability and terms." %>
+<% end %>

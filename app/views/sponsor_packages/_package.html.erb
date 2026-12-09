@@ -1,5 +1,6 @@
-<%# locals: (package:, contact_id:) -%>
+<%# locals: (package:, contact_id:, contact_label: "Contact") -%>
 
+<%# herb:disable herb-scoped-style-no-unused-selector 1 %>
 <style scoped>
   @layer components {
     .package {
@@ -37,6 +38,11 @@
     }
 
     .price {
+      margin: 0;
+      color: var(--color-sponsor-accent);
+    }
+
+    .custom-quote {
       margin: 0;
       color: var(--color-sponsor-accent);
     }
@@ -101,6 +107,8 @@
   <h3 class="name text-card-title"><%= [package.name, package.emoji].compact.join(" ") %></h3>
   <% if package.price_usd %>
     <p class="price px-font text-pixel-title"><%= number_to_currency(package.price_usd, precision: 0) %></p>
+  <% else %>
+    <p class="custom-quote text-label">Custom quote</p>
   <% end %>
   <p class="summary text-body-sm"><%= package.summary %></p>
   <ul class="benefits">
@@ -109,9 +117,9 @@
     <% end %>
   </ul>
   <div class="actions">
-    <button type="button" class="action px-btn px-btn--white px-font text-pixel-9" commandfor="<%= contact_id %>" command="show-modal">Contact</button>
-    <% if package.payment_url %>
-      <a href="<%= package.payment_url %>" class="action pay px-btn px-font text-pixel-9" target="_blank" rel="noopener noreferrer">Pay (Stripe)</a>
+    <button type="button" class="action px-btn px-btn--white px-font text-pixel-9" commandfor="<%= contact_id %>" command="show-modal"><%= contact_label %></button>
+    <% if package.payment_url && package.available? %>
+      <%= link_to "Pay (Stripe)", package.payment_url, class: "action pay px-btn px-font text-pixel-9", target: "_blank", rel: "noopener noreferrer" %>
     <% end %>
   </div>
 </article>

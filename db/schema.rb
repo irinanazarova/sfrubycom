@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_09_000003) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_09_000004) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -235,8 +235,12 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_09_000003) do
     t.integer "position", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "slots"
+    t.integer "slots_claimed", default: 0, null: false
+    t.boolean "on_sale", default: true, null: false
     t.index ["conference_id", "name"], name: "index_sponsor_packages_on_conference_id_and_name", unique: true
     t.index ["conference_id"], name: "index_sponsor_packages_on_conference_id"
+    t.check_constraint "slots_claimed >= 0", name: "sponsor_packages_slots_claimed_not_negative"
   end
 
   create_table "sponsor_tiers", force: :cascade do |t|

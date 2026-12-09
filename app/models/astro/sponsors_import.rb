@@ -5,6 +5,9 @@ class Astro::SponsorsImport
   HEADING_COLOR_CLASS = /\Atext-(?<color>[a-z]+)-\d+\z/
   SPONSOR_NAME_FIXES_2025 = {"intercom" => "Intercom"}.freeze
   ORGANIZERS_TIER = "Organizers"
+  NAME_WITH_EMOJI = /\A(?<name>.*?)\s*(?<emoji>\p{Extended_Pictographic}\uFE0F?)?\z/
+  DOLLAR_PRICE = /\A\$(?<dollars>[\d,]+)\z/
+  CUSTOM_PRICE = "Special"
 
   Result = Data.define(:tiers, :packages)
 
@@ -12,7 +15,7 @@ class Astro::SponsorsImport
     @astro = astro
   end
 
-  def call = Result.new(tiers: tiers_2025 + tiers_2026 + tiers_2027, packages: packages_2026 + packages_2027)
+  def call = Result.new(tiers: tiers_2025 + tiers_2026 + tiers_2027, packages: packages_2025 + packages_2026 + packages_2027)
 
   private
 
@@ -46,6 +49,14 @@ class Astro::SponsorsImport
       job_board = tier["benefits"].any? { JOB_BOARD_BENEFIT.match?(it) }
       save_tier(conference, tier["name"], position:, job_board:, sponsors: sponsors.select { it["tier"] == tier["name"] })
     end
+  end
+
+  def packages_2025
+    packages = astro.read("src/data/sponsors.js", export: "sponsorTiers").map do |tier|
+      name_parts = tier["name"].match(NAME_WITH_EMOJI)
+      tier.merge("name" => name_parts[:name], "emoji" => name_parts[:emoji], "paymentLink" => tier["stripelink"])
+    end
+    save_packages(2025, packages)
   end
 
   def packages_2026 = save_packages(2026, astro.read("src/data/sponsor-tiers-2026.js", export: "sponsorTiers2026"))
@@ -87,13 +98,20 @@ class Astro::SponsorsImport
     company.logo.attach(io: image.io, filename: image.filename)
   end
 
+  def price_usd(price)
+    return if price.nil? || price == CUSTOM_PRICE
+
+    price[DOLLAR_PRICE, :dollars]&.delete(",")&.to_i or raise ArgumentError, "Unknown sponsor package price #{price.inspect}"
+  end
+
   def save_packages(year, packages)
     conference = Conference.find_by(year:) or return []
 
     saved = packages.each_with_index.map do |package, position|
       conference.sponsor_packages.find_or_initialize_by(name: package["name"]).tap do
-        it.update!(emoji: package["emoji"], price_usd: package["price"]&.delete("$,")&.to_i, payment_url: package["paymentLink"],
-          summary: package["description"], badge: package["label"], featured: package["featured"].present?, benefits: package["benefits"], position:)
+        it.update!(emoji: package["emoji"], price_usd: price_usd(package["price"]), payment_url: package["paymentLink"],
+          summary: package["description"], badge: package["label"], featured: package["featured"].present?, benefits: package["benefits"], position:,
+          slots: package["available"], slots_claimed: package["claimed"] || 0, on_sale: package["active"] != false)
       end
     end
     conference.sponsor_packages.where.not(id: saved).destroy_all

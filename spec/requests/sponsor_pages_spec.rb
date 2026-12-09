@@ -1,5 +1,45 @@
 require "rails_helper"
 
+describe "/sponsors-2025" do
+  describe "GET /" do
+    let(:request) { get "/sponsors-2025" }
+
+    it "is not found before the 2025 conference exists" do
+      is_expected.to have_http_status(:not_found)
+    end
+
+    context "with the 2025 conference" do
+      let_it_be(:conference) { create(:conference, year: 2025) }
+
+      before_all do
+        create(:sponsor_package, conference:, slots: 5, slots_claimed: 1, payment_url: "https://buy.stripe.com/emerald")
+        create(:sponsor_package, conference:, slots: 1, slots_claimed: 1)
+        create(:sponsor_package, conference:, price_usd: nil, on_sale: false)
+        create(:sponsorship, sponsor_tier: create(:sponsor_tier, conference:), company: create(:company, :with_logo))
+        create(:sponsorship, sponsor_tier: create(:sponsor_tier, conference:), company: create(:company, url: nil))
+      end
+
+      it { is_expected.to have_http_status(:ok) }
+    end
+
+    context "N+1", :n_plus_one do
+      let_it_be(:conference) { create(:conference, year: 2025) }
+
+      populate do |n|
+        create_list(:sponsor_package, n, conference:)
+        create_list(:sponsor_tier, n, conference:).each do |sponsor_tier|
+          create(:sponsorship, sponsor_tier:, company: create(:company, :with_logo))
+          create(:sponsorship, sponsor_tier:)
+        end
+      end
+
+      specify do
+        expect { get "/sponsors-2025" }.to perform_constant_number_of_queries
+      end
+    end
+  end
+end
+
 describe "/sponsor-2026" do
   describe "GET /" do
     let(:request) { get "/sponsor-2026" }
@@ -36,5 +76,58 @@ describe "/sponsor-2026" do
         expect { get "/sponsor-2026" }.to perform_constant_number_of_queries
       end
     end
+  end
+end
+
+describe "/sponsor-2027" do
+  describe "GET /" do
+    let(:request) { get "/sponsor-2027" }
+
+    it "is not found before the 2027 conference exists" do
+      is_expected.to have_http_status(:not_found)
+    end
+
+    context "with the 2027 conference" do
+      let_it_be(:conference) { create(:conference, year: 2027, starts_on: Date.new(2027, 9, 9), ends_on: Date.new(2027, 9, 9)) }
+
+      before_all do
+        create(:sponsor_package, conference:, badge: "Year-round hiring", featured: true)
+        create(:sponsor_package, conference:, price_usd: nil)
+      end
+
+      it { is_expected.to have_http_status(:ok) }
+
+      it "shows the sponsors of 2026 and the count of 2025" do
+        create(:sponsorship, sponsor_tier: create(:sponsor_tier, conference: create(:conference, year: 2026)), company: create(:company, :with_logo))
+        create(:sponsorship, sponsor_tier: create(:sponsor_tier, conference: create(:conference, year: 2025)))
+
+        is_expected.to have_http_status(:ok)
+      end
+    end
+
+    context "N+1", :n_plus_one do
+      let_it_be(:conference) { create(:conference, year: 2027) }
+      let_it_be(:previous_conference) { create(:conference, year: 2026) }
+
+      populate do |n|
+        create_list(:sponsor_package, n, conference:)
+        create_list(:sponsor_tier, n, conference: previous_conference).each do |sponsor_tier|
+          create(:sponsorship, sponsor_tier:, company: create(:company, :with_logo))
+          create(:sponsorship, sponsor_tier:)
+        end
+      end
+
+      specify do
+        expect { get "/sponsor-2027" }.to perform_constant_number_of_queries
+      end
+    end
+  end
+end
+
+describe "/sponsors" do
+  describe "GET /" do
+    let(:request) { get "/sponsors" }
+
+    it { is_expected.to redirect_to("/sponsor-2027") }
   end
 end

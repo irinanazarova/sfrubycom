@@ -10,6 +10,8 @@ module SponsorPackages
 
     def without_price = render_with(package: build_sponsor_package(name: "Afterparty", price_usd: nil, summary: "Exclusive branding",
       benefits: ["Up to 10 conference tickets", "Exclusive branding at the afterparty"]))
+
+    def with_contact_label = render_with(package: build_sponsor_package(name: "Emerald tier", price_usd: 4_000), contact_label: "Ask about Emerald")
     # @!endgroup
   end
 end
