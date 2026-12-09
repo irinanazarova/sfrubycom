@@ -41,6 +41,17 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
       url: "https://news.example.com/gusto", **attributes)
   end
 
+  def build_sponsor_package(name: "Ruby tier", **attributes)
+    SponsorPackage.new(name:, price_usd: 10_000, summary: "High visibility",
+      benefits: ["Dedicated exhibition space", "Up to 5 conference tickets", "3 SF Ruby job board postings"], **attributes)
+  end
+
+  def build_sponsor_tier(name, sponsors:, **attributes)
+    SponsorTier.new(name:, **attributes).tap do |tier|
+      sponsors.each { |sponsor_name, logo_shape| tier.sponsorships.build(company: Company.new(name: sponsor_name, url: "https://#{sponsor_name.parameterize}.example.com", logo_shape:)) }
+    end
+  end
+
   def build_host(name: "Sentry", profile: {}, open_source: [])
     Company.new(slug: name.parameterize, name:, url: "https://#{name.parameterize}.example.com", founded_year: 2008,
       host_profile: HostProfile.new(summary: "Application monitoring that helps developers see what actually matters.",

@@ -12,6 +12,7 @@ class Avo::Resources::Conference < Avo::BaseResource
     field :venue, as: :text
     field :time_zone, as: :text, hide_on: :index
     field :luma_url, as: :text, name: "Luma URL", hide_on: :index, help: "The ticket page; every ticket link adds its placement to it"
+    field :sponsor_packages, as: :has_many
     field :sponsor_tiers, as: :has_many
   end
 end

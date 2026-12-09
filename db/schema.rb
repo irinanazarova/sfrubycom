@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_09_000002) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_09_000003) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -71,9 +71,11 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_09_000002) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.boolean "startups_on_rails_interview", default: false, null: false
+    t.string "logo_shape"
     t.index ["slug"], name: "index_companies_on_slug", unique: true
     t.check_constraint "funding_stage IN ('pre_seed', 'seed', 'series_a', 'series_b', 'series_c_plus', 'bootstrapped', 'public', 'acquired', 'pe_owned')", name: "companies_funding_stage"
     t.check_constraint "growth_stage IN ('seed', 'early', 'growth', 'large')", name: "companies_growth_stage"
+    t.check_constraint "logo_shape IN ('wide', 'tall')", name: "companies_logo_shape"
   end
 
   create_table "company_aliases", force: :cascade do |t|
@@ -220,6 +222,23 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_09_000002) do
     t.index ["record_type", "record_id"], name: "index_revisions_on_record"
   end
 
+  create_table "sponsor_packages", force: :cascade do |t|
+    t.integer "conference_id", null: false
+    t.string "name", null: false
+    t.string "emoji"
+    t.integer "price_usd"
+    t.string "payment_url"
+    t.text "summary", null: false
+    t.string "badge"
+    t.boolean "featured", default: false, null: false
+    t.json "benefits", default: [], null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["conference_id", "name"], name: "index_sponsor_packages_on_conference_id_and_name", unique: true
+    t.index ["conference_id"], name: "index_sponsor_packages_on_conference_id"
+  end
+
   create_table "sponsor_tiers", force: :cascade do |t|
     t.integer "conference_id", null: false
     t.string "name", null: false
@@ -227,8 +246,14 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_09_000002) do
     t.boolean "job_board", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "logo_size", default: "md", null: false
+    t.string "heading_tone", default: "accent", null: false
+    t.boolean "shares_row", default: false, null: false
+    t.boolean "organizers", default: false, null: false
     t.index ["conference_id", "name"], name: "index_sponsor_tiers_on_conference_id_and_name", unique: true
     t.index ["conference_id"], name: "index_sponsor_tiers_on_conference_id"
+    t.check_constraint "heading_tone IN ('accent', 'community', 'emerald', 'muted')", name: "sponsor_tiers_heading_tone"
+    t.check_constraint "logo_size IN ('xl', 'lg', 'md', 'sm', 'xs')", name: "sponsor_tiers_logo_size"
   end
 
   create_table "sponsorships", force: :cascade do |t|
@@ -349,6 +374,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_09_000002) do
   add_foreign_key "news_items", "companies"
   add_foreign_key "open_source_projects", "companies"
   add_foreign_key "revisions", "api_tokens"
+  add_foreign_key "sponsor_packages", "conferences"
   add_foreign_key "sponsor_tiers", "conferences"
   add_foreign_key "sponsorships", "companies"
   add_foreign_key "sponsorships", "sponsor_tiers"

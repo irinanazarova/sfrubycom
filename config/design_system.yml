@@ -106,6 +106,11 @@ spacing:
         "--gap-hero-slot": Above the stats and buttons of a hero
         "--gap-hero-slot-wide": Above the stats and buttons of a hero from 48rem
         "--gap-pixel-titles": Between the stats of a hero
+        "--gap-sponsor-logos": Between the logo cards of a sponsor tier, on phones
+        "--gap-sponsor-logos-wide": Between the logo cards of a sponsor tier, on wide screens
+        "--gap-sponsor-rows": Between the rows of the sponsor wall
+        "--gap-sponsor-shared-row": Between the tiers that share a row of the sponsor wall
+        "--gap-sponsor-heading": Under the heading of a sponsor tier
     padding:
       title: "--padding-*"
       note: 'The inside of a box. -block: top and bottom; -inline: the sides.'
@@ -118,6 +123,12 @@ spacing:
         "--padding-button-inline": The sides of a button
         "--padding-card": A card
         "--padding-card-compact": A small card
+        "--padding-sponsor-xl": The sides of a logo card of an xl tier
+        "--padding-sponsor-lg": The sides of a logo card of an lg tier
+        "--padding-sponsor-md": The sides of a logo card of an md or sm tier, on phones
+        "--padding-sponsor-md-wide": The sides of a logo card of an md or sm tier, on wide screens
+        "--padding-sponsor-xs": The sides of a logo card of an xs tier, on phones
+        "--padding-sponsor-xs-wide": The sides of a logo card of an xs tier, on wide screens
         "--padding-hero": Text on a large cover image
         "--padding-row-block": Top and bottom of a row in a list or a panel
         "--padding-row-inline": The sides of a row in a list or a panel
@@ -324,6 +335,13 @@ colors:
         "--color-video-talks": The dot of a conference talk on /videos
         "--color-video-workshops": The dot of a conference workshop on /videos
         "--color-video-demos": The dot of a startup demo on /videos
+        "--color-sponsor-accent": 'The ruby of the sponsor pages: prices, a badge, a link'
+        "--color-sponsor-accent-surface": The pale ruby behind a sponsor badge or icon
+        "--color-sponsor-featured": The card of the featured sponsor package
+        "--color-tier-accent": The heading of a sponsor tier on the wall (most tiers)
+        "--color-tier-community": The heading of the community sponsor tier
+        "--color-tier-emerald": The heading of the Emerald tier
+        "--color-tier-muted": The heading of the travel and media tiers
         "--color-salary": The salary of a job
         "--color-glow": A soft white light (the spotlight behind a sprite)
     brands:
@@ -492,6 +510,34 @@ sizes:
       tokens:
         "--divider-width": The length of a decorative divider
         "--divider-thickness": The thickness of a decorative divider
+    sponsor:
+      title: Sponsor wall
+      note: 'The logo card of a sponsor grows with its tier, so the row a sponsor lands
+        in shows what it paid for. Each size has a phone value and a -wide value.'
+      tokens:
+        "--sponsor-box-xl": The height of a logo card of an xl tier (Pickaxe and the organizers in 2026)
+        "--sponsor-box-xl-wide": The same, on wide screens
+        "--sponsor-box-lg": The height of a logo card of an lg tier
+        "--sponsor-box-lg-wide": The same, on wide screens
+        "--sponsor-box-md": The height of a logo card of an md tier
+        "--sponsor-box-md-wide": The same, on wide screens
+        "--sponsor-box-sm": The height of a logo card of an sm or xs tier
+        "--sponsor-box-sm-wide": The same, on wide screens
+        "--sponsor-logo-xl": The height of a logo in an xl tier
+        "--sponsor-logo-xl-wide": The same, on wide screens
+        "--sponsor-logo-lg": The height of a logo in an lg tier
+        "--sponsor-logo-lg-wide": The same, on wide screens
+        "--sponsor-logo-md": The height of a logo in an md tier
+        "--sponsor-logo-md-wide": The same, on wide screens
+        "--sponsor-logo-sm": The height of a logo in an sm tier
+        "--sponsor-logo-sm-wide": The same, on wide screens
+        "--sponsor-logo-xs": The height of a logo in an xs tier
+        "--sponsor-logo-xs-wide": The same, on wide screens
+        "--sponsor-logo-tall": 'A tall logo (characters above a wordmark): drawn taller,
+          so it reads as large as its row'
+        "--sponsor-logo-tall-wide": The same, on wide screens
+        "--sponsor-logo-wide-max": 'The widest a wide logo (a mark and two words on one
+          line) gets, so it does not dwarf its row'
 radius:
   groups:
     radius:

@@ -1,0 +1,15 @@
+module SponsorPackages
+  class PackagePreview < ApplicationViewComponentPreview
+    self.default_preview_template = "sponsor_packages/package_preview/default"
+
+    # @!group States
+    def featured_with_payment_link = render_with(package: build_sponsor_package(name: "Pickaxe tier", emoji: "⛏️", price_usd: 20_000,
+      summary: "Maximum visibility", badge: "Most visibility", featured: true, payment_url: "https://buy.stripe.com/pickaxe"))
+
+    def with_payment_link = render_with(package: build_sponsor_package(payment_url: "https://buy.stripe.com/ruby"))
+
+    def without_price = render_with(package: build_sponsor_package(name: "Afterparty", price_usd: nil, summary: "Exclusive branding",
+      benefits: ["Up to 10 conference tickets", "Exclusive branding at the afterparty"]))
+    # @!endgroup
+  end
+end

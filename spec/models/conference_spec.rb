@@ -34,6 +34,28 @@ describe Conference do
     end
   end
 
+  describe "#previous" do
+    it "is the conference of the year before, if there was one" do
+      first = create(:conference, year: 2041)
+      second = create(:conference, year: 2042)
+
+      expect([second.previous, first.previous]).to eq([first, nil])
+    end
+  end
+
+  describe "#sponsors_count" do
+    it "counts each sponsoring company once, without the organizers" do
+      conference = create(:conference)
+      company = create(:company)
+      create(:sponsorship, sponsor_tier: create(:sponsor_tier, conference:), company:)
+      create(:sponsorship, sponsor_tier: create(:sponsor_tier, conference:), company:)
+      create(:sponsorship, sponsor_tier: create(:sponsor_tier, conference:))
+      create(:sponsorship, sponsor_tier: create(:sponsor_tier, conference:, organizers: true))
+
+      expect(conference.sponsors_count).to eq(2)
+    end
+  end
+
   describe "validations" do
     it "ends on or after its start" do
       conference = build(:conference, starts_on: Date.new(2027, 9, 9), ends_on: Date.new(2027, 9, 8))

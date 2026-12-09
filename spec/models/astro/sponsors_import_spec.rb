@@ -4,15 +4,60 @@ describe Astro::SponsorsImport do
   subject(:import) { described_class.new(astro:) }
 
   let(:astro) { AstroData.new(root: Rails.root.join("spec/fixtures/astro")) }
+  let!(:conference_2025) { create(:conference, year: 2025) }
   let!(:conference_2026) { create(:conference, year: 2026) }
   let!(:conference_2027) { create(:conference, year: 2027) }
 
   it "imports the tiers of 2026 and 2027; a tier is on the job board by its name in 2026 and by its benefits in 2027" do
     import.call
 
-    expect(conference_2026.sponsor_tiers.map { [it.name, it.job_board] }).to eq([["Pickaxe Sponsor", true], ["Community Sponsor", false]])
+    expect(conference_2026.sponsor_tiers.map { [it.name, it.job_board] }).to eq([["Organizers", false], ["Pickaxe Sponsor", true], ["Community Sponsor", false]])
     expect(conference_2027.sponsor_tiers.map { [it.name, it.job_board] }).to eq([["Ruby tier", true], ["Community tier", false]])
     expect(Company.job_board_sponsors.pluck(:name)).to contain_exactly("Buildkite", "Typesense")
+  end
+
+  it "imports how the 2026 wall shows each tier and the logos that are wide or tall" do
+    import.call
+
+    expect(conference_2026.sponsor_tiers.map { [it.organizers, it.logo_size, it.heading_tone, it.shares_row] })
+      .to eq([[true, "xl", "accent", true], [false, "xl", "accent", true], [false, "md", "community", false]])
+    expect(Company.where.not(logo_shape: nil).pluck(:name, :logo_shape)).to contain_exactly(["Evil Martians", "tall"], ["Buildkite", "wide"])
+  end
+
+  it "stops at a 2026 tier without a size, so a new tier never shows at a default size" do
+    tiers = astro.read("src/data/sponsors.js", export: "conference2026SponsorTiers")
+    allow(astro).to receive(:read).and_call_original
+    allow(astro).to receive(:read).with("src/data/sponsors.js", export: "conference2026SponsorTiers").and_return(tiers.map { it.except("size") })
+
+    expect { import.call }.to raise_error(KeyError, /size/)
+  end
+
+  it "keeps a logo shape that an organizer chose" do
+    buildkite = create(:company, slug: "buildkite", name: "Buildkite", logo_shape: "tall")
+
+    import.call
+
+    expect(buildkite.reload.logo_shape).to eq("tall")
+  end
+
+  it "imports the 2025 sponsors by tier, and fixes the 2025 Intercom record named Avo" do
+    import.call
+
+    expect(conference_2025.sponsor_tiers.map { [it.name, it.job_board, it.companies.map(&:name)] })
+      .to eq([["Pickaxe ⛏️", false, ["PlanetScale", "Chime"]], ["Ruby", false, ["Intercom"]]])
+  end
+
+  it "imports the 2026 and 2027 packages with their prices and benefits, and deletes the ones that left the file" do
+    gone = create(:sponsor_package, conference: conference_2026)
+
+    import.call
+
+    expect(conference_2026.sponsor_packages.map { it.slice(:name, :emoji, :price_usd, :payment_url, :summary, :badge, :featured, :benefits).values }).to eq([
+      ["Pickaxe tier", "⛏️", 20_000, "https://buy.stripe.com/pickaxe", "Maximum visibility", "Most visibility", true, ["Premium exhibition space", "Up to 10 conference tickets"]],
+      ["Afterparty", nil, nil, nil, "Exclusive branding", nil, false, ["Exclusive branding at the afterparty"]]
+    ])
+    expect(conference_2027.sponsor_packages.pluck(:name, :price_usd)).to eq([["Ruby tier", 10_000], ["Community tier", nil]])
+    expect(SponsorPackage.exists?(gone.id)).to be(false)
   end
 
   it "finds a sponsor that another import created and gives it the sponsor's logo" do
@@ -27,6 +72,6 @@ describe Astro::SponsorsImport do
   it "can run again" do
     import.call
 
-    expect { import.call }.not_to change { [SponsorTier.count, Sponsorship.count, Company.count] }
+    expect { import.call }.not_to change { [SponsorTier.count, Sponsorship.count, SponsorPackage.count, Company.count] }
   end
 end

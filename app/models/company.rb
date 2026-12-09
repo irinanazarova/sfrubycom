@@ -4,6 +4,7 @@ class Company < ApplicationRecord
   UNICORN_VALUATION_USD = 1_000_000_000
   FUNDING_STAGES = %w[pre_seed seed series_a series_b series_c_plus bootstrapped public acquired pe_owned].freeze
   GROWTH_STAGES = %w[seed early growth large].freeze
+  LOGO_SHAPES = %w[wide tall].freeze
 
   has_one_attached :logo do |logo|
     logo.variant :card, resize_to_limit: [480, 224], format: :webp, process: :later
@@ -21,6 +22,7 @@ class Company < ApplicationRecord
 
   enum :funding_stage, FUNDING_STAGES.index_with(&:itself), prefix: true, validate: {allow_nil: true}
   enum :growth_stage, GROWTH_STAGES.index_with(&:itself), prefix: true, validate: {allow_nil: true}
+  enum :logo_shape, LOGO_SHAPES.index_with(&:itself), prefix: :logo, validate: {allow_nil: true}
 
   normalizes :slug, with: -> { it.strip.downcase.tr("_", "-") }
 

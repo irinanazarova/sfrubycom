@@ -1,4 +1,6 @@
 class Sponsorship < ApplicationRecord
+  include Revisable
+
   belongs_to :sponsor_tier
   belongs_to :company
 

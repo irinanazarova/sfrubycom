@@ -4,8 +4,8 @@ class Avo::Resources::Sponsorship < Avo::BaseResource
 
   def fields
     field :id, as: :id
-    field :company, as: :belongs_to, readonly: true
-    field :sponsor_tier, as: :belongs_to, readonly: true
-    field :position, as: :number, readonly: true
+    field :company, as: :belongs_to
+    field :sponsor_tier, as: :belongs_to
+    field :position, as: :number, help: "The order in the tier: lower comes first"
   end
 end
