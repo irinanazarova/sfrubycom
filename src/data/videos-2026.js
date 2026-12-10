@@ -1,5 +1,6 @@
 // Talk videos from the 2026 conference, published on the Evil Martians channel
-// (https://www.youtube.com/@evil.martians/videos). Day 1 went up on Dec 1, 2026.
+// (https://www.youtube.com/@evil.martians/videos). Day 1 went up on Dec 1, 2026,
+// Day 2 on Dec 2.
 //
 // Keyed by speakerKey (src/utils/cfpTalks.js), the key every 2026 surface
 // shares. Only what YouTube has lives here: the video id and its length in
@@ -8,7 +9,7 @@
 // from the talk on the schedule.
 //
 // Rendered by the homepage recap, /2026 (the schedule's slots and speaker
-// cards), /videos and the Markdown twins. Add Day 2 here as it is published.
+// cards), /videos and the Markdown twins. Listed in stage order.
 export const talkVideos2026 = {
     "irina-nazarova": { youtubeId: "lsYyTPKoHEM", seconds: 2231 },
     "vladimir-dementyev": { youtubeId: "vZxMkzulpXg", seconds: 2369 },
@@ -20,6 +21,17 @@ export const talkVideos2026 = {
     "cj-avilla": { youtubeId: "CVGV2U55ypY", seconds: 1563 },
     "sergey-karayev": { youtubeId: "_fFr6rOCyqE", seconds: 1582 },
     "ryan-sherlock": { youtubeId: "1fE5jYEPPCI", seconds: 2330 },
+    // Day 2
+    "rosa-gutierrez": { youtubeId: "7O0rBvLiFbc", seconds: 1500 },
+    "celina-lopez": { youtubeId: "CR_nDR4PF2c", seconds: 1561 },
+    "jason-bosco": { youtubeId: "mUDgxuiFsMA", seconds: 2205 },
+    "marco-roth": { youtubeId: "vzQLXyNSVlw", seconds: 1865 },
+    "alex-coomans": { youtubeId: "Vt0qFBcNpLE", seconds: 1738 },
+    "phillip-campbell": { youtubeId: "7uMfhdAgxuk", seconds: 1866 },
+    "peter-zhu": { youtubeId: "0J15n70WU2c", seconds: 1661 },
+    "cole-robertson": { youtubeId: "DvgrdNcTbAI", seconds: 1694 },
+    "jason-thomas": { youtubeId: "69R4AtgBozg", seconds: 1562 },
+    "chris-oliver": { youtubeId: "ibwWFgdNAZ0", seconds: 2271 },
 };
 
 // The welcome words on each day are not talks and have no speaker profile.
