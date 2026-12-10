@@ -368,8 +368,8 @@ export const jobs = {
     description:
       "Gustie Assist is the AI agent platform behind Gusto support. You build the agent runtime, tool layer, backend and frontend, with human approval and an auditable permissions model, plus evaluation and monitoring. The backend is Rails and GraphQL.",
     chips: ["Fullstack", "AI/ML", "GraphQL", "AI-native"],
-    url: "https://job-boards.greenhouse.io/gusto/jobs/8095028",
-    postedDate: "2026-10-24",
+    url: "https://job-boards.greenhouse.io/gusto/jobs/8417564",
+    postedDate: "2026-12-09",
   },
   "staff-software-engineer-payroll-platform-gusto": {
     id: "staff-software-engineer-payroll-platform-gusto",
@@ -1877,6 +1877,10 @@ export const jobs = {
    * one of "Java, Ruby, Python, or similar"). Handshake, Flexport and
    * Calendly are still open; Flexport is dropped because Rails is only "a
    * plus" behind Java/Spring.
+   *
+   * Added December 9, 2026
+   *   brightwheel (Series C 2021, ~$600M) — remote US, Rails + Sidekiq backend
+   *     Senior AI SWE, Product (2+ yrs, reposted) — $133K–$189K — https://jobs.ashbyhq.com/brightwheel/42cd2fe8-0578-44b1-88a5-e57a58c8a796
    *
    * Added December 4, 2026
    *   Affinity (Series C+)
