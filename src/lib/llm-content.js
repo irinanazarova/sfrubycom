@@ -355,7 +355,7 @@ Every package with its benefits: ${SITE}/sponsor-2027.md. Questions: ${SPONSOR_C
 
 ## 2026
 
-The 2026 conference ran Nov 10-12 at SFJAZZ. Thank you to every speaker, sponsor, volunteer and attendee. Day 1 talks are out. Day 2 talks and photos are coming.
+The 2026 conference ran Nov 10-12 at SFJAZZ. Thank you to every speaker, sponsor, volunteer and attendee. The talks are out. Photos are coming.
 
 ${videos2026Lines().join("\n")}
 
@@ -388,7 +388,7 @@ export function conference2026Markdown() {
 
 > Nov 10-12, 2026 at SFJAZZ Center, San Francisco. Two days of Ruby talks for small teams and big teams, Day 1 AI-heavy and Day 2 AI-light, then a community day. Organized by [Evil Martians](https://evilmartians.com).
 
-Year two of the conference, run by SF Ruby (${SITE}), the community for Ruby developers and founders in San Francisco. While Small teams were in a talk, Big teams were in a conversation group, then they swapped. Keynotes were for everyone. Day 1 talks are out, linked below. Day 2 talks and photos are coming.
+Year two of the conference, run by SF Ruby (${SITE}), the community for Ruby developers and founders in San Francisco. While Small teams were in a talk, Big teams were in a conversation group, then they swapped. Keynotes were for everyone. The talks are out, linked below. Photos are coming.
 
 - The schedule on the site: ${SITE}/2026#schedule
 - Next: the 2027 conference, ${CONFERENCE_2027.date} at SFJAZZ: ${SITE}/index.md
