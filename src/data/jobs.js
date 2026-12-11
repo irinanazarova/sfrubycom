@@ -1905,6 +1905,7 @@ export const jobs = {
    *     Senior Platform Engineer (Infrastructure) — remote US, scaling the Rails stack (repost) — https://job-boards.greenhouse.io/fleetio/jobs/5283554007
    *   Braze (NASDAQ: BRZE)
    *     Staff SWE, Messaging Experience — SF hybrid, Rails and React — https://job-boards.greenhouse.io/braze/jobs/8350523
+   *     Senior SWE I, Product Partnerships — SF hybrid, Ruby and Rails with React, $128.8K–$209.4K — https://job-boards.greenhouse.io/braze/jobs/8473586
    *   GitLab (NASDAQ: GTLB)
    *     Intermediate Fullstack Engineer, Subscription Lifecycle — remote US, Rails required, $115.2K–$194.4K — https://job-boards.greenhouse.io/gitlab/jobs/8922249002
    *
