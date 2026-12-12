@@ -1890,6 +1890,12 @@ export const jobs = {
    *   Affinity (Series C+)
    *     Senior Engineering Manager, Core — SF hybrid or US remote, hands-on, Ruby and PostgreSQL back end, $190K–$275K — https://jobs.ashbyhq.com/affinity.co/e21e7884-1325-4d08-8739-dd89ff273c2a
    *
+   * Added December 12, 2026
+   *   Braze (NASDAQ: BRZE)
+   *     Senior SWE I, Product Partnerships — SF, Ruby and Rails with React, $140.4K–$232.2K — https://job-boards.greenhouse.io/braze/jobs/8226920
+   *   Handshake (Series F, $3.5B)
+   *     Staff SWE, Pay, Trust and Safety — SF or NYC, $254K–$317.5K, Rails and TypeScript — https://jobs.ashbyhq.com/handshake/cc0876a4-3f7e-4b3e-ba31-08f1ceb39deb
+   *
    * Added November 7, 2026
    *   Omada Health (NASDAQ: OMDA; a 2025 sponsor, not 2026)
    *     Senior Engineering Manager, Co-Intelligent Coaching — remote US, hands-on, Rails and Python, $176K–$253K by zone — https://job-boards.greenhouse.io/omadahealth/jobs/8318929
