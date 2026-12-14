@@ -961,6 +961,21 @@ export const jobs = {
     url: "https://jobs.ashbyhq.com/general-medicine/58b11e7a-90b8-4ad2-a2e5-9e0cf168ce5f",
     postedDate: "2026-10-19",
   },
+  "software-engineer-infrastructure-generalmedicine": {
+    id: "software-engineer-infrastructure-generalmedicine",
+    title: "Software Engineer, Infrastructure",
+    companyId: "generalmedicine",
+    companyName: "General Medicine",
+    companyLogo: "/company_generalmedicine.png",
+    location: "San Francisco, CA (In person, 3+ days)",
+    type: "Full-time",
+    salary: "Not disclosed",
+    description:
+      "Build the platform General Medicine's engineers ship on: AWS infrastructure in CloudFormation, CI/CD, testing infrastructure and internal developer tools. The product runs on Ruby on Rails, Next.js, TypeScript and Postgres, and the role pitches in on full-stack work when needed. Three to ten years of experience. Series B ($120M, led by a16z).",
+    chips: ["Infra", "Platform", "DevOps", "Next.js"],
+    url: "https://jobs.ashbyhq.com/general-medicine/fd910db8-211a-4a6e-8d32-075b2298538a",
+    postedDate: "2026-12-14",
+  },
   "senior-software-engineer-ascend": {
     id: "senior-software-engineer-ascend",
     title: "Senior Software Engineer",
