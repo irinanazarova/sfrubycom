@@ -1592,7 +1592,7 @@ export const jobs = {
     description:
       "Circle's Growth team owns analytics and member onboarding. This lead stays hands-on in the Rails code and manages a small team of tenured engineers. The work covers ClickHouse analytics, LLM-powered answers about a business's data, and the path from sign-up to an active member. Seven-plus years on Rails, React and TypeScript.",
     chips: ["Fullstack", "Data", "ClickHouse", "React", "Mentorship"],
-    url: "https://jobs.ashbyhq.com/circle/194a7b5d-df8d-4bb2-936d-7344d4501e11",
+    url: "https://jobs.ashbyhq.com/circle/c5813a45-dc1d-452c-9961-a303d902b69c",
     postedDate: "2026-11-07",
   },
   "software-engineer-application-platform-figma": {
