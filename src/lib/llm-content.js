@@ -439,7 +439,7 @@ export function sponsor2027Markdown() {
 
 > ${prospectus2027.headline} ${CONFERENCE_2027.date} at SFJAZZ, San Francisco.
 
-${prospectus2027.audience} ${prospectus2027.founders}
+${prospectus2027.audience} ${prospectus2027.founders} ${prospectus2027.meetups}
 
 ## The format
 

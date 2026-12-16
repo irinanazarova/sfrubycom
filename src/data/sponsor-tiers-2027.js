@@ -106,6 +106,7 @@ export const prospectus2027 = {
   headline: "Meet the Ruby engineers you want on your team.",
   audience: "Connect with senior and staff engineers, open-source authors, and founders in the Bay Area Ruby community and beyond.",
   founders: "About 25% of attendees are founders or founding engineers.",
+  meetups: "Every month, 60 to 100 engineers come to the SF Ruby meetup.",
   foundersSource: "An approximate audience mix, estimated by SF Ruby organizers.",
   productTitle: "Meet the people choosing the stack",
   productText: "Founders and founding engineers build products and choose the tools behind them. For developer tools and infrastructure teams, SF Ruby is a place for product conversations, demos at your exhibition space, and technical feedback.",
@@ -117,7 +118,7 @@ export const prospectus2027 = {
 // 2027 attendance is a target; 2025 is the only completed, sold-out year.
 export const sponsorStats2027 = [
   { value: String(CONFERENCE_2027.attendanceTarget), label: "2027 attendance target" },
-  { value: "~25%", label: "Founders & founding engineers" },
+  { value: "60-100", label: "Engineers at every monthly meetup" },
   { value: "3,000+", label: "Luma subscribers" },
   { value: "800", label: "Slack members" },
 ];
