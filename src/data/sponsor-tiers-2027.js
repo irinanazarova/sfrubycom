@@ -107,7 +107,7 @@ export const prospectus2027 = {
   headline: "Meet the Ruby engineers you want on your team.",
   audience: "Connect with senior and staff engineers, open-source authors, and founders in the Bay Area Ruby community and beyond.",
   founders: "About 25% of attendees are founders or founding engineers.",
-  foundersSource: "Approximate audience mix provided by SF Ruby organizers; not a forecast of 2027 registrations.",
+  foundersSource: "An approximate audience mix, estimated by SF Ruby organizers.",
   productTitle: "Meet the people choosing the stack",
   productText: "Founders and founding engineers build products and choose the tools behind them. For developer tools and infrastructure teams, SF Ruby is a place for product conversations, demos at your exhibition space, and technical feedback.",
   earlyTitle: "Put SF Ruby in your 2027 hiring plan",
