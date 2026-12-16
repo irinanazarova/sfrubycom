@@ -122,7 +122,7 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:20px;fon
     <div class="step"><div><h3>Choose the right package</h3><p>We'll discuss the package, availability, exhibition needs, and deliverables, then confirm reservation terms in writing.</p></div></div>
     <div class="step"><div><h3>Agree the timing</h3><p>Share your budget cycle and procurement requirements so we can agree an invoicing schedule and benefit start dates.</p></div></div>
   </div><div class="approval"><h3>For your internal approval</h3><p><strong>Event:</strong> SF Ruby 2027, September 9 at SFJAZZ, San Francisco; community day follows.</p><p><strong>Audience:</strong> 450 attendees targeted. Senior and staff engineers, open-source authors, and founders.</p><p><strong>Investment:</strong> $4,000 / $10,000 / $20,000 USD. Afterparty quoted individually.</p><p style="margin:0"><strong>Organizer:</strong> Evil Martians with the SF Ruby community.</p></div></div>
-  <div class="contact"><h3>Let's plan your sponsorship.</h3><a href="${mail()}">${esc(contact.email)}</a><p>Contact Vica · <a style="font-size:16px" href="https://sfruby.com/sponsor-2027/">View the online prospectus ↗</a></p></div>
+  <div class="contact"><h3>Let's plan your sponsorship.</h3><a href="${mail()}">${esc(contact.email)}</a><p>Contact Irina · <a style="font-size:16px" href="https://sfruby.com/sponsor-2027/">View the online prospectus ↗</a></p></div>
   ${footer(5)}
 </section>
 </body></html>`;
