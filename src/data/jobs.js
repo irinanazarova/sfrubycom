@@ -1893,6 +1893,10 @@ export const jobs = {
    * Calendly are still open; Flexport is dropped because Rails is only "a
    * plus" behind Java/Spring.
    *
+   * Added December 16, 2026
+   *   Fleetio (Series D, $450M, Mar 2025)
+   *     Senior Product Engineer, Parts — remote US/CA/MX, Rails and Postgres core stack — https://job-boards.greenhouse.io/fleetio/jobs/5327805007
+   *
    * Added December 9, 2026
    *   brightwheel (Series C 2021, ~$600M) — remote US, Rails + Sidekiq backend
    *     Senior AI SWE, Product (2+ yrs, reposted) — $133K–$189K — https://jobs.ashbyhq.com/brightwheel/42cd2fe8-0578-44b1-88a5-e57a58c8a796
