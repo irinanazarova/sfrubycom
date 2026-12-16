@@ -31,6 +31,9 @@ import {
 } from "../data/conference-2027.js";
 import {
   sponsorTiers2027,
+  program2026Highlights,
+  youtubeUrl as highlightUrl,
+  teams2026,
   whySponsor2027,
   format2027,
   sponsorFaq2027,
@@ -444,6 +447,12 @@ ${prospectus2027.audience} ${prospectus2027.founders} ${prospectus2027.meetups}
 ## The format
 
 ${format}
+
+## On the 2026 stage
+
+${teams2026}
+
+${program2026Highlights.map((h) => `- **${h.name}**, ${h.role}. ${h.line} [Watch](${highlightUrl(h)})`).join("\n")}
 
 ## Why sponsor
 
