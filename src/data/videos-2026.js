@@ -45,6 +45,17 @@ export const openingVideos2026 = [
         youtubeId: "TCefxIUTDvA",
         seconds: 244,
     },
+    // Recorded for the opening keynote and played inside it at 0:49; cut out
+    // and published on its own on Dec 16, 2026.
+    {
+        day: 1,
+        date: "2026-11-10",
+        title: "Opening address",
+        speaker: "Garry Tan",
+        org: "Y Combinator",
+        youtubeId: "IC0vY5NACpM",
+        seconds: 107,
+    },
 ];
 
 export const videoFor2026 = (key) => talkVideos2026[key] ?? null;

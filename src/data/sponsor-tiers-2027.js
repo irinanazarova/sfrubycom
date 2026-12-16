@@ -118,10 +118,10 @@ export const prospectus2027 = {
 // Who was on the 2026 stage, for a CTO deciding whether their peers are in
 // the room. Names and companies a Sentry or Figma engineering leader
 // recognizes. `video` is a YouTube id from videos-2026.js, `start` a second
-// offset; Garry Tan spoke by video inside the opening keynote.
+// offset. Garry Tan spoke by video; his address is its own upload.
 // Ryan Sherlock's title: rubyonrails.org/world/2026/speakers/ryan-sherlock.
 export const program2026Highlights = [
-  { name: "Garry Tan", role: "President & CEO, Y Combinator", line: "Opened the conference by video: Ruby's best years might be ahead of it.", video: "lsYyTPKoHEM", start: 49 },
+  { name: "Garry Tan", role: "President & CEO, Y Combinator", line: "Opened the conference by video: Ruby's best years might be ahead of it.", video: "IC0vY5NACpM" },
   { name: "Ryan Sherlock", role: "Senior Director of Engineering, Fin", line: "How Fin ships when agents write over 95% of pull requests in a three-million-line Rails monolith.", video: "1fE5jYEPPCI" },
   { name: "CJ Avilla", role: "Anthropic", line: "Built AI agents into a Rails app live on stage, on Claude Managed Agents.", video: "CVGV2U55ypY" },
   { name: "Alex Coomans", role: "Persona", line: "Keeping state safe across threads, fibers and jobs in Persona's identity platform.", video: "Vt0qFBcNpLE" },
