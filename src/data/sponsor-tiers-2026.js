@@ -68,7 +68,7 @@ export const sponsorTiers2026 = [
 
 // Where a sponsor writes: the page's email modal and the twin both use it.
 export const SPONSOR_CONTACT = {
-  email: "vicamelnikova@evilmartians.com",
+  email: "irina@evilmartians.com",
   subject: "SF Ruby 2026 Sponsorship",
 };
 

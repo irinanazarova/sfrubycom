@@ -86,7 +86,7 @@ export const sponsors2027 = [];
 
 // Where a 2027 sponsor writes.
 export const SPONSOR_CONTACT_2027 = {
-  email: "vicamelnikova@evilmartians.com",
+  email: "irina@evilmartians.com",
   subject: "SF Ruby 2027 Sponsorship",
 };
 
@@ -127,7 +127,7 @@ export function sponsorInquiry2027(tier) {
   const packageName = tier ? `${tier.name} (${tier.price || "custom quote"})` : "2027 sponsorship";
   return {
     subject: `SF Ruby 2027 — ${packageName}`,
-    body: `Hi Vica,\n\nWe're interested in ${packageName} for SF Ruby 2027.\n\nCompany:\nHiring goals / product audience:\nRoles and hiring locations:\nTeam size attending:\nBudget and invoice timing:\n\nPlease send availability, package details, and reservation terms.\n`,
+    body: `Hi Irina,\n\nWe're interested in ${packageName} for SF Ruby 2027.\n\nCompany:\nHiring goals / product audience:\nRoles and hiring locations:\nTeam size attending:\nBudget and invoice timing:\n\nPlease send availability, package details, and reservation terms.\n`,
   };
 }
 
