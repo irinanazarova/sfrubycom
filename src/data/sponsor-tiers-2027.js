@@ -24,8 +24,7 @@ export const CONFERENCE_2027 = {
 
 export const sponsorTiers2027 = [
   {
-    name: "Pickaxe tier",
-    emoji: "⛏️",
+    name: "Pickaxe",
     price: "$20,000",
     description: "Bring a larger team, meet engineers at your exhibition space, and keep hiring through a year of job postings.",
     featured: true,
@@ -35,14 +34,14 @@ export const sponsorTiers2027 = [
       "Premium exhibition space",
       "Up to 10 conference tickets",
       "Unlimited SF Ruby job board postings for a year",
-      "Host a community event, with first pick: a hackathon, a Rails Girls workshop or the afterparty",
+      "Host a community event, with first pick",
       "Logo on every conference material",
       "Named in the opening and closing remarks",
       "Social media spotlight",
     ],
   },
   {
-    name: "Ruby tier",
+    name: "Ruby",
     price: "$10,000",
     description: "Give your engineers and recruiters a dedicated place to meet the community.",
     comparison: ["Dedicated", "Up to 5", "3 postings", "Host one", "Website & print", "Opening", "Recognition"],
@@ -50,14 +49,14 @@ export const sponsorTiers2027 = [
       "Dedicated exhibition space",
       "Up to 5 conference tickets",
       "3 SF Ruby job board postings",
-      "Host a community event: a hackathon, a Rails Girls workshop or the afterparty",
+      "Host a community event",
       "Logo on the website and printed materials",
       "Named in the opening remarks",
       "Social media recognition",
     ],
   },
   {
-    name: "Emerald tier",
+    name: "Emerald",
     price: "$4,000",
     description: "Join the conversations with a small team and promote an open role.",
     comparison: ["Not included", "Up to 2", "1 posting", "Not included", "Website & print", "Opening", "Recognition"],
@@ -82,7 +81,7 @@ export const sponsorTiers2027 = [
     benefits: [
       "A hackathon, a Rails Girls workshop or the afterparty",
       "At your office or a venue we choose together",
-      "Your branding at the event, with no other sponsor in it",
+      "The only sponsor brand at the event",
       "Your engineers as hosts, coaches or judges",
       "A Luma page, a place on the conference schedule and social media promotion",
     ],
@@ -93,7 +92,7 @@ export const sponsorTiers2027 = [
 // tier name from sponsorTiers2027 above. A sponsor on a tier that includes job
 // board postings is pinned on /jobs from the day it is added here
 // (isJobBoardSponsor in sponsors.js) and qualifies for the board under the
-// inclusion policy. Example: { name: "Fin", tier: "Ruby tier" }.
+// inclusion policy. Example: { name: "Fin", tier: "Ruby" }.
 export const sponsors2027 = [];
 
 // Where a 2027 sponsor writes.
@@ -111,8 +110,8 @@ export const prospectus2027 = {
   productTitle: "Meet the people choosing the stack",
   productText: "Founders and founding engineers build products and choose the tools behind them. For developer tools and infrastructure teams, SF Ruby is a place for product conversations, demos at your exhibition space, and technical feedback.",
   earlyTitle: "Put SF Ruby in your 2027 hiring plan",
-  earlyText: "2027 packages are held at 2026 prices, with invoicing scheduled around your finance team's needs. Start the conversation now to plan your team's participation and discuss the right package.",
-  nextStep: "Tell us your hiring goals, preferred package, and budget timing. We'll discuss availability, confirm deliverables and reservation terms, and agree an invoicing schedule with you.",
+  earlyText: "2027 packages are held at 2026 prices. We schedule invoicing around your budget cycle.",
+  nextStep: "Tell us your hiring goals, preferred package and budget timing.",
 };
 
 // 2027 attendance is a target; 2025 is the only completed, sold-out year.
@@ -130,7 +129,7 @@ export const tierComparisonLabels2027 = [
 export const sponsorFaq2027 = [
   { question: "What does an inquiry reserve?", answer: "An inquiry starts a conversation. Availability, any hold period, and the steps to confirm your sponsorship are agreed with you in writing." },
   { question: "Can we use our 2027 budget?", answer: "We can schedule invoicing around your finance team's needs. Include your budget timing and procurement requirements in your inquiry." },
-  { question: "What should we plan for on site?", answer: "Pickaxe and Ruby include exhibition space. Ask us to confirm placement, dimensions, equipment, staffing access, and exhibition hours as part of your proposal. The 2027 program is one day of talks on September 9, with community days on September 8 and 10." },
+  { question: "What should we plan for on site?", answer: "Pickaxe and Ruby include exhibition space. Ask us to confirm placement, dimensions, equipment, staffing access, and exhibition hours as part of your proposal." },
   { question: "Who pays for a community event?", answer: "The host covers the space, food and drinks, at your office or a venue we choose together. We plan the program, find the coaches or judges with you, and bring the attendees. Pickaxe sponsors choose their event first." },
   { question: "When do job-board benefits start?", answer: "We'll agree the start date with you. Pickaxe includes unlimited postings for a year; Ruby includes three postings; Emerald includes one." },
   { question: "How do we choose the right package?", answer: "Tell us which roles and locations you're hiring for, how many colleagues will attend, and whether you want exhibition space. For product sponsors, tell us who uses your product and what you'd like to demonstrate." },
