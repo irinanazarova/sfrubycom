@@ -31,6 +31,9 @@ import {
     prospectus2027,
     sponsorFaq2027,
     sponsorInquiry2027,
+    program2026Highlights,
+    youtubeUrl,
+    teams2026,
 } from "../data/sponsor-tiers-2027.js";
 import { markdownTwinFor } from "../lib/markdown-twins.js";
 import { palette } from "../design/tokens.mjs";
@@ -161,9 +164,20 @@ const description = `Sponsor the San Francisco Ruby Conference 2027: one day of 
                     <div id="audience" class="mb-10 scroll-mt-24">
                         <h2 class="px-font text-sm md:text-base mb-5 [text-wrap:balance]">People who build with Ruby</h2>
                         <p class="font-display text-xl font-semibold tracking-tight mb-3">{prospectus2027.founders}</p>
-                        <p class="text-gray-700 leading-relaxed mb-4 [text-wrap:pretty]">Meet people who build and maintain production systems, lead teams and take ownership of new products.</p>
-                        <p class="text-sm text-gray-600 mb-4 [text-wrap:pretty]">The 2026 program included Rosa Gutiérrez (Solid Queue), Chris Oliver (GoRails) and Carmine Paolino (RubyLLM). The 2027 lineup is not announced yet.</p>
-                        <p class="text-xs text-gray-500">{prospectus2027.foundersSource}</p>
+                        <p class="text-gray-700 leading-relaxed mb-8 [text-wrap:pretty]">{teams2026}</p>
+                        <h3 class="font-display font-semibold text-lg tracking-tight mb-4">On the 2026 stage</h3>
+                        <ul class="grid sm:grid-cols-2 gap-x-8 gap-y-5 mb-5">
+                            {program2026Highlights.map((h, i) => (
+                                <li class={i === 0 ? "sm:col-span-2" : ""}>
+                                    <a href={youtubeUrl(h)} target="_blank" rel="noopener" class="group block">
+                                        <span class="font-semibold text-gray-900 group-hover:text-ruby-700">{h.name}</span>
+                                        <span class="block text-sm font-semibold text-ruby-700">{h.role}</span>
+                                        <span class="block text-sm text-gray-600 mt-1 [text-wrap:pretty]">{h.line} <span class="text-ruby-700 underline underline-offset-2 whitespace-nowrap">Watch</span></span>
+                                    </a>
+                                </li>
+                            ))}
+                        </ul>
+                        <p class="text-xs text-gray-500">The 2027 lineup is not announced yet. {prospectus2027.foundersSource}</p>
                     </div>
                     <!-- Why sponsor: hiring and engineering reputation, written for a company that
                          already runs Ruby at scale. -->

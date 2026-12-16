@@ -9,10 +9,9 @@ import {
   CONFERENCE_2027 as event, SPONSOR_CONTACT_2027 as contact,
   PROSPECTUS_2027_PDF, prospectus2027 as copy, sponsorTiers2027 as tiers,
   sponsorStats2027 as stats, tierComparisonLabels2027 as labels,
-  format2027, sponsorInquiry2027,
+  format2027, sponsorInquiry2027, program2026Highlights, youtubeUrl, teams2026,
 } from "../src/data/sponsor-tiers-2027.js";
 import { conference2026SponsorTiers, sponsors as sponsors2025 } from "../src/data/sponsors.js";
-import { conferenceSpeakers } from "../src/data/conference-2026.js";
 import { palette as p } from "../src/design/tokens.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -37,11 +36,9 @@ const sponsor = (name) => {
   if (!s) throw new Error(`Missing sponsor: ${name}`);
   return `<a class="sponsor" href="${esc(s.url)}"><img alt="${esc(s.name)}" src="${asset(s.logo)}" /></a>`;
 };
-const speakers = ["Rosa Gutiérrez", "Chris Oliver", "Carmine Paolino"].map((name) => {
-  const s = conferenceSpeakers.find((s) => s.name === name);
-  if (!s) throw new Error(`Missing speaker: ${name}`);
-  return `<div class="speaker"><img src="${asset(s.pixel)}" alt="" /><div><strong>${esc(s.name)}</strong><p>${esc(s.bio)}</p></div></div>`;
-}).join("");
+const highlights = program2026Highlights.map((h, i) =>
+  `<a class="hl${i === 0 ? " hl-lead" : ""}" href="${esc(youtubeUrl(h))}"><strong>${esc(h.name)}</strong><span class="hl-role">${esc(h.role)}</span><span class="hl-line">${esc(h.line)}</span></a>`,
+).join("");
 const paid = tiers.filter((t) => t.price);
 const host = tiers.find((t) => t.priceLabel);
 
@@ -55,7 +52,7 @@ const html = `<!doctype html><html lang="en"><head><meta charset="utf-8" />
 .page{width:1152px;height:864px;padding:42px 62px 80px;position:relative;break-after:page;overflow:hidden}.page:last-child{break-after:auto}
 h1,h2,h3,p{margin:0}h1{font-size:58px;line-height:1.12;letter-spacing:-2px;font-weight:700}h2{font-size:38px;line-height:1.16;letter-spacing:-1.2px;margin:10px 0 16px}h3{font-size:23px;line-height:1.3;margin-bottom:12px}p{margin-bottom:10px}a{color:inherit;text-underline-offset:4px}.eyebrow{font:12px/1.7 Pixel,monospace;color:${p.ruby[700]};letter-spacing:.4px}.intro{font-size:18px;line-height:1.5;max-width:900px}.muted{color:${p.dark[600]}}.small{font-size:13px;line-height:1.5}.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}.box{padding:26px;background:${p.ruby[50]};border-top:4px solid ${p.ruby[500]}}.box p:last-child{margin:0}.rule{border:0;border-top:1px solid ${p.dark[200]};margin:18px 0}.pill{display:inline-block;background:${p.gold[400]};color:${p.dark[900]};padding:10px 18px;font-weight:700;text-decoration:none;font-size:17px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:32px}.stat{border-top:2px solid ${p.ruby[400]};padding-top:14px}.stat strong{display:block;font-size:38px;line-height:1.2;margin-bottom:8px}.stat span{font-size:14px;line-height:1.4;display:block}footer{position:absolute;bottom:26px;left:62px;right:62px;display:flex;justify-content:space-between;gap:16px;font-size:10px;letter-spacing:.5px;border-top:1px solid ${p.dark[300]};padding-top:16px}
 .cover{background:${p.sky[950]};color:${p.white};display:flex;flex-direction:column;align-items:flex-start}.cover .eyebrow{color:${p.gold[400]}}.cover h1{max-width:730px;margin:16px 0}.cover .intro{max-width:710px;color:${p.sky[100]}}.cover .mascot{position:absolute;right:60px;top:76px;width:215px;image-rendering:pixelated;opacity:.95}.cover .heading{max-width:760px;position:relative}.cover .event{margin-top:28px;font-size:20px}.cover .stats{margin-top:auto;width:100%}.cover .stat strong{color:${p.gold[400]}}.cover footer{border-color:${p.sky[700]};color:${p.sky[100]}}.cover .pill{margin-top:10px}
-.audience-number{font-size:70px;color:${p.ruby[600]};line-height:1;font-weight:700}.audience-box{display:grid;grid-template-columns:235px 1fr;gap:24px;align-items:center;padding:18px 26px;background:${p.ruby[50]};margin:16px 0}.audience-box p{margin:0}.speakers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:16px 0}.speaker{display:flex;align-items:start;gap:10px}.speaker img{width:88px;height:88px;object-fit:contain;image-rendering:pixelated}.speaker strong{font-size:15px}.speaker p{font-size:13px;line-height:1.5;margin-top:8px}.sponsor-row{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin:20px 0}.sponsor{height:53px;display:flex;align-items:center;justify-content:center}.sponsor img{max-width:128px;max-height:28px;object-fit:contain}.sponsor img[alt="Gusto"],.sponsor img[alt="Chime"]{max-height:24px}
+.audience-number{font-size:52px;color:${p.ruby[600]};line-height:1;font-weight:700}.audience-box{display:grid;grid-template-columns:170px 1fr;gap:20px;align-items:center;padding:14px 24px;background:${p.ruby[50]};margin:12px 0 6px}.audience-box h3{font-size:20px;margin-bottom:4px}.audience-box p{margin:0}.highlights{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;margin:10px 0 12px}.hl{display:block;text-decoration:none}.hl-lead{grid-column:1/-1}.hl strong{font-size:16px}.hl-role{display:block;font-size:13px;font-weight:700;color:${p.ruby[700]}}.hl-line{display:block;font-size:13px;line-height:1.45;color:${p.dark[700]}}.sponsor-row{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin:8px 0 10px}.sponsor{height:53px;display:flex;align-items:center;justify-content:center}.sponsor img{max-width:128px;max-height:28px;object-fit:contain}.sponsor img[alt="Gusto"],.sponsor img[alt="Chime"]{max-height:24px}
 .program{grid-template-columns:1fr 1fr}.venue{width:100%;height:225px;object-fit:cover}.program h3{margin-top:18px}.program p{font-size:16px}.program .detail{margin-top:18px}.program .detail:first-child{margin-top:0}.program .detail strong{display:block;font-size:17px;margin-bottom:5px}.product{margin-top:18px;padding:18px 24px;background:${p.sky[50]};border-left:5px solid ${p.sky[600]}}.product p{font-size:16px;margin:0}
 table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:14px;font-size:15px}th,td{padding:8px 15px;border-bottom:1px solid ${p.dark[200]};vertical-align:top;text-align:left}thead th{background:${p.sky[950]};color:${p.white};font-size:20px}thead td{background:${p.sky[950]};width:24%}thead th:nth-child(2){box-shadow:inset 0 4px 0 ${p.gold[400]}}td.na{color:${p.dark[400]}}thead .price{display:block;color:${p.gold[400]};font-size:25px;margin-top:5px}tbody th{font-weight:600;color:${p.dark[600]}}tbody td:nth-child(2){background:${p.ruby[50]}}.party{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:22px 26px;background:${p.ruby[50]};margin-top:16px}.party h3{font-size:21px;margin-bottom:4px}.party p{font-size:15px;margin:0}.party .party-meta{font-size:14px;font-weight:700;color:${p.ruby[700]};margin-bottom:8px}.party ul{margin:0;padding-left:18px;font-size:15px;line-height:1.5}.package-note{font-size:12px;color:${p.dark[600]};margin-top:14px}
 .steps{counter-reset:step;display:grid;gap:18px;margin:18px 0}.step{display:grid;grid-template-columns:42px 1fr;gap:18px}.step::before{counter-increment:step;content:'0' counter(step);font:15px Pixel;color:${p.ruby[600]};padding-top:7px}.step h3{font-size:20px;margin-bottom:5px}.step p{font-size:15px;margin:0}.contact{background:${p.sky[950]};color:${p.white};padding:22px;margin-top:18px}.contact h3{color:${p.gold[400]}}.contact a{font-size:24px}.contact p{margin:8px 0 0;font-size:16px}.approval{font-size:15px;padding:20px;background:${p.ruby[50]};margin-top:18px;align-self:start}
@@ -74,11 +71,10 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:14px;fon
 <section class="page">
   ${eyebrow("THE PEOPLE")}
   <h2>Engineers who build.<br />People who take ownership.</h2>
-  <div class="audience-box"><div class="audience-number">~25%</div><div><h3>Founders &amp; founding engineers</h3><p>People with experience building products, choosing tools, and taking an idea into production.</p></div></div>
-  <p class="small muted">${esc(copy.foundersSource)}</p>
-  <h3 style="margin-top:22px">A sample of the 2026 program</h3>
-  <div class="speakers">${speakers}</div>
-  <p class="small muted">2026 speakers, shown as examples. The 2027 lineup is not announced yet.</p>
+  <p class="intro">${esc(teams2026)} ${esc(copy.founders)}</p>
+  <h3 style="margin-top:14px">On the 2026 stage</h3>
+  <div class="highlights">${highlights}</div>
+  <p class="small muted">Each name links to the talk. The 2027 lineup is not announced yet. ${esc(copy.foundersSource)}</p>
   <hr class="rule" />
   <h3>Among our 2026 sponsors</h3>
   <div class="sponsor-row">${["Buildkite", "Figma", "Gusto", "Persona", "Chime", "WorkOS"].map(sponsor).join("")}</div>
