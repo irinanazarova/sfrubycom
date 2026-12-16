@@ -19,7 +19,7 @@ import EmailModal from "../components/EmailModal.astro";
 import PageHero from "../components/PageHero.astro";
 import SponsorTiers from "../components/SponsorTiers.astro";
 import CompaniesAttending from "../components/CompaniesAttending.astro";
-import { sponsors as sponsors2025 } from "../data/sponsors.js";
+import { sponsors as sponsors2025, conference2026SponsorTiers } from "../data/sponsors.js";
 import {
     sponsorTiers2027,
     whySponsor2027,
@@ -38,7 +38,16 @@ import "../styles/global.css";
 
 const generalInquiry = sponsorInquiry2027();
 const sponsors2025Count = Object.keys(sponsors2025).length;
-const description = `Sponsor the San Francisco Ruby Conference 2027: one day of talks at SFJAZZ on ${CONFERENCE_2027.date} and a community day, with an attendance target of 450 Ruby engineers from household names and the startups building on Ruby.`;
+// The same six logos as page 2 of the PDF prospectus.
+const all2026Sponsors = conference2026SponsorTiers.flatMap((t) => t.sponsors);
+const proofLogos = ["Buildkite", "Figma", "Gusto", "Persona", "Chime", "WorkOS"].map((name) => {
+    const s = all2026Sponsors.find((x) => x.name === name);
+    if (!s) throw new Error(`sponsor-2027: missing 2026 sponsor ${name}`);
+    return s;
+});
+const paidTiers = sponsorTiers2027.filter((t) => t.price);
+const hostOption = sponsorTiers2027.find((t) => !t.price);
+const description = `Sponsor the San Francisco Ruby Conference 2027: one day of talks at SFJAZZ on ${CONFERENCE_2027.date} and community days on September 8 and 10, with an attendance target of 450 Ruby engineers from household names and the startups building on Ruby.`;
 ---
 
 <!doctype html>
@@ -108,7 +117,7 @@ const description = `Sponsor the San Francisco Ruby Conference 2027: one day of 
                 lede={prospectus2027.audience}
                 width="wide"
             >
-                <p class="text-sm text-white mb-5">{CONFERENCE_2027.date} · {CONFERENCE_2027.venue}, San Francisco<br />One day of talks, followed by a community day.</p>
+                <p class="text-sm text-white font-medium px-shadow-ink-sm mb-5">{CONFERENCE_2027.date} · {CONFERENCE_2027.venue}, San Francisco<br />{CONFERENCE_2027.programLine}</p>
                 <!-- The numbers come first: a sponsorship lead reads the room
                      size before the copy. -->
                 <div
@@ -116,8 +125,8 @@ const description = `Sponsor the San Francisco Ruby Conference 2027: one day of 
                 >
                     {
                         sponsorStats2027.map((s) => (
-                            <div class="px-plate flex flex-col items-center justify-center gap-1 px-3 py-3">
-                                <span class="px-font text-px10 md:text-sm text-gold-400">
+                            <div class="px-plate flex flex-col items-center justify-start gap-1.5 px-3 py-3 min-h-[5.5rem]">
+                                <span class="px-font text-sm md:text-lg text-gold-400">
                                     {s.value}
                                 </span>
                                 <span class="text-[11px] md:text-xs text-white/90 leading-tight text-center">
@@ -135,7 +144,7 @@ const description = `Sponsor the San Francisco Ruby Conference 2027: one day of 
                         href="#tiers"
                         class="px-btn px-btn--gold px-font text-px10 md:text-xs px-6 py-4 tap-press"
                     >
-                        Explore packages
+                        See packages from $4,000
                     </a>
                     <button
                         data-email-modal="sponsor-2027"
@@ -149,53 +158,31 @@ const description = `Sponsor the San Francisco Ruby Conference 2027: one day of 
 
             <section class="py-14 sm:py-16 bg-white">
                 <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="px-card bg-ruby-50 p-6 sm:p-8 mb-10">
-                        <h2 class="font-semibold text-xl mb-3">{prospectus2027.earlyTitle}</h2>
-                        <p class="text-gray-700 leading-relaxed">{prospectus2027.earlyText}</p>
-                        <a href="#tiers" class="inline-block mt-4 text-ruby-700 font-semibold underline underline-offset-4">Packages from $4,000 USD</a>
-                    </div>
                     <div id="audience" class="mb-10 scroll-mt-24">
-                        <h2 class="px-font text-sm md:text-base mb-5">People who build with Ruby</h2>
-                        <p class="text-lg font-semibold mb-3">{prospectus2027.founders}</p>
-                        <p class="text-gray-700 leading-relaxed mb-4">Senior and staff engineers, open-source authors, and founders come together here. Meet people who build and maintain production systems, lead teams, and take ownership of new products.</p>
-                        <p class="text-sm text-gray-600 mb-4">The 2026 program includes Rosa Gutiérrez (Solid Queue), Chris Oliver (GoRails), and Carmine Paolino (RubyLLM). These are examples from the 2026 program; the 2027 lineup is still to come.</p>
-                        <p class="text-xs text-gray-500">{prospectus2027.foundersSource} Attendance targets: 400 in 2026; 450 in 2027.</p>
+                        <h2 class="px-font text-sm md:text-base mb-5 [text-wrap:balance]">People who build with Ruby</h2>
+                        <p class="font-display text-xl font-semibold tracking-tight mb-3">{prospectus2027.founders}</p>
+                        <p class="text-gray-700 leading-relaxed mb-4 [text-wrap:pretty]">Meet people who build and maintain production systems, lead teams and take ownership of new products.</p>
+                        <p class="text-sm text-gray-600 mb-4 [text-wrap:pretty]">The 2026 program included Rosa Gutiérrez (Solid Queue), Chris Oliver (GoRails) and Carmine Paolino (RubyLLM). The 2027 lineup is not announced yet.</p>
+                        <p class="text-xs text-gray-500">{prospectus2027.foundersSource}</p>
                     </div>
                     <!-- Why sponsor: hiring and engineering reputation, written for a company that
                          already runs Ruby at scale. -->
                     <div id="why-sponsor" class="mb-12 scroll-mt-24">
                         <h2
-                            class="px-font text-sm md:text-base text-gray-900 mb-7"
+                            class="px-font text-sm md:text-base text-gray-900 mb-7 [text-wrap:balance]"
                         >
-                            Meet your future teammates
+                            Why sponsor
                         </h2>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                             {
                                 whySponsor2027.slice(0, 2).map((r) => (
-                                    <div class="px-card bg-white p-6 flex items-start gap-4">
-                                        <div class="w-10 h-10 rounded-lg bg-ruby-100 flex items-center justify-center flex-shrink-0">
-                                            <svg
-                                                class="w-5 h-5 text-ruby-600"
-                                                fill="none"
-                                                stroke="currentColor"
-                                                viewBox="0 0 24 24"
-                                            >
-                                                <path
-                                                    stroke-linecap="round"
-                                                    stroke-linejoin="round"
-                                                    stroke-width="2"
-                                                    d={r.icon}
-                                                />
-                                            </svg>
-                                        </div>
-                                        <div>
-                                            <h3 class="font-semibold text-gray-900">
-                                                {r.title}
-                                            </h3>
-                                            <p class="text-gray-600 text-sm mt-1 leading-relaxed">
-                                                {r.text}
-                                            </p>
-                                        </div>
+                                    <div class="px-card bg-white p-6">
+                                        <h3 class="font-display font-semibold text-lg tracking-tight text-gray-900">
+                                            {r.title}
+                                        </h3>
+                                        <p class="text-gray-600 text-sm mt-2 leading-relaxed [text-wrap:pretty]">
+                                            {r.text}
+                                        </p>
                                     </div>
                                 ))
                             }
@@ -204,14 +191,14 @@ const description = `Sponsor the San Francisco Ruby Conference 2027: one day of 
 
                     <div class="border-l-4 border-ruby-500 pl-5 mb-10">
                         <p class="text-sm font-semibold text-ruby-700 mb-2">For developer tools &amp; infrastructure sponsors</p>
-                        <h2 class="font-semibold text-xl mb-3">{prospectus2027.productTitle}</h2>
+                        <h2 class="font-display font-semibold text-xl tracking-tight mb-3">{prospectus2027.productTitle}</h2>
                         <p class="text-gray-700 leading-relaxed">{prospectus2027.productText}</p>
-                        <p class="text-sm text-gray-600 mt-3">WorkOS, Typesense, and Laravel Cloud are among our 2026 sponsors.</p>
+                        <p class="text-sm text-gray-600 mt-3">WorkOS, Typesense, and Laravel Cloud sponsored the 2026 conference.</p>
                     </div>
                     <!-- The day itself, so a sponsor knows what they are
                          buying a place at. -->
                     <div id="the-day" class="px-card bg-dark-50 p-6 sm:p-8 mb-12 scroll-mt-24">
-                        <h2 class="px-font text-sm md:text-base text-gray-900 mb-6">
+                        <h2 class="px-font text-sm md:text-base text-gray-900 mb-6 [text-wrap:balance]">
                             The 2027 conference
                         </h2>
                         <dl class="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5">
@@ -232,97 +219,79 @@ const description = `Sponsor the San Francisco Ruby Conference 2027: one day of 
                 </div>
             </section>
 
-            <!-- Proof, before the prices. The sponsor wall gets the wider
-                 column so a tier's logos stay on one row. -->
+            <!-- Proof, before the prices: the same six logos as the PDF, the
+                 full wall and the 2026 room behind toggles. -->
             <section class="pb-4 bg-white">
-                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div class="px-card bg-white p-4 sm:p-8 mb-12">
-                        <h2
-                            class="px-font text-sm md:text-base text-gray-900 mb-8 text-center"
-                        >
-                            Companies supporting SF Ruby in 2026
+                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="px-card bg-white p-6 sm:p-8 mb-12">
+                        <h2 class="px-font text-sm md:text-base text-gray-900 mb-8 text-center [text-wrap:balance]">
+                            Among our 2026 sponsors
                         </h2>
-                        <p class="text-center text-gray-700 mb-5">Buildkite, Figma, Gusto, Persona, Chime, WorkOS, Typesense, Laravel Cloud, and more.</p>
+                        <div class="grid grid-cols-3 sm:grid-cols-6 gap-6 items-center mb-8">
+                            {proofLogos.map((s) => (
+                                <a href={s.url} class="flex items-center justify-center h-10" target="_blank" rel="noopener">
+                                    <img src={s.logo} alt={s.name} class="max-h-8 max-w-full object-contain" loading="lazy" />
+                                </a>
+                            ))}
+                        </div>
+                        <p class="text-center text-sm text-gray-600 mb-6">
+                            SF Ruby 2025 sold out, with <a href="/sponsors-2025" class="text-ruby-600 underline underline-offset-2 hover:text-ruby-500">{sponsors2025Count} sponsors</a>.
+                        </p>
                         <details>
-                            <summary class="cursor-pointer text-center text-ruby-700 underline underline-offset-4 mb-6">See all 2026 sponsors</summary>
+                            <summary class="cursor-pointer text-center text-sm text-ruby-700 underline underline-offset-4 mb-6">See all 2026 sponsors</summary>
                             <SponsorTiers />
                         </details>
-                        <p class="text-center text-sm text-gray-500 mt-8">
-                            SF Ruby 2025 sold out.<br />
-                            <a
-                                href="/sponsors-2025"
-                                class="text-ruby-600 underline underline-offset-2 hover:text-ruby-500"
-                                >{sponsors2025Count} sponsors</a
-                            > including Chime, bolt.new, Cisco, Gusto and Temporal
-                            made it possible.
-                        </p>
+                        <details class="mt-3">
+                            <summary class="cursor-pointer text-center text-sm text-ruby-700 underline underline-offset-4 mb-6">See the companies that sent teams in 2026</summary>
+                            <CompaniesAttending
+                                eyebrow="The 2026 room"
+                                title="Ruby companies in the room"
+                                subtitle="Every company that brought two or more people to the 2026 conference."
+                                cta={false}
+                            />
+                        </details>
                     </div>
                 </div>
             </section>
 
-            <details class="max-w-7xl mx-auto px-4 mb-6">
-                <summary class="cursor-pointer text-center text-ruby-700 underline underline-offset-4 mb-6">Explore companies bringing teams to the 2026 conference</summary>
-            <CompaniesAttending
-                eyebrow="The 2026 room"
-                title="Ruby companies in the room"
-                subtitle="Every company bringing two or more people to the 2026 conference."
-                cta={false}
-            />
-            </details>
-
             <!-- Tiers. Email only: the 2026 Stripe links belong to 2026
                  records, so a 2027 sponsor must not pay through one. -->
             <section class="py-14 sm:py-16 bg-white">
-                <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div id="tiers" class="scroll-mt-24">
                         <h2
-                            class="px-font text-sm md:text-base text-gray-900 mb-3"
+                            class="px-font text-sm md:text-base text-gray-900 mb-3 [text-wrap:balance]"
                         >
                             Choose your 2027 package
                         </h2>
                         <p class="text-sm text-gray-600 mb-7 max-w-2xl">
-                            All prices are in USD, held at 2026 rates. We agree availability,
-                            reservation terms, and invoicing with you before confirmation.
+                            Prices in USD, held at 2026 rates.
                         </p>
-                        <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                             {
-                                sponsorTiers2027.map((tier, index) => (
+                                paidTiers.map((tier) => (
                                     <div
                                         class={`relative flex flex-col px-card p-8 ${tier.featured ? "bg-ruby-50" : "bg-white"}`}
                                     >
                                         {tier.label && (
-                                            <span class="self-start mb-3 text-[11px] font-semibold uppercase tracking-wider text-ruby-600 bg-ruby-100 rounded-full px-2.5 py-1">
+                                            <span class="px-plate px-font text-px8 text-gold-400 px-2 py-1 self-start mb-4">
                                                 {tier.label}
                                             </span>
                                         )}
-                                        <h3 class="text-lg font-bold text-gray-900">
+                                        <h3 class="font-display text-xl font-bold tracking-tight text-gray-900">
                                             {tier.name}
-                                            {tier.emoji && ` ${tier.emoji}`}
                                         </h3>
-                                        {!tier.price && <p class="mt-2 font-semibold text-ruby-700">Custom quote</p>}
-                                        {tier.price && (
-                                            <div class="px-font mt-2 text-lg md:text-xl text-ruby-600">
-                                                {tier.price}
-                                            </div>
-                                        )}
-                                        <p class="mt-3 text-sm text-gray-600">
+                                        <div class="px-font mt-2 text-lg md:text-xl text-ruby-600">
+                                            {tier.price}
+                                        </div>
+                                        <p class="mt-3 text-sm text-gray-600 [text-wrap:pretty]">
                                             {tier.description}
                                         </p>
                                         <ul class="mt-5 space-y-2.5 flex-1">
                                             {tier.benefits.map((benefit) => (
                                                 <li class="flex items-start gap-2.5 text-sm text-gray-700">
-                                                    <svg
-                                                        class="w-4 h-4 text-ruby-500 mt-0.5 flex-shrink-0"
-                                                        fill="none"
-                                                        stroke="currentColor"
-                                                        viewBox="0 0 24 24"
-                                                    >
-                                                        <path
-                                                            stroke-linecap="round"
-                                                            stroke-linejoin="round"
-                                                            stroke-width="2"
-                                                            d="M5 13l4 4L19 7"
-                                                        />
+                                                    <svg class="w-4 h-4 text-ruby-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                                                     </svg>
                                                     <span>{benefit}</span>
                                                 </li>
@@ -330,28 +299,56 @@ const description = `Sponsor the San Francisco Ruby Conference 2027: one day of 
                                         </ul>
                                         <div class="mt-6">
                                             <button
-                                                data-email-modal={`sponsor-2027-tier-${index}`}
+                                                data-email-modal={`sponsor-2027-tier-${sponsorTiers2027.indexOf(tier)}`}
                                                 class="w-full px-btn px-btn--white px-font text-px9 gap-2 px-5 py-3 justify-center tap-press"
                                             >
-                                                {tier.price ? `Ask about ${tier.name.replace(" tier", "")}` : "Request an afterparty quote"}
+                                                {`Ask about ${tier.name}`}
                                             </button>
                                         </div>
                                     </div>
                                 ))
                             }
+                            {hostOption && (
+                                <div class="sm:col-span-2 lg:col-span-3 px-card bg-ruby-50 p-8 grid md:grid-cols-2 gap-6">
+                                    <div class="flex flex-col">
+                                        <h3 class="font-display text-xl font-bold tracking-tight text-gray-900">
+                                            {hostOption.name}
+                                        </h3>
+                                        <p class="mt-1 font-semibold text-ruby-700">{hostOption.priceLabel}</p>
+                                        <p class="mt-3 text-sm text-gray-600 [text-wrap:pretty]">{hostOption.description}</p>
+                                        <div class="mt-6 md:mt-auto md:pt-6">
+                                            <button
+                                                data-email-modal={`sponsor-2027-tier-${sponsorTiers2027.indexOf(hostOption)}`}
+                                                class="px-btn px-btn--white px-font text-px9 gap-2 px-5 py-3 justify-center tap-press w-full sm:w-auto"
+                                            >
+                                                {hostOption.cta}
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <ul class="space-y-2.5">
+                                        {hostOption.benefits.map((benefit) => (
+                                            <li class="flex items-start gap-2.5 text-sm text-gray-700">
+                                                <svg class="w-4 h-4 text-ruby-500 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                                                </svg>
+                                                <span>{benefit}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            )}
                         </div>
                     </div>
 
-                    <section class="mt-12" aria-labelledby="planning-heading">
+                    <section class="mt-14 max-w-4xl" aria-labelledby="planning-heading">
                         <h2 id="planning-heading" class="px-font text-sm mb-6">Planning &amp; approval</h2>
                         {sponsorFaq2027.map((item) => (
                             <details class="border-b border-gray-200 py-4">
-                                <summary class="cursor-pointer font-semibold text-gray-900">{item.question}</summary>
+                                <summary class="cursor-pointer font-display font-semibold text-gray-900">{item.question}</summary>
                                 <p class="mt-3 text-sm text-gray-600 leading-relaxed">{item.answer}</p>
                             </details>
                         ))}
                     </section>
-                    <p class="mt-8 text-gray-700 leading-relaxed">{prospectus2027.nextStep}</p>
                     <!-- Closing ask: the tiers are the menu, this is for
                          anything that is not on it. -->
                     <div class="mt-10 flex flex-col items-center gap-4">
@@ -362,8 +359,7 @@ const description = `Sponsor the San Francisco Ruby Conference 2027: one day of 
                             Plan your 2027 sponsorship
                         </button>
                         <p class="text-sm text-gray-500 text-center max-w-xl">
-                            Write to {SPONSOR_CONTACT_2027.email}.<br />
-                            Attendance targets: 400 in 2026 and 450 in 2027.
+                            Write to {SPONSOR_CONTACT_2027.email}.
                         </p>
                     </div>
                 </div>
@@ -387,8 +383,8 @@ const description = `Sponsor the San Francisco Ruby Conference 2027: one day of 
                 email={SPONSOR_CONTACT_2027.email}
                 subject={inquiry.subject}
                 body={inquiry.body}
-                title={tier.price ? `Ask about ${tier.name.replace(" tier", "")}` : "Afterparty sponsorship"}
-                lede={`${tier.name}: ${tier.price ? `${tier.price} USD` : "custom quote"}. Email Irina to discuss availability and terms.`}
+                title={tier.cta ?? `Ask about ${tier.name}`}
+                lede={`${tier.name}: ${tier.price ? `${tier.price} USD` : tier.priceLabel}. Email Irina to discuss availability and terms.`}
                 showSubject={false}
             />;
         })}
