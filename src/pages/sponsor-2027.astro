@@ -38,7 +38,7 @@ import "../styles/global.css";
 
 const generalInquiry = sponsorInquiry2027();
 const sponsors2025Count = Object.keys(sponsors2025).length;
-const description = `Sponsor the San Francisco Ruby Conference 2027: one day of talks at SFJAZZ on ${CONFERENCE_2027.date} and a community day, with an attendance target of 450 Ruby engineers from household names and the startups building on Ruby.`;
+const description = `Sponsor the San Francisco Ruby Conference 2027: one day of talks at SFJAZZ on ${CONFERENCE_2027.date} and community days on September 8 and 10, with an attendance target of 450 Ruby engineers from household names and the startups building on Ruby.`;
 ---
 
 <!doctype html>
@@ -108,7 +108,7 @@ const description = `Sponsor the San Francisco Ruby Conference 2027: one day of 
                 lede={prospectus2027.audience}
                 width="wide"
             >
-                <p class="text-sm text-white mb-5">{CONFERENCE_2027.date} · {CONFERENCE_2027.venue}, San Francisco<br />One day of talks, followed by a community day.</p>
+                <p class="text-sm text-white mb-5">{CONFERENCE_2027.date} · {CONFERENCE_2027.venue}, San Francisco<br />{CONFERENCE_2027.programLine}</p>
                 <!-- The numbers come first: a sponsorship lead reads the room
                      size before the copy. -->
                 <div
@@ -299,7 +299,7 @@ const description = `Sponsor the San Francisco Ruby Conference 2027: one day of 
                                             {tier.name}
                                             {tier.emoji && ` ${tier.emoji}`}
                                         </h3>
-                                        {!tier.price && <p class="mt-2 font-semibold text-ruby-700">Custom quote</p>}
+                                        {!tier.price && <p class="mt-2 font-semibold text-ruby-700">{tier.priceLabel}</p>}
                                         {tier.price && (
                                             <div class="px-font mt-2 text-lg md:text-xl text-ruby-600">
                                                 {tier.price}
@@ -333,7 +333,7 @@ const description = `Sponsor the San Francisco Ruby Conference 2027: one day of 
                                                 data-email-modal={`sponsor-2027-tier-${index}`}
                                                 class="w-full px-btn px-btn--white px-font text-px9 gap-2 px-5 py-3 justify-center tap-press"
                                             >
-                                                {tier.price ? `Ask about ${tier.name.replace(" tier", "")}` : "Request an afterparty quote"}
+                                                {tier.cta ?? `Ask about ${tier.name.replace(" tier", "")}`}
                                             </button>
                                         </div>
                                     </div>
@@ -387,8 +387,8 @@ const description = `Sponsor the San Francisco Ruby Conference 2027: one day of 
                 email={SPONSOR_CONTACT_2027.email}
                 subject={inquiry.subject}
                 body={inquiry.body}
-                title={tier.price ? `Ask about ${tier.name.replace(" tier", "")}` : "Afterparty sponsorship"}
-                lede={`${tier.name}: ${tier.price ? `${tier.price} USD` : "custom quote"}. Email Irina to discuss availability and terms.`}
+                title={tier.cta ?? `Ask about ${tier.name.replace(" tier", "")}`}
+                lede={`${tier.name}: ${tier.price ? `${tier.price} USD` : tier.priceLabel}. Email Irina to discuss availability and terms.`}
                 showSubject={false}
             />;
         })}

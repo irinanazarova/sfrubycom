@@ -43,7 +43,7 @@ const speakers = ["Rosa Gutiérrez", "Chris Oliver", "Carmine Paolino"].map((nam
   return `<div class="speaker"><img src="${asset(s.pixel)}" alt="" /><div><strong>${esc(s.name)}</strong><p>${esc(s.bio)}</p></div></div>`;
 }).join("");
 const paid = tiers.filter((t) => t.price);
-const party = tiers.find((t) => t.name === "Afterparty");
+const host = tiers.find((t) => t.priceLabel);
 
 const html = `<!doctype html><html lang="en"><head><meta charset="utf-8" />
 <title>SF Ruby 2027 — Sponsorship Prospectus</title>
@@ -57,7 +57,7 @@ h1,h2,h3,p{margin:0}h1{font-size:58px;line-height:1.12;letter-spacing:-2px;font-
 .cover{background:${p.sky[950]};color:${p.white};}.cover .eyebrow{color:${p.gold[400]}}.cover h1{max-width:730px;margin:16px 0}.cover .intro{max-width:710px;color:${p.sky[100]}}.cover .mascot{position:absolute;right:60px;top:76px;width:215px;image-rendering:pixelated;opacity:.95}.cover .heading{max-width:760px;position:relative}.cover .event{margin-top:28px;font-size:20px}.cover .stats{margin-top:34px}.cover .stat strong{color:${p.gold[400]}}.cover footer{border-color:${p.sky[700]};color:${p.sky[100]}}.cover .pill{margin-top:10px}
 .audience-number{font-size:70px;color:${p.ruby[600]};line-height:1;font-weight:700}.audience-box{display:grid;grid-template-columns:235px 1fr;gap:24px;align-items:center;padding:18px 26px;background:${p.ruby[50]};margin:16px 0}.audience-box p{margin:0}.speakers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:16px 0}.speaker{display:flex;align-items:start;gap:10px}.speaker img{width:70px;height:70px;object-fit:contain;image-rendering:pixelated}.speaker strong{font-size:15px}.speaker p{font-size:13px;line-height:1.5;margin-top:8px}.sponsor-row{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin:20px 0}.sponsor{height:53px;display:flex;align-items:center;justify-content:center}.sponsor img{max-width:128px;max-height:32px;object-fit:contain}
 .program{grid-template-columns:1fr 1fr}.venue{width:100%;height:225px;object-fit:cover}.program h3{margin-top:18px}.program p{font-size:16px}.program .detail{margin-top:18px}.program .detail strong{display:block;font-size:17px;margin-bottom:5px}.product{margin-top:18px;padding:18px 24px;background:${p.sky[50]};border-left:5px solid ${p.sky[600]}}.product p{font-size:16px;margin:0}
-table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:20px;font-size:15px}th,td{padding:10px 15px;border-bottom:1px solid ${p.dark[200]};vertical-align:top;text-align:left}thead th{background:${p.sky[950]};color:${p.white};font-size:20px}thead th:first-child{width:24%}thead .price{display:block;color:${p.gold[400]};font-size:25px;margin-top:5px}tbody th{font-weight:600;color:${p.dark[600]}}tbody td:nth-child(2){background:${p.ruby[50]}}.tier-cta td,.tier-cta th{padding-top:16px;border:0}.tier-cta a{font-size:14px;color:${p.ruby[700]}}.party{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:20px 26px;background:${p.ruby[50]};margin-top:22px}.party h3{font-size:21px}.party p{font-size:15px;margin:0}.package-note{font-size:12px;color:${p.dark[600]};margin-top:18px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:14px;font-size:15px}th,td{padding:7px 15px;border-bottom:1px solid ${p.dark[200]};vertical-align:top;text-align:left}thead th{background:${p.sky[950]};color:${p.white};font-size:20px}thead th:first-child{width:24%}thead .price{display:block;color:${p.gold[400]};font-size:25px;margin-top:5px}tbody th{font-weight:600;color:${p.dark[600]}}tbody td:nth-child(2){background:${p.ruby[50]}}.tier-cta td,.tier-cta th{padding-top:16px;border:0}.tier-cta a{font-size:14px;color:${p.ruby[700]}}.party{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:16px 24px;background:${p.ruby[50]};margin-top:16px}.party h3{font-size:21px;margin-bottom:4px}.party p{font-size:15px;margin:0}.party .party-meta{font-size:14px;font-weight:700;color:${p.ruby[700]};margin-bottom:8px}.party ul{margin:0;padding-left:18px;font-size:14px;line-height:1.45}.package-note{font-size:12px;color:${p.dark[600]};margin-top:18px}
 .steps{counter-reset:step;display:grid;gap:18px;margin:18px 0}.step{display:grid;grid-template-columns:42px 1fr;gap:18px}.step::before{counter-increment:step;content:'0' counter(step);font:15px Pixel;color:${p.ruby[600]};padding-top:7px}.step h3{font-size:20px;margin-bottom:5px}.step p{font-size:15px;margin:0}.contact{background:${p.sky[950]};color:${p.white};padding:22px;margin-top:18px}.contact h3{color:${p.gold[400]}}.contact a{font-size:24px}.contact p{margin:8px 0 0;font-size:16px}.approval{font-size:15px;padding:20px;background:${p.ruby[50]};margin-top:24px}
 </style></head><body>
 <section class="page cover">
@@ -65,7 +65,7 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:20px;fon
   <div class="heading">${eyebrow("SAN FRANCISCO RUBY CONFERENCE · 2027")}
   <h1>${esc(copy.headline)}</h1>
   <p class="intro">${esc(copy.audience)}</p></div>
-  <p class="event"><strong>${esc(event.date)} · ${esc(event.venue)}, San Francisco</strong><br />One day of talks, followed by a community day.</p>
+  <p class="event"><strong>${esc(event.date)} · ${esc(event.venue)}, San Francisco</strong><br />${esc(event.programLine)}</p>
   <a class="pill" href="${mail()}">Discuss your 2027 sponsorship ↗</a>
   <div class="stats">${stats.map((s) => `<div class="stat"><strong>${esc(s.value)}</strong><span>${esc(s.label)}</span></div>`).join("")}</div>
   <p class="small" style="margin-top:22px;color:${p.sky[100]}">Packages from $4,000 USD · 2026 rates held for 2027 · Flexible invoicing</p>
@@ -93,7 +93,7 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:20px;fon
     <img class="venue" src="${asset("/sfjazz.webp")}" alt="The auditorium at SFJAZZ" />
     <h3>${esc(event.venue)} · Hayes Valley</h3>
     <p>${esc(format2027[0].text)}</p>
-    <p class="small muted">Exhibition details and community-day arrangements are confirmed in your proposal.</p>
+    <p class="small muted">Exhibition details and community events are confirmed in your proposal.</p>
   </div><div>
     <div class="detail"><strong>Conversations around shared work</strong><p>${esc(format2027[2].text)}</p></div>
     <div class="detail"><strong>A place for your team to meet people</strong><p>Pickaxe and Ruby include exhibition space. Bring colleagues who can talk about your engineering work, your team, and your open roles.</p></div>
@@ -109,8 +109,8 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:20px;fon
   <table><thead><tr><th scope="col">Included</th>${paid.map((t) => `<th scope="col">${esc(t.name.replace(" tier", ""))}<span class="price">${esc(t.price)}</span></th>`).join("")}</tr></thead><tbody>
   ${labels.map((label, i) => `<tr><th scope="row">${esc(label)}</th>${paid.map((t) => `<td>${esc(t.comparison[i])}</td>`).join("")}</tr>`).join("")}
   <tr class="tier-cta"><th scope="row">Next step</th>${paid.map((t) => `<td><a href="${mail(t)}">Ask about ${esc(t.name.replace(" tier", ""))} ↗</a></td>`).join("")}</tr></tbody></table>
-  <div class="party"><div><h3>Afterparty · Custom quote</h3><p>${esc(party.description)} <a href="${mail(party)}">Discuss the afterparty ↗</a></p></div><p>${party.benefits.map(esc).join(" · ")}</p></div>
-  <p class="package-note">Confirm exhibition dimensions, placement, equipment, and hours with us. Job-board start dates, social placements, availability, and reservation terms are agreed in your proposal.</p>
+  <div class="party"><div><h3>${esc(host.name)}</h3><p class="party-meta">${esc(host.priceLabel)} · Sep 8 and 10</p><p>${esc(host.description)} <a href="${mail(host)}">${esc(host.cta)} ↗</a></p></div><ul>${host.benefits.map((b) => `<li>${esc(b)}</li>`).join("")}</ul></div>
+  <p class="package-note">Exhibition details, job-board start dates, availability and reservation terms are agreed in your proposal.</p>
   ${footer(4)}
 </section>
 <section class="page">
@@ -121,7 +121,7 @@ table{width:100%;border-collapse:collapse;table-layout:fixed;margin-top:20px;fon
     <div class="step"><div><h3>Share your goals</h3><p>Tell us the roles and locations you're hiring for, the team you'd bring, or the developers you want to reach.</p></div></div>
     <div class="step"><div><h3>Choose the right package</h3><p>We'll discuss the package, availability, exhibition needs, and deliverables, then confirm reservation terms in writing.</p></div></div>
     <div class="step"><div><h3>Agree the timing</h3><p>Share your budget cycle and procurement requirements so we can agree an invoicing schedule and benefit start dates.</p></div></div>
-  </div><div class="approval"><h3>For your internal approval</h3><p><strong>Event:</strong> SF Ruby 2027, September 9 at SFJAZZ, San Francisco; community day follows.</p><p><strong>Audience:</strong> 450 attendees targeted. Senior and staff engineers, open-source authors, and founders.</p><p><strong>Investment:</strong> $4,000 / $10,000 / $20,000 USD. Afterparty quoted individually.</p><p style="margin:0"><strong>Organizer:</strong> Evil Martians with the SF Ruby community.</p></div></div>
+  </div><div class="approval"><h3>For your internal approval</h3><p><strong>Event:</strong> SF Ruby 2027, September 9 at SFJAZZ, San Francisco; community days on September 8 and 10.</p><p><strong>Audience:</strong> 450 attendees targeted. Senior and staff engineers, open-source authors, and founders.</p><p><strong>Investment:</strong> $4,000 / $10,000 / $20,000 USD. Ruby and Pickaxe include hosting a community event.</p><p style="margin:0"><strong>Organizer:</strong> Evil Martians with the SF Ruby community.</p></div></div>
   <div class="contact"><h3>Let's plan your sponsorship.</h3><a href="${mail()}">${esc(contact.email)}</a><p>Contact Irina · <a style="font-size:16px" href="https://sfruby.com/sponsor-2027/">View the online prospectus ↗</a></p></div>
   ${footer(5)}
 </section>

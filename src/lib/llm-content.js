@@ -331,7 +331,7 @@ const crewSection = () =>
 // The homepage: 2027 tickets and sponsorships, the 2026 recap, the meetup.
 export function homeMarkdown() {
   const tiers = sponsorTiers2027
-    .map((t) => `- **${t.name}**: ${t.price ?? "custom quote"}. ${t.description}`)
+    .map((t) => `- **${t.name}**: ${t.price ?? t.priceLabel}. ${t.description}`)
     .join("\n");
   return `# San Francisco Ruby Conference 2027
 
@@ -425,7 +425,7 @@ export function sponsor2027Markdown() {
     .join("\n");
   const tiers = sponsorTiers2027
     .map((t) => {
-      const head = `### ${t.name}: ${t.price ?? "custom quote"}`;
+      const head = `### ${t.name}: ${t.price ?? t.priceLabel}`;
       const benefits = t.benefits.map((b) => `- ${b}`).join("\n");
       return `${head}\n${t.description}\n${benefits}`;
     })
