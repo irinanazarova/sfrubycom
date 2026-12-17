@@ -775,6 +775,19 @@ export const jobs = {
     url: "https://jobs.ashbyhq.com/Handshake/c2cea12b-4dba-4782-ac2d-279c6865a4b7",
     postedDate: "2026-10-31",
   },
+  "software-engineer-intern-handshake": {
+    id: "software-engineer-intern-handshake",
+    title: "Software Engineer Intern",
+    companyName: "Handshake",
+    location: "San Francisco, CA (On-site)",
+    type: "Internship",
+    salary: "$49/hour",
+    description:
+      "A paid summer 2027 internship of 10 to 12 weeks on the team behind student discovery, jobs and job search. Interns ship features end to end across React and TypeScript on the front and Ruby on Rails, Go or Python on the back. Five days a week in the San Francisco office.",
+    chips: ["Fullstack", "React", "TypeScript", "Polyglot", "Mentorship"],
+    url: "https://jobs.ashbyhq.com/handshake/6741d7db-47e5-4ccf-835c-0abb2d03d774",
+    postedDate: "2026-12-17",
+  },
   "senior-staff-engineer-tax-platform-gusto": {
     id: "senior-staff-engineer-tax-platform-gusto",
     title: "Senior Staff Engineer, Tax Platform Engineering",
