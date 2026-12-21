@@ -21,5 +21,7 @@ module VideosHelper
 
   def video_row_source(row) = row.video.event&.name || row.video.conference&.name || row.video.series || t("videos.evil_martians")
 
+  def video_duration(video) = t("videos.duration", count: video.duration_seconds.seconds.in_minutes.round)
+
   def video_row_meta(row) = [video_row_byline(row), video_row_source(row), l(row.video.recorded_on, format: :month_year)].compact_blank.join(" · ")
 end

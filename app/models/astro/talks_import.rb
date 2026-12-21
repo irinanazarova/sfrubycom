@@ -4,6 +4,7 @@ class Astro::TalksImport
   NOT_A_COMPANY = /\A(?:independent|freelance|self-employed|looking for work|retired|stealth|student|none)\z|\.com\z/i
   SPEAKER_SEPARATOR = /\s*(?:&|,|\band\b)\s*/
   MEETUP_MATCH_WINDOW = 31.days
+  MIN_CFP_BIO_CHARACTERS = 40
 
   def initialize(astro: AstroData.new(root: AstroConfig.root_path))
     @astro = astro
@@ -81,18 +82,29 @@ class Astro::TalksImport
     conference = Conference.find_by(year: 2026) or return []
     profiles = astro.read("src/data/conference-2026.js", export: "conferenceSpeakers").index_by { it["name"] }
 
+    cfp_entries = astro.read("src/content/cfp-talks.json", export: "default").index_by { Astro::SpeakerKey.for(it.dig("speaker", "name")) }
+    speakers_2025 = astro.read("src/data/speakers.js", export: "speakers").values.index_by { Astro::SpeakerKey.for(it["name"]) }
+
     astro.read("src/data/schedule-2026.js", export: "days").flat_map { it["blocks"] }.select { it["sessions"] }.flat_map do |block|
       block["sessions"].map do |session|
         kind = (block["kind"] == "keynote") ? "keynote" : "talk"
-        talk = save_talk("2026-#{session["speaker"].parameterize}", title: session["title"], kind:, conference:)
-        people = session["speaker"].split(SPEAKER_SEPARATOR).map { profiles.fetch(it, {"name" => it}) }
-        attach_speakers(talk, people) do |profile|
-          {company: company_for(profile.dig("orgs", 0, "name") || session["org"]), bio: profile["bio"], sprite: profile["pixel"]}
+        key = Astro::SpeakerKey.for(session["speaker"])
+        cfp = cfp_entries[key] || {}
+        profile = profiles.fetch(session["speaker"], {"name" => session["speaker"]})
+        talk = save_talk("2026-#{session["speaker"].parameterize}", title: session["title"], kind:, conference:, description: profile["pitch"],
+          cfp_id: cfp["id"], cfp_title: cfp["title"]&.squish, cfp_abstract: cfp["abstract"]&.strip.presence)
+        cfp_speaker = cfp["speaker"] || {}
+        socials = Person::SocialLink.parse([*speakers_2025.dig(key, "socials"), cfp_speaker["socials"]]).map(&:url).presence
+        attach_speakers(talk, [profile.merge("socials" => socials)]) do
+          {company: company_for(profile.dig("orgs", 0, "name") || session["org"]), role: cfp_speaker["role"].presence,
+           bio: substantial_cfp_bio(cfp_speaker["bio"]) || profile["bio"], sprite: profile["pixel"], share_card: "/speaker-card/#{key}.gif"}
         end
         talk
       end
     end
   end
+
+  def substantial_cfp_bio(bio) = bio.to_s.strip.then { it if it.length >= MIN_CFP_BIO_CHARACTERS }
 
   def save_talk(slug, **attributes)
     Talk.find_or_initialize_by(slug:).tap { it.update!(attributes) }
@@ -103,9 +115,11 @@ class Astro::TalksImport
       person = person_for(speaker)
       details = yield(speaker)
       sprite = details.delete(:sprite)
+      share_card = details.delete(:share_card)
       talk_speaker = talk.speakers.find_or_initialize_by(person:)
       talk_speaker.update!(**details, position:)
       attach_file(talk_speaker.sprite, sprite)
+      attach_file(talk_speaker.share_card, share_card)
       person
     end
     talk.speakers.where.not(person: kept).delete_all

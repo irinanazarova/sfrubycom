@@ -1,4 +1,4 @@
-<%# locals: (id:, labelled_by:) -%>
+<%# locals: (id:, labelled_by:, deep_link: nil, width: "dialog") -%>
 
 <style scoped>
   @layer components {
@@ -20,7 +20,7 @@
       }
 
       @media (width >= 48rem) {
-        max-width: var(--width-dialog);
+        max-width: var(--sheet-width);
         margin: auto;
         padding-top: var(--padding-modal);
         border: var(--border-pixel) solid var(--color-ink);
@@ -71,7 +71,7 @@
   }
 </style>
 
-<dialog id="<%= id %>" class="sheet" aria-labelledby="<%= labelled_by %>" closedby="any" data-sheet data-turbo-morph-permanent-attrs="open">
+<dialog id="<%= id %>" class="sheet" style="--sheet-width: var(--width-<%= width %>)" aria-labelledby="<%= labelled_by %>" closedby="any" data-sheet data-deep-link="<%= deep_link %>" data-turbo-morph-permanent-attrs="open">
   <div class="grabber" data-sheet-grabber></div>
   <button type="button" class="close" commandfor="<%= id %>" command="close">
     <%= svg "ph/x-light" %>

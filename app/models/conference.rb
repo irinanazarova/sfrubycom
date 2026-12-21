@@ -6,6 +6,10 @@ class Conference < ApplicationRecord
   has_many :sponsor_tiers, -> { order(:position) }, dependent: :destroy, inverse_of: :conference
   has_many :sponsorships, through: :sponsor_tiers
   has_many :sponsor_packages, -> { order(:position) }, dependent: :destroy, inverse_of: :conference
+  has_many :days, -> { order(:date) }, class_name: "Conference::Day", dependent: :delete_all, inverse_of: :conference
+  has_many :schedule_blocks, dependent: :destroy, inverse_of: :conference
+  has_many :talks, dependent: :restrict_with_error, inverse_of: :conference
+  has_many :crew_members, class_name: "Conference::CrewMember", dependent: :destroy, inverse_of: :conference
 
   validates :year, :name, :starts_on, :ends_on, :venue, :luma_url, presence: true
   validates :year, uniqueness: true
@@ -24,6 +28,8 @@ class Conference < ApplicationRecord
   def edition = year - FIRST_YEAR + 1
 
   def previous = Conference.find_by(year: year - 1)
+
+  def next = Conference.find_by(year: year + 1)
 
   def sponsors_count = sponsorships.merge(SponsorTier.sponsoring).distinct.count(:company_id)
 

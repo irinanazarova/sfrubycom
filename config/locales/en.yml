@@ -2,12 +2,15 @@ en:
   date:
     formats:
       month_day: "%b %-d"
+      weekday_month_day: "%A, %b %-d"
       month_year: "%b %Y"
       month_day_year: "%b %-d, %Y"
       long_month_day_year: "%B %-d, %Y"
   time:
     formats:
       clock: "%-l:%M %p"
+      clock_lowercase: "%-l:%M %P"
+      clock_without_meridiem: "%-l:%M"
       weekday_day: "%a, %b %-d"
   activemodel:
     errors:
@@ -35,6 +38,10 @@ en:
           attributes:
             ends_on:
               before_start: "must be on or after the start date"
+        conference/day:
+          attributes:
+            date:
+              outside_conference: "must be a day of the conference"
         user/oauth_provider:
           attributes:
             uid:
@@ -108,7 +115,25 @@ en:
     feed:
       title: "SF Ruby News"
       description: "The latest from the Ruby ecosystem: funding rounds, product launches, acquisitions, and community events, curated by the San Francisco Ruby community."
+  people:
+    social_platforms:
+      x: "X"
+      linkedin: "LinkedIn"
+      bluesky: "Bluesky"
+      youtube: "YouTube"
+      substack: "Substack"
+      github: "GitHub"
+  schedule:
+    audiences:
+      everyone: "Everyone"
+      small_teams: "Small teams"
+      big_teams: "Big teams"
+    tracks:
+      main: "Main Stage"
+      blackbox: "Blackbox Theater"
+      workshop: "Workshop Studio"
   videos:
+    duration: "%{count} min"
     full_recording: "Full recording"
     hosted_by: "Hosted by %{name}"
     evil_martians: "Evil Martians"

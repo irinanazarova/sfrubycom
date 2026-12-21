@@ -363,6 +363,8 @@ colors:
         "--color-linkedin-hover": A LinkedIn button under the pointer
         "--color-youtube": YouTube buttons
         "--color-youtube-hover": A YouTube button under the pointer
+        "--color-social-other": A link to a speaker's site that has no brand (a personal site)
+        "--color-social-other-hover": A speaker's site link under the pointer
     palette:
       title: Palette
       palette: true
@@ -501,6 +503,7 @@ sizes:
         "--avatar-sm": An avatar next to a comment or in a list
         "--avatar-md": An avatar next to a reply
         "--avatar-lg": A large avatar (a profile)
+        "--sprite-slot": The height of a speaker's pixel sprite beside a talk in the schedule
     media:
       title: Media
       tokens:
@@ -572,6 +575,9 @@ layout:
         "--width-form": A page with a form (sign-in, profile settings)
         "--width-dialog": "A details dialog on a wide screen (a startup); a bottom sheet on phones"
         "--width-playlist": The width of the playlist column beside the player on /videos
+        "--width-schedule-time": The time column of a break row in a conference schedule
+        "--width-schedule-slot-time": The time column of a talk inside a schedule block
+        "--width-schedule-aside": The conversation group beside a talks block in the 2026 schedule
         "--width-filters": The filter column beside a list on wide screens (the job board)
         "--width-tooltip": A tooltip
         "--width-dropdown": A dropdown panel or a toast (notifications, flash messages)

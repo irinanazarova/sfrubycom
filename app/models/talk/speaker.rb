@@ -6,6 +6,7 @@ class Talk::Speaker < ApplicationRecord
   belongs_to :company, optional: true
 
   has_one_attached :sprite
+  has_one_attached :share_card
 
   validates :person, uniqueness: {scope: :talk_id}
 end

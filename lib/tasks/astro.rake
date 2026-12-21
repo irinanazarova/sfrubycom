@@ -1,9 +1,11 @@
 namespace :astro do
-  desc "Import everything that still lives in the Astro site, in order: startups, hosts, the Luma events (when LUMA_API_KEY is set), talks, videos, sponsors, jobs, news"
+  desc "Import everything that still lives in the Astro site, in order: startups, hosts, the Luma events (when LUMA_API_KEY is set), talks, videos, the conference schedules, the crew, sponsors, jobs, news"
   task import: %w[import:startups import:hosts] do
     Rake::Task["luma:sync"].invoke if LumaConfig.configured?
     Rake::Task["astro:import:talks"].invoke
     Rake::Task["astro:import:videos"].invoke
+    Rake::Task["astro:import:schedule"].invoke
+    Rake::Task["astro:import:crew"].invoke
     Rake::Task["astro:import:sponsors"].invoke
     Rake::Task["astro:import:jobs"].invoke
     Rake::Task["astro:import:news"].invoke
@@ -22,7 +24,7 @@ namespace :astro do
       $stdout.puts "### Imported #{companies.size} hosts"
     end
 
-    desc "Import the talks and speakers: the 2025 program, the meetup recordings with their videos and the 2026 schedule. Needs the events: run luma:sync first"
+    desc "Import the talks and speakers: the 2025 program, the meetup recordings with their videos and the 2026 schedule with the titles, abstracts and bios of the CFP app (src/content/cfp-talks.json). Needs the events: run luma:sync first"
     task talks: :environment do
       result = Astro::TalksImport.new.call
       $stdout.puts "### Imported #{result.talks.size} talks"
@@ -33,6 +35,18 @@ namespace :astro do
     task videos: :environment do
       videos = Astro::VideosImport.new.call
       $stdout.puts "### Imported #{videos.size} videos"
+    end
+
+    desc "Import the conference schedules: the days, the blocks, the talk slots and the conversation groups of 2025 and 2026 (src/data/schedule.js, src/data/schedule-2026.js). Needs the talks: run astro:import:talks first"
+    task schedule: :environment do
+      blocks = Astro::ScheduleImport.new.call
+      $stdout.puts "### Imported #{blocks.size} schedule blocks"
+    end
+
+    desc "Import the 2026 organizers and volunteers with their Cloud Card sprites (src/content/crew-2026.json)"
+    task crew: :environment do
+      members = Astro::CrewImport.new.call
+      $stdout.puts "### Imported #{members.size} crew members"
     end
 
     desc "Import the sponsor tiers and sponsors of the 2025, 2026 and 2027 conferences, and the 2026 and 2027 sponsor packages, from the Astro site (src/data/sponsors.js, src/data/sponsor-tiers-2026.js, src/data/sponsor-tiers-2027.js)"

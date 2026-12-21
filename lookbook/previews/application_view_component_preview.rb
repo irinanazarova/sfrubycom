@@ -68,4 +68,24 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
     end
     company
   end
+
+  def build_conference_2026
+    Conference.new(year: 2026, name: "San Francisco Ruby Conference 2026", starts_on: Date.new(2026, 11, 10), ends_on: Date.new(2026, 11, 12),
+      venue: "SFJAZZ", time_zone: "America/Los_Angeles")
+  end
+
+  def build_conference_talk(speaker:, title:, company: nil, kind: "talk", **speaker_attributes)
+    person = Person.new(name: speaker, slug: speaker.parameterize, socials: speaker_attributes.delete(:socials).to_a)
+    Talk.new(slug: "2026-#{person.slug}", title:, kind:, cfp_abstract: speaker_attributes.delete(:abstract),
+      speakers: [Talk::Speaker.new(person:, company: company && Company.new(name: company, url: "https://#{company.parameterize}.example.com"), **speaker_attributes)])
+  end
+
+  def build_schedule_block(kind:, starts: "10:05", ends: "11:55", talks: [], group: nil, conference: build_conference_2026, **attributes)
+    day = ActiveSupport::TimeZone[conference.time_zone].parse("2026-11-10")
+    starts_at, ends_at = [starts, ends].map { day.change(hour: it.split(":").first.to_i, min: it.split(":").last.to_i) }
+    ScheduleBlock.new(conference:, kind:, starts_at:, ends_at:, **attributes).tap do |block|
+      talks.each_with_index { |talk, position| block.slots.build(talk:, starts_at: starts_at + (position * 40).minutes, position:) }
+      block.build_conversation_group(**group) if group
+    end
+  end
 end

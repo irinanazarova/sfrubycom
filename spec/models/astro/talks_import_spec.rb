@@ -84,6 +84,19 @@ describe Astro::TalksImport do
     expect(Talk.find_by!(slug: "2026-linus-pauling").speakers.sole.company).to eq(unicorn)
   end
 
+  it "takes the 2026 title, abstract, role and share card from the CFP, adds the CFP links to the 2025 ones, and takes a CFP bio only when it says something" do
+    import.call
+
+    keynote = Talk.find_by!(slug: "2026-grace-hopper")
+    expect(keynote).to have_attributes(cfp_id: "cfpGrace", display_title: "Machine trust", display_abstract: "How agents earn the right to ship.")
+    expect(keynote.speakers.sole).to have_attributes(role: "Rear Admiral", bio: "Invented the compiler.")
+    expect(keynote.speakers.sole.share_card).to be_attached
+    expect(keynote.people.sole.socials).to eq(["https://bsky.app/profile/grace", "https://x.com/grace", "https://github.com/grace"])
+    pauling = Talk.find_by!(slug: "2026-linus-pauling")
+    expect(pauling.cfp_title).to eq("TBD")
+    expect(pauling.speakers.sole).to have_attributes(role: nil, bio: "Won two Nobel prizes, one in chemistry and one for peace.")
+  end
+
   it "runs again without duplicates" do
     import.call
 
