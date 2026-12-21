@@ -36,6 +36,9 @@ typography:
         "--font-weight-semibold": Section titles
         "--font-weight-bold": Page titles, a bold emphasis (an FAQ question)
         "--font-weight-light": Body text (Martian Mono reads light on the pixel pages)
+        "--font-variation-reading": 'Reading text in the display font (a news lead): the
+          font-variation-settings for regular weight at normal width, since the display
+          font loads wide'
     scale:
       title: Scale
       note: 'The text sizes, each with its line height (-leading). The text roles

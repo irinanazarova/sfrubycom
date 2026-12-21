@@ -88,6 +88,7 @@
     --font-display: var(--theme-font-display);
     --font-pixel: var(--theme-font-pixel);
     --font-mono: var(--theme-font-mono);
+    --font-variation-reading: "wght" 400, "wdth" 100;
 
     --text-xs: 0.75rem;
     --text-xs-leading: 1rem;

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_09_000001) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_09_000002) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -160,6 +160,34 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_09_000001) do
     t.index ["slug"], name: "index_jobs_on_slug", unique: true
   end
 
+  create_table "news_item_reactions", force: :cascade do |t|
+    t.integer "news_item_id", null: false
+    t.string "title", null: false
+    t.string "author", null: false
+    t.string "url", null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["news_item_id"], name: "index_news_item_reactions_on_news_item_id"
+  end
+
+  create_table "news_items", force: :cascade do |t|
+    t.string "slug", null: false
+    t.date "published_on", null: false
+    t.string "headline", null: false
+    t.text "summary", null: false
+    t.string "url", null: false
+    t.string "category", null: false
+    t.string "source"
+    t.integer "company_id"
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_news_items_on_company_id"
+    t.index ["published_on", "position"], name: "index_news_items_on_published_on_and_position"
+    t.index ["slug"], name: "index_news_items_on_slug", unique: true
+  end
+
   create_table "open_source_projects", force: :cascade do |t|
     t.integer "company_id", null: false
     t.string "name", null: false
@@ -278,10 +306,10 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_09_000001) do
     t.integer "talk_id", null: false
     t.integer "position", default: 0, null: false
     t.integer "start_second"
-    t.boolean "open_mic", default: false, null: false
-    t.text "summary"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "open_mic", default: false, null: false
+    t.text "summary"
     t.index ["talk_id"], name: "index_video_chapters_on_talk_id", unique: true
     t.index ["video_id"], name: "index_video_chapters_on_video_id"
     t.check_constraint "start_second >= 0", name: "video_chapters_start_second_not_negative"
@@ -290,9 +318,11 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_09_000001) do
   create_table "videos", force: :cascade do |t|
     t.string "youtube_id", null: false
     t.string "title", null: false
+    t.integer "event_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.date "recorded_on", null: false
     t.integer "position", default: 0, null: false
-    t.integer "event_id"
     t.integer "conference_id"
     t.string "series"
     t.string "presenter_name"
@@ -301,8 +331,6 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_09_000001) do
     t.string "interviewer_name"
     t.text "description"
     t.text "summary"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
     t.index ["conference_id"], name: "index_videos_on_conference_id"
     t.index ["event_id"], name: "index_videos_on_event_id"
     t.index ["presenter_company_id"], name: "index_videos_on_presenter_company_id"
@@ -317,6 +345,8 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_09_000001) do
   add_foreign_key "events", "conferences"
   add_foreign_key "host_profiles", "companies"
   add_foreign_key "jobs", "companies"
+  add_foreign_key "news_item_reactions", "news_items"
+  add_foreign_key "news_items", "companies"
   add_foreign_key "open_source_projects", "companies"
   add_foreign_key "revisions", "api_tokens"
   add_foreign_key "sponsor_tiers", "conferences"

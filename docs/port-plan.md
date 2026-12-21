@@ -19,6 +19,7 @@ checkout of the Astro site next to it (`../sfrubycom/src/data`, or `ASTRO_ROOT`)
 - `Video` and `Video::Chapter` for the meetup recordings: a recording belongs to its event, and each talk is a chapter at its start second. The other videos come with `/videos`.
 - `/jobs`: the job board with its filters, search, the posting rules and the "Post a Job" sheet, read from `Job` (imported from `jobs.js`) through `Job::Board`; the jobs of job board sponsors first. `SponsorTier` and `Sponsorship` for 2026 and 2027, with `job_board` on the tier. Still on the Astro side: the job board scan, the review PRs and the Slack posts (phase 3), and `/jobs/post`.
 - `/videos`: the playlist with its categories, the player and the summaries. `Video` gains the conference talks, the startup demos, the 2026 talks and the interviews (`Astro::VideosImport`); `Company#demo_video` replaces `demo_youtube_id`. Still missing: the July 2024 recording, which has no Luma event.
+- `/news` and `/news/rss.xml`: the feed with its category filter and search, the same 195 items and the same RSS items as the Astro site. `NewsItem` and `NewsItem::Reaction` have Avo resources and `bin/sfruby` resources; until cutover the import overwrites them from `news.json`.
 - No comments in code: names, specs and docs carry the knowledge (the `self-documenting-code` skill), enforced by RuboCop, herb-lint and `script/no-comments.mjs`.
 
 ## Data model
@@ -36,7 +37,7 @@ the joins between them are by name.
 | `Event` | the Luma calendar | Done. The three 2024 events in `events.js` that are not on the calendar are not imported. |
 | `Video` | talk `youtubeId`, `meetup-recordings`, `em-videos`, `videos-2026`, `youtube-dates.json`, `talk-summaries.json` | Started: the meetup recordings, with each talk a `Video::Chapter` at its start second. Done with `/videos`: the conference talks (a video with one chapter), the interviews (no talk), `recorded_on` and `summary`. |
 | `Job` | `jobs.js`, including the commented PENDING / ARCHIVED / OUT OF SCOPE blocks | Started: the live jobs, chips checked against `Job::CHIP_KINDS`. Still to add with the bots: `status`, `archived_at`, `archive_reason`, `replaced_by`, and the commented blocks. |
-| `NewsItem` | `news.json` | Optional company; reactions as child rows. |
+| `NewsItem` | `news.json` | Done: optional company, reactions as `NewsItem::Reaction` rows. |
 | `PhotoAlbum`, `Place` | `events.js` albums, `lunch-2026.js` | Small, last. |
 
 Configuration that is not records goes to typed configs (`CommunityConfig`, a `ConferenceConfig` per year) or stays
