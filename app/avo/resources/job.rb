@@ -9,10 +9,12 @@ class Avo::Resources::Job < Avo::BaseResource
 
   class ApproveAction < Avo::BaseAction
     self.name = "Approve"
-    self.message = "Puts the selected jobs on /jobs. A job that misses a detail it needs to go live stays where it is, and the message says why."
+    self.message = "Puts the selected jobs on /jobs and posts the new ones to #jobs in Slack. A job that misses a detail it needs to go live stays where it is, and the message says why."
 
     def handle(query:, **)
+      not_yet_live = query.reject(&:live?)
       not_approved = query.reject(&:approve)
+      NewJobsNotifier.deliver_later(not_yet_live - not_approved)
       return error("Not approved: #{Avo::Resources::Job.errors_of(not_approved)}") if not_approved.any?
 
       succeed "Approved"

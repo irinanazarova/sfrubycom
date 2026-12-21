@@ -38,11 +38,7 @@ module SFRuby
     config.smtp = SMTPConfig
 
     if config.app.host
-      config.action_controller.default_url_options = config.action_mailer.default_url_options = {
-        host: config.app.host,
-        port: config.app.port,
-        protocol: config.app.ssl? ? "https" : "http"
-      }
+      config.action_controller.default_url_options = config.action_mailer.default_url_options = config.app.url_options
 
       config.action_controller.asset_host = config.app.asset_host
       config.action_mailer.asset_host = config.app.asset_host

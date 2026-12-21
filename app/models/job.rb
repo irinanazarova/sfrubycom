@@ -26,6 +26,7 @@ class Job < ApplicationRecord
   SENIOR_TITLE = /senior|sr\.|founding|lead/
   ENTRY_TITLE = /\bjunior\b|\bjr\.?\b|\bearly[ -]career\b|\bentry[ -]level\b|\bnew[ -]grad(uate)?\b|\brecent[ -]grad(uate)?\b|\bapprentice\b|\bintern\b|\bengineer i\b|\bswe i\b/
 
+  SALARY_FIGURE = /\d/
   SALARY_AMOUNT = /\$\s*([\d.]+)\s*([km])?/i
   OPEN_ENDED_SALARY = /\bfrom\b|\+|\band up\b|\bor more\b/i
   USD_PER_SALARY_UNIT = {"k" => 1_000, "m" => 1_000_000}.freeze
@@ -92,6 +93,8 @@ class Job < ApplicationRecord
     regions << "remote-us" if place.include?("remote")
     regions.presence || (OTHER_CITY.match?(place) ? [] : ["sf-bay"])
   end
+
+  def disclosed_salary? = SALARY_FIGURE.match?(salary.to_s)
 
   def salary_ceiling_usd
     amounts = salary.to_s.scan(SALARY_AMOUNT).map { |number, unit| salary_usd(BigDecimal(number), unit) }

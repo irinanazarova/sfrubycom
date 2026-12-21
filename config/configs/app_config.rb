@@ -21,6 +21,8 @@ class AppConfig < ApplicationConfig
 
   def ssl? = port == 443
 
+  def url_options = {host:, port:, protocol: ssl? ? "https" : "http"}
+
   def asset_host
     super || begin
       proto = ssl? ? "https://" : "http://"
