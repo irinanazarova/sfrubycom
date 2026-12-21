@@ -5,6 +5,7 @@ class Astro::SponsorsImport
   HEADING_COLOR_CLASS = /\Atext-(?<color>[a-z]+)-\d+\z/
   SPONSOR_NAME_FIXES_2025 = {"intercom" => "Intercom"}.freeze
   ORGANIZERS_TIER = "Organizers"
+  ORGANIZERS_LOGO_ON_DARK = "/images/logo_evilmartians_horizontal.png"
   NAME_WITH_EMOJI = /\A(?<name>.*?)\s*(?<emoji>\p{Extended_Pictographic}\uFE0F?)?\z/
   DOLLAR_PRICE = /\A\$(?<dollars>[\d,]+)\z/
   CUSTOM_PRICE = "Special"
@@ -36,7 +37,8 @@ class Astro::SponsorsImport
 
     tiers.each_with_index.map do |tier, position|
       organizers = tier["tier"] == ORGANIZERS_TIER
-      save_tier(conference, tier["tier"], position:, job_board: !organizers && NOT_JOB_BOARD_TIERS_2026.exclude?(tier["tier"]), sponsors: tier["sponsors"],
+      sponsors = organizers ? tier["sponsors"].map { {"tickerLogo" => ORGANIZERS_LOGO_ON_DARK, **it} } : tier["sponsors"]
+      save_tier(conference, tier["tier"], position:, job_board: !organizers && NOT_JOB_BOARD_TIERS_2026.exclude?(tier["tier"]), sponsors:,
         organizers:, logo_size: tier.fetch("size"), heading_tone: HEADING_TONES.fetch(tier.fetch("headingClass")[HEADING_COLOR_CLASS, :color]), shares_row: tier["shareRow"].present?)
     end
   end
@@ -79,7 +81,8 @@ class Astro::SponsorsImport
     company = Company.identify(sponsor["name"]) || Company.find_or_initialize_by(slug: sponsor["name"].parameterize)
     company.update!(name: company.name.presence || sponsor["name"], url: company.url.presence || sponsor["url"],
       logo_shape: company.logo_shape || logo_shape(sponsor))
-    attach_logo(company, sponsor["logo"])
+    attach_image(company.logo, sponsor["logo"])
+    attach_image(company.logo_on_dark, sponsor["tickerLogo"])
     company
   end
 
@@ -91,11 +94,11 @@ class Astro::SponsorsImport
     end
   end
 
-  def attach_logo(company, path)
-    return if company.logo.attached? || path.blank?
+  def attach_image(attachment, path)
+    return if attachment.attached? || path.blank?
 
     image = astro.public_image(path) or return
-    company.logo.attach(io: image.io, filename: image.filename)
+    attachment.attach(io: image.io, filename: image.filename)
   end
 
   def price_usd(price)

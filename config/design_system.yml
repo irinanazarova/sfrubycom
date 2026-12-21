@@ -15,6 +15,8 @@ typography:
     hero-title: The pixel title of a PageHero
     hero-lede: The one-line lede under a hero title
     pixel-title: 'Press Start 2P for a section heading or a number in a hero''s stats. Larger from 48rem'
+    hero-tagline: 'The one-line statement of the conference hero on the home page, in the display font. Larger from 48rem'
+    pixel-cta: 'Press Start 2P for the ask of a large call-to-action block (Get 2027 tickets). Larger from 48rem'
   groups:
     families:
       title: Font families
@@ -111,6 +113,11 @@ spacing:
         "--gap-sponsor-rows": Between the rows of the sponsor wall
         "--gap-sponsor-shared-row": Between the tiers that share a row of the sponsor wall
         "--gap-sponsor-heading": Under the heading of a sponsor tier
+        "--gap-ticker": Between the labels and the logos of the sponsor ticker on the home page
+        "--gap-band-plate": Between the plate and the title of a full-width band of the home page
+        "--gap-band-lede": Between the title and the lede of a band
+        "--gap-band-content": Between the head of a band and its content
+        "--gap-band-group": Between the groups of a band (the days of the 2026 recap) and before its action
     padding:
       title: "--padding-*"
       note: 'The inside of a box. -block: top and bottom; -inline: the sides.'
@@ -136,6 +143,9 @@ spacing:
         "--padding-banner-inline": The sides of a banner
         "--padding-icon-button": A button with only an icon
         "--padding-empty-block": Top and bottom of an empty state
+        "--padding-band-block": Top and bottom of a full-width band of the home page (the 2026 recap, the meetup)
+        "--padding-band-block-wide": The same, on wide screens
+        "--padding-band-block-compact": Top and bottom of a short band (SF Ruby, all year round)
         "--padding-modal": A modal dialog
         "--padding-popover": A popover
         "--padding-menu": A small menu
@@ -506,6 +516,7 @@ sizes:
       tokens:
         "--media-card": The height of the cover of a calendar card
         "--media-hero": The height of a question cover and a large image
+        "--media-video-thumb": The width of a video thumbnail beside its title, in a phone card (the 2026 recap)
         "--height-preview": The height of a cut reply preview
     divider:
       title: Dividers
@@ -541,6 +552,12 @@ sizes:
         "--sponsor-logo-wide-max": 'The widest a wide logo (a mark and two words on one
           line) gets, so it does not dwarf its row'
         "--sponsor-logo-roster": The height of a logo in the list of a past conference's sponsors
+        "--ticker-logo": The height of a sponsor logo in the ticker under the home page hero
+        "--ticker-logo-wide": The same, on wide screens
+        "--ticker-logo-organizer": The height of an organizer's logo in the ticker, a step larger than a sponsor's
+        "--ticker-logo-organizer-wide": The same, on wide screens
+        "--ticker-logo-wide-max": 'The widest a wide logo gets in the ticker, so it runs
+          no longer than the others'
 radius:
   groups:
     radius:
@@ -565,6 +582,9 @@ layout:
         "--width-hero": The content of a hero
         "--width-hero-wide": The content of a wide hero
         "--width-lede": A lede under a title
+        "--width-band": The content of the home page hero and of its 2026 recap
+        "--height-venue": The height of the venue photo band of the home page
+        "--height-venue-wide": The same, on wide screens
     widths:
       title: Widths
       tokens:

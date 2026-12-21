@@ -18,6 +18,45 @@ describe Conference do
     end
   end
 
+  describe ".sponsored" do
+    it "has the conferences with a sponsor, the organizers not counted" do
+      sponsored = create(:conference)
+      create(:sponsorship, sponsor_tier: create(:sponsor_tier, conference: sponsored))
+      organized = create(:conference)
+      create(:sponsorship, sponsor_tier: create(:sponsor_tier, conference: organized, organizers: true))
+      create(:sponsor_tier, conference: create(:conference))
+
+      expect(described_class.sponsored).to contain_exactly(sponsored)
+    end
+  end
+
+  describe "#current_ticket_tier" do
+    let_it_be(:conference) { create(:conference, year: 2027, time_zone: "America/Los_Angeles") }
+    let_it_be(:sold_out) { create(:ticket_tier, conference:, name: "Super early bird", on_sale: false, position: 0) }
+    let_it_be(:early_bird) { create(:ticket_tier, conference:, name: "Early bird", ends_on: Date.new(2027, 4, 30), position: 1) }
+    let_it_be(:regular) { create(:ticket_tier, conference:, name: "Regular", position: 2) }
+
+    it "is the first tier on sale, through its last day" do
+      expect(conference.current_ticket_tier(Date.new(2027, 4, 30))).to eq(early_bird)
+    end
+
+    it "is the next tier once a tier's last day is over" do
+      expect(conference.current_ticket_tier(Date.new(2027, 5, 1))).to eq(regular)
+    end
+
+    it "counts the last day in the conference's time zone, whatever the zone of the request" do
+      travel_to Time.utc(2027, 5, 1, 6) do
+        Time.use_zone("Asia/Tokyo") { expect(conference.current_ticket_tier).to eq(early_bird) }
+      end
+    end
+
+    it "is nil when no tier is on sale" do
+      regular.update!(on_sale: false)
+
+      expect(conference.current_ticket_tier(Date.new(2027, 5, 1))).to be_nil
+    end
+  end
+
   describe "#ticket_url" do
     it "puts the placement in utm_source, the one UTM that Luma keeps for each registration" do
       conference = build(:conference, year: 2027, luma_url: "https://luma.com/sfrubyconf2027")

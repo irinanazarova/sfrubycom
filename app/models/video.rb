@@ -11,6 +11,7 @@ class Video < ApplicationRecord
   validates :youtube_id, :title, :recorded_on, presence: true
   validates :youtube_id, uniqueness: true, format: {with: YOUTUBE_ID_FORMAT}
   validates :position, numericality: {only_integer: true, greater_than_or_equal_to: 0}
+  validates :duration_seconds, numericality: {only_integer: true, greater_than: 0}, allow_nil: true
 
   scope :meetup_recordings, -> { where.associated(:event) }
   scope :newest_first, -> { order(recorded_on: :desc, position: :asc, id: :desc) }

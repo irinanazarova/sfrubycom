@@ -77,6 +77,8 @@ Each kind of text has a role: a class in `typography.css` that sets the size, th
 | `.text-label` | Names, labels, buttons |
 | `.text-meta` | Small details: dates, counts |
 | `.text-badge` | Text in a badge or a counter |
+| `.text-hero-tagline` | The statement of the conference hero on the home page (display font) |
+| `.text-pixel-cta` | The ask of a large call-to-action block (Get 2027 tickets) |
 
 - Use the class. Scoped CSS can override it for a one-off, with the role tokens (`--font-<role>-size`, `--font-<role>-leading`, `--font-<role>-weight`) or a weight token (`--font-weight-medium`). For example, a date is `.text-meta`, and from 40rem it uses `--font-body-sm-size`.
 - `font-size`, `line-height`, and `font-weight` in scoped CSS take a token (a role, an icon size, a component variable such as `--avatar-size`), never a literal or a `--text-*` primitive. Exceptions: `inherit` and `line-height: 1`.

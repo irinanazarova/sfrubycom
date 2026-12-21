@@ -7,4 +7,10 @@ FactoryBot.define do
     venue { "SFJAZZ" }
     luma_url { "https://luma.com/sfrubyconf#{year}" }
   end
+
+  factory :ticket_tier do
+    conference
+    sequence(:name) { "Tier #{it}" }
+    price_usd { 199 }
+  end
 end

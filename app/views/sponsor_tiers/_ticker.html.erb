@@ -1,0 +1,57 @@
+<%# locals: (tiers:, year:) -%>
+
+<style scoped>
+  @layer components {
+    .ticker {
+      width: 100%;
+      padding-block: var(--padding-row-block);
+      border-top: var(--border-pixel) solid var(--color-ink);
+    }
+
+    .group {
+      gap: var(--gap-ticker);
+      padding-right: var(--gap-ticker);
+    }
+
+    .label {
+      flex-shrink: 0;
+      color: var(--color-text-on-sky);
+      white-space: nowrap;
+    }
+
+    .brand {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      transition: opacity 150ms;
+
+      &:hover {
+        opacity: var(--opacity-disabled);
+      }
+    }
+  }
+</style>
+
+<% organizers, sponsors = tiers.partition(&:organizers?).map { |group| group.flat_map(&:sponsorships).map(&:company).uniq } %>
+<% sections = [["Organized by", organizers, true], ["#{year} sponsors", sponsors, false]].reject { |_, companies, _| companies.empty? } %>
+
+<div class="ticker px-ticker">
+  <% [false, true].each do |clone| %>
+    <div class="group px-ticker__group" aria-hidden="<%= clone %>">
+      <% 2.times do %>
+        <% sections.each do |heading, companies, organizer| %>
+          <span class="label px-font text-pixel-8"><%= heading %></span>
+          <% companies.each do |company| %>
+            <% if clone || company.url.blank? %>
+              <%= render "sponsor_tiers/ticker_logo", company:, organizer:, decorative: clone %>
+            <% else %>
+              <a href="<%= company.url %>" target="_blank" rel="noopener noreferrer" class="brand">
+                <%= render "sponsor_tiers/ticker_logo", company:, organizer:, decorative: false %>
+              </a>
+            <% end %>
+          <% end %>
+        <% end %>
+      <% end %>
+    </div>
+  <% end %>
+</div>
