@@ -16,6 +16,7 @@ Run the commands from the project root. For the Docker setup (dip, and how agent
 - **Lint templates**: `bin/bun herb-lint` (one file: `bin/bun herb-lint app/views/path/to/file.html.erb`)
 - **Check for comments**: `bin/bun script/no-comments.mjs` (JavaScript, CSS, YAML, shell, Dockerfiles, HTML; RuboCop and herb-lint check Ruby and ERB)
 - **Check architecture**: `bundle exec archspec check`
+- **Deploy the preview**: `bin/fly-deploy` (Fly.io app `sfruby-rails`, https://sfruby-rails.fly.dev). It copies the `public/` folder of the Astro checkout into `astro/` (not in git) for the image, since the Astro bots still write the images there, and passes the Ruby version of `.ruby-version`. The database and the uploads are on the `sfruby_storage` volume at `/rails/storage`; `fly ssh console -a sfruby-rails` opens a shell.
 
 Lefthook runs RuboCop, herb-lint, and the comment check on `pre-commit`, and archspec, the Lookbook previews check, and Brakeman on `pre-push`. A check runs only when the files of its `glob` change. CI runs all of them. In Claude Code, a `Stop` hook (`.claude/hooks/lefthook.sh`) runs all these checks on the changed and the new files (the `validate` hook in `lefthook.yml`) when you finish; fix the problems that it reports. Do not skip the hooks with `--no-verify`.
 

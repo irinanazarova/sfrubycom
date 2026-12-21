@@ -68,4 +68,4 @@ organizer approves them in Avo, and an `after_commit` on approval posts to Slack
 2. **Live data.** Luma sync and the CFP feed as recurring Solid Queue jobs; Avo becomes the place to edit.
 3. **The bots.** The job board scan and Slack posting move to jobs reading the database.
 4. **Twins.** `llms.txt`, `.md` routes as a Markdown format of the same controllers, `Accept: text/markdown`.
-5. **Cutover.** Kamal deploy, DNS switch, redirects from `netlify.toml` into `config/routes.rb`. The images, fonts and sprites move from the repository's `public/` into `rails/public/`, and `config/initializers/astro_public_files.rb` goes.
+5. **Cutover.** Deploy to Fly.io (the preview `sfruby-rails` runs there now: one machine in San Jose, SQLite and the uploads on a volume), DNS switch, redirects from `netlify.toml` into `config/routes.rb`. The images, fonts and sprites move from the repository's `public/` into `rails/public/`, and `config/initializers/astro_public_files.rb` goes.
