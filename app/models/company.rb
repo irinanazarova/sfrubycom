@@ -5,12 +5,13 @@ class Company < ApplicationRecord
   FUNDING_STAGES = %w[pre_seed seed series_a series_b series_c_plus bootstrapped public acquired pe_owned].freeze
   GROWTH_STAGES = %w[seed early growth large].freeze
   LOGO_SHAPES = %w[wide tall].freeze
+  LOGO_CARD_MAX_SIZE_PX = [480, 224].freeze
 
   has_one_attached :logo do |logo|
-    logo.variant :card, resize_to_limit: [480, 224], format: :webp, process: :later
+    logo.variant :card, resize_to_limit: LOGO_CARD_MAX_SIZE_PX, format: :webp, process: :later
   end
   has_one_attached :logo_on_dark do |logo|
-    logo.variant :card, resize_to_limit: [480, 224], format: :webp, process: :later
+    logo.variant :card, resize_to_limit: LOGO_CARD_MAX_SIZE_PX, format: :webp, process: :later
   end
 
   has_many :aliases, class_name: "Company::Alias", dependent: :delete_all
@@ -64,7 +65,6 @@ class Company < ApplicationRecord
   private
 
   def logos_resizable
-    errors.add(:logo, :not_resizable) if logo.attached? && !logo.variable?
-    errors.add(:logo_on_dark, :not_resizable) if logo_on_dark.attached? && !logo_on_dark.variable?
+    {logo:, logo_on_dark:}.each { |name, file| errors.add(name, :not_resizable) if file.attached? && !file.variable? }
   end
 end

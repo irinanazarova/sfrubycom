@@ -24,11 +24,7 @@ en:
     errors:
       models:
         company:
-          attributes:
-            logo:
-              not_resizable: "must be a PNG, JPEG or WebP, so it can be resized"
-            logo_on_dark:
-              not_resizable: "must be a PNG, JPEG or WebP, so it can be resized"
+          not_resizable: "must be a PNG, JPEG or WebP, so it can be resized"
         talk:
           attributes:
             base:

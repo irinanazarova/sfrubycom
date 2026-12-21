@@ -1,5 +1,6 @@
 <%# locals: (video:) -%>
 
+<%# herb:disable herb-scoped-style-no-unused-selector 1 %>
 <style scoped>
   @layer components {
     .card {
@@ -37,8 +38,8 @@
 
     .duration {
       position: absolute;
-      right: var(--gap-icon);
-      bottom: var(--gap-icon);
+      right: var(--offset-badge);
+      bottom: var(--offset-badge);
       padding: var(--padding-plate-block) var(--padding-badge-inline);
     }
 
@@ -96,14 +97,14 @@
   }
 </style>
 
-<% talk = video.chapters.first.talk %>
+<% talk = video.conference_talk %>
 <% speakers = talk.speakers %>
 
 <a href="<%= videos_path(v: video.youtube_id) %>" class="card px-card tap-press">
   <span class="thumbnail">
-    <img src="https://img.youtube.com/vi/<%= video.youtube_id %>/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" class="thumbnail-image">
-    <% if video.duration_seconds %>
-      <span class="duration px-plate px-font text-pixel-8"><%= ActiveSupport::Duration.build(video.duration_seconds).in_minutes.round %> min</span>
+    <%= image_tag video.thumbnail_url, alt: "", width: 480, height: 360, loading: "lazy", class: "thumbnail-image" %>
+    <% if video.duration %>
+      <span class="duration px-plate px-font text-pixel-8"><%= video.duration.in_minutes.round %> min</span>
     <% end %>
   </span>
   <span class="text">

@@ -67,6 +67,14 @@ describe Conference do
     end
   end
 
+  describe "#day_number" do
+    it "counts the days of the conference from 1" do
+      conference = build(:conference, starts_on: Date.new(2026, 11, 10), ends_on: Date.new(2026, 11, 12))
+
+      expect([conference.day_number(Date.new(2026, 11, 10)), conference.day_number(Date.new(2026, 11, 12))]).to eq([1, 3])
+    end
+  end
+
   describe "#edition" do
     it "counts from the first conference in 2025" do
       expect(build(:conference, year: 2027).edition).to eq(3)

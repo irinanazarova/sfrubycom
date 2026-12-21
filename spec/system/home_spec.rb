@@ -38,7 +38,6 @@ describe "Home" do
     within(".px-ticker") do
       expect(page).to have_text("ORGANIZED BY")
       expect(page).to have_text("2026 SPONSORS")
-      expect(page).to have_link(href: "https://buildkite.com", count: 2)
     end
 
     within("#recap") do
@@ -51,6 +50,14 @@ describe "Home" do
         expect(page).to have_text("25 MIN")
       end
     end
+  end
+
+  it "links each sponsor of the ticker only in its visible group, so the keyboard reaches a sponsor once per pass" do
+    visit "/"
+
+    expect(find(".px-ticker__group[aria-hidden='false']")).to have_link(href: "https://buildkite.com")
+    expect(find(".px-ticker__group[aria-hidden='true']")).to have_no_link(href: "https://buildkite.com")
+    expect(find(".px-ticker__group[aria-hidden='true']")).to have_css("img[alt='']")
   end
 
   it "shows the next meetup and the community links, without the news" do

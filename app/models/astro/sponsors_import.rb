@@ -37,7 +37,7 @@ class Astro::SponsorsImport
 
     tiers.each_with_index.map do |tier, position|
       organizers = tier["tier"] == ORGANIZERS_TIER
-      sponsors = organizers ? tier["sponsors"].map { {"tickerLogo" => ORGANIZERS_LOGO_ON_DARK, **it} } : tier["sponsors"]
+      sponsors = organizers ? tier["sponsors"].map { it.reverse_merge("tickerLogo" => ORGANIZERS_LOGO_ON_DARK) } : tier["sponsors"]
       save_tier(conference, tier["tier"], position:, job_board: !organizers && NOT_JOB_BOARD_TIERS_2026.exclude?(tier["tier"]), sponsors:,
         organizers:, logo_size: tier.fetch("size"), heading_tone: HEADING_TONES.fetch(tier.fetch("headingClass")[HEADING_COLOR_CLASS, :color]), shares_row: tier["shareRow"].present?)
     end

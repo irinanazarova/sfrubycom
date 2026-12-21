@@ -1,6 +1,6 @@
 class Astro::TicketTiersImport
   ON_SALE_STATE = "live"
-  CLOSES_FORMAT = "%b %d %Y"
+  EARLY_BIRD_CLOSES_FORMAT = "%b %d %Y"
 
   def initialize(astro: AstroData.new(root: AstroConfig.root_path))
     @astro = astro
@@ -27,7 +27,7 @@ class Astro::TicketTiersImport
 
     early_bird = astro.read("src/data/conference-2027.js", export: "EARLY_BIRD_2027")
     save_tiers(conference, [{name: early_bird["name"], price_usd: early_bird["price"], on_sale: true,
-                             ends_on: Date.strptime("#{early_bird["closes"]} #{conference.year}", CLOSES_FORMAT)}])
+                             ends_on: Date.strptime("#{early_bird["closes"]} #{conference.year}", EARLY_BIRD_CLOSES_FORMAT)}])
   end
 
   def save_tiers(conference, tiers)

@@ -78,7 +78,7 @@ Each kind of text has a role: a class in `typography.css` that sets the size, th
 | `.text-meta` | Small details: dates, counts |
 | `.text-badge` | Text in a badge or a counter |
 | `.text-hero-tagline` | The statement of the conference hero on the home page (display font) |
-| `.text-pixel-cta` | The ask of a large call-to-action block (Get 2027 tickets) |
+| `.text-pixel-cta` | The ask of a large call-to-action block (Get 2027 tickets), and the name on a card over a full-width photo (the venue) |
 
 - Use the class. Scoped CSS can override it for a one-off, with the role tokens (`--font-<role>-size`, `--font-<role>-leading`, `--font-<role>-weight`) or a weight token (`--font-weight-medium`). For example, a date is `.text-meta`, and from 40rem it uses `--font-body-sm-size`.
 - `font-size`, `line-height`, and `font-weight` in scoped CSS take a token (a role, an icon size, a component variable such as `--avatar-size`), never a literal or a `--text-*` primitive. Exceptions: `inherit` and `line-height: 1`.
@@ -159,6 +159,8 @@ Name a state and its attribute after the thing it is about (`editing_reply`, `ed
 **Icons.** The `svg` helper (avo-icons, Tabler set) returns markup without the scope. `base.css` gives icons the size `1em` and the color `currentColor`. To size or color an icon, set `font-size` and `color` on a scoped element around it. A button sizes its icon (`--icon-sm`).
 
 **Brand logos.** Third-party logos (GitHub, Google) are SVG files in `app/assets/svgs/brands/`, with `class="icon"`; render them with the same helper (`svg "brands/github"`). Keep the brand colors of a logo in its file. The colors of the brand buttons are tokens in `tokens.css` (`--color-github*`, `--color-google*`), from the brand guidelines.
+
+**A ticker (`.px-ticker`) scrolls two identical groups.** `pixel.css` slides two `.px-ticker__group` children one group's width to the left, and the second group takes the place of the first, so the loop has no seam. The second group is `aria-hidden` and has no links, so a screen reader reads each brand once and the keyboard reaches each link once. Each group repeats its content enough times to be wider than a wide screen (`sponsor_tiers/_ticker`). Every image in a group has its intrinsic `width` and `height` and `loading="eager"`: an image that loads late changes the width of its group in the middle of the animation, and Safari then jumps.
 
 **Variants: pass a name, map it to a token.** herb-lint cannot match a selector to a dynamic class or attribute value. So a partial takes a variant name in its strict locals and sets a custom property from a token:
 

@@ -2,11 +2,13 @@
 
 <% if @conference %>
   <% provide :title, "#{@conference.name} - SF Ruby" %>
+  <% if @ticket_tier %>
+    <% tickets = "#{@ticket_tier.name} tickets #{number_to_currency(@ticket_tier.price_usd, precision: 0)}" %>
+    <% tickets += " until #{l(@ticket_tier.ends_on, format: :month_day)}" if @ticket_tier.ends_on %>
+  <% end %>
   <% provide :description, [
     "The San Francisco Ruby Conference is back at #{@conference.venue} on #{l(@conference.starts_on, format: :long_month_day_year)}.",
-    (if @ticket_tier&.ends_on then "#{@ticket_tier.name} tickets #{number_to_currency(@ticket_tier.price_usd, precision: 0)} until #{l(@ticket_tier.ends_on, format: :month_day)}."
-     elsif @ticket_tier then "#{@ticket_tier.name} tickets #{number_to_currency(@ticket_tier.price_usd, precision: 0)}."
-     end),
+    ("#{tickets}." if tickets),
     "Sponsorships are open, and SF Ruby meets every month."
   ].compact.join(" ") %>
   <% provide :og_image, "/og/conference.png" %>

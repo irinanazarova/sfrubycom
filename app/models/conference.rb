@@ -7,6 +7,7 @@ class Conference < ApplicationRecord
   has_many :sponsorships, through: :sponsor_tiers
   has_many :sponsor_packages, -> { order(:position) }, dependent: :destroy, inverse_of: :conference
   has_many :ticket_tiers, -> { order(:position) }, dependent: :destroy, inverse_of: :conference
+  has_many :videos, dependent: :nullify
 
   validates :year, :name, :starts_on, :ends_on, :venue, :luma_url, presence: true
   validates :year, uniqueness: true
@@ -29,7 +30,11 @@ class Conference < ApplicationRecord
 
   def sponsors_count = sponsorships.merge(SponsorTier.sponsoring).distinct.count(:company_id)
 
-  def current_ticket_tier(today = Time.current.in_time_zone(time_zone).to_date) = ticket_tiers.on_sale(today).first
+  def local_today = Time.find_zone!(time_zone).today
+
+  def current_ticket_tier(today = local_today) = ticket_tiers.available(today).first
+
+  def day_number(date) = (date - starts_on).to_i + 1
 
   def ticket_url(placement) = "#{luma_url}?#{luma_tracking_params(placement).to_query}"
 

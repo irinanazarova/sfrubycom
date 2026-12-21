@@ -110,11 +110,10 @@
 </style>
 
 <% place = video.event.host_company&.name || video.event.venue %>
-<% thumbnail_url = "https://img.youtube.com/vi/#{video.youtube_id}/mqdefault.jpg" %>
 
 <article class="recording px-card">
   <a href="<%= video.watch_url %>" target="_blank" rel="noopener noreferrer" class="thumbnail" tabindex="-1" aria-hidden="true">
-    <%= image_tag thumbnail_url, alt: "", class: "thumbnail-image", loading: "lazy" %>
+    <%= image_tag video.thumbnail_url(quality: "mqdefault"), alt: "", class: "thumbnail-image", loading: "lazy" %>
     <span class="play"><%= svg "ph/play-fill" %></span>
   </a>
 

@@ -7,15 +7,15 @@ class HomeController < ApplicationController
     @sponsored_conference = Conference.sponsored.latest
     @ticker_tiers = @sponsored_conference ? ticker_tiers(@sponsored_conference) : SponsorTier.none
     @recap_conference = Conference.find_by(year: RECAP_YEAR)
-    @recap_videos = Video.where(conference: @recap_conference).where.associated(:chapters).order(:recorded_on, :position)
-      .includes(chapters: {talk: {speakers: [:person, :company]}})
-    not_over = Event.not_over.to_a
-    @next_meetup = not_over.find(&:meetup?)
-    @more_upcoming = not_over - [@next_meetup]
+    @recap_videos = @recap_conference ? recap_videos(@recap_conference) : Video.none
+    @next_meetup = Event.next_meetup
+    @more_upcoming = Event.not_over.excluding(@next_meetup)
     @soonest_conference = Conference.soonest
   end
 
   private
 
   def ticker_tiers(conference) = conference.sponsor_tiers.includes(sponsorships: {company: [{logo_attachment: :blob}, {logo_on_dark_attachment: :blob}]})
+
+  def recap_videos(conference) = conference.videos.with_talks.in_stage_order.includes(chapters: {talk: {speakers: [:person, :company]}})
 end

@@ -1,19 +1,25 @@
-const VISIBLE_SHARE = 0.25
+const PLAY_AT_VISIBLE_RATIO = 0.25
+
+const observers = new WeakMap()
 
 export default {
   connect(element) {
+    const showControlsInstead = () => { element.controls = true }
+
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      element.controls = true
+      showControlsInstead()
       return
     }
 
-    const observer = new IntersectionObserver(([entry]) => {
+    function playWhileOnScreen([entry]) {
       if (entry.isIntersecting) {
-        element.play().catch(() => { element.controls = true })
+        element.play().catch(showControlsInstead)
       } else {
         element.pause()
       }
-    }, { threshold: VISIBLE_SHARE })
+    }
+
+    const observer = new IntersectionObserver(playWhileOnScreen, { threshold: PLAY_AT_VISIBLE_RATIO })
     observer.observe(element)
     observers.set(element, observer)
   },
@@ -23,5 +29,3 @@ export default {
     observers.delete(element)
   }
 }
-
-const observers = new WeakMap()

@@ -16,7 +16,7 @@ typography:
     hero-lede: The one-line lede under a hero title
     pixel-title: 'Press Start 2P for a section heading or a number in a hero''s stats. Larger from 48rem'
     hero-tagline: 'The one-line statement of the conference hero on the home page, in the display font. Larger from 48rem'
-    pixel-cta: 'Press Start 2P for the ask of a large call-to-action block (Get 2027 tickets). Larger from 48rem'
+    pixel-cta: 'Press Start 2P for the ask of a large call-to-action block (Get 2027 tickets) and the name on a card over a full-width photo (the venue). Larger from 48rem'
   groups:
     families:
       title: Font families
@@ -115,9 +115,11 @@ spacing:
         "--gap-sponsor-heading": Under the heading of a sponsor tier
         "--gap-ticker": Between the labels and the logos of the sponsor ticker on the home page
         "--gap-band-plate": Between the plate and the title of a full-width band of the home page
-        "--gap-band-lede": Between the title and the lede of a band
+        "--gap-band-lede": Between the title and the lede of a band, and between a day heading of a band and its cards
         "--gap-band-content": Between the head of a band and its content
         "--gap-band-group": Between the groups of a band (the days of the 2026 recap) and before its action
+        "--gap-cta": Between the coin and the text of a large call-to-action block
+        "--gap-cta-lines": Between the ask and the price line of a large call-to-action block
     padding:
       title: "--padding-*"
       note: 'The inside of a box. -block: top and bottom; -inline: the sides.'
@@ -146,6 +148,7 @@ spacing:
         "--padding-band-block": Top and bottom of a full-width band of the home page (the 2026 recap, the meetup)
         "--padding-band-block-wide": The same, on wide screens
         "--padding-band-block-compact": Top and bottom of a short band (SF Ruby, all year round)
+        "--padding-band-top-under-ticker": Above a band that follows the sponsor ticker of the hero, on wide screens (the 2026 recap)
         "--padding-modal": A modal dialog
         "--padding-popover": A popover
         "--padding-menu": A small menu
@@ -161,6 +164,8 @@ spacing:
           64rem
         "--padding-button-pixel-block": The top and bottom of a pixel button
         "--padding-button-pixel-inline": The sides of a pixel button
+        "--padding-cta-block": The top and bottom of a large call-to-action block (Get 2027 tickets)
+        "--padding-cta-inline": The sides of a large call-to-action block
         "--padding-footer-block": The top and bottom of the footer body
         "--padding-footer-legal": Above the legal line of the footer
         "--padding-footer-link-block": 'A footer link on phones: a 44px tap row'
@@ -583,6 +588,8 @@ layout:
         "--width-hero-wide": The content of a wide hero
         "--width-lede": A lede under a title
         "--width-band": The content of the home page hero and of its 2026 recap
+        "--width-tagline": The statement of the conference hero, so it breaks into two lines
+        "--width-tagline-wide": The same, on wide screens
         "--height-venue": The height of the venue photo band of the home page
         "--height-venue-wide": The same, on wide screens
     widths:
@@ -635,7 +642,10 @@ effects:
       title: Motion
       tokens:
         "--transition-colors": The change of colors on hover and focus
+        "--transition-opacity": The fade of a link that dims on hover
     states:
       title: States
       tokens:
         "--opacity-disabled": A disabled control or button
+        "--opacity-hover-fade": A logo link under the pointer, or a secondary line
+          that sits back from its call to action

@@ -252,6 +252,8 @@
     --gap-band-lede: var(--space-5);
     --gap-band-content: var(--space-10);
     --gap-band-group: var(--space-12);
+    --gap-cta: var(--space-4);
+    --gap-cta-lines: var(--space-1-5);
     --padding-page-block: var(--space-8);
     --padding-header-block: var(--space-2);
     --padding-header-block-wide: var(--space-4);
@@ -260,6 +262,8 @@
     --padding-header-inline-lg: var(--space-8);
     --padding-button-pixel-block: var(--space-3);
     --padding-button-pixel-inline: var(--space-5);
+    --padding-cta-block: var(--space-4);
+    --padding-cta-inline: var(--space-7);
     --padding-footer-block: var(--space-16);
     --padding-footer-legal: var(--space-8);
     --padding-footer-link-block: var(--space-2-5);
@@ -299,6 +303,7 @@
     --padding-band-block: var(--space-20);
     --padding-band-block-wide: var(--space-24);
     --padding-band-block-compact: var(--space-16);
+    --padding-band-top-under-ticker: var(--space-12);
     --padding-modal: var(--space-6);
     --padding-popover: var(--space-2);
     --padding-menu: var(--space-1);
@@ -414,6 +419,8 @@
     --width-hero-wide: 56rem;
     --width-lede: 42rem;
     --width-band: 72rem;
+    --width-tagline: 28rem;
+    --width-tagline-wide: 32rem;
     --height-venue: 40vh;
     --height-venue-wide: 60vh;
     --height-sheet: 80dvh;
@@ -433,7 +440,9 @@
     --container-padding: var(--space-4);
 
     --transition-colors: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+    --transition-opacity: opacity 150ms ease;
 
     --opacity-disabled: 0.5;
+    --opacity-hover-fade: 0.8;
   }
 }

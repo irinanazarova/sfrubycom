@@ -23,23 +23,28 @@
       display: flex;
       flex-shrink: 0;
       align-items: center;
-      transition: opacity 150ms;
+      transition: var(--transition-opacity);
 
       &:hover {
-        opacity: var(--opacity-disabled);
+        opacity: var(--opacity-hover-fade);
       }
     }
   }
 </style>
 
 <% organizers, sponsors = tiers.partition(&:organizers?).map { |group| group.flat_map(&:sponsorships).map(&:company).uniq } %>
-<% sections = [["Organized by", organizers, true], ["#{year} sponsors", sponsors, false]].reject { |_, companies, _| companies.empty? } %>
+<% sections = [
+  {heading: "Organized by", companies: organizers, organizer: true},
+  {heading: "#{year} sponsors", companies: sponsors, organizer: false}
+].reject { it[:companies].empty? } %>
+<% repeats_to_cover_wide_screens = 2 %>
 
 <div class="ticker px-ticker">
   <% [false, true].each do |clone| %>
     <div class="group px-ticker__group" aria-hidden="<%= clone %>">
-      <% 2.times do %>
-        <% sections.each do |heading, companies, organizer| %>
+      <% repeats_to_cover_wide_screens.times do %>
+        <% sections.each do |section| %>
+          <% section => {heading:, companies:, organizer:} %>
           <span class="label px-font text-pixel-8"><%= heading %></span>
           <% companies.each do |company| %>
             <% if clone || company.url.blank? %>
