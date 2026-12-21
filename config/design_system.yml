@@ -328,6 +328,8 @@ colors:
         "--color-tag-signal-border": The border of a signal chip
         "--color-badge-entry": The "Entry level" badge of a job
         "--color-badge-yc": The "YC" badge of a company backed by Y Combinator
+        "--color-hiring": The "Hiring" badge of a company with live jobs, and the heading of its open roles
+        "--color-hiring-surface": The background of the open roles of a company in its dialog
         "--color-video-studio": The dot of an interview on /videos
         "--color-video-meetups": The dot of a meetup talk or a full meetup recording on /videos
         "--color-video-openmic": The dot of an open mic slot of a meetup on /videos

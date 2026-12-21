@@ -27,6 +27,7 @@ describe "/meetup" do
         create_list(:event, n, starts_at: 1.week.from_now)
         create_list(:company, n, :host, :with_logo).each do |company|
           create(:open_source_project, company:)
+          create(:job, company:)
           talk = create(:talk, event: company.hosted_events.first)
           create(:talk_speaker, talk:, company:)
           create(:video_chapter, talk:, video: create(:video, event: talk.event))

@@ -35,6 +35,7 @@ Rails.application.routes.draw do
 
   resource :meetup, only: :show
   resources :jobs, only: :index
+  get "jobs/post", to: redirect("/jobs")
   resources :videos, only: :index
   resources :news, only: :index
   get "sponsors-2025", to: "sponsor_pages#sponsors_2025", as: :sponsors_2025

@@ -17,6 +17,7 @@ describe "Meetup" do
       create(:talk_speaker, talk:, person: create(:person, name: "Grace Hopper"), company: sentry)
     end
   end
+  let_it_be(:job) { create(:job, company: sentry, slug: "sdk-engineer-sentry", title: "SDK Engineer, Ruby") }
   let_it_be(:recording) { create(:video, title: "SF Bay Area Ruby Meetup - July 2026", event: past_meetup) }
 
   before_all { create(:video_chapter, video: recording, talk:, start_second: 275) }
@@ -37,12 +38,15 @@ describe "Meetup" do
       expect(page).to have_link("4:35 Grace Hopper (Sentry) · Error budgets", href: "https://www.youtube.com/watch?t=275&v=#{recording.youtube_id}")
     end
 
+    expect(page).to have_css(".card", text: /hiring/i).and have_css(".card", text: "1 open role")
+
     click_on "Sentry"
 
     within("dialog#host-sentry") do
       expect(page).to have_css("h2", text: "Sentry")
       expect(page).to have_text("Started in 2008 as a Django plugin.")
       expect(page).to have_link("sentry-ruby", href: "https://github.com/getsentry/sentry-ruby")
+      expect(page).to have_link("SDK Engineer, Ruby", href: "/jobs#sdk-engineer-sentry")
     end
 
     send_keys :escape

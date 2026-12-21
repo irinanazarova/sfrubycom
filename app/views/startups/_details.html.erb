@@ -131,6 +131,9 @@
         <% if company.yc? %>
           <span class="badge px-plate px-plate--orange px-font text-pixel-8">YC</span>
         <% end %>
+        <% if company.hiring? %>
+          <span class="badge px-plate px-plate--hiring px-font text-pixel-8">Hiring</span>
+        <% end %>
       </h2>
       <a href="<%= company.url %>" target="_blank" rel="noopener noreferrer" class="site text-body-sm">
         <%= display_host(company.url) %> <%= svg "ph/arrow-square-out-light" %>
@@ -152,6 +155,10 @@
 
   <% if company.description %>
     <p class="about text-body"><%= company.description %></p>
+  <% end %>
+
+  <% if company.hiring? %>
+    <%= render "jobs/open_roles", jobs: company.live_jobs %>
   <% end %>
 
   <% if company.demo? %>

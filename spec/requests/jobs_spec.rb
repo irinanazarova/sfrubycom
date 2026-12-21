@@ -1,6 +1,12 @@
 require "rails_helper"
 
 describe "/jobs" do
+  describe "GET /post" do
+    let(:request) { get "/jobs/post" }
+
+    it { is_expected.to redirect_to("/jobs") }
+  end
+
   describe "GET /" do
     let(:params) { {} }
     let(:request) { get "/jobs", params: }

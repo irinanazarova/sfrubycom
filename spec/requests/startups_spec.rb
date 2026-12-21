@@ -9,7 +9,9 @@ describe "/startups" do
     it { is_expected.to have_http_status(:ok) }
 
     context "N+1", :n_plus_one do
-      populate { |n| create_list(:company, n, :startup, :with_logo, :with_demo_video) }
+      populate do |n|
+        create_list(:company, n, :startup, :with_logo, :with_demo_video).each { create(:job, company: it) }
+      end
 
       specify do
         expect { get "/startups" }.to perform_constant_number_of_queries

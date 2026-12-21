@@ -177,6 +177,11 @@
   </div>
 
   <p class="summary text-body"><%= profile.summary %></p>
+
+  <% if company.hiring? %>
+    <%= render "jobs/open_roles", jobs: company.live_jobs %>
+  <% end %>
+
   <% if profile.founders || profile.leadership %>
     <ul class="people text-body-sm">
       <% if profile.founders %>
