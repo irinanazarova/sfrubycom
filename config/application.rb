@@ -48,6 +48,14 @@ module SFRuby
       config.action_mailer.asset_host = config.app.asset_host
     end
 
+    config.exceptions_app = ->(env) do
+      if env["PATH_INFO"] == "/#{Rack::Utils.status_code(:not_found)}"
+        ErrorsController.action(:not_found).call(env)
+      else
+        ActionDispatch::PublicExceptions.new(Rails.public_path).call(env)
+      end
+    end
+
     config.action_mailer.default_options = config.mailer.to_default_options
     if config.smtp.configured?
       config.action_mailer.delivery_method = :smtp

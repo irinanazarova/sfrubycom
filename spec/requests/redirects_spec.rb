@@ -1,0 +1,49 @@
+require "rails_helper"
+
+{
+  "/conference-2025" => [:moved_permanently, "/"],
+  "/conference-2026" => [:moved_permanently, "/2026"],
+  "/register" => [:moved_permanently, "https://lu.ma/sfruby"],
+  "/talks" => [:moved_permanently, "/videos"],
+  "/talks/rails-at-scale" => [:moved_permanently, "/videos"],
+  "/startup-demos" => [:moved_permanently, "/startups"],
+  "/news/2026-03" => [:found, "/"],
+  "/schedule" => [:found, "/2026#schedule"],
+  "/speakers" => [:found, "/2026#schedule"],
+  "/sponsors" => [:found, "/sponsor-2027"]
+}.each do |path, (status, location)|
+  describe path do
+    describe "GET /" do
+      let(:request) { get path }
+
+      it { is_expected.to have_http_status(status).and redirect_to(location) }
+    end
+  end
+end
+
+describe "/jobs/" do
+  describe "GET /" do
+    let(:params) { {} }
+    let(:request) { get "/jobs/", params: }
+
+    it { is_expected.to have_http_status(:moved_permanently).and redirect_to("/jobs") }
+
+    specify "?level=entry" do
+      params[:level] = "entry"
+
+      is_expected.to redirect_to("/jobs?level=entry")
+    end
+  end
+end
+
+describe "/jobs" do
+  describe "GET /" do
+    let(:request) { get "/jobs", params: {level: "entry"} }
+
+    context "on the www host" do
+      before { host! "www.localhost" }
+
+      it { is_expected.to have_http_status(:moved_permanently).and redirect_to("http://localhost:3000/jobs?level=entry") }
+    end
+  end
+end

@@ -2,7 +2,7 @@
 
 The Astro site stays in production until every route has a Rails twin that matches it in screenshots at 390x844 and
 1440x900. The Rails app is the private repository `irinanazarova/sfrubycom-rails`. It imports its first data from a
-checkout of the Astro site next to it (`../sfrubycom/src/data`, or `ASTRO_ROOT`) and serves that checkout's `public/` for images.
+checkout of the Astro site next to it (`../sfrubycom/src/data`, or `ASTRO_ROOT`).
 
 ## Done
 
@@ -22,6 +22,7 @@ checkout of the Astro site next to it (`../sfrubycom/src/data`, or `ASTRO_ROOT`)
 - `/news` and `/news/rss.xml`: the feed with its category filter and search, the same 195 items and the same RSS items as the Astro site. `NewsItem` and `NewsItem::Reaction` have Avo resources and `bin/sfruby` resources; until cutover the import overwrites them from `news.json`.
 - `/sponsor-2026`: the packages, the reasons to sponsor, the sponsor wall and the email sheet. `SponsorPackage` holds the price, the payment link and the benefits; `SponsorTier` gains the wall's logo size, heading color and shared rows; `Company#logo_shape` marks the wide and tall logos; the organizers are a tier with `organizers`. The 2025 sponsors are rows. Tiers, sponsorships and packages are editable in Avo and through `bin/sfruby`. Still on the Astro side: the companies attending, which move with the home page.
 - `/sponsor-2027` (the current sales page; `/sponsors` redirects there) and `/sponsors-2025`: the 2027 packages with an inquiry email for each, the 2026 wall, the 2025 packages with their slots and the confirmed sponsors. The 2027 comparison rows are not on any page, so they are not imported. Still on the Astro side: the companies attending (home page) and the `/sponsor-2027.md` twin (with the llms files).
+- URLs and search engines: the `netlify.toml` redirects in `config/routes/redirects.rb`, one URL per page (www and trailing slashes redirect), the canonical link, `robots.txt` with `Content-Signal`, a sitemap from `config/site_pages.yml`, the branded 404 page, and `noindex` off the canonical host. The fonts, favicons, OG images, sprites and PDFs that the pages load are in `public/`, and the app no longer serves the Astro `public/` folder.
 - No comments in code: names, specs and docs carry the knowledge (the `self-documenting-code` skill), enforced by RuboCop, herb-lint and `script/no-comments.mjs`.
 
 ## Data model
@@ -71,4 +72,4 @@ organizer approves them in Avo, and an `after_commit` on approval posts to Slack
 2. **Live data.** Luma sync and the CFP feed as recurring Solid Queue jobs; Avo becomes the place to edit.
 3. **The bots.** The job board scan and Slack posting move to jobs reading the database.
 4. **Twins.** `llms.txt`, `.md` routes as a Markdown format of the same controllers, `Accept: text/markdown`.
-5. **Cutover.** Deploy to Fly.io (the preview `sfruby-rails` runs there now: one machine in San Jose, SQLite and the uploads on a volume), DNS switch, redirects from `netlify.toml` into `config/routes.rb`. The images, fonts and sprites move from the repository's `public/` into `rails/public/`, and `config/initializers/astro_public_files.rb` goes.
+5. **Cutover.** Deploy to Fly.io (the preview `sfruby-rails` runs there now: one machine in San Jose, SQLite and the uploads on a volume), DNS switch, `APP_HOST=sfruby.com` in `fly.toml`. A page that still uses a file of the Astro `public/` folder copies it into `public/`.
