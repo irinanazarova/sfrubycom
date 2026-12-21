@@ -5,7 +5,7 @@ This document is for whoever picks up the Rails port next. It covers where the w
 ## Where the code is
 
 - **The app is the private repo `irinanazarova/sfrubycom-rails`, on `main`,** checked out at `~/Projects/sfrubycom-rails`. It holds only the Rails app. Until December 4 the app lived in `rails/` of a branch of the public sfrubycom repo; the history was split out, so the 14 commits here are the Rails ones.
-- **The app reads Astro data from a checkout next to it.** The imports read `../sfrubycom/src/data` and serve `../sfrubycom/public` (`AstroConfig`; set `ASTRO_ROOT` for another folder). A change merged to `main` in the public repo reaches the app after a `git pull` there and `bin/rails astro:import`.
+- **The app reads Astro data from a checkout next to it.** The imports read `../sfrubycom/src/data` and attach images from `../sfrubycom/public` (`AstroConfig`; set `ASTRO_ROOT` for another folder). A change merged to `main` in the public repo reaches the app after a `git pull` there and `bin/rails astro:import`.
 - **CI runs on every push to `main` and every pull request:** Brakeman, the linters, the specs, the Lookbook specs and the system specs. It passed on December 4.
 - **Nothing is deployed.** sfruby.com is still the Astro site on Netlify.
 

@@ -28,4 +28,6 @@ test:
 production:
   <<: *default
   host: "sfruby.com"
+  canonical_host: "sfruby.com"
+  plausible_domain: "sfruby.com"
   port: 443

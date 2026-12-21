@@ -1,6 +1,11 @@
 Rails.application.routes.draw do
   get "up", to: "rails/health#show", as: :rails_health_check
 
+  draw :redirects
+
+  get "robots.txt", to: "robots#show", as: :robots, format: false, defaults: {format: :text}
+  get "sitemap.xml", to: "sitemaps#show", as: :sitemap, format: false, defaults: {format: :xml}
+
   namespace :api do
     resource :schema, only: :show
 
@@ -45,7 +50,6 @@ Rails.application.routes.draw do
   get "sponsors-2025", to: "sponsor_pages#sponsors_2025", as: :sponsors_2025
   get "sponsor-2026", to: "sponsor_pages#sponsor_2026", as: :sponsor_2026
   get "sponsor-2027", to: "sponsor_pages#sponsor_2027", as: :sponsor_2027
-  get "sponsors", to: redirect("/sponsor-2027")
   get "news/rss.xml", to: "news#rss", as: :news_rss, defaults: {format: :rss}
   resources :startups, only: :index
   resources :photo_albums, only: :index, path: "photos"

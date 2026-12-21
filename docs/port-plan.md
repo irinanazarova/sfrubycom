@@ -2,7 +2,7 @@
 
 The Astro site stays in production until every route has a Rails twin that matches it in screenshots at 390x844 and
 1440x900. The Rails app is the private repository `irinanazarova/sfrubycom-rails`. It imports its first data from a
-checkout of the Astro site next to it (`../sfrubycom/src/data`, or `ASTRO_ROOT`) and serves that checkout's `public/` for images.
+checkout of the Astro site next to it (`../sfrubycom/src/data`, or `ASTRO_ROOT`).
 
 ## Done
 
@@ -25,6 +25,7 @@ checkout of the Astro site next to it (`../sfrubycom/src/data`, or `ASTRO_ROOT`)
 - `/` (the home page): the conference hero with the current ticket tier (`TicketTier`, imported from `conference-2026.js` and `conference-2027.js`, with an Avo resource and a `bin/sfruby` resource) and the dragon, the sponsor ticker from the latest sponsored conference (`Company#logo_on_dark` for the brands that bring their own dark logo), the 2026 recap with the stage loop and the talk videos by day (`Video#duration_seconds`), the venue still, the next meetup and the community band. The band links Jobs and Slack; News left it with `/news`. Still on the Astro side: the Konami easter egg, the copy-link buttons beside the section headings, and the `.md` twin.
 - The small pages of the header, the tab bar and the footer: `/about`, `/contact`, `/host`, `/scholarship`, `/cc` and `/photos`. `PhotoAlbum` holds the albums of `events.js`, editable in Avo and through `bin/sfruby`. Still on the Astro side: the island links band (`shared/_island_nav`) of /startups, /videos and /news.
 - `/2026`, `/schedule-2025` and `/speakers-2025`: the schedule by day with the day tabs, a sheet for each talk that `?speaker=` (2026) or `#<talk>` (2025) opens, the 2026 sponsor wall and the crew. `Conference::Day`, `ScheduleBlock`, `ScheduleBlock::Slot`, `ConversationGroup` and `Conference::CrewMember`, imported from `schedule-2026.js`, `schedule.js` and `crew-2026.json`, with Avo resources and `bin/sfruby` resources (the JSON columns, the day links and the group hosts, only in Avo). The CFP titles, abstracts, roles and links of 2026 come from `cfp-talks.json`. Still on the Astro side: the companies in the room (with `/sponsor-2027`), the 2025 venue map and the lunch guide (`/lunch`).
+- URLs and search engines: the `netlify.toml` redirects in `config/routes/redirects.rb`, one URL per page (www and trailing slashes redirect), the canonical link, `robots.txt` with `Content-Signal`, a sitemap from `config/site_pages.yml`, the branded 404 page, and `noindex` off the canonical host. The fonts, favicons, OG images, sprites and PDFs that the pages load are in `public/`, and the app no longer serves the Astro `public/` folder.
 - No comments in code: names, specs and docs carry the knowledge (the `self-documenting-code` skill), enforced by RuboCop, herb-lint and `script/no-comments.mjs`.
 
 ## Data model
@@ -74,4 +75,4 @@ organizer approves them in Avo, and an `after_commit` on approval posts to Slack
 2. **Live data.** Luma sync and the CFP feed as recurring Solid Queue jobs; Avo becomes the place to edit.
 3. **The bots.** The job board scan and Slack posting move to jobs reading the database.
 4. **Twins.** `llms.txt`, `.md` routes as a Markdown format of the same controllers, `Accept: text/markdown`.
-5. **Cutover.** Deploy to Fly.io (the preview `sfruby-rails` runs there now: one machine in San Jose, SQLite and the uploads on a volume), DNS switch, redirects from `netlify.toml` into `config/routes.rb`. The images, fonts and sprites move from the repository's `public/` into `rails/public/`, and `config/initializers/astro_public_files.rb` goes.
+5. **Cutover.** Deploy to Fly.io (the preview `sfruby-rails` runs there now: one machine in San Jose, SQLite and the uploads on a volume), DNS switch, `APP_HOST=sfruby.com` in `fly.toml`. A page that still uses a file of the Astro `public/` folder copies it into `public/`.

@@ -1,5 +1,6 @@
 class ApplicationController < ActionController::Base
   include Authenticated
+  include Canonicalized
 
   allow_browser versions: :modern
 

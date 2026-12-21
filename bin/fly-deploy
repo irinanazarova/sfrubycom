@@ -3,9 +3,5 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-astro_root="${ASTRO_ROOT:-../sfrubycom}"
-mkdir -p astro
-rsync -a --delete "$astro_root/public/" astro/public/
-
 ruby_version="$(sed 's/^ruby-//' .ruby-version)"
 fly deploy --build-arg "RUBY_VERSION=$ruby_version" "$@"

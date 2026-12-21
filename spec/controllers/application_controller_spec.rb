@@ -39,4 +39,32 @@ describe ApplicationController do
       expect(session[:redirect_on_auth]).to eq("/anonymous/1")
     end
   end
+
+  context "Canonicalized" do
+    controller do
+      def index
+        render plain: canonical_url
+      end
+    end
+
+    it "gives the canonical URL of the page without the query" do
+      get :index, params: {level: "entry", utm_source: "slack"}
+
+      expect(response.body).to eq("http://localhost:3000/anonymous")
+    end
+
+    it "keeps every response of another host out of search indexes" do
+      get :index
+
+      expect(response.headers["x-robots-tag"]).to eq("noindex, nofollow")
+    end
+
+    it "lets search engines index the canonical host" do
+      request.host = "localhost"
+
+      get :index
+
+      expect(response.headers["x-robots-tag"]).to be_nil
+    end
+  end
 end
