@@ -35,12 +35,13 @@ describe "/admin resources", :signed_in do
     talk.speakers.create!(person: create(:person), company:)
     create(:video_chapter, talk:, video: create(:video, event: talk.event))
     create(:job, company:)
+    create(:job_board, company:)
     create(:sponsorship, company:)
     create(:sponsor_package)
     create(:news_item, :with_reaction, company:)
   end
 
-  %w[companies host_profiles company_aliases events talks people videos jobs conferences sponsor_tiers sponsorships sponsor_packages news_items news_item_reactions].each do |resource|
+  %w[companies host_profiles company_aliases events talks people videos jobs job_boards conferences sponsor_tiers sponsorships sponsor_packages news_items news_item_reactions].each do |resource|
     it "lists the #{resource}" do
       get "/admin/resources/#{resource}"
 

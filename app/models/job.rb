@@ -3,7 +3,7 @@ class Job < ApplicationRecord
 
   STATUSES = %w[pending_review held live archived].freeze
   URL_FORMAT = %r{\Ahttps?://\S+\z}
-  STATUS_DETAILS_CLEARED = {hold_reason: nil, archived_at: nil, archive_reason: nil, replaced_by: nil}.freeze
+  STATUS_DETAILS_CLEARED = {hold_reason: nil, archived_at: nil, archive_reason: nil, replaced_by: nil, gone_from_board_at: nil}.freeze
   WORK_TYPES = %w[remote hybrid onsite].freeze
   GEOS = %w[sf-bay california remote-us].freeze
   LEVELS = %w[entry mid senior staff manager].freeze
@@ -48,11 +48,14 @@ class Job < ApplicationRecord
   validates :url, format: {with: URL_FORMAT}
   validate :chips_known
 
+  scope :gone_from_board, -> { where.not(gone_from_board_at: nil) }
   scope :newest_first, -> { order(posted_on: :desc, id: :asc) }
 
   def self.chip_kind(chip) = CHIP_KINDS.find { |_, chips| chips.include?(chip) }&.first
 
   def to_param = slug
+
+  def self.unused_slug(base) = (1..).lazy.map { (it == 1) ? base : "#{base}-#{it}" }.find { !exists?(slug: it) }
 
   def approve(posted_on_if_blank: Date.current) = change_status("live", posted_on: posted_on || posted_on_if_blank)
 

@@ -7,6 +7,14 @@ class Avo::Resources::Job < Avo::BaseResource
     def options = ::Job::STATUSES.index_with(&:humanize)
   end
 
+  class GoneFromBoardFilter < Avo::Filters::BooleanFilter
+    self.name = "Board"
+
+    def apply(_request, query, values) = values["gone"] ? query.gone_from_board : query
+
+    def options = {gone: "Gone from its board"}
+  end
+
   class ApproveAction < Avo::BaseAction
     self.name = "Approve"
     self.message = "Puts the selected jobs on /jobs and posts the new ones to #jobs in Slack. A job that misses a detail it needs to go live stays where it is, and the message says why."
@@ -81,10 +89,13 @@ class Avo::Resources::Job < Avo::BaseResource
     field :archived_at, as: :date_time, readonly: true, hide_on: :index
     field :archive_reason, as: :textarea, readonly: true, hide_on: :index
     field :replaced_by, as: :belongs_to, readonly: true, hide_on: :index
+    field :board_posting_id, as: :text, readonly: true, hide_on: :index, help: "The posting's id on its board, for a job the board scan proposed"
+    field :gone_from_board_at, as: :date_time, readonly: true, hide_on: :index, help: "When the board scan stopped finding the posting: archive the job once the role is closed"
   end
 
   def filters
     filter StatusFilter
+    filter GoneFromBoardFilter
   end
 
   def actions

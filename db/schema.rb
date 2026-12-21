@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_21_000000) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_21_010000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -143,6 +143,19 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_21_000000) do
     t.index ["company_id"], name: "index_host_profiles_on_company_id", unique: true
   end
 
+  create_table "job_boards", force: :cascade do |t|
+    t.string "kind", null: false
+    t.string "org", null: false
+    t.integer "company_id"
+    t.text "evidence"
+    t.datetime "scanned_at"
+    t.datetime "failed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_job_boards_on_company_id"
+    t.index ["kind", "org"], name: "index_job_boards_on_kind_and_org", unique: true
+  end
+
   create_table "jobs", force: :cascade do |t|
     t.integer "company_id"
     t.string "slug", null: false
@@ -163,6 +176,9 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_21_000000) do
     t.datetime "archived_at"
     t.text "archive_reason"
     t.integer "replaced_by_id"
+    t.string "board_posting_id"
+    t.datetime "gone_from_board_at"
+    t.index ["board_posting_id"], name: "index_jobs_on_board_posting_id"
     t.index ["company_id"], name: "index_jobs_on_company_id"
     t.index ["replaced_by_id"], name: "index_jobs_on_replaced_by_id"
     t.index ["slug"], name: "index_jobs_on_slug", unique: true
@@ -381,6 +397,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_21_000000) do
   add_foreign_key "events", "companies", column: "host_company_id"
   add_foreign_key "events", "conferences"
   add_foreign_key "host_profiles", "companies"
+  add_foreign_key "job_boards", "companies", on_delete: :nullify
   add_foreign_key "jobs", "companies"
   add_foreign_key "jobs", "jobs", column: "replaced_by_id", on_delete: :nullify
   add_foreign_key "news_item_reactions", "news_items"
