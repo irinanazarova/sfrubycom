@@ -13,6 +13,7 @@ class Video < ApplicationRecord
   validates :position, numericality: {only_integer: true, greater_than_or_equal_to: 0}
 
   scope :meetup_recordings, -> { where.associated(:event) }
+  scope :conference_videos, -> { where.associated(:conference) }
   scope :newest_first, -> { order(recorded_on: :desc, position: :asc, id: :desc) }
 
   def meetup_recording? = event.present?

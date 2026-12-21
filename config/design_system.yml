@@ -213,6 +213,14 @@ spacing:
         "--size-dialog-logo": The logo tile at the top of a details dialog
         "--height-event-cover": The least height of an event's cover beside its details, on wide screens
         "--height-host-logo": The tallest a logo gets in a host card, so wide and square logos look the same size
+        "--height-island-sprite": The bobbing sprite above a floating island button (`shared/_island_nav`)
+        "--width-island": The floating island of an island button, on phones
+        "--width-island-wide": The floating island of an island button, from 48rem
+        "--height-sprite-icon": A pixel sprite beside a line of text (the heart, the ticket, the briefcase of /about and /scholarship)
+        "--width-sprite-column": The column of the sprites in a list, so the texts beside sprites of different widths line up (/scholarship)
+        "--size-timeline-step": The numbered circle of a step in a timeline (/host)
+        "--width-schedule-time": The column of the start times in an evening schedule (/host)
+        "--height-organizer-logo": The organizer's logo on /about
         "--size-row-logo": The logo tile of a row in a list (a job)
     scale:
       title: Scale
@@ -273,6 +281,16 @@ colors:
         "--color-text-on-night-muted": Secondary text and links on the night sky
         "--color-title-on-sky": A pixel title on the sky (the gold of PageHero and
           the section headings)
+        "--color-stat-ruby-on-sky": 'A hero stat number in ruby on the sky (Conference
+          Videos on /about)'
+        "--color-stat-sky-on-sky": 'A hero stat number in pale sky on the sky (Slack
+          Members on /about, the deadline on /scholarship)'
+        "--color-scholarship-note": The text of the warning note on /scholarship (what the scholarship does not cover)
+        "--color-scholarship-note-surface": The background of the warning note on /scholarship
+        "--color-host-accent": 'The ruby of /host: the icons, the start times, the timeline steps and the links'
+        "--color-host-accent-surface": The pale ruby tile behind an icon on /host
+        "--color-host-callout-surface": The background of the Saturday format callout on /host
+        "--color-lightbox": The near-black behind a photo opened full screen on /photos
     lines:
       title: Borders and focus
       tokens:

@@ -154,6 +154,8 @@ Name a state and its attribute after the thing it is about (`editing_reply`, `ed
 
 **Active Storage images.** Herb compiles `image_tag` to HTML with `image_path`, which cannot resolve an Active Storage object: pass a full URL, `image_tag polymorphic_url(blob.variant(:thumb))` (not `url_for`: in a view it returns a path, and the imgproxy host is lost).
 
+**Links inside copy that a template keeps in a Ruby list.** A link that `link_to` or `tag` builds inside a Ruby expression (`safe_join`) is a ready string, so it has no scope attribute and no style. Write the text as an array of segments and render it with `shared/_segments` (`["See ", {link: "/sponsor-2027", href: sponsor_2027_path}, "."]`; also `{strong:}`, `{em:}`, `{aside:}`), which styles the link in its own scope.
+
 **Icons.** The `svg` helper (avo-icons, Tabler set) returns markup without the scope. `base.css` gives icons the size `1em` and the color `currentColor`. To size or color an icon, set `font-size` and `color` on a scoped element around it. A button sizes its icon (`--icon-sm`).
 
 **Brand logos.** Third-party logos (GitHub, Google) are SVG files in `app/assets/svgs/brands/`, with `class="icon"`; render them with the same helper (`svg "brands/github"`). Keep the brand colors of a logo in its file. The colors of the brand buttons are tokens in `tokens.css` (`--color-github*`, `--color-google*`), from the brand guidelines.

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_09_000004) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_21_000001) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -211,6 +211,23 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_09_000004) do
     t.index ["slug"], name: "index_people_on_slug", unique: true
   end
 
+  create_table "photo_albums", force: :cascade do |t|
+    t.string "slug", null: false
+    t.string "title", null: false
+    t.text "description"
+    t.string "author"
+    t.integer "conference_id"
+    t.integer "event_id"
+    t.boolean "featured", default: false, null: false
+    t.json "photo_urls", default: [], null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["conference_id"], name: "index_photo_albums_on_conference_id"
+    t.index ["event_id"], name: "index_photo_albums_on_event_id"
+    t.index ["slug"], name: "index_photo_albums_on_slug", unique: true
+  end
+
   create_table "revisions", force: :cascade do |t|
     t.string "record_type", null: false
     t.integer "record_id", null: false
@@ -377,6 +394,8 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_09_000004) do
   add_foreign_key "news_item_reactions", "news_items"
   add_foreign_key "news_items", "companies"
   add_foreign_key "open_source_projects", "companies"
+  add_foreign_key "photo_albums", "conferences"
+  add_foreign_key "photo_albums", "events"
   add_foreign_key "revisions", "api_tokens"
   add_foreign_key "sponsor_packages", "conferences"
   add_foreign_key "sponsor_tiers", "conferences"

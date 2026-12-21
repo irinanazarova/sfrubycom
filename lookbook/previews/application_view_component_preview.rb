@@ -41,6 +41,11 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
       url: "https://news.example.com/gusto", **attributes)
   end
 
+  def build_photo_album(title: "Conference Film Roll 1", photos_count: 8, **attributes)
+    photo_urls = (1..photos_count).map { "https://storage.googleapis.com/sfruby-photo-gallery/conf2025-film1/film1_#{it.to_s.rjust(2, "0")}.jpg" }
+    PhotoAlbum.new(id: 1, slug: title.parameterize, title:, description: "Film photography from SF Ruby Conference 2025", photo_urls:, **attributes)
+  end
+
   def build_sponsor_package(name: "Ruby tier", **attributes)
     SponsorPackage.new(name:, price_usd: 10_000, summary: "High visibility",
       benefits: ["Dedicated exhibition space", "Up to 5 conference tickets", "3 SF Ruby job board postings"], **attributes)

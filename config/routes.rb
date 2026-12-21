@@ -9,7 +9,7 @@ Rails.application.routes.draw do
     end
 
     resources :companies, :company_aliases, :host_profiles, :open_source_projects, :conferences, :people, :talks, :news_items, :news_item_reactions,
-      :sponsor_tiers, :sponsorships, :sponsor_packages,
+      :sponsor_tiers, :sponsorships, :sponsor_packages, :photo_albums,
       only: %i[index show create update], concerns: :revisable
     resources :events, only: %i[index show update], concerns: :revisable
   end
@@ -43,6 +43,12 @@ Rails.application.routes.draw do
   get "sponsors", to: redirect("/sponsor-2027")
   get "news/rss.xml", to: "news#rss", as: :news_rss, defaults: {format: :rss}
   resources :startups, only: :index
+  resources :photo_albums, only: :index, path: "photos"
+  get "about", to: "pages#about"
+  get "contact", to: "pages#contact"
+  get "host", to: "pages#host"
+  get "scholarship", to: "pages#scholarship"
+  get "cc", to: "pages#code_of_conduct", as: :code_of_conduct
 
   root "home#show"
 end

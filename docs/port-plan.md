@@ -22,6 +22,7 @@ checkout of the Astro site next to it (`../sfrubycom/src/data`, or `ASTRO_ROOT`)
 - `/news` and `/news/rss.xml`: the feed with its category filter and search, the same 195 items and the same RSS items as the Astro site. `NewsItem` and `NewsItem::Reaction` have Avo resources and `bin/sfruby` resources; until cutover the import overwrites them from `news.json`.
 - `/sponsor-2026`: the packages, the reasons to sponsor, the sponsor wall and the email sheet. `SponsorPackage` holds the price, the payment link and the benefits; `SponsorTier` gains the wall's logo size, heading color and shared rows; `Company#logo_shape` marks the wide and tall logos; the organizers are a tier with `organizers`. The 2025 sponsors are rows. Tiers, sponsorships and packages are editable in Avo and through `bin/sfruby`. Still on the Astro side: the companies attending, which move with the home page.
 - `/sponsor-2027` (the current sales page; `/sponsors` redirects there) and `/sponsors-2025`: the 2027 packages with an inquiry email for each, the 2026 wall, the 2025 packages with their slots and the confirmed sponsors. The 2027 comparison rows are not on any page, so they are not imported. Still on the Astro side: the companies attending (home page) and the `/sponsor-2027.md` twin (with the llms files).
+- The small pages of the header, the tab bar and the footer: `/about`, `/contact`, `/host`, `/scholarship`, `/cc` and `/photos`. `PhotoAlbum` holds the albums of `events.js`, editable in Avo and through `bin/sfruby`. Still on the Astro side: the island links band (`shared/_island_nav`) of /startups, /videos and /news.
 - No comments in code: names, specs and docs carry the knowledge (the `self-documenting-code` skill), enforced by RuboCop, herb-lint and `script/no-comments.mjs`.
 
 ## Data model
@@ -40,7 +41,7 @@ the joins between them are by name.
 | `Video` | talk `youtubeId`, `meetup-recordings`, `em-videos`, `videos-2026`, `youtube-dates.json`, `talk-summaries.json` | Started: the meetup recordings, with each talk a `Video::Chapter` at its start second. Done with `/videos`: the conference talks (a video with one chapter), the interviews (no talk), `recorded_on` and `summary`. |
 | `Job` | `jobs.js`, including the commented PENDING / ARCHIVED / OUT OF SCOPE blocks | Started: the live jobs, chips checked against `Job::CHIP_KINDS`. Still to add with the bots: `status`, `archived_at`, `archive_reason`, `replaced_by`, and the commented blocks. |
 | `NewsItem` | `news.json` | Done: optional company, reactions as `NewsItem::Reaction` rows. |
-| `PhotoAlbum`, `Place` | `events.js` albums, `lunch-2026.js` | Small, last. |
+| `PhotoAlbum`, `Place` | `events.js` albums, `lunch-2026.js` | `PhotoAlbum` done: the photo URLs as a list, the conference or the event of each album. `Place` is still to do. |
 
 Configuration that is not records goes to typed configs (`CommunityConfig`, a `ConferenceConfig` per year) or stays
 as copy in the views: sponsor FAQs, "why sponsor" blocks, the venue guide, the scholarship FAQ.

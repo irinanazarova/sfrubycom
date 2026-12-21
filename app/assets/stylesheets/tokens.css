@@ -75,6 +75,14 @@
     --color-text-on-disabled: oklch(0% 0 0 / 0.6);
     --color-text-on-sky: var(--color-white);
     --color-title-on-sky: var(--color-gold-400);
+    --color-stat-ruby-on-sky: var(--color-ruby-300);
+    --color-stat-sky-on-sky: var(--color-sky-100);
+    --color-scholarship-note: var(--color-gold-700);
+    --color-scholarship-note-surface: var(--color-gold-100);
+    --color-host-accent: var(--color-ruby-600);
+    --color-host-accent-surface: var(--color-ruby-100);
+    --color-host-callout-surface: var(--color-ruby-50);
+    --color-lightbox: oklch(0% 0 0 / 0.95);
     --color-glow: oklch(100% 0 0 / 0.3);
     --color-glass: oklch(100% 0 0 / 0.14);
     --color-glass-hover: oklch(100% 0 0 / 0.3);
@@ -313,6 +321,14 @@
     --height-event-cover: calc(var(--space) * 75);
     --height-host-logo: var(--space-10);
     --size-row-logo: var(--space-12);
+    --height-island-sprite: var(--space-9);
+    --width-island: var(--space-32);
+    --width-island-wide: calc(var(--space) * 36);
+    --height-sprite-icon: var(--space-8);
+    --width-sprite-column: var(--space-16);
+    --size-timeline-step: var(--space-12);
+    --width-schedule-time: var(--space-20);
+    --height-organizer-logo: var(--space-16);
 
     --radius: var(--theme-radius);
     --radius-lg: calc(var(--theme-radius) * 1.5);
