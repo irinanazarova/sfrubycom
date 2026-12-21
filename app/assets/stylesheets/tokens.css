@@ -102,6 +102,8 @@
     --color-linkedin-hover: var(--color-linkedin-600);
     --color-youtube: var(--color-youtube-500);
     --color-youtube-hover: var(--color-youtube-600);
+    --color-social-other: var(--color-dark-700);
+    --color-social-other-hover: var(--color-dark-600);
 
     --font-sans: var(--theme-font-sans);
     --font-display: var(--theme-font-display);
@@ -393,6 +395,7 @@
     --avatar-sm: calc(var(--space) * 6);
     --avatar-md: calc(var(--space) * 8);
     --avatar-lg: calc(var(--space) * 16);
+    --sprite-slot: calc(var(--space) * 12);
     --media-card: calc(var(--space) * 40);
     --media-hero: calc(var(--space) * 100);
     --media-video-thumb: calc(var(--space) * 36);
@@ -486,6 +489,9 @@
     --width-dialog: 42rem;
     --width-filters: calc(var(--space) * 64);
     --width-playlist: calc(var(--space) * 100);
+    --width-schedule-time: calc(var(--space) * 32);
+    --width-schedule-slot-time: calc(var(--space) * 18);
+    --width-schedule-aside: 16rem;
     --width-form: 24rem;
     --width-tooltip: 12.5rem;
     --width-dropdown: 22rem;

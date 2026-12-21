@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_21_000001) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_21_100002) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -97,6 +97,31 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_21_000001) do
     t.index ["name"], name: "index_company_aliases_on_name", unique: true
   end
 
+  create_table "conference_crew_members", force: :cascade do |t|
+    t.integer "conference_id", null: false
+    t.integer "person_id", null: false
+    t.string "role", null: false
+    t.string "cloud_card_url"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["conference_id", "person_id"], name: "index_conference_crew_members_on_conference_id_and_person_id", unique: true
+    t.index ["conference_id"], name: "index_conference_crew_members_on_conference_id"
+    t.index ["person_id"], name: "index_conference_crew_members_on_person_id"
+    t.check_constraint "role IN ('organizer', 'volunteer')", name: "conference_crew_members_role"
+  end
+
+  create_table "conference_days", force: :cascade do |t|
+    t.integer "conference_id", null: false
+    t.date "date", null: false
+    t.string "theme"
+    t.text "tagline"
+    t.json "links", default: [], null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["conference_id", "date"], name: "index_conference_days_on_conference_id_and_date", unique: true
+    t.index ["conference_id"], name: "index_conference_days_on_conference_id"
+  end
+
   create_table "conference_teams", force: :cascade do |t|
     t.integer "conference_id", null: false
     t.integer "company_id", null: false
@@ -121,6 +146,17 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_21_000001) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["year"], name: "index_conferences_on_year", unique: true
+  end
+
+  create_table "conversation_groups", force: :cascade do |t|
+    t.integer "schedule_block_id", null: false
+    t.string "audience", null: false
+    t.string "title", null: false
+    t.json "host_names", default: [], null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["schedule_block_id"], name: "index_conversation_groups_on_schedule_block_id", unique: true
+    t.check_constraint "audience IN ('everyone', 'small_teams', 'big_teams')", name: "conversation_groups_audience"
   end
 
   create_table "events", force: :cascade do |t|
@@ -262,6 +298,39 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_21_000001) do
     t.index ["record_type", "record_id"], name: "index_revisions_on_record"
   end
 
+  create_table "schedule_block_slots", force: :cascade do |t|
+    t.integer "schedule_block_id", null: false
+    t.integer "talk_id", null: false
+    t.datetime "starts_at", null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["schedule_block_id"], name: "index_schedule_block_slots_on_schedule_block_id"
+    t.index ["talk_id"], name: "index_schedule_block_slots_on_talk_id", unique: true
+  end
+
+  create_table "schedule_blocks", force: :cascade do |t|
+    t.integer "conference_id", null: false
+    t.string "kind", null: false
+    t.datetime "starts_at", null: false
+    t.datetime "ends_at", null: false
+    t.string "audience"
+    t.string "track"
+    t.string "title"
+    t.string "location"
+    t.text "description"
+    t.string "url"
+    t.string "host_name"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["conference_id", "starts_at"], name: "index_schedule_blocks_on_conference_id_and_starts_at"
+    t.index ["conference_id"], name: "index_schedule_blocks_on_conference_id"
+    t.check_constraint "audience IN ('everyone', 'small_teams', 'big_teams')", name: "schedule_blocks_audience"
+    t.check_constraint "ends_at >= starts_at", name: "schedule_blocks_ends_after_start"
+    t.check_constraint "kind IN ('doors', 'welcome', 'break', 'lunch', 'keynote', 'talks', 'event')", name: "schedule_blocks_kind"
+    t.check_constraint "track IN ('main', 'blackbox', 'workshop')", name: "schedule_blocks_track"
+  end
+
   create_table "sponsor_packages", force: :cascade do |t|
     t.integer "conference_id", null: false
     t.string "name", null: false
@@ -391,10 +460,10 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_21_000001) do
     t.integer "talk_id", null: false
     t.integer "position", default: 0, null: false
     t.integer "start_second"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
     t.boolean "open_mic", default: false, null: false
     t.text "summary"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.index ["talk_id"], name: "index_video_chapters_on_talk_id", unique: true
     t.index ["video_id"], name: "index_video_chapters_on_video_id"
     t.check_constraint "start_second >= 0", name: "video_chapters_start_second_not_negative"
@@ -403,11 +472,9 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_21_000001) do
   create_table "videos", force: :cascade do |t|
     t.string "youtube_id", null: false
     t.string "title", null: false
-    t.integer "event_id"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
     t.date "recorded_on", null: false
     t.integer "position", default: 0, null: false
+    t.integer "event_id"
     t.integer "conference_id"
     t.string "series"
     t.string "presenter_name"
@@ -416,6 +483,8 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_21_000001) do
     t.string "interviewer_name"
     t.text "description"
     t.text "summary"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.integer "duration_seconds"
     t.index ["conference_id"], name: "index_videos_on_conference_id"
     t.index ["event_id"], name: "index_videos_on_event_id"
@@ -429,8 +498,12 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_21_000001) do
   add_foreign_key "api_tokens", "users"
   add_foreign_key "cloud_cards", "conference_teams", column: "team_id"
   add_foreign_key "company_aliases", "companies"
+  add_foreign_key "conference_crew_members", "conferences"
+  add_foreign_key "conference_crew_members", "people"
+  add_foreign_key "conference_days", "conferences"
   add_foreign_key "conference_teams", "companies"
   add_foreign_key "conference_teams", "conferences"
+  add_foreign_key "conversation_groups", "schedule_blocks"
   add_foreign_key "events", "companies", column: "host_company_id"
   add_foreign_key "events", "conferences"
   add_foreign_key "host_profiles", "companies"
@@ -441,6 +514,9 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_21_000001) do
   add_foreign_key "photo_albums", "conferences"
   add_foreign_key "photo_albums", "events"
   add_foreign_key "revisions", "api_tokens"
+  add_foreign_key "schedule_block_slots", "schedule_blocks"
+  add_foreign_key "schedule_block_slots", "talks"
+  add_foreign_key "schedule_blocks", "conferences"
   add_foreign_key "sponsor_packages", "conferences"
   add_foreign_key "sponsor_tiers", "conferences"
   add_foreign_key "sponsorships", "companies"

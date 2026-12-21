@@ -10,6 +10,7 @@ Rails.application.routes.draw do
 
     resources :companies, :company_aliases, :host_profiles, :open_source_projects, :conferences, :people, :talks, :news_items, :news_item_reactions,
       :sponsor_tiers, :sponsorships, :sponsor_packages, :photo_albums, :conference_teams, :cloud_cards, :ticket_tiers,
+      :conference_days, :schedule_blocks, :schedule_block_slots, :conversation_groups, :conference_crew_members,
       only: %i[index show create update], concerns: :revisable
     resources :events, only: %i[index show update], concerns: :revisable
   end
@@ -37,6 +38,9 @@ Rails.application.routes.draw do
   resources :jobs, only: :index
   resources :videos, only: :index
   resources :news, only: :index
+  get "2026", to: "conference_pages#conference_2026", as: :conference_2026
+  get "schedule-2025", to: "conference_pages#schedule_2025", as: :schedule_2025
+  get "speakers-2025", to: "conference_pages#speakers_2025", as: :speakers_2025
   get "sponsors-2025", to: "sponsor_pages#sponsors_2025", as: :sponsors_2025
   get "sponsor-2026", to: "sponsor_pages#sponsor_2026", as: :sponsor_2026
   get "sponsor-2027", to: "sponsor_pages#sponsor_2027", as: :sponsor_2027

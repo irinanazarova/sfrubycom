@@ -39,9 +39,14 @@ describe "/admin resources", :signed_in do
     create(:sponsor_package)
     create(:ticket_tier)
     create(:news_item, :with_reaction, company:)
+    block = create(:schedule_block, :with_talk)
+    create(:conversation_group, schedule_block: block)
+    create(:conference_day, conference: block.conference)
+    create(:conference_crew_member, conference: block.conference)
   end
 
-  %w[companies host_profiles company_aliases events talks people videos jobs conferences sponsor_tiers sponsorships sponsor_packages ticket_tiers news_items news_item_reactions].each do |resource|
+  %w[companies host_profiles company_aliases events talks people videos jobs conferences sponsor_tiers sponsorships sponsor_packages ticket_tiers news_items news_item_reactions
+    conference_days schedule_blocks schedule_block_slots conversation_groups conference_crew_members].each do |resource|
     it "lists the #{resource}" do
       get "/admin/resources/#{resource}"
 

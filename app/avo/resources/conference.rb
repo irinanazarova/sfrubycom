@@ -16,5 +16,8 @@ class Avo::Resources::Conference < Avo::BaseResource
     field :sponsor_packages, as: :has_many
     field :sponsor_tiers, as: :has_many
     field :teams, as: :has_many, use_resource: Avo::Resources::ConferenceTeam, name: "Teams in the room"
+    field :days, as: :has_many
+    field :schedule_blocks, as: :has_many
+    field :crew_members, as: :has_many
   end
 end

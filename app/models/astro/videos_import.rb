@@ -38,7 +38,7 @@ class Astro::VideosImport
           presenter_name: opening["speaker"], presenter_company: company_named(opening["org"]), duration_seconds: opening["seconds"])
       end
       talk_videos_of_day = day["blocks"].flat_map { it["sessions"].to_a }.reject { it["tba"] }.filter_map do |session|
-        video = talk_videos[speaker_key(session["speaker"])] or next
+        video = talk_videos[Astro::SpeakerKey.for(session["speaker"])] or next
         talk = Talk.find_by(slug: "2026-#{session["speaker"].parameterize}") or next
         save_video(video["youtubeId"], talk:, title: talk.display_title, recorded_on:, position: stage_order.next, conference:,
           duration_seconds: video["seconds"])
@@ -71,11 +71,6 @@ class Astro::VideosImport
   end
 
   def company_named(name) = (Company.identify_or_create!(name) if name.present?)
-
-  def speaker_key(name)
-    tokens = I18n.transliterate(name.to_s.gsub(/\([^)]*\)/, " ")).downcase.gsub(/[^a-z\s]/, " ").split
-    [tokens.first, tokens.last].compact.uniq.join("-")
-  end
 
   def summaries = @summaries ||= Astro::TalkSummaries.new(astro:)
 end
