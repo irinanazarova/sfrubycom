@@ -38,7 +38,7 @@ the joins between them are by name.
 | `ScheduleBlock`, `ConversationGroup` | `schedule.js`, `schedule-2026.js` | Times as Pacific timestamps, not "9:10" strings. |
 | `Event` | the Luma calendar | Done. The three 2024 events in `events.js` that are not on the calendar are not imported. |
 | `Video` | talk `youtubeId`, `meetup-recordings`, `em-videos`, `videos-2026`, `youtube-dates.json`, `talk-summaries.json` | Started: the meetup recordings, with each talk a `Video::Chapter` at its start second. Done with `/videos`: the conference talks (a video with one chapter), the interviews (no talk), `recorded_on` and `summary`. |
-| `Job` | `jobs.js`, including the commented PENDING / ARCHIVED / OUT OF SCOPE blocks | Started: the live jobs, chips checked against `Job::CHIP_KINDS`. Still to add with the bots: `status`, `archived_at`, `archive_reason`, `replaced_by`, and the commented blocks. |
+| `Job` | `jobs.js`, including the commented PENDING / ARCHIVED / OUT OF SCOPE blocks | Done: the live jobs, chips checked against `Job::CHIP_KINDS`, `status` (pending review, held, live, archived) with `hold_reason`, `archived_at`, `archive_reason` and `replaced_by`, the commented blocks as held and archived jobs, the review actions in Avo and the `/api` resource. The bots come next (`docs/jobs-platform.md`). |
 | `NewsItem` | `news.json` | Done: optional company, reactions as `NewsItem::Reaction` rows. |
 | `PhotoAlbum`, `Place` | `events.js` albums, `lunch-2026.js` | Small, last. |
 

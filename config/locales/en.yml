@@ -27,6 +27,10 @@ en:
           attributes:
             logo:
               not_resizable: "must be a PNG, JPEG or WebP, so it can be resized"
+        job:
+          attributes:
+            replaced_by:
+              not_another_live_job: "must be another job that is live on the board"
         talk:
           attributes:
             base:

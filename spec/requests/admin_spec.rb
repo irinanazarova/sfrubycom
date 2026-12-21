@@ -47,6 +47,14 @@ describe "/admin resources", :signed_in do
       expect(response).to have_http_status(:ok)
     end
   end
+
+  %w[ApproveAction HoldAction ArchiveAction].each do |action|
+    it "shows the form of the job #{action}" do
+      get "/admin/resources/jobs/actions/Avo::Resources::Job::#{action}"
+
+      expect(response).to have_http_status(:ok)
+    end
+  end
 end
 
 describe "/dev/jobs" do

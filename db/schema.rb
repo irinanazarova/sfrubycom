@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_09_000004) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_21_000000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -144,22 +144,30 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_09_000004) do
   end
 
   create_table "jobs", force: :cascade do |t|
-    t.integer "company_id", null: false
+    t.integer "company_id"
     t.string "slug", null: false
-    t.string "title", null: false
-    t.string "location", null: false
-    t.string "employment_type", null: false
+    t.string "title"
+    t.string "location"
+    t.string "employment_type"
     t.string "salary"
-    t.text "description", null: false
+    t.text "description"
     t.json "chips", default: [], null: false
     t.string "url", null: false
-    t.date "posted_on", null: false
+    t.date "posted_on"
     t.boolean "entry_level"
     t.boolean "featured", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "status", default: "pending_review", null: false
+    t.text "hold_reason"
+    t.datetime "archived_at"
+    t.text "archive_reason"
+    t.integer "replaced_by_id"
     t.index ["company_id"], name: "index_jobs_on_company_id"
+    t.index ["replaced_by_id"], name: "index_jobs_on_replaced_by_id"
     t.index ["slug"], name: "index_jobs_on_slug", unique: true
+    t.index ["status"], name: "index_jobs_on_status"
+    t.index ["url"], name: "index_jobs_on_url"
   end
 
   create_table "news_item_reactions", force: :cascade do |t|
@@ -374,6 +382,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_09_000004) do
   add_foreign_key "events", "conferences"
   add_foreign_key "host_profiles", "companies"
   add_foreign_key "jobs", "companies"
+  add_foreign_key "jobs", "jobs", column: "replaced_by_id", on_delete: :nullify
   add_foreign_key "news_item_reactions", "news_items"
   add_foreign_key "news_items", "companies"
   add_foreign_key "open_source_projects", "companies"

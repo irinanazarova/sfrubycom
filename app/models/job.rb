@@ -1,4 +1,9 @@
 class Job < ApplicationRecord
+  include Revisable
+
+  STATUSES = %w[pending_review held live archived].freeze
+  URL_FORMAT = %r{\Ahttps?://\S+\z}
+  STATUS_DETAILS_CLEARED = {hold_reason: nil, archived_at: nil, archive_reason: nil, replaced_by: nil}.freeze
   WORK_TYPES = %w[remote hybrid onsite].freeze
   GEOS = %w[sf-bay california remote-us].freeze
   LEVELS = %w[entry mid senior staff manager].freeze
@@ -26,11 +31,20 @@ class Job < ApplicationRecord
   USD_PER_SALARY_UNIT = {"k" => 1_000, "m" => 1_000_000}.freeze
   SMALLEST_BARE_SALARY_USD = 1_000
 
-  belongs_to :company
+  belongs_to :company, optional: true
+  belongs_to :replaced_by, class_name: "Job", optional: true
+  has_many :replaced_jobs, class_name: "Job", foreign_key: :replaced_by_id, inverse_of: :replaced_by, dependent: :nullify
 
-  validates :slug, :title, :location, :employment_type, :description, :url, :posted_on, presence: true
+  enum :status, STATUSES.index_with(&:itself), default: "pending_review", validate: true
+
+  validates :slug, :url, presence: true
   validates :slug, uniqueness: true
-  validates :url, format: {with: %r{\Ahttps?://\S+\z}}
+  validates :company, :title, presence: true, unless: :archived?
+  validates :location, :employment_type, :description, :posted_on, presence: true, if: :live?
+  validates :hold_reason, presence: true, if: :held?
+  validates :archive_reason, presence: true, if: :archived?
+  validate :replaced_by_another_live_job, if: -> { replaced_by && will_save_change_to_replaced_by_id? }
+  validates :url, format: {with: URL_FORMAT}
   validate :chips_known
 
   scope :newest_first, -> { order(posted_on: :desc, id: :asc) }
@@ -38,6 +52,18 @@ class Job < ApplicationRecord
   def self.chip_kind(chip) = CHIP_KINDS.find { |_, chips| chips.include?(chip) }&.first
 
   def to_param = slug
+
+  def approve(posted_on_if_blank: Date.current) = change_status("live", posted_on: posted_on || posted_on_if_blank)
+
+  def hold(reason:) = change_status("held", hold_reason: reason)
+
+  def archive(reason:, replaced_by: nil, at: Time.current) = change_status("archived", archive_reason: reason, replaced_by:, archived_at: at)
+
+  def approve!(...) = approve(...) || raise(ActiveRecord::RecordInvalid, self)
+
+  def hold!(...) = hold(...) || raise(ActiveRecord::RecordInvalid, self)
+
+  def archive!(...) = archive(...) || raise(ActiveRecord::RecordInvalid, self)
 
   def entry_level? = entry_level.nil? ? title_level == "entry" : entry_level
 
@@ -92,6 +118,12 @@ class Job < ApplicationRecord
     return number * USD_PER_SALARY_UNIT.fetch(unit.downcase) if unit
 
     (number < SMALLEST_BARE_SALARY_USD) ? number * USD_PER_SALARY_UNIT.fetch("k") : number
+  end
+
+  def change_status(status, **details) = update(status:, **STATUS_DETAILS_CLEARED, **details)
+
+  def replaced_by_another_live_job
+    errors.add(:replaced_by, :not_another_live_job) unless replaced_by.live? && replaced_by != self
   end
 
   def chips_known

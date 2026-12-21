@@ -1,21 +1,93 @@
 class Avo::Resources::Job < Avo::BaseResource
+  class StatusFilter < Avo::Filters::SelectFilter
+    self.name = "Status"
+
+    def apply(_request, query, status) = query.where(status:)
+
+    def options = ::Job::STATUSES.index_with(&:humanize)
+  end
+
+  class ApproveAction < Avo::BaseAction
+    self.name = "Approve"
+    self.message = "Puts the selected jobs on /jobs. A job that misses a detail it needs to go live stays where it is, and the message says why."
+
+    def handle(query:, **)
+      not_approved = query.reject(&:approve)
+      return error("Not approved: #{Avo::Resources::Job.errors_of(not_approved)}") if not_approved.any?
+
+      succeed "Approved"
+    end
+  end
+
+  class HoldAction < Avo::BaseAction
+    self.name = "Hold for sponsorship"
+    self.message = "Keeps a real Ruby role off the board until its company sponsors or hosts."
+
+    def fields
+      field :reason, as: :textarea, required: true, help: "Why it waits: \"Series D, not a sponsor or host\""
+    end
+
+    def handle(query:, fields:, **)
+      not_held = query.reject { it.hold(reason: fields[:reason]) }
+      return error("Not held: #{Avo::Resources::Job.errors_of(not_held)}") if not_held.any?
+
+      succeed "Held"
+    end
+  end
+
+  class ArchiveAction < Avo::BaseAction
+    self.name = "Archive"
+    self.message = "Takes the selected jobs off the board. The scan skips an archived posting."
+
+    def fields
+      field :reason, as: :textarea, required: true, help: "\"The posting closed\", \"No Ruby in the stack\""
+      field :replaced_by_id, as: :select, include_blank: true, name: "Replaced by",
+        options: -> { ::Job.live.includes(:company).order(:slug).to_h { ["#{it.company&.name}: #{it.title}", it.id] } }
+    end
+
+    def handle(query:, fields:, **)
+      replaced_by = ::Job.find_by(id: fields[:replaced_by_id])
+      not_archived = query.reject { it.archive(reason: fields[:reason], replaced_by:) }
+      return error("Not archived: #{Avo::Resources::Job.errors_of(not_archived)}") if not_archived.any?
+
+      succeed "Archived"
+    end
+  end
+
+  def self.errors_of(jobs) = jobs.map { "#{it.slug} (#{it.errors.full_messages.to_sentence})" }.join("; ")
+
   self.icon = "tabler/outline/briefcase"
-  self.title = :title
+  self.title = :slug
   self.includes = [:company]
 
   def fields
     field :id, as: :id
-    field :title, as: :text, readonly: true, link_to_record: true, help: "Imported from the Astro site until the job board moves"
-    field :company, as: :belongs_to, readonly: true
-    field :location, as: :text, readonly: true
-    field :salary, as: :text, readonly: true
-    field :posted_on, as: :date, readonly: true
-    field :employment_type, as: :text, readonly: true, hide_on: :index
-    field :chips, as: :tags, readonly: true, hide_on: :index
-    field :entry_level, as: :boolean, readonly: true, hide_on: :index, help: "Empty: read from the title"
-    field :featured, as: :boolean, readonly: true, hide_on: :index
-    field :description, as: :textarea, readonly: true, hide_on: :index
-    field :url, as: :text, readonly: true, hide_on: :index
-    field :slug, as: :text, readonly: true, hide_on: :index
+    field :title, as: :text, link_to_record: true, help: "The Astro import overwrites a job until the job board moves"
+    field :company, as: :belongs_to
+    field :status, as: :select, enum: ::Job.statuses, readonly: true, help: "Changed by the Approve, Hold and Archive actions"
+    field :location, as: :text
+    field :salary, as: :text
+    field :posted_on, as: :date
+    field :employment_type, as: :text, hide_on: :index, help: "Full-time, Contract, Internship"
+    field :chips, as: :tags, hide_on: :index, suggestions: ::Job::CHIPS, enforce_suggestions: true
+    field :entry_level, as: :boolean, hide_on: :index, nullable: true, help: "Empty: read from the title"
+    field :featured, as: :boolean, hide_on: :index
+    field :description, as: :textarea, hide_on: :index
+    field :url, as: :text, hide_on: :index
+    field :slug, as: :text, hide_on: :index
+    field :hold_reason, as: :textarea, readonly: true, hide_on: :index
+    field :archived_at, as: :date_time, readonly: true, hide_on: :index
+    field :archive_reason, as: :textarea, readonly: true, hide_on: :index
+    field :replaced_by, as: :belongs_to, readonly: true, hide_on: :index
+  end
+
+  def filters
+    filter StatusFilter
+  end
+
+  def actions
+    action ApproveAction
+    action HoldAction
+    action ArchiveAction
   end
 end

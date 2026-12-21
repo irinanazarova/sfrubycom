@@ -52,4 +52,73 @@ describe Job do
       expect(build(:job, chips: ["Mentorship", "Hotwire", "Backend"]).ordered_chips).to eq(["Backend", "Hotwire", "Mentorship"])
     end
   end
+
+  describe "#valid?" do
+    it "asks a live job for the details its card shows, a job under review for a company and a title, and an archived job only for its posting" do
+      expect(build(:job, description: nil)).not_to be_valid
+      expect(build(:job, :pending_review, description: nil, location: nil, employment_type: nil, posted_on: nil)).to be_valid
+      expect(build(:job, :pending_review, company: nil)).not_to be_valid
+      expect(build(:job, :archived, company: nil, title: nil, description: nil, posted_on: nil)).to be_valid
+    end
+  end
+
+  describe "#approve!" do
+    it "puts the job on the board, dated today unless it has a date, and forgets why it waited" do
+      travel_to Time.zone.local(2026, 12, 21, 10)
+      job = create(:job, :held, posted_on: nil)
+
+      job.approve!
+
+      expect(job.reload).to have_attributes(status: "live", posted_on: Date.new(2026, 12, 21), hold_reason: nil)
+    end
+
+    it "refuses a job without the details of a card" do
+      job = create(:job, :pending_review, description: nil)
+
+      expect { job.approve! }.to raise_error(ActiveRecord::RecordInvalid)
+      expect(job.reload).to be_pending_review
+    end
+  end
+
+  describe "#archive!" do
+    it "takes the job off the board with the reason and the live job that replaces it" do
+      replacement = create(:job)
+      job = create(:job)
+
+      job.archive!(reason: "Reposted under a new id", replaced_by: replacement, at: Time.zone.local(2026, 12, 21))
+
+      expect(job.reload).to have_attributes(status: "archived", archive_reason: "Reposted under a new id", replaced_by: replacement,
+        archived_at: Time.zone.local(2026, 12, 21))
+    end
+
+    it "takes only a live job as the replacement" do
+      expect { create(:job).archive!(reason: "Closed", replaced_by: create(:job, :archived)) }.to raise_error(ActiveRecord::RecordInvalid)
+    end
+
+    it "keeps saving an archived job after its replacement leaves the board" do
+      replacement = create(:job)
+      job = create(:job)
+      job.archive!(reason: "Reposted", replaced_by: replacement)
+      replacement.archive!(reason: "Closed")
+
+      expect(job.reload.update(archive_reason: "Reposted under a new id")).to be(true)
+    end
+
+    it "asks for the reason" do
+      job = create(:job)
+
+      expect(job.archive(reason: "")).to be(false)
+      expect(job.reload).to be_live
+    end
+  end
+
+  describe "#hold!" do
+    it "keeps the reason and forgets the archive details" do
+      job = create(:job, :archived)
+
+      job.hold!(reason: "Series D")
+
+      expect(job.reload).to have_attributes(status: "held", hold_reason: "Series D", archived_at: nil, archive_reason: nil)
+    end
+  end
 end
