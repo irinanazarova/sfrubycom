@@ -142,6 +142,7 @@ spacing:
         "--padding-tooltip-block": Top and bottom of a tooltip
         "--padding-tooltip-inline": The sides of a tooltip
         "--padding-chip-inline": The sides of a chip
+        "--padding-chip-block": The top and bottom of a chip that sizes to its text (the demo chip of a startup card)
         "--padding-badge-inline": The sides of a badge
         "--padding-header-inline": The sides of the header, the footer and the tab
           bar on phones
@@ -320,6 +321,7 @@ colors:
         for their role in the art.
       tokens:
         "--color-ink": 'Outlines and hard shadows: the logo is drawn in pure black'
+        "--color-on-ink": Text and icons on ink (an ink button, the active video category)
         "--color-ink-shadow": A hard shadow that lets a little of the background through
         "--color-cloud": Clouds, paper, white plates and bubbles
         "--color-cloud-shade": The shade under a cloud
@@ -363,6 +365,7 @@ colors:
         "--color-package-available": The "Available" badge of a sponsor package on sale with a slot left
         "--color-package-available-surface": The background of that badge
         "--color-salary": The salary of a job
+        "--color-funding": The amount a startup raised, on its card
         "--color-glow": A soft white light (the spotlight behind a sprite)
     brands:
       title: Third-party brands

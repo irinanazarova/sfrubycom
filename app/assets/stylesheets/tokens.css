@@ -28,6 +28,7 @@
     --color-placeholder: var(--color-dark-100);
 
     --color-ink: var(--theme-ink);
+    --color-on-ink: var(--color-white);
     --color-ink-shadow: oklch(0% 0 0 / 0.9);
     --color-cloud: var(--color-white);
     --color-cloud-shade: var(--color-cloudshade);
@@ -55,6 +56,7 @@
     --color-badge-entry: var(--color-grass-300);
     --color-badge-yc: var(--color-pumpkin-500);
     --color-salary: var(--color-grass-700);
+    --color-funding: var(--color-grass-700);
     --color-video-studio: var(--color-pink-500);
     --color-video-meetups: var(--color-sky-500);
     --color-video-openmic: var(--color-grass-500);
@@ -297,6 +299,7 @@
     --padding-tooltip-block: var(--space-1);
     --padding-tooltip-inline: var(--space-2);
     --padding-chip-inline: var(--space-2);
+    --padding-chip-block: var(--space-0-5);
     --padding-badge-inline: var(--space-1);
     --indent-thread: var(--space-4);
     --indent-thread-wide: var(--space-6);

@@ -58,6 +58,8 @@ class Company < ApplicationRecord
 
   def demo? = demo_video.present?
 
+  def funding_raised? = funding.to_s.start_with?("$")
+
   private
 
   def logo_resizable
