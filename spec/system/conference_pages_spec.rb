@@ -56,4 +56,26 @@ describe "Conference pages" do
     end
     expect(page).to have_css("#day2", visible: true)
   end
+
+  it "opens a 2025 talk from its link, on its day" do
+    archive = create(:conference, year: 2025, starts_on: Date.new(2025, 11, 19), ends_on: Date.new(2025, 11, 20))
+    create(:conference_day, conference: archive)
+    create(:conference_day, conference: archive, date: archive.ends_on)
+    block = create(:schedule_block, conference: archive, track: "main", starts_at: ActiveSupport::TimeZone[archive.time_zone].parse("2025-11-20 9:00"))
+    talk = create(:talk, event: nil, conference: archive, slug: "reaction-view", title: "Herb to ReActionView")
+    create(:talk_speaker, talk:, person: create(:person, name: "Marco Roth"))
+    create(:schedule_block_slot, schedule_block: block, talk:)
+
+    visit "/schedule-2025#reaction-view"
+
+    within("dialog#talk-reaction-view[open]") do
+      expect(page).to have_css("h2", text: "Marco Roth")
+    end
+    expect(page).to have_css("#day2", visible: true)
+
+    send_keys :escape
+
+    expect(page).to have_no_css("dialog[open]")
+    expect(page).to have_current_path(%r{/schedule-2025\z}, url: true)
+  end
 end

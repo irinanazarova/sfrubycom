@@ -7,4 +7,14 @@ class ConferencePagesController < ApplicationController
     @crew = @conference.crew_members.by_name
     @next_conference = @conference.next
   end
+
+  def schedule_2025
+    @conference = Conference.find_by!(year: 2025)
+    @schedule = Conference::Schedule.new(@conference)
+  end
+
+  def speakers_2025
+    @conference = Conference.find_by!(year: 2025)
+    @lineup = Conference::Lineup.new(@conference)
+  end
 end
