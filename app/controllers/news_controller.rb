@@ -1,4 +1,4 @@
-class NewsController < ApplicationController
+class NewsController < AdminController
   def index
     @feed = NewsItem::Feed.new(NewsItem.includes(:reactions), filters: params.permit(*NewsItem::Feed::PARAMS).to_h)
   end
