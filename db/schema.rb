@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_09_000004) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_21_000001) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -51,6 +51,16 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_09_000004) do
     t.index ["user_id"], name: "index_api_tokens_on_user_id"
   end
 
+  create_table "cloud_cards", force: :cascade do |t|
+    t.integer "team_id", null: false
+    t.string "person_name", null: false
+    t.string "url", null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["team_id", "url"], name: "index_cloud_cards_on_team_id_and_url", unique: true
+  end
+
   create_table "companies", force: :cascade do |t|
     t.string "slug", null: false
     t.string "name", null: false
@@ -85,6 +95,19 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_09_000004) do
     t.datetime "updated_at", null: false
     t.index ["company_id"], name: "index_company_aliases_on_company_id"
     t.index ["name"], name: "index_company_aliases_on_name", unique: true
+  end
+
+  create_table "conference_teams", force: :cascade do |t|
+    t.integer "conference_id", null: false
+    t.integer "company_id", null: false
+    t.integer "attendees_count", null: false
+    t.integer "cloud_cards_count", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_conference_teams_on_company_id"
+    t.index ["conference_id", "company_id"], name: "index_conference_teams_on_conference_id_and_company_id", unique: true
+    t.index ["conference_id"], name: "index_conference_teams_on_conference_id"
+    t.check_constraint "attendees_count >= 2", name: "conference_teams_two_or_more_attendees"
   end
 
   create_table "conferences", force: :cascade do |t|
@@ -238,6 +261,8 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_09_000004) do
     t.integer "slots"
     t.integer "slots_claimed", default: 0, null: false
     t.boolean "on_sale", default: true, null: false
+    t.string "price_label"
+    t.string "contact_label"
     t.index ["conference_id", "name"], name: "index_sponsor_packages_on_conference_id_and_name", unique: true
     t.index ["conference_id"], name: "index_sponsor_packages_on_conference_id"
     t.check_constraint "slots_claimed >= 0", name: "sponsor_packages_slots_claimed_not_negative"
@@ -369,7 +394,10 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_09_000004) do
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
   add_foreign_key "active_storage_variant_records", "active_storage_blobs", column: "blob_id"
   add_foreign_key "api_tokens", "users"
+  add_foreign_key "cloud_cards", "conference_teams", column: "team_id"
   add_foreign_key "company_aliases", "companies"
+  add_foreign_key "conference_teams", "companies"
+  add_foreign_key "conference_teams", "conferences"
   add_foreign_key "events", "companies", column: "host_company_id"
   add_foreign_key "events", "conferences"
   add_foreign_key "host_profiles", "companies"

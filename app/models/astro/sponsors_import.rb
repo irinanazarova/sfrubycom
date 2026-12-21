@@ -25,30 +25,33 @@ class Astro::SponsorsImport
     conference = Conference.find_by(year: 2025) or return []
     sponsors = astro.read("src/data/sponsors.js", export: "sponsors").map { |id, sponsor| sponsor.merge("name" => SPONSOR_NAME_FIXES_2025.fetch(id, sponsor["name"])) }
 
-    sponsors.group_by { it["tier"] }.each_with_index.map do |(name, tier_sponsors), position|
+    tiers = sponsors.group_by { it["tier"] }.each_with_index.map do |(name, tier_sponsors), position|
       save_tier(conference, name, position:, job_board: false, sponsors: tier_sponsors)
     end
+    destroy_tiers_except(conference, tiers)
   end
 
   def tiers_2026
     conference = Conference.find_by(year: 2026) or return []
     tiers = [astro.read("src/data/sponsors.js", export: "conference2026OrganizerTier")] + astro.read("src/data/sponsors.js", export: "conference2026SponsorTiers")
 
-    tiers.each_with_index.map do |tier, position|
+    saved_tiers = tiers.each_with_index.map do |tier, position|
       organizers = tier["tier"] == ORGANIZERS_TIER
       save_tier(conference, tier["tier"], position:, job_board: !organizers && NOT_JOB_BOARD_TIERS_2026.exclude?(tier["tier"]), sponsors: tier["sponsors"],
         organizers:, logo_size: tier.fetch("size"), heading_tone: HEADING_TONES.fetch(tier.fetch("headingClass")[HEADING_COLOR_CLASS, :color]), shares_row: tier["shareRow"].present?)
     end
+    destroy_tiers_except(conference, saved_tiers)
   end
 
   def tiers_2027
     conference = Conference.find_by(year: 2027) or return []
     sponsors = astro.read("src/data/sponsor-tiers-2027.js", export: "sponsors2027")
 
-    astro.read("src/data/sponsor-tiers-2027.js", export: "sponsorTiers2027").each_with_index.map do |tier, position|
+    tiers = astro.read("src/data/sponsor-tiers-2027.js", export: "sponsorTiers2027").each_with_index.map do |tier, position|
       job_board = tier["benefits"].any? { JOB_BOARD_BENEFIT.match?(it) }
       save_tier(conference, tier["name"], position:, job_board:, sponsors: sponsors.select { it["tier"] == tier["name"] })
     end
+    destroy_tiers_except(conference, tiers)
   end
 
   def packages_2025
@@ -73,6 +76,11 @@ class Astro::SponsorsImport
     end
     tier.sponsorships.where.not(company: companies).delete_all
     tier
+  end
+
+  def destroy_tiers_except(conference, tiers)
+    conference.sponsor_tiers.where.not(id: tiers).destroy_all
+    tiers
   end
 
   def save_company(sponsor)
@@ -109,7 +117,7 @@ class Astro::SponsorsImport
 
     saved = packages.each_with_index.map do |package, position|
       conference.sponsor_packages.find_or_initialize_by(name: package["name"]).tap do
-        it.update!(emoji: package["emoji"], price_usd: price_usd(package["price"]), payment_url: package["paymentLink"],
+        it.update!(emoji: package["emoji"], price_usd: price_usd(package["price"]), price_label: package["priceLabel"], contact_label: package["cta"], payment_url: package["paymentLink"],
           summary: package["description"], badge: package["label"], featured: package["featured"].present?, benefits: package["benefits"], position:,
           slots: package["available"], slots_claimed: package["claimed"] || 0, on_sale: package["active"] != false)
       end

@@ -9,7 +9,7 @@ Rails.application.routes.draw do
     end
 
     resources :companies, :company_aliases, :host_profiles, :open_source_projects, :conferences, :people, :talks, :news_items, :news_item_reactions,
-      :sponsor_tiers, :sponsorships, :sponsor_packages,
+      :sponsor_tiers, :sponsorships, :sponsor_packages, :conference_teams, :cloud_cards,
       only: %i[index show create update], concerns: :revisable
     resources :events, only: %i[index show update], concerns: :revisable
   end

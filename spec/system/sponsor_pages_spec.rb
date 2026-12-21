@@ -28,20 +28,48 @@ end
 describe "Sponsor 2027" do
   before do
     conference = create(:conference, year: 2027)
-    create(:sponsor_package, conference:, name: "Pickaxe tier", price_usd: 20_000)
-    create(:sponsor_package, conference:, name: "Afterparty", price_usd: nil)
+    create(:sponsor_package, conference:, name: "Pickaxe", price_usd: 20_000, badge: "Year-round hiring", featured: true)
+    create(:sponsor_package, conference:, name: "Host a community event", price_usd: nil, price_label: "With Ruby or Pickaxe", contact_label: "Ask about hosting")
   end
 
   it "asks about a package with an email that names the package and its price" do
     visit "/sponsor-2027"
 
-    within("article", text: "Afterparty") { expect(page).to have_text("Custom quote") }
-    within("article", text: "Pickaxe tier") { click_on "Ask about Pickaxe" }
+    expect(page).to have_link("See packages from $20,000", href: "#tiers")
+    within("article", text: "$20,000") { click_on "Ask about Pickaxe" }
 
     within("dialog[open]") do
-      expect(page).to have_text("Pickaxe tier: $20,000 USD. Email #{CommunityConfig.sponsorship_contact_name} to discuss availability and terms.")
-      expect(page).to have_link("Open in email app", href: /\Amailto:#{Regexp.escape(CommunityConfig.sponsorship_email)}\?body=Hi%20#{CommunityConfig.sponsorship_contact_name}.*Pickaxe%20tier%20%28%2420%2C000%29.*&subject=SF%20Ruby%202027%3A%20Pickaxe%20tier/)
+      expect(page).to have_text("Pickaxe: $20,000 USD. Email #{CommunityConfig.sponsorship_contact_name} to discuss availability and terms.")
+      expect(page).to have_link("Open in email app", href: /\Amailto:#{Regexp.escape(CommunityConfig.sponsorship_email)}\?body=Hi%20#{CommunityConfig.sponsorship_contact_name}.*Pickaxe%20%28%2420%2C000%29.*&subject=SF%20Ruby%202027%3A%20Pickaxe/)
     end
+  end
+
+  it "offers hosting a community event with the packages that include it" do
+    visit "/sponsor-2027"
+
+    within("article", text: "Host a community event") do
+      expect(page).to have_text("With Ruby or Pickaxe")
+      click_on "Ask about hosting"
+    end
+
+    within("dialog[open]") do
+      expect(page).to have_text("Host a community event: With Ruby or Pickaxe. Email #{CommunityConfig.sponsorship_contact_name} to discuss availability and terms.")
+      expect(page).to have_link("Open in email app", href: /subject=SF%20Ruby%202027%3A%20Host%20a%20community%20event%20%28With%20Ruby%20or%20Pickaxe%29/)
+    end
+  end
+
+  it "shows the companies that sent teams in 2026 behind a disclosure, each person linked to their Cloud Card" do
+    team = create(:conference_team, conference: create(:conference, year: 2026), company: create(:company, name: "Persona"), attendees_count: 3)
+    create(:cloud_card, :with_sprite, team:, person_name: "Ada Lovelace", url: "https://clouds.sfruby.com/e/2026-bits/ada-lovelace")
+
+    visit "/sponsor-2027"
+
+    expect(page).to have_no_css("h3", text: /Persona/i)
+    find("summary", text: "See the companies that sent teams in 2026").click
+
+    expect(page).to have_css("h2", text: /Ruby companies in the room/i)
+    expect(page).to have_css("h3", text: /Persona/i)
+    expect(page).to have_css("a[aria-label=\"Ada Lovelace's Cloud Card\"][href='https://clouds.sfruby.com/e/2026-bits/ada-lovelace']")
   end
 end
 

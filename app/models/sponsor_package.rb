@@ -3,7 +3,7 @@ class SponsorPackage < ApplicationRecord
 
   belongs_to :conference
 
-  normalizes :emoji, :badge, :payment_url, with: -> { it.strip.presence }
+  normalizes :emoji, :badge, :payment_url, :price_label, :contact_label, with: -> { it.strip.presence }
 
   validates :name, :summary, presence: true
   validates :name, uniqueness: {scope: :conference_id}

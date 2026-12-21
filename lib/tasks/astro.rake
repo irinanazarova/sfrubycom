@@ -1,10 +1,11 @@
 namespace :astro do
-  desc "Import everything that still lives in the Astro site, in order: startups, hosts, the Luma events (when LUMA_API_KEY is set), talks, videos, sponsors, jobs, news"
+  desc "Import everything that still lives in the Astro site, in order: startups, hosts, the Luma events (when LUMA_API_KEY is set), talks, videos, sponsors, the teams in the 2026 room, jobs, news"
   task import: %w[import:startups import:hosts] do
     Rake::Task["luma:sync"].invoke if LumaConfig.configured?
     Rake::Task["astro:import:talks"].invoke
     Rake::Task["astro:import:videos"].invoke
     Rake::Task["astro:import:sponsors"].invoke
+    Rake::Task["astro:import:teams"].invoke
     Rake::Task["astro:import:jobs"].invoke
     Rake::Task["astro:import:news"].invoke
   end
@@ -39,6 +40,12 @@ namespace :astro do
     task sponsors: :environment do
       result = Astro::SponsorsImport.new.call
       $stdout.puts "### Imported #{result.tiers.size} sponsor tiers and #{result.packages.size} sponsor packages"
+    end
+
+    desc "Import the companies that sent two or more people to the 2026 conference, with their Cloud Cards, from the Astro site (src/content/attending-companies.json, the sprites in public/attending)"
+    task teams: :environment do
+      teams = Astro::TeamsImport.new.call
+      $stdout.puts "### Imported #{teams.size} teams in the 2026 room"
     end
 
     desc "Import the job board from the Astro site (src/data/jobs.js, with the industry and stage of src/utils/jobFacets.js). Needs the sponsors: run astro:import:sponsors first"

@@ -239,6 +239,15 @@
     --gap-sponsor-rows: var(--space-10);
     --gap-sponsor-shared-row: var(--space-12);
     --gap-sponsor-heading: var(--space-5);
+    --gap-islands: var(--space-3);
+    --gap-islands-wide: var(--space-6);
+    --gap-islands-spread: var(--space-10);
+    --gap-island-bands: var(--space-6);
+    --gap-island-bands-wide: var(--space-10);
+    --gap-island-people: var(--space-1);
+    --gap-island-name: var(--space-2);
+    --gap-island-plate: var(--space-3);
+    --gap-room-islands: var(--space-12);
     --padding-page-block: var(--space-8);
     --padding-header-block: var(--space-2);
     --padding-header-block-wide: var(--space-4);
@@ -276,6 +285,10 @@
     --padding-sponsor-md-wide: var(--space-5);
     --padding-sponsor-xs: var(--space-3);
     --padding-sponsor-xs-wide: var(--space-4);
+    --padding-island-inline: var(--space-2);
+    --padding-island-inline-wide: var(--space-4);
+    --padding-room-block: var(--space-20);
+    --padding-room-block-wide: var(--space-24);
     --padding-hero: var(--space-8);
     --padding-row-block: var(--space-3);
     --padding-row-inline: var(--space-4);
@@ -302,7 +315,9 @@
     --offset-toast: var(--space-3);
     --offset-underline: var(--space-1);
     --offset-anchor: var(--space-20);
+    --offset-island-bleed: var(--space-16);
     --overlap-avatar: var(--space-2);
+    --overlap-island: var(--space-1-5);
     --ring-indicator-width: var(--space-1);
     --arrow-size: var(--space-2);
     --fade-height: var(--space-12);
@@ -365,6 +380,28 @@
     --sponsor-logo-tall-wide: calc(var(--space) * 20);
     --sponsor-logo-wide-max: calc(var(--space) * 64);
     --sponsor-logo-roster: calc(var(--space) * 16);
+    --island-min-width: calc(var(--space) * 26);
+    --island-min-width-wide: calc(var(--space) * 32);
+    --island-sprite-xl: calc(var(--space) * 16);
+    --island-sprite-xl-wide: calc(var(--space) * 20);
+    --island-sprite-lg: calc(var(--space) * 14);
+    --island-sprite-lg-wide: calc(var(--space) * 16);
+    --island-sprite-md: calc(var(--space) * 12);
+    --island-sprite-md-wide: calc(var(--space) * 14);
+    --island-sprite-sm: calc(var(--space) * 10);
+    --island-sprite-sm-wide: calc(var(--space) * 12);
+    --island-sprite-sponsor-scale: 1.2;
+    --island-name-xxl: var(--text-lg);
+    --island-name-xxl-wide: var(--text-3xl);
+    --island-name-xl: var(--text-base);
+    --island-name-xl-wide: var(--text-2xl);
+    --island-name-lg: var(--text-sm);
+    --island-name-lg-wide: var(--text-lg);
+    --island-name-md: var(--text-px10);
+    --island-name-md-wide: var(--text-sm);
+    --island-name-sm: var(--text-px9);
+    --island-name-sm-wide: var(--text-xs);
+    --island-name-leading: var(--text-leading-relaxed);
 
     --border-thin: 1px;
     --border-thick: 2px;
@@ -394,6 +431,7 @@
     --height-sheet: 80dvh;
     --width-blurb: 24rem;
     --width-content: 56rem;
+    --width-packages: 72rem;
     --width-dialog: 42rem;
     --width-filters: calc(var(--space) * 64);
     --width-playlist: calc(var(--space) * 100);
@@ -410,5 +448,6 @@
     --transition-colors: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
 
     --opacity-disabled: 0.5;
+    --opacity-empty-seat: 0.4;
   }
 }
