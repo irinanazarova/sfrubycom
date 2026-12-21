@@ -11,15 +11,4 @@ FactoryBot.define do
     url { "https://jobs.example.com/#{slug}" }
     posted_on { Date.new(2026, 11, 1) }
   end
-
-  factory :sponsor_tier do
-    conference
-    sequence(:name) { "Tier #{it}" }
-    job_board { true }
-  end
-
-  factory :sponsorship do
-    sponsor_tier
-    company
-  end
 end

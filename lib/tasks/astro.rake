@@ -35,10 +35,10 @@ namespace :astro do
       $stdout.puts "### Imported #{videos.size} videos"
     end
 
-    desc "Import the sponsor tiers and sponsors of the 2026 and 2027 conferences from the Astro site (src/data/sponsors.js, src/data/sponsor-tiers-2027.js)"
+    desc "Import the sponsor tiers and sponsors of the 2025, 2026 and 2027 conferences, and the 2026 and 2027 sponsor packages, from the Astro site (src/data/sponsors.js, src/data/sponsor-tiers-2026.js, src/data/sponsor-tiers-2027.js)"
     task sponsors: :environment do
-      tiers = Astro::SponsorsImport.new.call
-      $stdout.puts "### Imported #{tiers.size} sponsor tiers"
+      result = Astro::SponsorsImport.new.call
+      $stdout.puts "### Imported #{result.tiers.size} sponsor tiers and #{result.packages.size} sponsor packages"
     end
 
     desc "Import the job board from the Astro site (src/data/jobs.js, with the industry and stage of src/utils/jobFacets.js). Needs the sponsors: run astro:import:sponsors first"

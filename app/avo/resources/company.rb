@@ -26,6 +26,8 @@ class Avo::Resources::Company < Avo::BaseResource
     field :industry, as: :text, hide_on: :index, help: "The industry filter of the job board: \"Fintech\", \"AI / Dev Tools\""
     field :growth_stage, as: :select, options: Company::GROWTH_STAGES.index_by(&:humanize), include_blank: true, hide_on: :index,
       help: "The stage filter of the job board"
+    field :logo_shape, as: :select, options: Company::LOGO_SHAPES.index_by(&:humanize), include_blank: true, hide_on: :index,
+      help: "Blank for most logos. Wide: a mark and two words on one line, kept narrower on the sponsor wall. Tall: characters above a wordmark, drawn taller"
     field :host_profile, as: :has_one
     field :aliases, as: :has_many, use_resource: Avo::Resources::CompanyAlias
     field :jobs, as: :has_many

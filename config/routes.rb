@@ -9,6 +9,7 @@ Rails.application.routes.draw do
     end
 
     resources :companies, :company_aliases, :host_profiles, :open_source_projects, :conferences, :people, :talks, :news_items, :news_item_reactions,
+      :sponsor_tiers, :sponsorships, :sponsor_packages,
       only: %i[index show create update], concerns: :revisable
     resources :events, only: %i[index show update], concerns: :revisable
   end
@@ -36,6 +37,7 @@ Rails.application.routes.draw do
   resources :jobs, only: :index
   resources :videos, only: :index
   resources :news, only: :index
+  get "sponsor-2026", to: "sponsor_pages#show", as: :sponsor_2026
   get "news/rss.xml", to: "news#rss", as: :news_rss, defaults: {format: :rss}
   resources :startups, only: :index
 

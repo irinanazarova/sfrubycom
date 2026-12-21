@@ -1,4 +1,4 @@
-<%# locals: (id:, title:, subject: nil, lede: "Send us an email at:") -%>
+<%# locals: (id:, title:, subject: nil, lede: "Send us an email at:", email: CommunityConfig.contact_email, shows_subject: true) -%>
 
 <%# herb:disable herb-scoped-style-no-unused-selector 1 %>
 <style scoped>
@@ -58,8 +58,6 @@
   }
 </style>
 
-<% email = CommunityConfig.contact_email %>
-
 <%= render layout: "shared/sheet", locals: {id:, labelled_by: "#{id}-title"} do %>
   <h2 id="<%= id %>-title" class="title px-font text-pixel-10"><%= title %></h2>
   <% if lede %>
@@ -73,7 +71,7 @@
       <span class="copied" role="status">Copied</span>
     </button>
   </div>
-  <% if subject %>
+  <% if subject && shows_subject %>
     <p class="subject text-body-sm">Subject: <%= subject %></p>
   <% end %>
   <%= mail_to email, subject:, class: "open px-btn px-btn--white px-font text-pixel-9 tap-press" do %>
