@@ -36,7 +36,9 @@ class Api::RecordsController < Api::BaseController
     @record = model.find_by!(key_attribute => params[:id])
   end
 
-  def record_params = params.expect(attributes: writable_attributes)
+  def record_params = params.expect(attributes: writable_attributes.map { list_attribute?(it) ? {it => []} : it })
+
+  def list_attribute?(name) = model.type_for_attribute(name).type == :json
 
   def reject_unknown_attributes
     unknown = params.fetch(:attributes, {}).try(:keys).to_a - writable_attributes.map(&:to_s)

@@ -18,6 +18,9 @@ module Meetups
       render_with(company: build_host(name: "Gusto", profile:))
     end
 
+    def hiring = render_with(company: build_host(name: "Gusto", profile: {tag: "Built with Rails"},
+      open_roles: ["Staff Software Engineer, Payroll Platform"]))
+
     def other_tag = render_with(company: build_host(name: "Y Combinator", profile: {tag: "Accelerator", ruby_connection: nil}))
     # @!endgroup
   end

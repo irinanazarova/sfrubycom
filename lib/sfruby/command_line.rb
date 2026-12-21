@@ -12,6 +12,7 @@ module SFRuby
     CREDENTIALS_PATH = File.join(Dir.home, ".config", "sfruby", "credentials.json")
     OWNER_ONLY_FILE_MODE = 0o600
     FILE_VALUE = /\A@(?<path>.+)\z/
+    LIST_VALUE_START = "["
     QUERY_OPTIONS = %w[limit offset].freeze
 
     USAGE = <<~TEXT
@@ -27,6 +28,7 @@ module SFRuby
         history RESOURCE KEY                Show the changes made through the API, newest first
 
       ATTR=@path sets the attribute to the text of the file at path. ATTR= sets it to null.
+      ATTR='["A","B"]' sets a list attribute (a JSON array), such as the chips of a job.
       SFRUBY_URL and SFRUBY_TOKEN replace the saved login.
       Until a part of the site moves from Astro, the next Astro import overwrites the records that it writes.
 
@@ -34,6 +36,7 @@ module SFRuby
         bin/sfruby show companies gusto
         bin/sfruby update companies gusto industry=Fintech description=@gusto.md
         bin/sfruby create company_aliases name="Gusto, Inc." company_id=12
+        bin/sfruby update jobs staff-engineer-gusto chips='["Backend","Payments"]'
     TEXT
 
     def initialize(stdout: $stdout, stderr: $stderr, stdin: $stdin, env: ENV, credentials_path: CREDENTIALS_PATH, client: nil)
@@ -106,6 +109,8 @@ module SFRuby
 
     def value_of(value)
       return if value.empty?
+
+      return JSON.parse(value) if value.start_with?(LIST_VALUE_START)
 
       file = FILE_VALUE.match(value)
       file ? File.read(file[:path]) : value

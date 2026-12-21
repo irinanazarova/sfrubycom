@@ -55,6 +55,8 @@
     --color-tag-signal-border: var(--color-gold-600);
     --color-badge-entry: var(--color-grass-300);
     --color-badge-yc: var(--color-pumpkin-500);
+    --color-hiring: var(--color-grass-700);
+    --color-hiring-surface: oklch(from var(--color-grass-300) l c h / 0.3);
     --color-salary: var(--color-grass-700);
     --color-funding: var(--color-grass-700);
     --color-video-studio: var(--color-pink-500);

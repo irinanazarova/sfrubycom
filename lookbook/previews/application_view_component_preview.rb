@@ -66,20 +66,26 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
     end
   end
 
-  def build_host(name: "Sentry", profile: {}, open_source: [])
-    Company.new(slug: name.parameterize, name:, url: "https://#{name.parameterize}.example.com", founded_year: 2008,
+  def build_host(name: "Sentry", profile: {}, open_source: [], open_roles: [])
+    host = Company.new(slug: name.parameterize, name:, url: "https://#{name.parameterize}.example.com", founded_year: 2008,
       host_profile: HostProfile.new(summary: "Application monitoring that helps developers see what actually matters.",
         ruby_connection: "Maintains sentry-ruby, the error tracking SDK most Rails apps ship with.", tag: "Ruby SDK", **profile),
       open_source_projects: open_source.map { |project_name, description| OpenSourceProject.new(name: project_name, description:, url: "https://github.com/getsentry/#{project_name}") })
+    build_open_roles(host, open_roles)
   end
 
-  def build_startup(name: "Bolt.new", demo_youtube_id: nil, **attributes)
+  def build_startup(name: "Bolt.new", demo_youtube_id: nil, open_roles: [], **attributes)
     company = Company.new(slug: name.parameterize, name:, url: "https://#{name.parameterize}.example.com", ruby_product: true,
       description: "AI-native browser tool for building and deploying full-stack web apps with zero code.", **attributes)
     if demo_youtube_id
       video = Video.new(youtube_id: demo_youtube_id, title: "#{name} demo", recorded_on: Date.new(2025, 11, 19))
       company.demo_talks.build(kind: "demo", title: "#{name} demo").build_video_chapter(video:)
     end
+    build_open_roles(company, open_roles)
+  end
+
+  def build_open_roles(company, titles)
+    titles.each { |title| company.live_jobs.build(slug: title.parameterize, title:, location: "Remote (US)") }
     company
   end
 

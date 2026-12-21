@@ -24,6 +24,7 @@ class Company < ApplicationRecord
   has_many :sponsorships, dependent: :delete_all
   has_many :jobs, dependent: :destroy
   has_many :conference_teams, class_name: "Conference::Team", dependent: :destroy
+  has_many :live_jobs, -> { live.newest_first }, class_name: "Job", inverse_of: :company
 
   enum :funding_stage, FUNDING_STAGES.index_with(&:itself), prefix: true, validate: {allow_nil: true}
   enum :growth_stage, GROWTH_STAGES.index_with(&:itself), prefix: true, validate: {allow_nil: true}
@@ -56,6 +57,8 @@ class Company < ApplicationRecord
   end
 
   def to_param = slug
+
+  def hiring? = live_jobs.any?
 
   def unicorn? = valuation_usd.to_i >= UNICORN_VALUATION_USD
 

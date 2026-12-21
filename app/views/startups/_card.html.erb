@@ -115,6 +115,9 @@
       <% if company.valuation_usd %>
         <span class="badge px-plate px-plate--gold px-font text-pixel-8"><%= short_usd(company.valuation_usd) %></span>
       <% end %>
+      <% if company.hiring? %>
+        <span class="badge px-plate px-plate--hiring px-font text-pixel-8">Hiring</span>
+      <% end %>
       <% if company.yc? %>
         <span class="badge px-plate px-plate--orange px-font text-pixel-8">YC</span>
       <% end %>

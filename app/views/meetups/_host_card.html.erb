@@ -21,9 +21,31 @@
       }
     }
 
+    .top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--gap-inline);
+    }
+
     .tag {
-      align-self: flex-start;
       padding: var(--padding-plate-block) var(--padding-badge-inline);
+    }
+
+    .hiring {
+      margin-inline-start: auto;
+      padding: var(--padding-plate-block) var(--padding-badge-inline);
+    }
+
+    .roles-count {
+      display: flex;
+      align-items: center;
+      gap: var(--gap-icon);
+      margin: 0;
+      padding-top: var(--gap-inline);
+      border-top: var(--border-thin) solid var(--color-border);
+      color: var(--color-hiring);
+      font-weight: var(--font-weight-medium);
     }
 
     .logo {
@@ -67,8 +89,15 @@
 <% profile = company.host_profile %>
 
 <article class="card px-card">
-  <% if profile.tag %>
-    <span class="tag px-plate <%= host_tag_plate_class(profile) %> px-font text-pixel-8"><%= profile.tag %></span>
+  <% if profile.tag || company.hiring? %>
+    <div class="top">
+      <% if profile.tag %>
+        <span class="tag px-plate <%= host_tag_plate_class(profile) %> px-font text-pixel-8"><%= profile.tag %></span>
+      <% end %>
+      <% if company.hiring? %>
+        <span class="hiring px-plate px-plate--hiring px-font text-pixel-8">Hiring</span>
+      <% end %>
+    </div>
   <% end %>
 
   <div class="logo">
@@ -84,5 +113,9 @@
 
   <% if profile.ruby_connection %>
     <p class="connection text-body-sm"><%= profile.ruby_connection %></p>
+  <% end %>
+
+  <% if company.hiring? %>
+    <p class="roles-count text-meta"><%= svg "ph/briefcase-light" %> <%= pluralize(company.live_jobs.size, "open role") %></p>
   <% end %>
 </article>

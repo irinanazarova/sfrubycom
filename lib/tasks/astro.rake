@@ -1,5 +1,5 @@
 namespace :astro do
-  desc "Import everything that still lives in the Astro site, in order: startups, hosts, the Luma events (when LUMA_API_KEY is set), talks, videos, the conference schedules, the crew, sponsors, the teams in the 2026 room, ticket tiers, jobs, news, photo albums"
+  desc "Import everything that still lives in the Astro site, in order: startups, hosts, the Luma events (when LUMA_API_KEY is set), talks, videos, the conference schedules, the crew, sponsors, the teams in the 2026 room, ticket tiers, jobs, the job board watchlist, news, photo albums"
   task import: %w[import:startups import:hosts] do
     Rake::Task["luma:sync"].invoke if LumaConfig.configured?
     Rake::Task["astro:import:talks"].invoke
@@ -10,6 +10,7 @@ namespace :astro do
     Rake::Task["astro:import:teams"].invoke
     Rake::Task["astro:import:ticket_tiers"].invoke
     Rake::Task["astro:import:jobs"].invoke
+    Rake::Task["astro:import:job_watchlist"].invoke
     Rake::Task["astro:import:news"].invoke
     Rake::Task["astro:import:photo_albums"].invoke
   end
@@ -74,6 +75,12 @@ namespace :astro do
     task jobs: :environment do
       jobs = Astro::JobsImport.new.call
       $stdout.puts "### Imported #{jobs.size} jobs"
+    end
+
+    desc "Import the job boards that the board scan watches for companies the job board never listed (src/data/job-watchlist.js)"
+    task job_watchlist: :environment do
+      boards = Astro::JobWatchlistImport.new.call
+      $stdout.puts "### Imported #{boards.size} watched job boards"
     end
 
     desc "Import the news feed from the Astro site (src/content/news.json)"

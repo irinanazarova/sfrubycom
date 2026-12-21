@@ -8,6 +8,9 @@ describe "Jobs" do
       description: "Lays the foundations for new capabilities.")
   end
   let_it_be(:office_job) { create(:job, company: gusto, title: "Staff Engineer, Payroll", location: "San Francisco, CA") }
+  let_it_be(:jobs_off_the_board) do
+    [create(:job, :pending_review, company: gusto), create(:job, :held, company: gusto), create(:job, :archived, company: hudu)]
+  end
 
   it "narrows the board with a filter and a search, and shows a role's details" do
     visit "/jobs"
