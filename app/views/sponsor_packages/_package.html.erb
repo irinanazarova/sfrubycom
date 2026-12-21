@@ -1,4 +1,4 @@
-<%# locals: (package:, contact_id:, contact_label: "Contact") -%>
+<%# locals: (package:, contact_id:, contact_label: "Contact", look: "plain") -%>
 
 <%# herb:disable herb-scoped-style-no-unused-selector 1 %>
 <style scoped>
@@ -32,9 +32,19 @@
       }
     }
 
+    .plate {
+      align-self: flex-start;
+      padding: var(--padding-plate-block) var(--padding-plate-inline);
+      color: var(--color-title-on-sky);
+    }
+
     .name {
       margin: 0;
       color: var(--color-text-strong);
+
+      &:is([data-look="pixel"] *) {
+        font-family: var(--font-display);
+      }
     }
 
     .price {
@@ -100,15 +110,17 @@
   }
 </style>
 
-<article class="package px-card" data-featured="<%= package.featured? %>">
-  <% if package.badge %>
+<article class="package px-card" data-featured="<%= package.featured? %>" data-look="<%= look %>">
+  <% if package.badge && look == "pixel" %>
+    <span class="plate px-plate px-font text-pixel-8"><%= package.badge %></span>
+  <% elsif package.badge %>
     <span class="badge text-meta"><%= package.badge %></span>
   <% end %>
   <h3 class="name text-card-title"><%= [package.name, package.emoji].compact.join(" ") %></h3>
   <% if package.price_usd %>
     <p class="price px-font text-pixel-title"><%= number_to_currency(package.price_usd, precision: 0) %></p>
   <% else %>
-    <p class="custom-quote text-label">Custom quote</p>
+    <p class="custom-quote text-label"><%= package.price_label || "Custom quote" %></p>
   <% end %>
   <p class="summary text-body-sm"><%= package.summary %></p>
   <ul class="benefits">

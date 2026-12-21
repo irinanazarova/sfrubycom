@@ -10,6 +10,7 @@ class SponsorPagesController < ApplicationController
     @packages = @conference.sponsor_packages
     @tiers = sponsor_tiers(@conference)
     @sponsors_count_2025 = sponsors_count_2025
+    @room = Conference::Room.of(@conference)
   end
 
   def sponsor_2027
@@ -17,6 +18,7 @@ class SponsorPagesController < ApplicationController
     @packages = @conference.sponsor_packages
     @previous_conference = @conference.previous
     @previous_tiers = @previous_conference ? sponsor_tiers(@previous_conference) : SponsorTier.none
+    @room = Conference::Room.of(@previous_conference) if @previous_conference
     @sponsors_count_2025 = sponsors_count_2025
   end
 

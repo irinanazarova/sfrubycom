@@ -56,7 +56,7 @@ Add a utility class only when a template uses it. `.tap-press` gives a primary a
 - Size tokens have semantic names by component kind (`--avatar-sm`, `--icon-md`), not a general scale. Name a new token by its role, not by its value. Make it from `--space` when it must scale with the density.
 - Exception: the breakpoint `40rem` in `@media (width >= 40rem)`. Custom properties do not work in media conditions.
 - Exception: optional, self-contained components (for example, `layouts/_decorations`) can keep their own values.
-- Exception: scene art keeps its own positions and sizes (the clouds of `shared/_page_hero`), with `<%# herb:disable style-no-literal-values all %>`.
+- Exception: scene art keeps its own positions and sizes (the clouds of `shared/_page_hero` and `conference_teams/_room`), with `<%# herb:disable style-no-literal-values all %>`.
 
 ## Typography
 

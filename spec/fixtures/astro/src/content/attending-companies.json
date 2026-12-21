@@ -1,0 +1,19 @@
+{
+  "fetchedAt": "2026-11-03T18:23:36.461Z",
+  "minAttendees": 2,
+  "companies": [
+    {
+      "name": "Evil Martians",
+      "count": 3,
+      "characters": [
+        { "name": "Ada Lovelace", "url": "https://clouds.sfruby.com/e/2026-bits/ada-lovelace", "image": "/attending/ada-lovelace.webp" },
+        { "name": "Grace Hopper", "url": "https://clouds.sfruby.com/e/2026-bits/grace-hopper", "image": "/attending/missing.webp" }
+      ]
+    },
+    {
+      "name": "Workshop Software Inc",
+      "count": 2,
+      "characters": []
+    }
+  ]
+}

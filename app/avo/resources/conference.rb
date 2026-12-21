@@ -14,5 +14,6 @@ class Avo::Resources::Conference < Avo::BaseResource
     field :luma_url, as: :text, name: "Luma URL", hide_on: :index, help: "The ticket page; every ticket link adds its placement to it"
     field :sponsor_packages, as: :has_many
     field :sponsor_tiers, as: :has_many
+    field :teams, as: :has_many, use_resource: Avo::Resources::ConferenceTeam, name: "Teams in the room"
   end
 end

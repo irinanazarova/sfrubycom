@@ -176,5 +176,7 @@
   </div>
 </div>
 
+<%= render "conference_teams/room", room: @room, title: "Ruby companies you'll meet" %>
+
 <%= render "shared/email_sheet", id: contact_id, title: "Email us about sponsoring", lede: nil,
   email: CommunityConfig.sponsorship_email, subject: "SF Ruby #{@conference.year} Sponsorship", shows_subject: false %>

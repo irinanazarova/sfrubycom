@@ -111,6 +111,15 @@ spacing:
         "--gap-sponsor-rows": Between the rows of the sponsor wall
         "--gap-sponsor-shared-row": Between the tiers that share a row of the sponsor wall
         "--gap-sponsor-heading": Under the heading of a sponsor tier
+        "--gap-islands": Between the islands of a row of the companies in the room, on phones
+        "--gap-islands-wide": Between the islands of a row of the companies in the room, from 40rem
+        "--gap-islands-spread": Between the small islands (pairs and threes) of the companies in the room, from 48rem
+        "--gap-island-bands": Between the rows of islands of the companies in the room, on phones
+        "--gap-island-bands-wide": Between the rows of islands of the companies in the room, from 40rem
+        "--gap-island-people": Between the characters standing on an island
+        "--gap-island-name": Above the company name under an island
+        "--gap-island-plate": Under the Organizers plate over the organizers' island
+        "--gap-room-islands": Between the heading of the companies in the room and its islands
     padding:
       title: "--padding-*"
       note: 'The inside of a box. -block: top and bottom; -inline: the sides.'
@@ -129,6 +138,10 @@ spacing:
         "--padding-sponsor-md-wide": The sides of a logo card of an md or sm tier, on wide screens
         "--padding-sponsor-xs": The sides of a logo card of an xs tier, on phones
         "--padding-sponsor-xs-wide": The sides of a logo card of an xs tier, on wide screens
+        "--padding-island-inline": The sides of the group of characters on an island, on phones
+        "--padding-island-inline-wide": The sides of the group of characters on an island, from 40rem
+        "--padding-room-block": Above and below the companies in the room, on phones
+        "--padding-room-block-wide": Above and below the companies in the room, from 48rem
         "--padding-hero": Text on a large cover image
         "--padding-row-block": Top and bottom of a row in a list or a panel
         "--padding-row-inline": The sides of a row in a list or a panel
@@ -194,6 +207,7 @@ spacing:
           the screen
         "--offset-toast": The space between the header and the flash messages
         "--offset-anchor": Where an anchor lands under the sticky header (scroll-padding-top)
+        "--offset-island-bleed": How far a row of big islands runs past the content width on wide screens, so a row of three never wraps
         "--offset-underline": How far the hover underline of a nav link sits under
           the text
     overlap:
@@ -201,6 +215,7 @@ spacing:
       note: How much items overlap.
       tokens:
         "--overlap-avatar": How much the avatars of a stack overlap
+        "--overlap-island": How far the characters stand into the grass of their island
     details:
       title: Small details
       note: Small sizes made from the spacing scale that are not spaces.
@@ -562,6 +577,35 @@ sizes:
         "--sponsor-logo-wide-max": 'The widest a wide logo (a mark and two words on one
           line) gets, so it does not dwarf its row'
         "--sponsor-logo-roster": The height of a logo in the list of a past conference's sponsors
+    island:
+      title: Companies in the room
+      note: 'Each company that sent a team to a conference is an island with its people on it.
+        The island grows with the team: xl from 8 people, lg from 4, md for 3, sm for 2. A headline
+        sponsor stands a fifth taller and its name goes up a step. Each sprite and name size has a phone value
+        and a -wide value from 48rem; the min width of an island widens from 40rem.'
+      tokens:
+        "--island-min-width": The narrowest an island gets, on phones
+        "--island-min-width-wide": The narrowest an island gets, from 40rem
+        "--island-sprite-xl": The height of a character on an xl island
+        "--island-sprite-xl-wide": The same, on wide screens
+        "--island-sprite-lg": The height of a character on an lg island
+        "--island-sprite-lg-wide": The same, on wide screens
+        "--island-sprite-md": The height of a character on an md island
+        "--island-sprite-md-wide": The same, on wide screens
+        "--island-sprite-sm": The height of a character on an sm island
+        "--island-sprite-sm-wide": The same, on wide screens
+        "--island-sprite-sponsor-scale": How much taller the characters of a headline sponsor stand
+        "--island-name-xxl": The company name under the xl island of a headline sponsor
+        "--island-name-xxl-wide": The same, on wide screens
+        "--island-name-xl": The company name under an xl island, or the lg island of a headline sponsor
+        "--island-name-xl-wide": The same, on wide screens
+        "--island-name-lg": The company name under an lg island, or the md island of a headline sponsor
+        "--island-name-lg-wide": The same, on wide screens
+        "--island-name-md": The company name under an md island, or the sm island of a headline sponsor
+        "--island-name-md-wide": The same, on wide screens
+        "--island-name-sm": The company name under an sm island
+        "--island-name-sm-wide": The same, on wide screens
+        "--island-name-leading": The line height of a company name under an island
 radius:
   groups:
     radius:
@@ -590,6 +634,7 @@ layout:
       title: Widths
       tokens:
         "--width-content": 'A page of text: a question, a person, the about page'
+        "--width-packages": 'The packages of a sponsor page: three cards in a row'
         "--width-form": A page with a form (sign-in, profile settings)
         "--width-dialog": "A details dialog on a wide screen (a startup); a bottom sheet on phones"
         "--width-playlist": The width of the playlist column beside the player on /videos
@@ -640,3 +685,5 @@ effects:
       title: States
       tokens:
         "--opacity-disabled": A disabled control or button
+        "--opacity-empty-seat": 'The silhouette of a ticket holder without a Cloud Card: it reads
+          as an empty seat'

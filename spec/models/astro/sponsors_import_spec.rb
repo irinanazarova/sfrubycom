@@ -16,6 +16,14 @@ describe Astro::SponsorsImport do
     expect(Company.job_board_sponsors.pluck(:name)).to contain_exactly("Buildkite", "Typesense")
   end
 
+  it "deletes the tiers that left the files" do
+    gone = create(:sponsor_tier, conference: conference_2027, name: "Afterparty")
+
+    import.call
+
+    expect(SponsorTier.exists?(gone.id)).to be(false)
+  end
+
   it "imports how the 2026 wall shows each tier and the logos that are wide or tall" do
     import.call
 
@@ -56,7 +64,7 @@ describe Astro::SponsorsImport do
       ["Pickaxe tier", "⛏️", 20_000, "https://buy.stripe.com/pickaxe", "Maximum visibility", "Most visibility", true, ["Premium exhibition space", "Up to 10 conference tickets"]],
       ["Afterparty", nil, nil, nil, "Exclusive branding", nil, false, ["Exclusive branding at the afterparty"]]
     ])
-    expect(conference_2027.sponsor_packages.pluck(:name, :price_usd)).to eq([["Ruby tier", 10_000], ["Community tier", nil]])
+    expect(conference_2027.sponsor_packages.pluck(:name, :price_usd, :price_label, :contact_label)).to eq([["Ruby tier", 10_000, nil, nil], ["Community tier", nil, "With Ruby", "Ask about hosting"]])
     expect(SponsorPackage.exists?(gone.id)).to be(false)
   end
 

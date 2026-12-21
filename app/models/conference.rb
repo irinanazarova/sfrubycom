@@ -7,6 +7,7 @@ class Conference < ApplicationRecord
   has_many :sponsorships, through: :sponsor_tiers
   has_many :sponsor_packages, -> { order(:position) }, dependent: :destroy, inverse_of: :conference
   has_many :photo_albums, dependent: :nullify
+  has_many :teams, class_name: "Conference::Team", dependent: :destroy, inverse_of: :conference
 
   validates :year, :name, :starts_on, :ends_on, :venue, :luma_url, presence: true
   validates :year, uniqueness: true

@@ -19,6 +19,7 @@ class Company < ApplicationRecord
   has_many :open_source_projects, -> { order(:position) }, dependent: :delete_all, inverse_of: :company
   has_many :sponsorships, dependent: :delete_all
   has_many :jobs, dependent: :destroy
+  has_many :conference_teams, class_name: "Conference::Team", dependent: :destroy
 
   enum :funding_stage, FUNDING_STAGES.index_with(&:itself), prefix: true, validate: {allow_nil: true}
   enum :growth_stage, GROWTH_STAGES.index_with(&:itself), prefix: true, validate: {allow_nil: true}
@@ -41,7 +42,7 @@ class Company < ApplicationRecord
   scope :demos_first, -> { order(Talk.joins(:video_chapter).where(Talk.arel_table[:company_id].eq(arel_table[:id])).arel.exists.desc, :id) }
   scope :job_board_sponsors, -> { where(id: Sponsorship.joins(:sponsor_tier).merge(SponsorTier.job_board).select(:company_id)) }
 
-  def self.identify_or_create!(name) = identify(name) || create!(slug: Company::Alias.normalize_value_for(:name, name).parameterize, name:)
+  def self.identify_or_create!(name) = identify(name) || create!(slug: Company::Alias.normalize_value_for(:name, name).parameterize, name: name.sub(Company::Alias::LEGAL_SUFFIX, ""))
 
   def self.identify(name)
     key = Company::Alias.normalize_value_for(:name, name.to_s)
