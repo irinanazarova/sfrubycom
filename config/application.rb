@@ -20,7 +20,7 @@ module SFRuby
 
     config.load_defaults 8.2
 
-    config.autoload_lib(ignore: %w[assets tasks])
+    config.autoload_lib(ignore: %w[assets sfruby tasks])
 
     config.i18n.available_locales = %i[en]
     config.i18n.default_locale = :en

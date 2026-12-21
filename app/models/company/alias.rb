@@ -1,4 +1,6 @@
 class Company::Alias < ApplicationRecord
+  include Revisable
+
   LEGAL_SUFFIX = /[,\s]+(?:inc|llc|ltd|corp|corporation|gmbh)\.?\z/i
   PARENTHETICAL = /\s*\([^)]*\)/
 

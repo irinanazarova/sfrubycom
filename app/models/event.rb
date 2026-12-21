@@ -1,4 +1,6 @@
 class Event < ApplicationRecord
+  include Revisable
+
   KINDS = %w[meetup workshop hackathon social community].freeze
 
   belongs_to :host_company, class_name: "Company", optional: true, inverse_of: :hosted_events
