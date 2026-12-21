@@ -22,6 +22,7 @@ Rails.application.routes.draw do
 
   resource :meetup, only: :show
   resources :jobs, only: :index
+  resources :videos, only: :index
   resources :startups, only: :index
 
   root "home#show"

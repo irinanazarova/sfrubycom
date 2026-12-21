@@ -1,14 +1,15 @@
 namespace :astro do
-  desc "Import everything that still lives in the Astro site, in order: startups, hosts, the Luma events (when LUMA_API_KEY is set), talks, sponsors, jobs"
+  desc "Import everything that still lives in the Astro site, in order: startups, hosts, the Luma events (when LUMA_API_KEY is set), talks, videos, sponsors, jobs"
   task import: %w[import:startups import:hosts] do
     Rake::Task["luma:sync"].invoke if LumaConfig.configured?
     Rake::Task["astro:import:talks"].invoke
+    Rake::Task["astro:import:videos"].invoke
     Rake::Task["astro:import:sponsors"].invoke
     Rake::Task["astro:import:jobs"].invoke
   end
 
   namespace :import do
-    desc "Import the startups from the Astro site (src/data/startups.js and the demo videos of src/data/talks.js)"
+    desc "Import the startups from the Astro site (src/data/startups.js)"
     task startups: :environment do
       companies = Astro::StartupsImport.new.call
       $stdout.puts "### Imported #{companies.size} startups"
@@ -25,6 +26,12 @@ namespace :astro do
       result = Astro::TalksImport.new.call
       $stdout.puts "### Imported #{result.talks.size} talks"
       $stdout.puts "### No meetup event for the recordings #{result.unmatched_recordings.join(", ")}" if result.unmatched_recordings.any?
+    end
+
+    desc "Import the conference talk videos, the startup demos and the interviews from the Astro site (src/data/talks.js, src/data/videos-2026.js, src/data/em-videos.js, with the summaries of src/content/talk-summaries.json). Needs the talks: run astro:import:talks first"
+    task videos: :environment do
+      videos = Astro::VideosImport.new.call
+      $stdout.puts "### Imported #{videos.size} videos"
     end
 
     desc "Import the sponsor tiers and sponsors of the 2026 and 2027 conferences from the Astro site (src/data/sponsors.js, src/data/sponsor-tiers-2027.js)"

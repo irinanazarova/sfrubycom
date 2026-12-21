@@ -11,18 +11,14 @@ class Astro::StartupsImport
 
   def call
     startups = astro.read("src/data/startups.js", export: "startups").values
-    talks = astro.read("src/data/talks.js", export: "talks")
-
-    startups.reject { CANCELLED.include?(it["id"]) }.map do |startup|
-      import(startup, demo_youtube_id: talks.dig("#{startup["id"]}-demo", "youtubeId"))
-    end
+    startups.reject { CANCELLED.include?(it["id"]) }.map { import(it) }
   end
 
   private
 
   attr_reader :astro
 
-  def import(startup, demo_youtube_id:)
+  def import(startup)
     company = Company.find_or_initialize_by(slug: Company.normalize_value_for(:slug, startup["id"]))
     company.update!(
       name: startup["name"],
@@ -36,8 +32,7 @@ class Astro::StartupsImport
       valuation_url: startup["valuationUrl"],
       news: startup["news"],
       news_url: startup["newsUrl"],
-      yc: startup["isYC"].present?,
-      demo_youtube_id:
+      yc: startup["isYC"].present?
     )
     attach_logo(company, startup["logo"])
     company

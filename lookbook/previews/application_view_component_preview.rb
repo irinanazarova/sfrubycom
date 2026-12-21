@@ -20,7 +20,13 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
       speakers = speaker_names.map { Talk::Speaker.new(person: Person.new(name: it), company: company_name && Company.new(name: company_name)) }
       Video::Chapter.new(talk: Talk.new(title: talk_title, speakers:), start_second:)
     end
-    Video.new(youtube_id: "9-PWz9nbrT8", title:, event: build_event(host_company: Company.new(name: host)), chapters:)
+    Video.new(youtube_id: "9-PWz9nbrT8", title:, recorded_on: Date.new(2026, 8, 25), event: build_event(host_company: Company.new(name: host)), chapters:)
+  end
+
+  def build_interview(**attributes)
+    Video.new(youtube_id: "E-NJ-NhY5dk", title: "Edward Kim (Gusto) - Startups on Rails", recorded_on: Date.new(2025, 7, 16), series: "Startups on Rails",
+      presenter_name: "Edward Kim", presenter_role: "Co-Founder & CTO", presenter_company: Company.new(name: "Gusto"), interviewer_name: "Irina Nazarova",
+      description: "Edward Kim, co-founder and CTO of Gusto, talks with Irina Nazarova about scaling a Rails-built unicorn.", **attributes)
   end
 
   def build_job(title: "Staff Software Engineer, Payroll Platform", company: Company.new(name: "Gusto", industry: "HR / Payroll", growth_stage: "large"), **attributes)
@@ -36,8 +42,13 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
       open_source_projects: open_source.map { |project_name, description| OpenSourceProject.new(name: project_name, description:, url: "https://github.com/getsentry/#{project_name}") })
   end
 
-  def build_startup(name: "Bolt.new", **attributes)
-    Company.new(slug: name.parameterize, name:, url: "https://#{name.parameterize}.example.com", ruby_product: true,
+  def build_startup(name: "Bolt.new", demo_youtube_id: nil, **attributes)
+    company = Company.new(slug: name.parameterize, name:, url: "https://#{name.parameterize}.example.com", ruby_product: true,
       description: "AI-native browser tool for building and deploying full-stack web apps with zero code.", **attributes)
+    if demo_youtube_id
+      video = Video.new(youtube_id: demo_youtube_id, title: "#{name} demo", recorded_on: Date.new(2025, 11, 19))
+      company.demo_talks.build(kind: "demo", title: "#{name} demo").build_video_chapter(video:)
+    end
+    company
   end
 end

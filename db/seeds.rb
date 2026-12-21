@@ -37,6 +37,7 @@ if AstroConfig.root_path.join("src/data").exist?
   Astro::HostsImport.new.call
   Event::LumaSync.new.call if LumaConfig.configured?
   Astro::TalksImport.new.call
+  Astro::VideosImport.new.call
   Astro::SponsorsImport.new.call
   Astro::JobsImport.new.call
 end

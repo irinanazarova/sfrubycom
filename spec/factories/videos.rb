@@ -2,7 +2,24 @@ FactoryBot.define do
   factory :video do
     sequence(:youtube_id) { "meetup-#{it.to_s.rjust(4, "0")}" }
     title { "SF Bay Area Ruby Meetup - February 2026" }
+    recorded_on { Date.new(2026, 2, 26) }
     event
+
+    trait :conference_talk do
+      event { nil }
+      conference
+      title { "Fast Rails" }
+    end
+
+    trait :interview do
+      event { nil }
+      title { "Edward Kim (Gusto) - Startups on Rails" }
+      series { "Startups on Rails" }
+      presenter_name { "Edward Kim" }
+      presenter_role { "Co-Founder & CTO" }
+      interviewer_name { "Irina Nazarova" }
+      description { "Scaling a Rails-built unicorn." }
+    end
 
     trait :with_chapters do
       after(:create) do |video|

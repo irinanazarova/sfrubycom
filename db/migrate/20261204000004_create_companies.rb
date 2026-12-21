@@ -18,7 +18,6 @@ class CreateCompanies < ActiveRecord::Migration[8.2]
       t.string :valuation_url
       t.string :news
       t.string :news_url
-      t.string :demo_youtube_id
       t.string :industry
       t.string :growth_stage
       t.timestamps

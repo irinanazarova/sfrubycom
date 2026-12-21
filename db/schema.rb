@@ -54,7 +54,6 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_08_000000) do
     t.string "valuation_url"
     t.string "news"
     t.string "news_url"
-    t.string "demo_youtube_id"
     t.string "industry"
     t.string "growth_stage"
     t.datetime "created_at", null: false
@@ -255,6 +254,8 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_08_000000) do
     t.integer "talk_id", null: false
     t.integer "position", default: 0, null: false
     t.integer "start_second"
+    t.boolean "open_mic", default: false, null: false
+    t.text "summary"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["talk_id"], name: "index_video_chapters_on_talk_id", unique: true
@@ -265,10 +266,22 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_08_000000) do
   create_table "videos", force: :cascade do |t|
     t.string "youtube_id", null: false
     t.string "title", null: false
+    t.date "recorded_on", null: false
+    t.integer "position", default: 0, null: false
     t.integer "event_id"
+    t.integer "conference_id"
+    t.string "series"
+    t.string "presenter_name"
+    t.string "presenter_role"
+    t.integer "presenter_company_id"
+    t.string "interviewer_name"
+    t.text "description"
+    t.text "summary"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.index ["conference_id"], name: "index_videos_on_conference_id"
     t.index ["event_id"], name: "index_videos_on_event_id"
+    t.index ["presenter_company_id"], name: "index_videos_on_presenter_company_id"
     t.index ["youtube_id"], name: "index_videos_on_youtube_id", unique: true
   end
 
@@ -292,5 +305,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_08_000000) do
   add_foreign_key "user_oauth_providers", "users"
   add_foreign_key "video_chapters", "talks"
   add_foreign_key "video_chapters", "videos"
+  add_foreign_key "videos", "companies", column: "presenter_company_id"
+  add_foreign_key "videos", "conferences"
   add_foreign_key "videos", "events"
 end

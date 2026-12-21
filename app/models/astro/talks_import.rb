@@ -51,7 +51,8 @@ class Astro::TalksImport
         company = company_for(entry["company"])
         names = entry["speaker"].split(SPEAKER_SEPARATOR).map { {"name" => it} }
         attach_speakers(talk, names) { {company:} }
-        save_chapter(video, talk, position:, timestamp: entry["timestamp"].to_i)
+        save_chapter(video, talk, position:, timestamp: entry["timestamp"].to_i, open_mic: entry["openMic"] == true,
+          summary: summaries.chapter(recording["id"], position))
         talk
       end
       video.chapters.where.not(talk: talks).delete_all if video
@@ -62,15 +63,19 @@ class Astro::TalksImport
   def save_video(recording, event)
     return if recording["youtubeId"].blank?
 
-    Video.find_or_initialize_by(youtube_id: recording["youtubeId"]).tap { it.update!(title: recording["title"], event:) }
+    Video.find_or_initialize_by(youtube_id: recording["youtubeId"]).tap do
+      it.update!(title: recording["title"], event:, recorded_on: Date.parse(recording["date"]), summary: summaries.recording(recording["id"]))
+    end
   end
 
-  def save_chapter(video, talk, position:, timestamp:)
+  def save_chapter(video, talk, position:, timestamp:, open_mic:, summary:)
     return unless video
 
     start_second = timestamp if timestamp.positive? || position.zero?
-    Video::Chapter.find_or_initialize_by(talk:).update!(video:, position:, start_second:)
+    Video::Chapter.find_or_initialize_by(talk:).update!(video:, position:, start_second:, open_mic:, summary:)
   end
+
+  def summaries = @summaries ||= Astro::TalkSummaries.new(astro:)
 
   def conference_2026_talks
     conference = Conference.find_by(year: 2026) or return []
@@ -117,7 +122,7 @@ class Astro::TalksImport
     name = raw.to_s.sub(Company::Alias::LEGAL_SUFFIX, "").split(/,\s*/).first.to_s.squish
     return if name.blank? || NOT_A_COMPANY.match?(name)
 
-    Company.identify(name) || Company.create!(slug: Company::Alias.normalize_value_for(:name, name).parameterize, name:)
+    Company.identify_or_create!(name)
   end
 
   def event_for(recording)

@@ -49,6 +49,14 @@ describe Astro::TalksImport do
     expect(video.chapters.map { [it.talk.title, it.start_second] }).to eq([["Error budgets", 60], ["Announcements", 900], ["Lightning round", nil]])
   end
 
+  it "dates a meetup recording by the meetup, with the summaries of the recording and of each talk, and the talks marked open mic" do
+    import.call
+
+    video = Video.find_by!(youtube_id: "9-PWz9nbrT8")
+    expect(video).to have_attributes(recorded_on: Date.new(2026, 2, 26), summary: "The February meetup at Sentry.")
+    expect(video.chapters.map { [it.summary, it.open_mic] }).to eq([["Grace Hopper spends an error budget.", false], [nil, false], [nil, true]])
+  end
+
   it "drops the chapter of a talk that left the recording" do
     import.call
     video = Video.find_by!(youtube_id: "9-PWz9nbrT8")

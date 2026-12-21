@@ -2,6 +2,7 @@ en:
   date:
     formats:
       month_day: "%b %-d"
+      month_year: "%b %Y"
   time:
     formats:
       clock: "%-l:%M %p"
@@ -93,6 +94,19 @@ en:
   layouts:
     flash:
       close: "Close"
+  videos:
+    full_recording: "Full recording"
+    hosted_by: "Hosted by %{name}"
+    evil_martians: "Evil Martians"
+    all: "All"
+    categories:
+      studio: "Interviews"
+      meetups: "Meetups"
+      openmic: "Open Mic"
+      keynotes: "Conference Keynotes"
+      talks: "Conference Talks"
+      workshops: "Conference Workshops"
+      demos: "Startup Demos"
   jobs:
     filters:
       facets:

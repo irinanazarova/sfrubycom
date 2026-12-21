@@ -21,7 +21,6 @@ class Avo::Resources::Company < Avo::BaseResource
     field :valuation_url, as: :text, hide_on: :index
     field :news, as: :text, hide_on: :index
     field :news_url, as: :text, hide_on: :index
-    field :demo_youtube_id, as: :text, name: "Demo YouTube ID", hide_on: :index
     field :industry, as: :text, hide_on: :index, help: "The industry filter of the job board: \"Fintech\", \"AI / Dev Tools\""
     field :growth_stage, as: :select, options: Company::GROWTH_STAGES.index_by(&:humanize), include_blank: true, hide_on: :index,
       help: "The stage filter of the job board"

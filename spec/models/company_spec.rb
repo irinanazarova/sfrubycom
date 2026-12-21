@@ -13,7 +13,7 @@ describe Company do
 
   it "lists the startups with a demo first, the rest in the order they were added" do
     first = create(:company, :startup)
-    with_demo = create(:company, :startup, demo_youtube_id: "lsYyTPKoHEM")
+    with_demo = create(:company, :startup, :with_demo_video)
     last = create(:company, :startup)
     create(:company)
 
