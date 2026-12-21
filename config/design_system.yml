@@ -342,6 +342,8 @@ colors:
         "--color-tier-community": The heading of the community sponsor tier
         "--color-tier-emerald": The heading of the Emerald tier
         "--color-tier-muted": The heading of the travel and media tiers
+        "--color-package-available": The "Available" badge of a sponsor package on sale with a slot left
+        "--color-package-available-surface": The background of that badge
         "--color-salary": The salary of a job
         "--color-glow": A soft white light (the spotlight behind a sprite)
     brands:
@@ -538,6 +540,7 @@ sizes:
         "--sponsor-logo-tall-wide": The same, on wide screens
         "--sponsor-logo-wide-max": 'The widest a wide logo (a mark and two words on one
           line) gets, so it does not dwarf its row'
+        "--sponsor-logo-roster": The height of a logo in the list of a past conference's sponsors
 radius:
   groups:
     radius:

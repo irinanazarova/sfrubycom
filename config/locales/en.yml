@@ -4,6 +4,7 @@ en:
       month_day: "%b %-d"
       month_year: "%b %Y"
       month_day_year: "%b %-d, %Y"
+      long_month_day_year: "%B %-d, %Y"
   time:
     formats:
       clock: "%-l:%M %p"

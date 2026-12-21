@@ -1,4 +1,4 @@
-<%# locals: (id:, title:, subject: nil, lede: "Send us an email at:", email: CommunityConfig.contact_email, shows_subject: true) -%>
+<%# locals: (id:, title:, subject: nil, body: nil, lede: "Send us an email at:", email: CommunityConfig.contact_email, shows_subject: true) -%>
 
 <%# herb:disable herb-scoped-style-no-unused-selector 1 %>
 <style scoped>
@@ -74,7 +74,7 @@
   <% if subject && shows_subject %>
     <p class="subject text-body-sm">Subject: <%= subject %></p>
   <% end %>
-  <%= mail_to email, subject:, class: "open px-btn px-btn--white px-font text-pixel-9 tap-press" do %>
+  <%= mail_to email, subject:, body:, class: "open px-btn px-btn--white px-font text-pixel-9 tap-press" do %>
     <%= svg "ph/envelope-simple-light" %> Open in email app
   <% end %>
 <% end %>

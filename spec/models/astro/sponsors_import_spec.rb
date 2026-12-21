@@ -60,6 +60,24 @@ describe Astro::SponsorsImport do
     expect(SponsorPackage.exists?(gone.id)).to be(false)
   end
 
+  it "imports the 2025 packages with their availability, an emoji apart from the name, and no list price for a special one" do
+    import.call
+
+    expect(conference_2025.sponsor_packages.pluck(:name, :emoji, :price_usd, :payment_url, :slots, :slots_claimed, :on_sale)).to eq([
+      ["Emerald", nil, 3_000, "https://buy.stripe.com/emerald", 18, 14, true],
+      ["Pickaxe", "⛏️", 15_000, nil, 5, 3, false],
+      ["Reception", nil, nil, nil, 1, 1, false]
+    ])
+  end
+
+  it "stops at a package price that is neither dollars nor Special" do
+    packages = astro.read("src/data/sponsor-tiers-2026.js", export: "sponsorTiers2026")
+    allow(astro).to receive(:read).and_call_original
+    allow(astro).to receive(:read).with("src/data/sponsor-tiers-2026.js", export: "sponsorTiers2026").and_return(packages.map { it.merge("price" => "20,000") })
+
+    expect { import.call }.to raise_error(ArgumentError, /20,000/)
+  end
+
   it "finds a sponsor that another import created and gives it the sponsor's logo" do
     buildkite = create(:company, slug: "buildkite", name: "Buildkite")
 

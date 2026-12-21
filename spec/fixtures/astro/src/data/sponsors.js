@@ -27,3 +27,9 @@ export const sponsors = {
   intercom: { id: "intercom", name: "Avo", tier: "Ruby", logo: "/missing.png", url: "https://intercom.com" },
   chime: { id: "chime", name: "Chime", tier: "Pickaxe ⛏️", logo: "/missing.png", url: "https://www.chime.com" },
 };
+
+export const sponsorTiers = [
+  { name: "Emerald", price: "$3,000", description: "Strong presence", benefits: ["Social media recognition"], available: 18, claimed: 14, stripelink: "https://buy.stripe.com/emerald", active: true },
+  { name: "Pickaxe ⛏️", price: "$15,000", description: "Premier sponsorship", benefits: ["Premium exhibition space"], available: 5, claimed: 3, stripelink: "", active: false },
+  { name: "Reception", price: "Special", description: "The evening reception", benefits: ["Exclusive branding"], available: 1, claimed: 1, active: false },
+];

@@ -9,7 +9,14 @@ class SponsorPackage < ApplicationRecord
   validates :name, uniqueness: {scope: :conference_id}
   validates :price_usd, numericality: {only_integer: true, greater_than: 0}, allow_nil: true
   validates :payment_url, format: {with: %r{\Ahttps://\S+\z}}, allow_nil: true
+  validates :slots, numericality: {only_integer: true, greater_than: 0}, allow_nil: true
+  validates :slots_claimed, numericality: {only_integer: true, greater_than_or_equal_to: 0}
+  validates :slots_claimed, numericality: {less_than_or_equal_to: :slots}, if: :slots
   validate :benefits_are_text
+
+  def sold_out? = slots.present? && slots_claimed >= slots
+
+  def available? = on_sale? && !sold_out?
 
   private
 

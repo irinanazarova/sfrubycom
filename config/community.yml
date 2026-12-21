@@ -8,6 +8,7 @@ default: &default
   startup_interview_url: "https://cal.com/inazarova/feedback"
   contact_email: "irina@evilmartians.com"
   sponsorship_email: "vicamelnikova@evilmartians.com"
+  sponsorship_contact_name: "Vica"
   x_url: "https://x.com/sfrubyconf"
   bluesky_url: "https://bsky.app/profile/sfruby.com"
   linkedin_url: "https://www.linkedin.com/company/sfrubyconf/"

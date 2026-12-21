@@ -112,6 +112,40 @@
         79
       ],
       "note": "Company validates news_url as an http(s) URL (format \\Ahttps?://\\S+\\z), so a javascript: URL never reaches the view"
+    },
+    {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 4,
+      "fingerprint": "83474867e41b770f8bb6efb4721db16ad21233ad827689728812731dd74d25a5",
+      "check_name": "LinkToHref",
+      "message": "Potentially unsafe model attribute in `link_to` href",
+      "file": "app/views/sponsor_pages/sponsors_2025.html.erb",
+      "line": 323,
+      "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
+      "code": "link_to(\"Send Payment\", (Unresolved Model).new.payment_url, :class => \"row-action px-btn px-btn--gold px-font text-pixel-8 tap-press\", :target => \"_blank\", :rel => \"noopener noreferrer\")",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "SponsorPagesController",
+          "method": "sponsors_2025",
+          "line": 8,
+          "file": "app/controllers/sponsor_pages_controller.rb",
+          "rendered": {
+            "name": "sponsor_pages/sponsors_2025",
+            "file": "app/views/sponsor_pages/sponsors_2025.html.erb"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "sponsor_pages/sponsors_2025"
+      },
+      "user_input": "(Unresolved Model).new.payment_url",
+      "confidence": "Weak",
+      "cwe_id": [
+        79
+      ],
+      "note": "SponsorPackage validates payment_url as an https URL (format \\Ahttps://\\S+\\z), so a javascript: URL never reaches the view"
     }
   ],
   "brakeman_version": "8.1.1"

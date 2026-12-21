@@ -37,7 +37,10 @@ Rails.application.routes.draw do
   resources :jobs, only: :index
   resources :videos, only: :index
   resources :news, only: :index
-  get "sponsor-2026", to: "sponsor_pages#show", as: :sponsor_2026
+  get "sponsors-2025", to: "sponsor_pages#sponsors_2025", as: :sponsors_2025
+  get "sponsor-2026", to: "sponsor_pages#sponsor_2026", as: :sponsor_2026
+  get "sponsor-2027", to: "sponsor_pages#sponsor_2027", as: :sponsor_2027
+  get "sponsors", to: redirect("/sponsor-2027")
   get "news/rss.xml", to: "news#rss", as: :news_rss, defaults: {format: :rss}
   resources :startups, only: :index
 
