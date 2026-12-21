@@ -95,6 +95,14 @@ describe Astro::SponsorsImport do
     expect(buildkite.logo).to be_attached
   end
 
+  it "gives a sponsor its logo for a dark background, and the organizers the logo of the Astro ticker" do
+    import.call
+
+    expect(Company.find_by!(name: "Buildkite").logo_on_dark.filename.to_s).to eq("startup_vector.png")
+    expect(Company.find_by!(name: "Evil Martians").logo_on_dark.filename.to_s).to eq("logo_evilmartians_horizontal.png")
+    expect(Company.find_by!(name: "Ruby Central").logo_on_dark).not_to be_attached
+  end
+
   it "can run again" do
     import.call
 

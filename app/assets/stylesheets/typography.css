@@ -48,6 +48,26 @@
     }
   }
 
+  .text-hero-tagline {
+    font-size: var(--font-hero-tagline-size);
+    line-height: var(--font-hero-tagline-leading);
+    font-weight: var(--font-hero-tagline-weight);
+
+    @media (width >= 48rem) {
+      font-size: var(--font-hero-tagline-size-wide);
+    }
+  }
+
+  .text-pixel-cta {
+    font-size: var(--font-pixel-cta-size);
+    line-height: var(--font-pixel-cta-leading);
+    font-weight: var(--font-pixel-cta-weight);
+
+    @media (width >= 48rem) {
+      font-size: var(--font-pixel-cta-size-wide);
+    }
+  }
+
   .text-hero-lede {
     font-size: var(--font-hero-lede-size);
     line-height: var(--font-hero-lede-leading);

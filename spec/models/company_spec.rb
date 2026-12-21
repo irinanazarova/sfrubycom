@@ -28,6 +28,14 @@ describe Company do
     expect(company.errors).to be_added(:logo, :not_resizable)
   end
 
+  it "takes a logo for a dark background only in a format it can resize" do
+    company = build(:company)
+    company.logo_on_dark.attach(io: StringIO.new("<svg xmlns='http://www.w3.org/2000/svg'/>"), filename: "logo.svg", content_type: "image/svg+xml")
+
+    expect(company).not_to be_valid
+    expect(company.errors.full_messages).to eq(["Logo on dark must be a PNG, JPEG or WebP, so it can be resized"])
+  end
+
   describe ".identify" do
     let_it_be(:cisco) { create(:company, slug: "cisco", name: "Cisco") }
 

@@ -12,7 +12,7 @@ export const conference2026SponsorTiers = [
     size: "xl",
     shareRow: true,
     headingClass: "text-ruby-600",
-    sponsors: [{ name: "Buildkite", logo: "/startup_unicorn.jpeg", url: "https://buildkite.com/", wideLockup: true }],
+    sponsors: [{ name: "Buildkite", logo: "/startup_unicorn.jpeg", tickerLogo: "/startup_vector.svg", url: "https://buildkite.com/", wideLockup: true }],
   },
   {
     tier: "Community Sponsor",

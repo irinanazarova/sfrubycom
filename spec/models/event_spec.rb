@@ -21,4 +21,16 @@ describe Event do
       expect(described_class.not_over(now)).to eq([running, later])
     end
   end
+
+  describe ".next_meetup" do
+    it "is the soonest meetup that has not ended, whatever comes before it" do
+      now = Time.zone.local(2026, 12, 7, 12)
+      create(:event, kind: "workshop", starts_at: now + 1.day)
+      next_meetup = create(:event, kind: "meetup", starts_at: now + 1.week)
+      create(:event, kind: "meetup", starts_at: now + 5.weeks)
+      create(:event, kind: "meetup", starts_at: now - 1.week)
+
+      expect(described_class.next_meetup(now)).to eq(next_meetup)
+    end
+  end
 end

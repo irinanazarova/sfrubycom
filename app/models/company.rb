@@ -5,9 +5,13 @@ class Company < ApplicationRecord
   FUNDING_STAGES = %w[pre_seed seed series_a series_b series_c_plus bootstrapped public acquired pe_owned].freeze
   GROWTH_STAGES = %w[seed early growth large].freeze
   LOGO_SHAPES = %w[wide tall].freeze
+  LOGO_CARD_MAX_SIZE_PX = [480, 224].freeze
 
   has_one_attached :logo do |logo|
-    logo.variant :card, resize_to_limit: [480, 224], format: :webp, process: :later
+    logo.variant :card, resize_to_limit: LOGO_CARD_MAX_SIZE_PX, format: :webp, process: :later
+  end
+  has_one_attached :logo_on_dark do |logo|
+    logo.variant :card, resize_to_limit: LOGO_CARD_MAX_SIZE_PX, format: :webp, process: :later
   end
 
   has_many :aliases, class_name: "Company::Alias", dependent: :delete_all
@@ -32,7 +36,7 @@ class Company < ApplicationRecord
   validates :url, :funding_url, :valuation_url, :news_url, format: {with: %r{\Ahttps?://\S+\z}}, allow_blank: true
   validates :founded_year, numericality: {only_integer: true, in: 1990..2100}, allow_nil: true
   validates :valuation_usd, numericality: {only_integer: true, greater_than: 0}, allow_nil: true
-  validate :logo_resizable, if: -> { logo.attached? }
+  validate :logos_resizable
 
   scope :ruby_products, -> { where(ruby_product: true) }
   scope :hosts, -> { where(id: Event.hosted.select(:host_company_id)) }
@@ -63,7 +67,7 @@ class Company < ApplicationRecord
 
   private
 
-  def logo_resizable
-    errors.add(:logo, :not_resizable) unless logo.variable?
+  def logos_resizable
+    {logo:, logo_on_dark:}.each { |name, file| errors.add(name, :not_resizable) if file.attached? && !file.variable? }
   end
 end

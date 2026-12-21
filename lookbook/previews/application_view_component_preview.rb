@@ -15,6 +15,15 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
       luma_url: "https://luma.com/sfruby-december", venue: "Sentry HQ", **attributes)
   end
 
+  def build_conference(year: 2027, starts_on: Date.new(year, 9, 9), ends_on: starts_on, **attributes)
+    Conference.new(year:, name: "San Francisco Ruby Conference #{year}", starts_on:, ends_on:, venue: "SFJAZZ", luma_url: "https://luma.com/sfrubyconf#{year}", **attributes)
+  end
+
+  def build_talk_video(title, speaker:, company:, kind: "talk", youtube_id: "lsYyTPKoHEM", recorded_on: Date.new(2026, 11, 10), duration_seconds: 2231)
+    talk = Talk.new(title:, kind:, speakers: [Talk::Speaker.new(person: Person.new(name: speaker), company: company && Company.new(name: company))])
+    Video.new(youtube_id:, title:, recorded_on:, duration_seconds:).tap { it.chapters.build(talk:) }
+  end
+
   def build_recording(title: "SF Bay Area Ruby Meetup - August 2026", host: "Gusto", talks: [])
     chapters = talks.map do |talk_title, speaker_names, company_name, start_second|
       speakers = speaker_names.map { Talk::Speaker.new(person: Person.new(name: it), company: company_name && Company.new(name: company_name)) }

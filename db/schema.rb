@@ -350,6 +350,20 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_21_000001) do
     t.check_constraint "kind IN ('keynote', 'talk', 'lightning', 'workshop', 'panel', 'demo')", name: "talks_kind"
   end
 
+  create_table "ticket_tiers", force: :cascade do |t|
+    t.integer "conference_id", null: false
+    t.string "name", null: false
+    t.integer "price_usd", null: false
+    t.date "ends_on"
+    t.boolean "on_sale", default: true, null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["conference_id", "name"], name: "index_ticket_tiers_on_conference_id_and_name", unique: true
+    t.index ["conference_id"], name: "index_ticket_tiers_on_conference_id"
+    t.check_constraint "price_usd > 0", name: "ticket_tiers_price_usd_positive"
+  end
+
   create_table "user_oauth_providers", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "provider", null: false
@@ -402,10 +416,12 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_21_000001) do
     t.string "interviewer_name"
     t.text "description"
     t.text "summary"
+    t.integer "duration_seconds"
     t.index ["conference_id"], name: "index_videos_on_conference_id"
     t.index ["event_id"], name: "index_videos_on_event_id"
     t.index ["presenter_company_id"], name: "index_videos_on_presenter_company_id"
     t.index ["youtube_id"], name: "index_videos_on_youtube_id", unique: true
+    t.check_constraint "duration_seconds > 0", name: "videos_duration_seconds_positive"
   end
 
   add_foreign_key "active_storage_attachments", "active_storage_blobs", column: "blob_id"
@@ -435,6 +451,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_21_000001) do
   add_foreign_key "talks", "companies"
   add_foreign_key "talks", "conferences"
   add_foreign_key "talks", "events"
+  add_foreign_key "ticket_tiers", "conferences"
   add_foreign_key "user_oauth_providers", "users"
   add_foreign_key "video_chapters", "talks"
   add_foreign_key "video_chapters", "videos"

@@ -18,6 +18,8 @@ class Event < ApplicationRecord
   scope :hosted, -> { where(kind: HOSTED_KINDS) }
   scope :not_over, ->(now = Time.current) { where(ends_at: now..).order(:starts_at) }
 
+  def self.next_meetup(now = Time.current) = not_over(now).meetup.first
+
   validates :luma_id, :luma_url, :name, :starts_at, :ends_at, :time_zone, presence: true
   validates :luma_id, :luma_url, uniqueness: true
   validates :time_zone, inclusion: {in: TZInfo::Timezone.all_identifiers}

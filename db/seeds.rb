@@ -40,6 +40,7 @@ if AstroConfig.root_path.join("src/data").exist?
   Astro::VideosImport.new.call
   Astro::SponsorsImport.new.call
   Astro::TeamsImport.new.call
+  Astro::TicketTiersImport.new.call
   Astro::JobsImport.new.call
   Astro::NewsImport.new.call
 end

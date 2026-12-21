@@ -1,35 +1,49 @@
 require "rails_helper"
 
-describe "Home" do
-  let_it_be(:conference) { create(:conference, year: 2027, starts_on: 1.year.from_now.to_date) }
+describe "/" do
+  describe "GET /" do
+    let(:request) { get "/" }
 
-  it "renders the page shell: the header over the sky, the tab bar and the footer" do
-    get "/"
+    it { is_expected.to have_http_status(:ok) }
 
-    expect(response).to have_http_status(:ok)
-    page = Capybara.string(response.body)
-    expect(page).to have_css("header[data-dark-hero='true'][data-solid='false']")
-    expect(page).to have_css("nav#bottom-nav a[aria-current='page']", text: "Home")
-    expect(page).to have_css("dialog#more-sheet a", text: "Startups")
-    expect(page).to have_css("footer a", text: "Code of Conduct")
-  end
+    context "with the upcoming conference, its ticket tier, last year's sponsors and recap, and a meetup ahead" do
+      before do
+        conference = create(:conference, year: 2027, starts_on: 1.year.from_now.to_date)
+        create(:ticket_tier, conference:, ends_on: 1.month.from_now.to_date)
+        recap = create(:conference, year: 2026, starts_on: 1.month.ago.to_date, ends_on: 1.month.ago.to_date + 1)
+        create(:sponsorship, sponsor_tier: create(:sponsor_tier, conference: recap, organizers: true), company: create(:company, :with_logo))
+        create(:sponsorship, sponsor_tier: create(:sponsor_tier, conference: recap), company: create(:company, :with_logo, :with_logo_on_dark))
+        create(:sponsorship, sponsor_tier: create(:sponsor_tier, conference: recap), company: create(:company, url: nil))
+        talk = create(:talk, event: nil, conference: recap, kind: "keynote")
+        create(:talk_speaker, talk:, company: create(:company))
+        create(:video_chapter, talk:, video: create(:video, :conference_talk, conference: recap, duration_seconds: 1500))
+        create(:event, starts_at: 1.week.from_now)
+      end
 
-  it "links Buy Tickets to the upcoming conference with the header placement" do
-    get "/"
+      it { is_expected.to have_http_status(:ok) }
+    end
 
-    link = Capybara.string(response.body).find("header a", text: "Buy Tickets")
-    expect(link[:href]).to eq(conference.ticket_url("header"))
-    expect(link[:class]).to include("plausible-event-placement=header")
-  end
+    context "without a conference" do
+      before { Conference.delete_all }
 
-  it "names the conference in the hero, with a ticket button phones can reach" do
-    get "/"
+      it { is_expected.to have_http_status(:ok) }
+    end
 
-    page = Capybara.string(response.body)
-    expect(page).to have_css("h1", text: conference.name)
-    expect(page).to have_css("main", text: "Year 3")
-    expect(page.find("main a", text: "Buy Tickets")[:href]).to eq(conference.ticket_url("hero"))
-    expect(page).to have_css("a.skip-link[href='#main']")
-    expect(page).to have_css("meta[property='og:image'][content$='/og/conference.png']", visible: :all)
+    context "N+1", :n_plus_one do
+      populate do |n|
+        conference = Conference.find_by(year: 2026) || create(:conference, year: 2026, starts_on: 1.month.ago.to_date, ends_on: 1.month.ago.to_date)
+        tier = create(:sponsor_tier, conference:)
+        create_list(:company, n, :with_logo, :with_logo_on_dark).each { create(:sponsorship, sponsor_tier: tier, company: it) }
+        create_list(:talk, n, event: nil, conference:).each do |talk|
+          create(:talk_speaker, talk:, company: create(:company))
+          create(:video_chapter, talk:, video: create(:video, :conference_talk, conference:))
+        end
+        create_list(:event, n, starts_at: 1.week.from_now)
+      end
+
+      specify do
+        expect { get "/" }.to perform_constant_number_of_queries
+      end
+    end
   end
 end

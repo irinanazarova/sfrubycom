@@ -28,5 +28,9 @@ FactoryBot.define do
     trait :with_logo do
       logo { Rack::Test::UploadedFile.new(Rails.root.join("spec/fixtures/images/pixel.jpeg"), "image/jpeg") }
     end
+
+    trait :with_logo_on_dark do
+      logo_on_dark { Rack::Test::UploadedFile.new(Rails.root.join("spec/fixtures/images/pixel.jpeg"), "image/jpeg") }
+    end
   end
 end
