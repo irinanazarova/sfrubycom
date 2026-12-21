@@ -8,7 +8,7 @@ module Canonicalized
 
   private
 
-  def canonical_url(path = request.path) = AppConfig.canonical_url(path)
+  def canonical_url(path = SitePage.html_path(request.path)) = AppConfig.canonical_url(path)
 
   def on_canonical_host? = request.host == AppConfig.canonical_host
 

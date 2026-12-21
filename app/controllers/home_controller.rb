@@ -11,6 +11,11 @@ class HomeController < ApplicationController
     @next_meetup = Event.next_meetup
     @more_upcoming = Event.not_over.excluding(@next_meetup)
     @soonest_conference = Conference.soonest
+
+    respond_to do |format|
+      format.html
+      format.md { @upcoming_events = Event.not_over.to_a }
+    end
   end
 
   private

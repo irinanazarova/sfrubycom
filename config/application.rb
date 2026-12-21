@@ -44,6 +44,8 @@ module SFRuby
       config.action_mailer.asset_host = config.app.asset_host
     end
 
+    config.action_view.escape_ignore_list = [Mime[:text].to_s, Mime[:md].to_s]
+
     config.exceptions_app = ->(env) do
       if env["PATH_INFO"] == "/#{Rack::Utils.status_code(:not_found)}"
         ErrorsController.action(:not_found).call(env)

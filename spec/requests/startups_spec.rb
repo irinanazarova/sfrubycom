@@ -16,6 +16,10 @@ describe "/startups" do
       specify do
         expect { get "/startups" }.to perform_constant_number_of_queries
       end
+
+      specify "/startups.md" do
+        expect { get "/startups.md" }.to perform_constant_number_of_queries
+      end
     end
   end
 end
