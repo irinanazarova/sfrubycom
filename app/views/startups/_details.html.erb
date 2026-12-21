@@ -21,6 +21,8 @@
       background-color: var(--color-surface-muted);
 
       .logo-image {
+        width: auto;
+        height: auto;
         max-width: 100%;
         max-height: 100%;
         object-fit: contain;
@@ -123,7 +125,8 @@
 <%= render layout: "shared/sheet", locals: {id: "startup-#{company.slug}", labelled_by: "startup-#{company.slug}-name"} do %>
   <div class="header">
     <% if company.logo.attached? %>
-      <div class="logo"><%= image_tag polymorphic_url(company.logo.variant(:card)), class: "logo-image", alt: "", loading: "lazy" %></div>
+      <% logo_size = logo_card_size(company) %>
+      <div class="logo"><%= image_tag polymorphic_url(company.logo.variant(:card)), class: "logo-image", alt: "", loading: "lazy", width: logo_size[:width], height: logo_size[:height] %></div>
     <% end %>
     <div>
       <h2 id="startup-<%= company.slug %>-name" class="title text-section-title">

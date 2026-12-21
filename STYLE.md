@@ -18,7 +18,7 @@ The layout links all files in `app/assets/stylesheets/` in alphabetical order. `
 | `reset` | `reset.css` | A small reset of browser defaults |
 | `theme` | `palette.css`, `theme.css`, `tokens.css` | The palette, the theme, and the design tokens |
 | `vendor` | `rich_text.css` | The Lexxy styles (rich text content and editor), with their colors mapped to the tokens |
-| `base` | `base.css`, `forms.css`, `pixel.css`, `transitions.css`, `typography.css` | Element styles, icons, the page layout (`.page`), form controls (inputs, `select`, `textarea`, checkboxes and radios), the form layout (`.form`, `.field`, `.field-error`, `.checkbox`, `.form-actions`), the 8-bit components (`.px-card`, `.px-btn`, `.px-plate`, the skies, the crenels), the view transitions between pages, the text roles (`.text-*`), and buttons (`.button`, `.button-secondary`, `.button-block`; `.button-github` and `.button-google` for the sign-in buttons). A `.button` is a smaller `.px-btn`: gold with ink text, an ink frame and a pixel shadow, 44px tall like every input. Disabled controls and buttons (`disabled`, `aria-disabled="true"`) use `--opacity-disabled` |
+| `base` | `base.css`, `forms.css`, `pixel.css`, `transitions.css`, `typography.css` | Element styles, icons, the page layout (`.page`), form controls (inputs, `select`, `textarea`, checkboxes and radios), the form layout (`.form`, `.field`, `.field-error`, `.checkbox`, `.form-actions`), the 8-bit components (`.px-card`, `.px-btn`, `.px-plate`, the skies, the crenels), the view transitions between pages, the text roles (`.text-*`), and buttons (`.button`, `.button-secondary`, `.button-block`; `.button-github` and `.button-google` for the sign-in buttons). A `.button` is a smaller `.px-btn`: gold with ink text, an ink frame and a pixel shadow, 44px tall like every input. A `.px-btn` takes a color variant: `--gold` for the one main action of a section (tickets, apply), `--ink` for a call to action beside it or on its own (submit a talk, host the meetup, join Slack), `--white` and `--sky` for the rest. Disabled controls and buttons (`disabled`, `aria-disabled="true"`) use `--opacity-disabled` |
 | `components` | `<style scoped>` in templates | Styles of one page or partial |
 | `utilities` | `utilities.css` | Small helper classes |
 
@@ -36,7 +36,7 @@ Add a utility class only when a template uses it. `.tap-press` gives a primary a
   | `--theme-ink` | Outlines and hard shadows: the logo is drawn in black ink |
   | `--theme-page`, `--theme-text` | The page background and the text |
   | `--theme-font-sans` | Body text: Martian Mono, its fixed width matches the pixel grid |
-  | `--theme-font-display` | Long headings: Martian Grotesk |
+  | `--theme-font-display` | Headings: Martian Grotesk. `base.css` sets it on every `h1`, `h2` and `h3`, so a heading with a text role (`.text-card-title`) needs no font of its own; `.px-font` still wins for a pixel heading |
   | `--theme-font-pixel` | Short display strings: Press Start 2P. It has one weight: never make it bold or italic |
   | `--theme-radius` | `0rem`: everything is square. Keep the unit, because the tokens use it in `calc()` |
   | `--theme-pixel` | The ink border of cards and buttons, and the hard shadow under them |
@@ -155,6 +155,10 @@ Name a state and its attribute after the thing it is about (`editing_reply`, `ed
 **Active Storage images.** Herb compiles `image_tag` to HTML with `image_path`, which cannot resolve an Active Storage object: pass a full URL, `image_tag polymorphic_url(blob.variant(:thumb))` (not `url_for`: in a view it returns a path, and the imgproxy host is lost).
 
 **Icons.** The `svg` helper (avo-icons, Tabler set) returns markup without the scope. `base.css` gives icons the size `1em` and the color `currentColor`. To size or color an icon, set `font-size` and `color` on a scoped element around it. A button sizes its icon (`--icon-sm`).
+
+**Company logos.** A company logo is its `:card` variant: `image_tag polymorphic_url(company.logo.variant(:card))` with the `width` and `height` of `logo_card_size(company)` (`CompaniesHelper`: the size of the variant, from the blob's metadata), so the page keeps its layout while the logos load. The CSS of the image sets `width: auto` and `height: auto` with its own `max-width` and `max-height`, so the attributes give the proportions and the CSS gives the size.
+
+**Filter chips.** A filter is a row of chip links with `aria-current`. The active chip keeps the color of its page on the Astro site: gold with a pixel shadow on /jobs, the brand color on /news, ink (`--color-on-ink` text) on /videos, where each category chip also shows its `videos/_category_dot`.
 
 **Brand logos.** Third-party logos (GitHub, Google) are SVG files in `app/assets/svgs/brands/`, with `class="icon"`; render them with the same helper (`svg "brands/github"`). Keep the brand colors of a logo in its file. The colors of the brand buttons are tokens in `tokens.css` (`--color-github*`, `--color-google*`), from the brand guidelines.
 

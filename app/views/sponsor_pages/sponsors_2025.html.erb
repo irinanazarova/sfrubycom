@@ -68,6 +68,7 @@
     }
 
     .table-scroll {
+      position: relative;
       overflow-x: auto;
     }
 
@@ -194,7 +195,7 @@
       list-style: none;
 
       @media (width >= 48rem) {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -224,6 +225,7 @@
     }
 
     .sponsor-logo {
+      width: auto;
       max-width: 100%;
       height: var(--sponsor-logo-roster);
       object-fit: contain;
@@ -356,8 +358,8 @@
               <div class="sponsor px-card">
                 <span class="sponsor-tier text-label"><%= tier.name %> Sponsor</span>
                 <% if company.logo.attached? %>
-                  <%= image_tag polymorphic_url(company.logo.variant(:card)), alt: "#{company.name} logo", class: "sponsor-logo", loading: "lazy",
-                    width: company.logo.metadata[:width], height: company.logo.metadata[:height] %>
+                  <% logo_size = logo_card_size(company) %>
+                  <%= image_tag polymorphic_url(company.logo.variant(:card)), alt: "#{company.name} logo", class: "sponsor-logo", loading: "lazy", width: logo_size[:width], height: logo_size[:height] %>
                 <% else %>
                   <span class="text-card-title"><%= company.name %></span>
                 <% end %>

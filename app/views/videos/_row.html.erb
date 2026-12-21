@@ -21,19 +21,9 @@
       }
     }
 
-    .dot {
+    .marker {
       flex-shrink: 0;
-      width: var(--category-dot);
-      height: var(--category-dot);
       margin-top: var(--gap-inline);
-      background-color: var(--color-video-talks);
-
-      &:is([data-category="studio"]) { background-color: var(--color-video-studio); }
-      &:is([data-category="meetups"]) { background-color: var(--color-video-meetups); }
-      &:is([data-category="openmic"]) { background-color: var(--color-video-openmic); }
-      &:is([data-category="keynotes"]) { background-color: var(--color-video-keynotes); }
-      &:is([data-category="workshops"]) { background-color: var(--color-video-workshops); }
-      &:is([data-category="demos"]) { background-color: var(--color-video-demos); }
     }
 
     .text {
@@ -67,7 +57,7 @@
 <% byline = video_row_byline(row) %>
 <% title = video_row_title(row) %>
 <%= link_to href, class: "row", aria: {current: playing.to_s}, data: {turbo_action: "replace"}, rel: "nofollow" do %>
-  <span class="dot" data-category="<%= row.category %>"></span>
+  <span class="marker"><%= render "videos/category_dot", category: row.category %></span>
   <span class="text">
     <span class="headline text-body"><%= byline || title %></span>
     <% if byline %><span class="title text-body-sm"><%= title %></span><% end %>

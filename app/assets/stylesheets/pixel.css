@@ -228,6 +228,10 @@
     background: var(--color-sky);
     color: var(--color-ink);
   }
+  .px-btn--ink {
+    background: var(--color-ink);
+    color: var(--color-on-ink);
+  }
   .px-btn--disabled {
     background: var(--color-disabled);
     color: var(--color-text-on-disabled);

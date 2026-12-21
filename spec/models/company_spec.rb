@@ -61,6 +61,14 @@ describe Company do
     expect(build(:company, url: nil)).to be_valid
   end
 
+  describe "#funding_raised?" do
+    it "is true when the funding is an amount of money" do
+      expect(build(:company, funding: "$4.4M seed")).to be_funding_raised
+      expect(build(:company, funding: "Bootstrapped")).not_to be_funding_raised
+      expect(build(:company, funding: nil)).not_to be_funding_raised
+    end
+  end
+
   describe ".listed_startups" do
     it "lists a Ruby product company once someone from it spoke, a talk was its demo, or it gave a Startups on Rails interview" do
       speaker_company = create(:company, ruby_product: true)

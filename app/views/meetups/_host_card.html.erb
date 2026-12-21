@@ -33,6 +33,8 @@
       padding-block: var(--padding-card-compact);
 
       .logo-image {
+        width: auto;
+        height: auto;
         max-width: min(100%, var(--width-card-logo));
         max-height: var(--height-host-logo);
         object-fit: contain;
@@ -71,7 +73,8 @@
 
   <div class="logo">
     <% if company.logo.attached? %>
-      <%= image_tag polymorphic_url(company.logo.variant(:card)), class: "logo-image", alt: "", loading: "lazy" %>
+      <% logo_size = logo_card_size(company) %>
+      <%= image_tag polymorphic_url(company.logo.variant(:card)), class: "logo-image", alt: "", loading: "lazy", width: logo_size[:width], height: logo_size[:height] %>
     <% end %>
   </div>
 

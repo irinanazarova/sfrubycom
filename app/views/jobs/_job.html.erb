@@ -38,6 +38,8 @@
       color: var(--color-brand);
 
       .logo-image {
+        width: auto;
+        height: auto;
         max-width: 100%;
         max-height: 100%;
         object-fit: contain;
@@ -308,7 +310,8 @@
     <div class="head">
       <div class="logo">
         <% if company.logo.attached? %>
-          <%= image_tag polymorphic_url(company.logo.variant(:card)), alt: company.name, class: "logo-image", loading: "lazy" %>
+          <% logo_size = logo_card_size(company) %>
+          <%= image_tag polymorphic_url(company.logo.variant(:card)), alt: company.name, class: "logo-image", loading: "lazy", width: logo_size[:width], height: logo_size[:height] %>
         <% else %>
           <span class="px-font text-pixel-10" role="img" aria-label="<%= company.name %>"><%= company.name.first %></span>
         <% end %>

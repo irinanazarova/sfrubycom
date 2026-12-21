@@ -70,9 +70,8 @@
 
       &:is([aria-current="true"]) {
         border-color: var(--color-ink);
-        background-color: var(--color-coin);
-        color: var(--color-ink);
-        box-shadow: var(--shadow-pixel-sm);
+        background-color: var(--color-ink);
+        color: var(--color-on-ink);
       }
     }
 
@@ -80,7 +79,7 @@
       color: var(--color-text-muted);
 
       &:is([aria-current="true"] *) {
-        color: var(--color-ink);
+        color: inherit;
       }
     }
 
@@ -143,6 +142,7 @@
         <% @playlist.categories.each do |category| %>
           <%= link_to videos_path(@playlist.params_to_filter(category.key)), class: "category text-body-sm", aria: {current: category.selected.to_s},
                 data: {turbo_action: "replace"}, rel: "nofollow" do %>
+            <%= render "videos/category_dot", category: category.key %>
             <%= t("videos.categories.#{category.key}") %> <span class="count"><%= category.count %></span>
           <% end %>
         <% end %>

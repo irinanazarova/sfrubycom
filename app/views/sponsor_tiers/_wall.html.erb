@@ -188,8 +188,8 @@
               <li class="logo-item">
                 <div class="card px-card">
                   <% if company.logo.attached? %>
-                    <%= image_tag polymorphic_url(company.logo.variant(:card)), alt: company.name, class: "logo", data: {shape: company.logo_shape}, loading: "lazy",
-                      width: company.logo.metadata[:width], height: company.logo.metadata[:height] %>
+                    <% logo_size = logo_card_size(company) %>
+                    <%= image_tag polymorphic_url(company.logo.variant(:card)), alt: company.name, class: "logo", data: {shape: company.logo_shape}, loading: "lazy", width: logo_size[:width], height: logo_size[:height] %>
                   <% else %>
                     <span class="text-body"><%= company.name %></span>
                   <% end %>

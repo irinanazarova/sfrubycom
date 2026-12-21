@@ -66,10 +66,14 @@
       }
 
       &:is([aria-current="true"]) {
-        border-color: var(--color-ink);
-        background-color: var(--color-coin);
-        color: var(--color-ink);
-        box-shadow: var(--shadow-pixel-sm);
+        border-color: var(--color-brand);
+        background-color: var(--color-brand);
+        color: var(--color-on-brand);
+
+        &:hover {
+          border-color: var(--color-brand-hover);
+          background-color: var(--color-brand-hover);
+        }
       }
     }
 
