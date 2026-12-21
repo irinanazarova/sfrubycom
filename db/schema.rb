@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_08_000000) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_09_000000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -58,6 +58,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_08_000000) do
     t.string "growth_stage"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "startups_on_rails_interview", default: false, null: false
     t.index ["slug"], name: "index_companies_on_slug", unique: true
     t.check_constraint "funding_stage IN ('pre_seed', 'seed', 'series_a', 'series_b', 'series_c_plus', 'bootstrapped', 'public', 'acquired', 'pe_owned')", name: "companies_funding_stage"
     t.check_constraint "growth_stage IN ('seed', 'early', 'growth', 'large')", name: "companies_growth_stage"
