@@ -36,6 +36,10 @@ describe "/meetup" do
       specify do
         expect { get "/meetup" }.to perform_constant_number_of_queries
       end
+
+      specify "/meetup.md" do
+        expect { get "/meetup.md" }.to perform_constant_number_of_queries
+      end
     end
   end
 end

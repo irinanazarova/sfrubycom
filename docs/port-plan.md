@@ -23,6 +23,7 @@ checkout of the Astro site next to it (`../sfrubycom/src/data`, or `ASTRO_ROOT`)
 - `/sponsor-2026`: the packages, the reasons to sponsor, the sponsor wall and the email sheet. `SponsorPackage` holds the price, the payment link and the benefits; `SponsorTier` gains the wall's logo size, heading color and shared rows; `Company#logo_shape` marks the wide and tall logos; the organizers are a tier with `organizers`. The 2025 sponsors are rows. Tiers, sponsorships and packages are editable in Avo and through `bin/sfruby`. Still on the Astro side: the companies attending, which move with the home page.
 - `/sponsor-2027` (the current sales page; `/sponsors` redirects there) and `/sponsors-2025`: the 2027 packages with an inquiry email for each, the 2026 wall, the 2025 packages with their slots and the confirmed sponsors. The 2027 comparison rows are not on any page, so they are not imported. Still on the Astro side: the companies attending (home page) and the `/sponsor-2027.md` twin (with the llms files).
 - URLs and search engines: the `netlify.toml` redirects in `config/routes/redirects.rb`, one URL per page (www and trailing slashes redirect), the canonical link, `robots.txt` with `Content-Signal`, a sitemap from `config/site_pages.yml`, the branded 404 page, and `noindex` off the canonical host. The fonts, favicons, OG images, sprites and PDFs that the pages load are in `public/`, and the app no longer serves the Astro `public/` folder.
+- Markdown twins (`.md.erb` next to the HTML template) for `/`, `/meetup`, `/jobs`, `/startups`, `/videos`, `/sponsor-2026` and `/sponsor-2027`, `Accept: text/markdown` negotiation, the `Link` headers, `/llms.txt` and `/llms-full.txt` from `config/site_pages.yml`. The twins of `/2026`, `/about`, `/scholarship`, `/lunch` and `/manager` come with their pages.
 - No comments in code: names, specs and docs carry the knowledge (the `self-documenting-code` skill), enforced by RuboCop, herb-lint and `script/no-comments.mjs`.
 
 ## Data model
@@ -71,5 +72,5 @@ organizer approves them in Avo, and an `after_commit` on approval posts to Slack
    diff against the Astro page.
 2. **Live data.** Luma sync and the CFP feed as recurring Solid Queue jobs; Avo becomes the place to edit.
 3. **The bots.** The job board scan and Slack posting move to jobs reading the database.
-4. **Twins.** `llms.txt`, `.md` routes as a Markdown format of the same controllers, `Accept: text/markdown`.
+4. **Twins.** Done for the pages that Rails has; each new page adds its own.
 5. **Cutover.** Deploy to Fly.io (the preview `sfruby-rails` runs there now: one machine in San Jose, SQLite and the uploads on a volume), DNS switch, `APP_HOST=sfruby.com` in `fly.toml`. A page that still uses a file of the Astro `public/` folder copies it into `public/`.

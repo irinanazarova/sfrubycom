@@ -75,6 +75,10 @@ describe "/sponsor-2026" do
       specify do
         expect { get "/sponsor-2026" }.to perform_constant_number_of_queries
       end
+
+      specify "/sponsor-2026.md" do
+        expect { get "/sponsor-2026.md" }.to perform_constant_number_of_queries
+      end
     end
   end
 end
@@ -119,6 +123,10 @@ describe "/sponsor-2027" do
 
       specify do
         expect { get "/sponsor-2027" }.to perform_constant_number_of_queries
+      end
+
+      specify "/sponsor-2027.md" do
+        expect { get "/sponsor-2027.md" }.to perform_constant_number_of_queries
       end
     end
   end

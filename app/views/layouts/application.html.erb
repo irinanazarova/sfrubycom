@@ -33,6 +33,7 @@
 
     <meta name="herb-dev-server-port" content="<%= ENV.fetch("HERB_DEV_SERVER_PORT", "8592") %>">
 
+    <%= tag.link(rel: "alternate", type: "text/markdown", href: markdown_twin_url) if markdown_twin_url %>
     <%= yield :head %>
 
     <link rel="icon" href="/favicon.ico" type="image/x-icon">

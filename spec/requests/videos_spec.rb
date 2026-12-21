@@ -34,6 +34,10 @@ describe "/videos" do
       specify do
         expect { get "/videos" }.to perform_constant_number_of_queries
       end
+
+      specify "/videos.md" do
+        expect { get "/videos.md" }.to perform_constant_number_of_queries
+      end
     end
   end
 end
