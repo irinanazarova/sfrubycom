@@ -1,11 +1,23 @@
 require "rails_helper"
 
-describe "/news" do
+describe "/news", :signed_in do
+  let(:user) { create(:user, :admin) }
+
   describe "GET /" do
     let(:params) { {} }
     let(:request) { get "/news", params: }
 
     it { is_expected.to have_http_status(:ok) }
+
+    specify "as a guest", signed_in: false do
+      is_expected.to redirect_to("/auth/sign_in")
+    end
+
+    specify "as a user who is not an admin" do
+      user.update!(admin: false)
+
+      is_expected.to have_http_status(:not_found)
+    end
 
     context "with news" do
       before_all do
@@ -40,6 +52,10 @@ describe "/news" do
     specify do
       is_expected.to have_http_status(:ok)
       expect(response.media_type).to eq("application/rss+xml")
+    end
+
+    specify "as a guest", signed_in: false do
+      is_expected.to redirect_to("/auth/sign_in")
     end
 
     it "keeps the fields of the Astro feed, so readers do not see old news as new" do

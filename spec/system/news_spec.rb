@@ -8,6 +8,7 @@ describe "News" do
   end
 
   it "filters the news by category and by a search" do
+    sign_in_as(create(:user, :admin))
     visit "/news"
 
     expect(page).to have_css("article", count: 3)
