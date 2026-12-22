@@ -41,6 +41,16 @@ describe JobReviewAgent do
       )
     end
 
+    it "sends what the organizers found that shows the company builds with Ruby" do
+      create(:job_board, company:, evidence: "Runs on Rails: the 2025 Backend Engineer posting")
+      create(:job_board, company:, evidence: "")
+      RubyLLM::Test.stub_response(answer)
+
+      described_class.review!(job)
+
+      expect(JSON.parse(RubyLLM::Test.last_request.messages.last.content)["company"]).to include("ruby_evidence" => ["Runs on Rails: the 2025 Backend Engineer posting"])
+    end
+
     it "offers the funding stage tool only while the stage, or the valuation of a Series B company, is unknown and could matter" do
       RubyLLM::Test.stub_responses(answer, answer, answer, answer)
 
