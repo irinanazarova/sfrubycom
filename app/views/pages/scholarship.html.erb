@@ -5,7 +5,7 @@
 <% application_url = CommunityConfig.scholarship_application_url %>
 <% email = CommunityConfig.conference_email %>
 <% days_left = ((scholarship_deadline - Time.current) / 1.day).floor %>
-<% deadline_status = if Time.current > scholarship_deadline
+<% deadline_status = if scholarship_closed?
   "applications are now closed"
 elsif days_left.positive?
   "#{pluralize(days_left, "day")} left"
@@ -185,13 +185,17 @@ end %>
   }
 </style>
 
-<%= render layout: "shared/page_hero", locals: {title: "Scholarship Program", lede: "A free conference ticket for students learning Ruby."} do %>
+<%= render layout: "shared/page_hero", locals: {title: "Scholarship Program", lede: scholarship_closed? ? "Applications for 2026 are closed. Here is how the program works." : "A free conference ticket for students learning Ruby."} do %>
   <%= render "shared/hero_stats", aria_label: "The 2026 scholarship", stats: [
     {value: "Free", label: "Ticket"},
     {value: "Nov 10–12", label: "SFJAZZ", tone: "coin"},
-    {value: scholarship_deadline.strftime("%b %-d"), label: "Apply by", tone: "sky"}
+    {value: scholarship_deadline.strftime("%b %-d"), label: scholarship_closed? ? "Applications closed" : "Apply by", tone: "sky"}
   ] %>
-  <a href="<%= application_url %>" target="_blank" rel="noopener noreferrer" class="apply px-btn px-btn--gold px-font text-pixel-9 tap-press">Apply</a>
+  <% if scholarship_closed? %>
+    <a href="<%= root_path %>" class="apply px-btn px-btn--gold px-font text-pixel-9 tap-press">See the 2027 conference</a>
+  <% else %>
+    <a href="<%= application_url %>" target="_blank" rel="noopener noreferrer" class="apply px-btn px-btn--gold px-font text-pixel-9 tap-press">Apply</a>
+  <% end %>
 <% end %>
 
 <div class="body container">
@@ -266,9 +270,13 @@ end %>
   </section>
 
   <section class="cta px-card" aria-labelledby="ready-title">
-    <h2 id="ready-title" class="cta-title px-font px-shadow-ink text-pixel-title">Ready to Apply?</h2>
-    <p class="cta-text text-lead">It takes a few minutes.</p>
-    <a href="<%= application_url %>" target="_blank" rel="noopener noreferrer" class="cta-button px-btn px-btn--white px-font text-pixel-9 tap-press">Apply for the Scholarship</a>
-    <p class="cta-email text-body-sm">Questions? Email us at <a href="mailto:<%= email %>"><%= email %></a></p>
+    <h2 id="ready-title" class="cta-title px-font px-shadow-ink text-pixel-title"><%= scholarship_closed? ? "Applications are closed" : "Ready to Apply?" %></h2>
+    <% if scholarship_closed? %>
+      <p class="cta-text text-lead">Have a question about the program? Write to us.</p>
+    <% else %>
+      <p class="cta-text text-lead">It takes a few minutes.</p>
+      <a href="<%= application_url %>" target="_blank" rel="noopener noreferrer" class="cta-button px-btn px-btn--white px-font text-pixel-9 tap-press">Apply for the Scholarship</a>
+    <% end %>
+    <p class="cta-email text-body-sm"><%= "Questions? " unless scholarship_closed? %>Email us at <a href="mailto:<%= email %>"><%= email %></a></p>
   </section>
 </div>

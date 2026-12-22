@@ -53,4 +53,20 @@ describe "Meetup" do
 
     expect(page).to have_no_css("dialog[open]")
   end
+
+  it "lists every open role and every open source project of a host" do
+    create(:job, company: sentry, title: "Backend Engineer")
+    create(:open_source_project, company: sentry, name: "vernier")
+
+    visit "/meetup"
+
+    expect(page).to have_css(".card", text: "2 open roles")
+
+    click_on "Sentry"
+
+    within("dialog#host-sentry") do
+      expect(page).to have_link("SDK Engineer, Ruby").and have_link("Backend Engineer")
+      expect(page).to have_link("sentry-ruby").and have_link("vernier")
+    end
+  end
 end

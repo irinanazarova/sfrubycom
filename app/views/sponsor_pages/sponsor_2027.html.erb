@@ -381,7 +381,7 @@
       {value: attendance_target.to_s, label: "#{year} attendance target"},
       {value: "60-100", label: "Engineers at every monthly meetup"},
       {value: "3,000+", label: "Luma subscribers"},
-      {value: "800", label: "Slack members"}
+      {value: CommunityConfig.slack_members_count, label: "Slack members"}
     ].each do |stat| %>
       <li class="stat px-plate">
         <span class="stat-value px-font text-pixel-title"><%= stat[:value] %></span>

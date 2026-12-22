@@ -148,7 +148,7 @@
       <ul class="reasons">
         <% [
           {icon: "tabler/outline/users-group", title: "Get customers", text: "Present your product to an expected 400 engineers and founders who ship Ruby code today"},
-          {icon: "tabler/outline/briefcase", title: "Hire talent", text: "Promote job opportunities to the SF Ruby community of 3,000+ Luma subscribers and 800 Slack members, and in networking sessions of 70 to 100 people at the conference"},
+          {icon: "tabler/outline/briefcase", title: "Hire talent", text: "Promote job opportunities to the SF Ruby community of 3,000+ Luma subscribers and #{CommunityConfig.slack_members_count} Slack members, and in networking sessions of 70 to 100 people at the conference"},
           {icon: "tabler/outline/heart", title: "Promote Ruby", text: "Ruby's future is in our hands! Play your part by showing up for the community"}
         ].each do |reason| %>
           <li class="reason">

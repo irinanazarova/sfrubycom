@@ -1,7 +1,7 @@
 # Scholarship Program
 
-> A free ticket to the San Francisco Ruby Conference 2026 (Nov 10-12 at SFJAZZ) for students learning Ruby. Recent grads, career changers, and self-taught developers are welcome to apply too. No Ruby experience needed. Apply by <%= scholarship_deadline_text %>.
-<% if Time.current > scholarship_deadline %>
+> A free ticket to the San Francisco Ruby Conference 2026 (Nov 10-12 at SFJAZZ) for students learning Ruby. Recent grads, career changers, and self-taught developers are welcome to apply too. No Ruby experience needed.<% unless scholarship_closed? %> Apply by <%= scholarship_deadline_text %>.<% end %>
+<% if scholarship_closed? %>
 
 Applications for 2026 are now closed. The next conference: <%= markdown_url(root_path) %>.
 <% end %>
@@ -25,7 +25,7 @@ You can apply from anywhere, as long as you can be in San Francisco on November 
 
 ## How to apply
 
-The form takes a few minutes: <%= CommunityConfig.scholarship_application_url %>. Apply by <%= scholarship_deadline_text %>. We review applications as they come in and reply to everyone within a few days of the deadline. Questions: <%= CommunityConfig.conference_email %>.
+<% if scholarship_closed? %>Applications closed on <%= scholarship_deadline_text %>.<% else %>The form takes a few minutes: <%= CommunityConfig.scholarship_application_url %>. Apply by <%= scholarship_deadline_text %>.<% end %> We review applications as they come in and reply to everyone within a few days of the deadline. Questions: <%= CommunityConfig.conference_email %>.
 
 ## FAQ
 
