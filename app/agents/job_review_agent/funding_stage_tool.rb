@@ -1,5 +1,5 @@
 class JobReviewAgent::FundingStageTool < RubyLLM::Tool
-  description "Looks up the funding stage of the company that posted the role. Takes no arguments. Call it only when the inclusion policy depends on the stage."
+  description "Looks up the funding stage and the size of the company that posted the role, which the board shows. Takes no arguments. Call it only for a role that you approve."
 
   def initialize(company)
     super()

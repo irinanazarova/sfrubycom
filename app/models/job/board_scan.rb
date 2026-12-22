@@ -30,19 +30,17 @@ class Job::BoardScan
   def scan(board, live_jobs)
     postings = read_board.call(board) or return record_failure(board)
 
-    proposed, gone = save_changes(board, live_jobs, postings)
-    result.proposed.concat(proposed)
-    result.gone.concat(gone)
+    result.gone.concat(mark_gone(live_jobs, postings))
+    result.proposed.concat(save_proposals(board, postings))
   rescue => error
     Rails.error.report(error, handled: true, context: {job_board: board.org})
     record_failure(board)
   end
 
-  def save_changes(board, live_jobs, postings)
+  def save_proposals(board, postings)
     board.transaction do
-      changes = [propose_new(board, postings), mark_gone(live_jobs, postings)]
       board.update!(scanned_at: at)
-      changes
+      propose_new(board, postings)
     end
   end
 
@@ -73,10 +71,10 @@ class Job::BoardScan
   def mark_gone(jobs, postings)
     jobs.filter_map do |job|
       if postings.any? { job.board_posting_id == it.id || mentions?(job.url, it.id) }
-        job.update!(gone_from_board_at: nil) if job.gone_from_board_at?
+        job.record_posting_presence!(found: true, at:)
         nil
       elsif names_a_posting?(job)
-        job.update!(gone_from_board_at: at) unless job.gone_from_board_at?
+        job.record_posting_presence!(found: false, at:)
         job
       end
     end

@@ -4,6 +4,7 @@ class JobBoards::Reader
   TIMEOUT_SECONDS = 20
   REMOTE = "Remote"
   TRANSPORT_ERRORS = [Net::OpenTimeout, Net::ReadTimeout, Net::HTTPBadResponse, SocketError, SystemCallError, IOError, Zlib::Error, OpenSSL::SSL::SSLError, JSON::ParserError].freeze
+  GONE = [Net::HTTPNotFound, Net::HTTPGone].freeze
   HTML_TAG = /<[^>]+>/
 
   def self.postings(org) = new(org).postings
@@ -13,22 +14,24 @@ class JobBoards::Reader
   end
 
   def postings
-    data = get_json(api_url)
+    response = get(api_url)
+    return [] if GONE.any? { it === response }
+
+    data = JSON.parse(response.body) if response.is_a?(Net::HTTPSuccess)
     read(data).select(&:complete?) if readable?(data)
+  rescue *TRANSPORT_ERRORS
+    nil
   end
 
   private
 
   attr_reader :org
 
-  def get_json(url)
+  def get(url)
     uri = URI(url)
-    response = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: TIMEOUT_SECONDS, read_timeout: TIMEOUT_SECONDS) do |http|
+    Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: TIMEOUT_SECONDS, read_timeout: TIMEOUT_SECONDS) do |http|
       http.get(uri.request_uri, "accept" => "application/json")
     end
-    JSON.parse(response.body) if response.is_a?(Net::HTTPSuccess)
-  rescue *TRANSPORT_ERRORS
-    nil
   end
 
   def plain_text(escaped_html) = CGI.unescapeHTML(CGI.unescapeHTML(escaped_html.to_s).gsub(HTML_TAG, " "))

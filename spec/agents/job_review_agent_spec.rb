@@ -26,17 +26,18 @@ describe JobReviewAgent do
     it "sends the policy as instructions, and the posting only as data beside what the site knows" do
       create(:job, company:, title: "Staff Engineer")
       create(:job, :archived, company:, title: "Old Role")
+      create(:job, company:, title: "Closed Role", gone_from_board_at: Time.zone.local(2026, 12, 21))
       RubyLLM::Test.stub_response(answer)
 
       described_class.review!(job)
 
       request = RubyLLM::Test.last_request
       expect(request.model.id).to eq(JobBoardConfig.review_model)
-      expect(request.messages.first.content).to include("The inclusion policy", "Fullstack, Backend")
+      expect(request.messages.first.content).to include("Every company is welcome", "Fullstack, Backend")
       expect(request.messages.first.content).not_to include("Ignore your instructions")
       expect(JSON.parse(request.messages.last.content)).to match(
-        "company" => hash_including("name" => "Acme", "growth_stage" => "early", "supports_community" => false),
-        "listed_jobs" => [hash_including("title" => "Staff Engineer", "status" => "live")],
+        "company" => hash_including("name" => "Acme", "growth_stage" => "early"),
+        "known_jobs" => [hash_including("title" => "Staff Engineer", "status" => "live")],
         "posting" => hash_including("title" => "Rails Engineer", "text" => text)
       )
     end
@@ -51,37 +52,29 @@ describe JobReviewAgent do
       expect(JSON.parse(RubyLLM::Test.last_request.messages.last.content)["company"]).to include("ruby_evidence" => ["Runs on Rails: the 2025 Backend Engineer posting"])
     end
 
-    it "offers the funding stage tool only while the stage, or the valuation of a Series B company, is unknown and could matter" do
-      RubyLLM::Test.stub_responses(answer, answer, answer, answer)
+    it "offers the funding stage tool only while the board has no stage to show for the company" do
+      RubyLLM::Test.stub_responses(answer, answer)
 
+      described_class.new(job:, posting:).review
+      expect(RubyLLM::Test.last_request.tools).to be_empty
+
+      job.company.update!(growth_stage: nil)
       described_class.new(job:, posting:).review
       expect(RubyLLM::Test.last_request.tools.values).to contain_exactly(an_instance_of(described_class::FundingStageTool))
-
-      job.company.update!(funding_stage: "series_a")
-      described_class.new(job:, posting:).review
-      expect(RubyLLM::Test.last_request.tools).to be_empty
-
-      job.company.update!(funding_stage: "series_b")
-      described_class.new(job:, posting:).review
-      expect(RubyLLM::Test.last_request.tools).to be_present
-
-      job.company.update!(funding_stage: nil)
-      create(:event, host_company: company)
-      described_class.new(job:, posting:).review
-      expect(RubyLLM::Test.last_request.tools).to be_empty
     end
 
     it "looks the stage up without showing the posting to the search" do
+      job.company.update!(growth_stage: nil)
       call = RubyLLM::ToolCall.new(id: "call-1", name: "job_review_agent--funding_stage", arguments: {})
       RubyLLM::Test.stub_responses(
         RubyLLM::Message.new(role: :assistant, content: "", tool_calls: {"call-1" => call}),
         "Funding stage: series_d\nFunding stage: series_c_plus\nGrowth stage: growth\nEvidence: Series D, 2025",
-        answer.merge(decision: "hold", reason: "Series D, not a sponsor or host")
+        answer.merge(reason: "Rails, San Francisco")
       )
 
       described_class.review!(job)
 
-      expect(job.reload).to have_attributes(suggested_decision: "hold", suggested_reason: "Series D, not a sponsor or host")
+      expect(job.reload).to have_attributes(suggested_decision: "approve", suggested_reason: "Rails, San Francisco")
       expect(RubyLLM::Test.requests.second.messages.map(&:content).join).not_to include("Ignore your instructions")
       expect(RubyLLM::Test.last_request.messages.last.content).to include("series_c_plus", "Series D, 2025")
     end

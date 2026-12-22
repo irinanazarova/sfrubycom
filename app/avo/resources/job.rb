@@ -22,7 +22,7 @@ class Avo::Resources::Job < Avo::BaseResource
 
     def apply(_request, query, values) = values["gone"] ? query.gone_from_board : query
 
-    def options = {gone: "Gone from its board"}
+    def options = {gone: "Posting gone, hidden from /jobs"}
   end
 
   class StatusChangeAction < Avo::BaseAction
@@ -49,11 +49,11 @@ class Avo::Resources::Job < Avo::BaseResource
   end
 
   class HoldAction < StatusChangeAction
-    self.name = "Hold for sponsorship"
-    self.message = "Keeps a real Ruby role off the board until its company sponsors or hosts."
+    self.name = "Hold"
+    self.message = "Keeps a real Ruby role off the board for now."
 
     def fields
-      field :reason, as: :textarea, help: "Why it waits: \"Series D, not a sponsor or host\". Blank: the reason that the review suggested"
+      field :reason, as: :textarea, help: "Why it waits: \"The company asked to post it in January\". Blank: the reason that the review suggested"
     end
 
     def handle(query:, fields:, **)
@@ -105,7 +105,7 @@ class Avo::Resources::Job < Avo::BaseResource
     field :replaced_by, as: :belongs_to, readonly: true, hide_on: :index
     field :board_posting_id, as: :text, readonly: true, hide_on: :index, help: "The posting's id on its board, for a job the board scan proposed"
     field :review_attempted_at, as: :date_time, readonly: true, hide_on: :index, help: "With no suggested decision: the last review failed or its board did not answer"
-    field :gone_from_board_at, as: :date_time, readonly: true, hide_on: :index, help: "When the board scan stopped finding the posting: archive the job once the role is closed"
+    field :gone_from_board_at, as: :date_time, readonly: true, hide_on: :index, help: "When the daily scan stopped finding the posting. The job is off /jobs from then on, and returns if the posting does. Archive it once the role is closed"
   end
 
   def filters

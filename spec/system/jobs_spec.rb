@@ -9,7 +9,8 @@ describe "Jobs" do
   end
   let_it_be(:office_job) { create(:job, company: gusto, title: "Staff Engineer, Payroll", location: "San Francisco, CA") }
   let_it_be(:jobs_off_the_board) do
-    [create(:job, :pending_review, company: gusto), create(:job, :held, company: gusto), create(:job, :archived, company: hudu)]
+    [create(:job, :pending_review, company: gusto), create(:job, :held, company: gusto), create(:job, :archived, company: hudu),
+      create(:job, company: hudu, gone_from_board_at: Time.zone.local(2026, 12, 21))]
   end
 
   it "narrows the board with a filter and a search, and shows a role's details" do
