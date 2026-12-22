@@ -36,6 +36,8 @@ class Event < ApplicationRecord
 
   def local_ends_at = ends_at.in_time_zone(time_zone)
 
+  def held_on = local_date
+
   def local_date = local_starts_at.to_date
 
   def fully_booked? = spots_remaining == 0

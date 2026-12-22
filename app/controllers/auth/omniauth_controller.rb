@@ -3,7 +3,7 @@ module Auth
     skip_forgery_protection
 
     def create
-      form = OAuthForm.new(omniauth_params.merge(user_params))
+      form = OAuthForm.new(**omniauth_params, **user_params, invitation_code: session[:invitation_code])
 
       if (user = form.save)
         login_user!(user)
@@ -24,7 +24,7 @@ module Auth
     end
 
     def omniauth_params
-      {provider: omniauth.provider, uid: omniauth.uid}
+      {provider: omniauth.provider, uid: omniauth.uid, github_login: (omniauth.info.nickname if omniauth.provider == "github")}
     end
 
     def omniauth

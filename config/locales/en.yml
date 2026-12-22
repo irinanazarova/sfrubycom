@@ -19,6 +19,8 @@ en:
           attributes:
             base:
               registration_closed: "Sign up with this account is not available. Ask an organizer for an invitation"
+              invitation_for_another_login: "This invitation is for the GitHub account %{login}. Sign in to GitHub with it and open the link again"
+              another_account_connected: "Your SF Ruby account is connected to another account of this provider"
         recording:
           attributes:
             youtube_id:
@@ -68,6 +70,23 @@ en:
               taken: "is connected to another user"
             provider:
               taken: "has another connected account. Disconnect it first"
+  my:
+    profiles:
+      update:
+        saved: "Saved"
+    emails:
+      create:
+        sent: "We sent a link to %{email}. Open it in this browser to confirm the address"
+        too_many: "Too many addresses for now. Try again in an hour"
+      destroy:
+        removed: "Address removed"
+    email_confirmations:
+      invalid: "The link is not valid for this account or has expired. Add the address again"
+      update:
+        confirmed: "%{email} is confirmed"
+    accounts:
+      destroy:
+        deleted: "Your account is deleted"
   auth:
     signed_in: "Signed in successfully"
     providers:
@@ -77,8 +96,8 @@ en:
       sign_in_with: "Sign in with %{provider}"
     sessions:
       new:
-        title: "Organizer sign-in"
-        subtitle: "Edit jobs, talks, sponsors and the schedule."
+        title: "Sign in"
+        subtitle: "Your SF Ruby account."
         or: "or"
     magic_links:
       form:
@@ -87,7 +106,7 @@ en:
         sending: "Sending…"
       sent:
         title: "Check your inbox"
-        body: "If that address has an organizer account, a sign-in link is on its way."
+        body: "If that address has an account, a sign-in link is on its way."
       show:
         invalid: "The sign-in link is not valid or has expired"
     registrations:
@@ -115,6 +134,11 @@ en:
       greeting: "Hi %{name},"
       body: "Click the link below to sign in. The link is valid for %{minutes} minutes."
       link: "Sign in"
+    email_confirmation:
+      subject: "Confirm your address for %{app}"
+      title: "Confirm your address"
+      body: "Someone asked to add this address to an SF Ruby account. If it was you, open the link in the browser where you are signed in. If not, ignore this email."
+      link: "Confirm the address"
     invitation:
       subject: "You are invited to edit %{app}"
       title: "Welcome to %{app}!"

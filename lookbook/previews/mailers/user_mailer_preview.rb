@@ -3,7 +3,11 @@ module Mailers
     # @param name "User's name"
     # @param token text
     def magic_link(name: "Alice", token: "secret_token")
-      render_email(UserMailer.with(user: build_user(name:)).magic_link(token))
+      render_email(UserMailer.with(user: build_user(name:), address: "alice@example.com").magic_link(token))
+    end
+
+    def email_confirmation
+      render_email(UserMailer.with(address: User::Email.new(id: 1, email: "alice@work.example.com")).email_confirmation)
     end
 
     # @param email "Invited email"

@@ -1,4 +1,4 @@
-<%# locals: () -%>
+<%# locals: (signed_in: false) -%>
 
 <% here = request.path.delete_suffix("/").presence || "/" %>
 <% active = ->(href) { (href == "/") ? here == "/" : here.start_with?(href) } %>
@@ -8,7 +8,8 @@
   ["Blog", "/blog", "pencil-simple"],
   ["Startups", "/startups", "rocket-launch"],
   ["Sponsor", "/sponsor-2027", "hand-heart"],
-  ["About", "/about", "info"]
+  ["About", "/about", "info"],
+  *([["Profile", my_profile_path, "user"]] if signed_in)
 ] %>
 <% more_active = more_items.any? { |_, href, _| active.(href) } %>
 

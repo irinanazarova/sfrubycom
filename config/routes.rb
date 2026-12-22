@@ -49,6 +49,15 @@ Rails.application.routes.draw do
   mount Marksmith::Engine => Marksmith.configuration.mount_path
   mount_avo
 
+  resources :invitations, only: :show, path: "join", param: :code
+  resources :profiles, only: :show, path: "p", param: :handle, constraints: {handle: /[A-Za-z0-9_-]+/}, format: false
+  namespace :my do
+    resource :profile, only: %i[show update]
+    resource :account, only: %i[show destroy]
+    resources :emails, only: %i[create destroy]
+    resources :email_confirmations, only: %i[show update], param: :token
+  end
+
   resource :meetup, only: :show
   resources :jobs, only: :index
   get "jobs/post", to: redirect("/jobs")
@@ -72,6 +81,7 @@ Rails.application.routes.draw do
   get "contact", to: "pages#contact"
   get "host", to: "pages#host"
   get "scholarship", to: "pages#scholarship"
+  get "privacy", to: "pages#privacy"
   get "cc", to: "pages#code_of_conduct", as: :code_of_conduct
 
   root "home#show"

@@ -28,7 +28,9 @@ class Avo::Resources::User < Avo::BaseResource
     field :id, as: :id
     field :email, as: :text, link_to_record: true
     field :name, as: :text
+    field :audience, as: :select, enum: ::User.audiences
     field :admin, as: :boolean
+    field :people, as: :has_many
   end
 
   def actions

@@ -10,6 +10,11 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
     User.new(name:, email:).tap { it.id = id }
   end
 
+  def build_profile(name: "Ada Lovelace", handle: "ada", **attributes)
+    user = build_user(name:, email: "ada@example.com")
+    user.build_profile(handle:, headline: "Senior Rails engineer, into Hotwire and Postgres", location: "Oakland, CA", **attributes)
+  end
+
   def build_event(name: "SF Ruby Meetup, December @ Sentry", starts_at: Time.zone.parse("2026-12-16 01:00 UTC"), **attributes)
     Event.new(name:, starts_at:, ends_at: starts_at + 3.hours, time_zone: "America/Los_Angeles", kind: "meetup",
       luma_url: "https://luma.com/sfruby-december", venue: "Sentry HQ", **attributes)

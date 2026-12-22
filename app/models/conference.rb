@@ -35,6 +35,8 @@ class Conference < ApplicationRecord
 
   def self.latest = order(:starts_on).last
 
+  def held_on = starts_on
+
   def edition = year - FIRST_YEAR + 1
 
   def previous = Conference.find_by(year: year - 1)

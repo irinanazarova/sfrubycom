@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_22_130000) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_22_140000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -219,6 +219,24 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_130000) do
     t.index ["company_id"], name: "index_host_profiles_on_company_id", unique: true
   end
 
+  create_table "invitations", force: :cascade do |t|
+    t.string "code", null: false
+    t.string "name", null: false
+    t.string "audience", default: "engineer", null: false
+    t.string "github_login", collation: "NOCASE"
+    t.integer "person_id"
+    t.integer "user_id"
+    t.datetime "expires_at", null: false
+    t.datetime "accepted_at"
+    t.datetime "revoked_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["code"], name: "index_invitations_on_code", unique: true
+    t.index ["person_id"], name: "index_invitations_on_person_id"
+    t.index ["user_id"], name: "index_invitations_on_user_id"
+    t.check_constraint "person_id IS NULL OR github_login IS NOT NULL", name: "invitations_person_with_github_login"
+  end
+
   create_table "job_boards", force: :cascade do |t|
     t.string "kind", null: false
     t.string "org", null: false
@@ -312,7 +330,9 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_130000) do
     t.json "socials", default: [], null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "user_id"
     t.index ["slug"], name: "index_people_on_slug", unique: true
+    t.index ["user_id"], name: "index_people_on_user_id"
   end
 
   create_table "photo_albums", force: :cascade do |t|
@@ -363,10 +383,11 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_130000) do
   create_table "revisions", force: :cascade do |t|
     t.string "record_type", null: false
     t.integer "record_id", null: false
-    t.integer "api_token_id", null: false
+    t.integer "api_token_id"
     t.string "action", null: false
     t.json "changeset", default: {}, null: false
     t.datetime "created_at", null: false
+    t.string "author_name", null: false
     t.index ["api_token_id"], name: "index_revisions_on_api_token_id"
     t.index ["record_type", "record_id"], name: "index_revisions_on_record"
   end
@@ -506,6 +527,16 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_130000) do
     t.check_constraint "price_usd > 0", name: "ticket_tiers_price_usd_positive"
   end
 
+  create_table "user_emails", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "email", null: false
+    t.datetime "confirmed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_user_emails_on_confirmed_email", unique: true, where: "confirmed_at IS NOT NULL"
+    t.index ["user_id", "email"], name: "index_user_emails_on_user_id_and_email", unique: true
+  end
+
   create_table "user_oauth_providers", force: :cascade do |t|
     t.integer "user_id", null: false
     t.string "provider", null: false
@@ -517,6 +548,23 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_130000) do
     t.index ["user_id"], name: "index_user_oauth_providers_on_user_id"
   end
 
+  create_table "user_profiles", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "handle", collation: "NOCASE"
+    t.string "headline"
+    t.string "location"
+    t.text "bio"
+    t.string "website_url"
+    t.string "linkedin_url"
+    t.boolean "published", default: false, null: false
+    t.boolean "shows_attendance", default: false, null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["handle"], name: "index_user_profiles_on_handle", unique: true
+    t.index ["user_id"], name: "index_user_profiles_on_user_id", unique: true
+    t.check_constraint "NOT published OR handle IS NOT NULL", name: "user_profiles_published_with_handle"
+  end
+
   create_table "users", force: :cascade do |t|
     t.string "name", null: false
     t.string "email", null: false
@@ -524,6 +572,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_130000) do
     t.boolean "admin", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "audience", default: "engineer", null: false
     t.index ["auth_token"], name: "index_users_on_auth_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
   end
@@ -580,12 +629,15 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_130000) do
   add_foreign_key "events", "companies", column: "host_company_id"
   add_foreign_key "events", "conferences"
   add_foreign_key "host_profiles", "companies"
+  add_foreign_key "invitations", "people", on_delete: :nullify
+  add_foreign_key "invitations", "users", on_delete: :nullify
   add_foreign_key "job_boards", "companies", on_delete: :nullify
   add_foreign_key "jobs", "companies"
   add_foreign_key "jobs", "jobs", column: "replaced_by_id", on_delete: :nullify
   add_foreign_key "news_item_reactions", "news_items"
   add_foreign_key "news_items", "companies"
   add_foreign_key "open_source_projects", "companies"
+  add_foreign_key "people", "users", on_delete: :nullify
   add_foreign_key "photo_albums", "conferences"
   add_foreign_key "photo_albums", "events"
   add_foreign_key "posts", "events"
@@ -605,7 +657,9 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_130000) do
   add_foreign_key "talks", "conferences"
   add_foreign_key "talks", "events"
   add_foreign_key "ticket_tiers", "conferences"
+  add_foreign_key "user_emails", "users", on_delete: :cascade
   add_foreign_key "user_oauth_providers", "users"
+  add_foreign_key "user_profiles", "users", on_delete: :cascade
   add_foreign_key "video_chapters", "talks"
   add_foreign_key "video_chapters", "videos"
   add_foreign_key "videos", "companies", column: "presenter_company_id"

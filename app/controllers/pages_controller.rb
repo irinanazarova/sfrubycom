@@ -15,6 +15,9 @@ class PagesController < ApplicationController
   def scholarship
   end
 
+  def privacy
+  end
+
   def code_of_conduct
   end
 end

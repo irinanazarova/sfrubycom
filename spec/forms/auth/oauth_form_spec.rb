@@ -37,6 +37,52 @@ describe Auth::OAuthForm do
         expect(form.errors.full_messages).to include("Sign up with this account is not available. Ask an organizer for an invitation")
       end
 
+      context "with an invitation" do
+        let(:invitation) { create(:invitation, github_login: "ada") }
+
+        before { params.merge!(provider: "github", github_login: "ada", invitation_code: invitation.code) }
+
+        it "creates the account with its profile and accepts the invitation" do
+          user = form.save
+
+          expect(user.profile).to have_attributes(handle: "ada", published: false)
+          expect(invitation.reload.user).to eq(user)
+        end
+
+        it "refuses another GitHub account and leaves the invitation open" do
+          params[:github_login] = "mallory"
+
+          expect { form.save }.not_to change(User, :count)
+          expect(form.errors.full_messages.sole).to start_with("This invitation is for the GitHub account ada")
+          expect(invitation.reload).to be_open
+        end
+
+        it "creates no account when someone uses the invitation first" do
+          form.validate
+          Invitation.find(invitation.id).accept(user: create(:user), github_login: "ada")
+          allow(form).to receive(:valid?).and_return(true)
+
+          expect { form.save }.not_to change(User, :count)
+          expect(form.save).to be_nil
+        end
+      end
+
+      context "when the email is a confirmed address of a user" do
+        let(:user) { create(:user) }
+
+        before { create(:user_email, user:, email: "example@evilmartians.com") }
+
+        it "signs in the user" do
+          expect(form.save).to eq(user)
+        end
+
+        it "refuses a second account of the same provider" do
+          user.oauth_providers.create!(provider: "test-provider", uid: "first-uid")
+
+          expect(form.save).to be(false)
+        end
+      end
+
       context "when user exists" do
         let_it_be(:user) { create(:user, email: "example@evilmartians.com") }
 
