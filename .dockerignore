@@ -37,3 +37,8 @@
 /Dockerfile*
 
 /anycable.toml
+
+**/*.local.md
+/db/development
+/db/test
+/public/assets-test
