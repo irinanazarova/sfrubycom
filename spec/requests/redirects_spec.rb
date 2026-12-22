@@ -17,7 +17,9 @@ require "rails_helper"
   "/dining" => [:moved_permanently, "/schedule-2025"],
   "/wifi" => [:moved_permanently, "/schedule-2025"],
   "/team" => [:found, "/"],
-  "/manager" => [:found, "/"]
+  "/manager" => [:found, "/"],
+  "/og/conference.png" => [:moved_permanently, "/og/conference-2026.png"],
+  "/og/sponsor.png" => [:moved_permanently, "/og/sponsor-2026.png"]
 }.each do |path, (status, location)|
   describe path do
     describe "GET /" do
