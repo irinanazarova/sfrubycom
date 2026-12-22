@@ -35,9 +35,9 @@ describe "/llms-full.txt" do
       allow(Rails.error).to receive(:report).and_call_original
 
       is_expected.to have_http_status(:ok)
-      expect(Rails.error).to have_received(:report).with(an_instance_of(ActiveRecord::RecordNotFound), any_args)
+      expect(Rails.error).to have_received(:report).with(an_instance_of(ActiveRecord::RecordNotFound), any_args).twice
       expect(response.body).to include("<!-- http://localhost:3000/jobs.md -->")
-      expect(response.body).not_to include("<!-- http://localhost:3000/sponsor-2026.md -->")
+      expect(response.body).not_to include("<!-- http://localhost:3000/sponsor-2026.md -->", "<!-- http://localhost:3000/2026.md -->")
     end
   end
 end

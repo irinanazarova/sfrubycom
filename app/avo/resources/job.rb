@@ -1,4 +1,6 @@
 class Avo::Resources::Job < Avo::BaseResource
+  include Avo::FoundBySlug
+
   class StatusFilter < Avo::Filters::SelectFilter
     self.name = "Status"
 

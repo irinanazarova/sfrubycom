@@ -1,4 +1,6 @@
 class Avo::Resources::Person < Avo::BaseResource
+  include Avo::FoundBySlug
+
   self.icon = "tabler/outline/user"
   self.title = :name
 

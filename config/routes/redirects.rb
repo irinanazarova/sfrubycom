@@ -18,3 +18,9 @@ get "news/:issue", to: redirect("/", status: 302), constraints: {issue: /2026-[^
 get "schedule", to: redirect("/2026#schedule", status: 302)
 get "speakers", to: redirect("/2026#schedule", status: 302)
 get "sponsors", to: redirect("/sponsor-2027", status: 302)
+get "meetup-2026-06", to: redirect("/meetup"), as: nil
+get "lunch", to: redirect("/2026"), as: nil
+get "dining", to: redirect("/schedule-2025"), as: nil
+get "wifi", to: redirect("/schedule-2025"), as: nil
+get "team", to: redirect("/", status: 302), as: nil
+get "manager", to: redirect("/", status: 302), as: nil

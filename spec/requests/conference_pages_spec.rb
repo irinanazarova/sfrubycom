@@ -37,6 +37,15 @@ describe "/2026" do
 
         is_expected.to have_http_status(:ok)
       end
+
+      specify ".md" do
+        create(:conference_team, conference:)
+
+        get "/2026.md"
+
+        expect(response).to have_http_status(:ok)
+        expect(response.media_type).to eq("text/markdown")
+      end
     end
 
     context "N+1", :n_plus_one do
@@ -52,10 +61,15 @@ describe "/2026" do
         end
         create_list(:conference_crew_member, n, :with_sprite, conference:)
         create(:sponsorship, sponsor_tier: create(:sponsor_tier, conference:), company: create(:company, :with_logo))
+        create(:conference_team, conference:)
       end
 
       specify do
         expect { get "/2026" }.to perform_constant_number_of_queries
+      end
+
+      specify "/2026.md" do
+        expect { get "/2026.md" }.to perform_constant_number_of_queries
       end
     end
   end

@@ -10,7 +10,13 @@ require "rails_helper"
   "/news/2026-03" => [:found, "/"],
   "/schedule" => [:found, "/2026#schedule"],
   "/speakers" => [:found, "/2026#schedule"],
-  "/sponsors" => [:found, "/sponsor-2027"]
+  "/sponsors" => [:found, "/sponsor-2027"],
+  "/meetup-2026-06" => [:moved_permanently, "/meetup"],
+  "/lunch" => [:moved_permanently, "/2026"],
+  "/dining" => [:moved_permanently, "/schedule-2025"],
+  "/wifi" => [:moved_permanently, "/schedule-2025"],
+  "/team" => [:found, "/"],
+  "/manager" => [:found, "/"]
 }.each do |path, (status, location)|
   describe path do
     describe "GET /" do
