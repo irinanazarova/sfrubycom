@@ -1,17 +1,18 @@
-# sfruby.com on Rails
+# sfruby.com
 
-The SF Ruby website as a Rails app. Each company, person, event and talk is one database record, so a company that hosts meetups, gives talks and sponsors the conference is one row with one logo. Organizers edit the records in an admin panel, and the meetups sync from Luma every hour.
+The website of [SF Ruby](https://sfruby.com), the San Francisco Ruby community: the San Francisco Ruby Conference, the monthly meetups, a job board of Ruby and Rails roles, the Ruby startups of the Bay Area, and the talk videos. It is a Rails app. Each company, person, event and talk is one database record, so a company that hosts meetups, gives talks and sponsors the conference is one row with one logo. Organizers edit the records in an admin panel, and the meetups sync from Luma every hour.
 
 - **One record per company, whatever its roles.** Sources spell a company in many ways, and `Company.identify` finds it by any of them: "Cisco Meraki HQ" is Cisco.
-- **Events sync from Luma every hour.** That's 44 events from the SF Ruby calendar since March 2024. The sync guesses each event's kind, host and conference from its name and date, and a change an organizer makes in the admin panel stays.
-- **A speaker is one person across years.** That's 241 talks from the 2025 program, the meetup recordings and the 2026 schedule. A speaker's company, bio and sprite are stored per talk, so each conference keeps its own sprite.
-- **Hosts and startups follow from the records.** A host is a company that hosted a meetup or a workshop (18 today). `/startups` lists a company built on Ruby once someone from it spoke (33 today).
+- **Events sync from Luma every hour.** That's 46 events from the SF Ruby calendar since March 2024. The sync guesses each event's kind, host and conference from its name and date, and a change an organizer makes in the admin panel stays.
+- **A speaker is one person across years.** That's 252 talks from the conferences and the meetup recordings. A speaker's company, bio and sprite are stored per talk, so each conference keeps its own sprite.
+- **Hosts and startups follow from the records.** A host is a company that hosted a meetup or a workshop (18 today). `/startups` lists a company built on Ruby once someone from it spoke (28 today).
+- **The job board finds its roles.** Every morning the app reads the job boards of Ruby companies, and a model drafts a listing and suggests a decision for each new role. An organizer approves it in the admin panel. [docs/jobs-platform.md](docs/jobs-platform.md) describes the pipeline.
+- **Agents can read every page.** Each page has a Markdown version, listed in [/llms.txt](https://sfruby.com/llms.txt).
 - **The 8-bit design system is in CSS cascade layers.** Lookbook shows every token.
 
-![The /startups page: 33 Ruby startups on a pixel sky](docs/images/startups.webp)
+![The /startups page: Ruby startups on a pixel sky](docs/images/startups.webp)
 
-> [!NOTE]
-> The app is not in production yet. `/startups` is done, and [docs/port-plan.md](docs/port-plan.md) lists the pages that come next.
+Until December 2026, this repository held the Astro version of the site. Its last commit is the [`astro-final`](https://github.com/irinanazarova/sfrubycom/tree/astro-final) tag.
 
 In `bin/rails console`:
 
@@ -19,7 +20,7 @@ In `bin/rails console`:
 Company.identify("Cisco Meraki HQ").slug # => "cisco"
 Company.identify("Chime Financial").name  # => "Chime"
 Company.hosts.count                       # => 18
-Company.listed_startups.count             # => 33
+Company.listed_startups.count             # => 28
 ```
 
 ---
@@ -28,24 +29,21 @@ Company.listed_startups.count             # => 33
 
 1. Install Ruby 4.0, SQLite 3 and libvips with its `vips` command (`brew install vips` on macOS, `libvips-tools` on Debian and Ubuntu). Bun comes with the gems.
 
-2. Clone this repository and, next to it, `sfrubycom`, which holds the data and images the app imports for now:
+2. Clone this repository:
 
    ```sh
    git clone git@github.com:irinanazarova/sfrubycom.git
-   git clone git@github.com:irinanazarova/sfrubycom-rails.git
-   cd sfrubycom-rails
+   cd sfrubycom
    ```
 
-   To keep `sfrubycom` somewhere else, set `ASTRO_ROOT` to its folder.
-
-3. Optional: to import the events and the meetup talks, give the app the Luma key and calendar id. Without them, you get the startups, hosts and conference talks only.
+3. Optional: to import the events, give the app the Luma key and calendar id.
 
    ```sh
    printf 'Luma API key: ' && read -rs LUMA_API_KEY && export LUMA_API_KEY && echo
    printf 'Luma calendar id: ' && read -r LUMA_CALENDAR_ID && export LUMA_CALENDAR_ID
    ```
 
-4. Install the gems, create the database and import the data:
+4. Install the gems and create the database with the seed data:
 
    ```sh
    bin/setup
@@ -59,13 +57,12 @@ Company.listed_startups.count             # => 33
 
 6. Open [localhost:3000/startups](http://localhost:3000/startups). To edit records, sign in at [localhost:3000/auth/sign_in](http://localhost:3000/auth/sign_in) with "Developer Login" as `admin@example.com`, then open [localhost:3000/admin](http://localhost:3000/admin).
 
-When the data in `sfrubycom` changes, pull it and import again:
+To start with the site's data as of December 2026, check out the `astro-final` tag in a folder next to the app and import it:
 
 ```sh
-bin/rails astro:import
+git worktree add ../sfrubycom-astro astro-final
+ASTRO_ROOT=../sfrubycom-astro bin/rails astro:import
 ```
-
-The import runs startups, hosts, the Luma sync and talks, in that order. It updates records by slug, so it is safe to run again. It also overwrites a change made in the admin panel, so for now edit companies, hosts and talks in `sfrubycom`.
 
 ## Development
 
@@ -88,17 +85,17 @@ bin/rails lookbook:spec        # every preview renders, every token is documente
 
 ## Documentation
 
-- [docs/port-plan.md](docs/port-plan.md): the data model and the pages that come next.
-- [docs/handoff.md](docs/handoff.md): where the work stands, the decisions behind it and the known problems.
+- [docs/jobs-platform.md](docs/jobs-platform.md): how the job board finds, reviews and posts roles.
 - [AGENTS.md](AGENTS.md): the architecture, the commands and the rules, for people and AI agents.
 - [STYLE.md](STYLE.md): the UI and CSS guide.
 - [docs/design-system.md](docs/design-system.md): the roles of text and space, for designers.
 - [docs/herb.md](docs/herb.md): how the templates use Herb and ReActionView.
+- [docs/backups.md](docs/backups.md): the backups of the database and the uploads.
 
 ## Deployment
 
-The app ships with a production Dockerfile and a [Kamal](https://kamal-deploy.org) configuration (`config/deploy.yml`). It is not deployed yet. Before the first deploy, set `RAILS_MASTER_KEY`, `LUMA_API_KEY` and `LUMA_CALENDAR_ID` in `.kamal/secrets`.
+sfruby.com runs on [Fly.io](https://fly.io) (`fly.toml`), with the database and the uploads on a Fly volume. `bin/fly-deploy` deploys the folder it runs in, uncommitted files included, so run it from a clean checkout of `main`. The secrets are in the Rails credentials (`config/credentials/production.yml.enc`). The repository also has a [Kamal](https://kamal-deploy.org) configuration; [docs/production.md](docs/production.md) is the checklist for a new server.
 
 ---
 
-Built by [Evil Martians](https://evilmartians.com) for the [SF Ruby](https://sfruby.com) community.
+Built by [Evil Martians](https://evilmartians.com) for the [SF Ruby](https://sfruby.com) community, from the [redprints-advent](https://github.com/evilmartians/redprints-advent) template. MIT License.

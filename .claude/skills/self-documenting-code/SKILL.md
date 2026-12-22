@@ -58,7 +58,7 @@ Before you delete a comment, find out what it knows. Then put that knowledge in 
 | A workaround for a bug elsewhere | A name that states the constraint, and the link in the commit message | `ARG BOOTSNAP_JOBS_SAFE_UNDER_QEMU=1` |
 | Why we chose this, and what we tried | The commit message | |
 | How several parts work together | `AGENTS.md`, `STYLE.md`, or `docs/` | the Turbo and Herb runtime notes in STYLE.md |
-| A task for later | `docs/port-plan.md` or an issue | |
+| A task for later | An issue | |
 | A section header in a long file | Blank lines between groups, or a split into files | the token groups in `tokens.css` |
 
 ## Recipes
