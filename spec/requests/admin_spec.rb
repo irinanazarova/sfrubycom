@@ -79,6 +79,19 @@ describe "/admin resources", :signed_in do
   end
 end
 
+describe "/admin/resources/videos/:id", :signed_in do
+  let(:user) { create(:user, :admin) }
+
+  it "lists the talk of a conference video, and no talks to detach from a meetup recording" do
+    get "/admin/resources/videos/#{create(:video, :conference_talk).id}"
+    expect(response.body).to include("/talks?")
+
+    get "/admin/resources/videos/#{create(:video).id}"
+    expect(response).to have_http_status(:ok)
+    expect(response.body).not_to include("/talks?")
+  end
+end
+
 describe "/dev/jobs" do
   describe "GET /" do
     let(:request) { get "/dev/jobs" }

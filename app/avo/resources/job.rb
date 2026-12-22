@@ -83,7 +83,7 @@ class Avo::Resources::Job < Avo::BaseResource
 
   def fields
     field :id, as: :id
-    field :title, as: :text, link_to_record: true, help: "The Astro import overwrites a job until the job board moves"
+    field :title, as: :text, link_to_record: true
     field :company, as: :belongs_to
     field :status, as: :select, enum: ::Job.statuses, readonly: true, help: "Changed by the Approve, Hold and Archive actions"
     field :suggested_decision, as: :select, enum: ::Job.suggested_decisions, readonly: true,

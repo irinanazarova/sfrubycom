@@ -58,7 +58,7 @@ describe "/news", :signed_in do
       is_expected.to redirect_to("/auth/sign_in")
     end
 
-    it "keeps the fields of the Astro feed, so readers do not see old news as new" do
+    it "keeps the fields of the published feed, so readers do not see old news as new" do
       request
 
       expect(entry).to include(
