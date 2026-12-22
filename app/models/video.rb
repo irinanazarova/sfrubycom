@@ -21,6 +21,8 @@ class Video < ApplicationRecord
   scope :with_talks, -> { where.associated(:chapters) }
   scope :in_stage_order, -> { order(:recorded_on, :position) }
 
+  def self.youtube_id_in(link_or_id) = link_or_id.to_s[YOUTUBE_ID_FORMAT] || YoutubeUrl.parse(link_or_id.to_s)&.youtube_id
+
   def meetup_recording? = event.present?
 
   def conference_talk = chapters.first&.talk

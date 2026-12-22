@@ -44,6 +44,8 @@ Rails.application.routes.draw do
 
   draw :dev
 
+  resources :recordings, only: %i[index edit update], path: "admin/recordings"
+
   mount Marksmith::Engine => Marksmith.configuration.mount_path
   mount_avo
 
