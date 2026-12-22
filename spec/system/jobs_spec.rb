@@ -41,7 +41,7 @@ describe "Jobs" do
       find("summary").click
 
       expect(page).to have_text("Lays the foundations for new capabilities.")
-      expect(page).to have_link("View full posting", href: remote_job.url)
+      expect(page).to have_link("View full posting", href: remote_job.apply_url)
     end
   end
 end
