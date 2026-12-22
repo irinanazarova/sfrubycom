@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_21_120000) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_22_000000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -314,6 +314,34 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_21_120000) do
     t.index ["slug"], name: "index_photo_albums_on_slug", unique: true
   end
 
+  create_table "posts", force: :cascade do |t|
+    t.string "slug", null: false
+    t.string "title", null: false
+    t.text "summary"
+    t.text "body", null: false
+    t.string "look", default: "article", null: false
+    t.datetime "published_at"
+    t.integer "author_id", null: false
+    t.integer "event_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["author_id"], name: "index_posts_on_author_id"
+    t.index ["event_id"], name: "index_posts_on_event_id"
+    t.index ["published_at"], name: "index_posts_on_published_at"
+    t.index ["slug"], name: "index_posts_on_slug", unique: true
+  end
+
+  create_table "repositories", force: :cascade do |t|
+    t.string "full_name", null: false, collation: "NOCASE"
+    t.text "description"
+    t.string "language"
+    t.integer "stars_count", null: false
+    t.datetime "synced_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["full_name"], name: "index_repositories_on_full_name", unique: true
+  end
+
   create_table "revisions", force: :cascade do |t|
     t.string "record_type", null: false
     t.integer "record_id", null: false
@@ -487,10 +515,10 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_21_120000) do
     t.integer "talk_id", null: false
     t.integer "position", default: 0, null: false
     t.integer "start_second"
-    t.boolean "open_mic", default: false, null: false
-    t.text "summary"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "open_mic", default: false, null: false
+    t.text "summary"
     t.index ["talk_id"], name: "index_video_chapters_on_talk_id", unique: true
     t.index ["video_id"], name: "index_video_chapters_on_video_id"
     t.check_constraint "start_second >= 0", name: "video_chapters_start_second_not_negative"
@@ -499,9 +527,11 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_21_120000) do
   create_table "videos", force: :cascade do |t|
     t.string "youtube_id", null: false
     t.string "title", null: false
+    t.integer "event_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
     t.date "recorded_on", null: false
     t.integer "position", default: 0, null: false
-    t.integer "event_id"
     t.integer "conference_id"
     t.string "series"
     t.string "presenter_name"
@@ -510,8 +540,6 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_21_120000) do
     t.string "interviewer_name"
     t.text "description"
     t.text "summary"
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
     t.integer "duration_seconds"
     t.index ["conference_id"], name: "index_videos_on_conference_id"
     t.index ["event_id"], name: "index_videos_on_event_id"
@@ -542,6 +570,8 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_21_120000) do
   add_foreign_key "open_source_projects", "companies"
   add_foreign_key "photo_albums", "conferences"
   add_foreign_key "photo_albums", "events"
+  add_foreign_key "posts", "events"
+  add_foreign_key "posts", "people", column: "author_id"
   add_foreign_key "revisions", "api_tokens"
   add_foreign_key "schedule_block_slots", "schedule_blocks"
   add_foreign_key "schedule_block_slots", "talks"

@@ -1,4 +1,6 @@
 class LookbookController < Lookbook::PreviewController
+  include StarsRepositories
+
   class Current < ActiveSupport::CurrentAttributes
     attribute :user
   end

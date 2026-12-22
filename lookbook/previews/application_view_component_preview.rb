@@ -50,6 +50,15 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
       url: "https://news.example.com/gusto", **attributes)
   end
 
+  def build_post(title: "December at Sentry: cheap Ruby, a sunken ship and Poetry", body: "Thank you for coming!", published_at: Time.zone.local(2026, 12, 22), **attributes)
+    Post.new(slug: title.parameterize, title:, body:, published_at:, summary: "What we learned at the last SF Ruby meetup of 2026, with the talks to watch and the projects to star.",
+      author: Person.new(name: "Irina Nazarova"), **attributes)
+  end
+
+  def build_repository(full_name: "crmne/ruby_llm", **attributes)
+    Repository.new(full_name:, description: "The Ruby AI framework.", language: "Ruby", stars_count: 4549, **attributes)
+  end
+
   def build_photo_album(title: "Conference Film Roll 1", photos_count: 8, **attributes)
     photo_urls = (1..photos_count).map { "https://storage.googleapis.com/sfruby-photo-gallery/conf2025-film1/film1_#{it.to_s.rjust(2, "0")}.jpg" }
     PhotoAlbum.new(id: 1, slug: title.parameterize, title:, description: "Film photography from SF Ruby Conference 2025", photo_urls:, **attributes)

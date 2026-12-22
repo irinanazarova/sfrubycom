@@ -1,0 +1,129 @@
+@layer base {
+  .prose {
+    overflow-wrap: break-word;
+    font-family: var(--font-display);
+    font-variation-settings: var(--font-variation-reading);
+
+    & > * {
+      margin: 0;
+    }
+
+    & > * + * {
+      margin-top: var(--gap-prose);
+    }
+
+    & h3,
+    & h4 {
+      font-size: var(--font-card-title-size);
+      line-height: var(--font-card-title-leading);
+      font-weight: var(--font-weight-bold);
+    }
+
+    & a:not(.star) {
+      color: var(--color-brand);
+      text-decoration: underline;
+      text-underline-offset: var(--border-pixel);
+
+      &:hover {
+        color: var(--color-brand-hover);
+      }
+    }
+
+    & strong {
+      font-variation-settings: "wght" 700, "wdth" 100;
+    }
+
+    & ul,
+    & ol {
+      padding-inline-start: var(--indent-list);
+    }
+
+    & ul {
+      list-style: square;
+    }
+
+    & ol {
+      list-style: decimal;
+    }
+
+    & li::marker {
+      color: var(--color-brand);
+    }
+
+    & li + li {
+      margin-top: var(--gap-inline);
+    }
+
+    & blockquote {
+      padding: var(--padding-card);
+      border: var(--border-pixel) solid var(--color-ink);
+      background-color: var(--color-surface);
+      box-shadow: var(--shadow-pixel-button);
+      color: var(--color-text-strong);
+
+      & > * {
+        margin: 0;
+      }
+
+      & > * + * {
+        margin-top: var(--gap-inline);
+      }
+    }
+
+    & code {
+      padding: var(--padding-chip-block) var(--padding-badge-inline);
+      background-color: var(--color-surface-muted);
+      color: var(--color-text-strong);
+      font-family: var(--font-mono);
+      font-size: 0.85em;
+    }
+
+    & pre {
+      overflow-x: auto;
+      padding: var(--padding-card);
+      border: var(--border-pixel) solid var(--color-ink);
+      background-color: var(--color-surface-muted);
+
+      & code {
+        padding: 0;
+        background-color: transparent;
+      }
+    }
+
+    & table {
+      display: block;
+      overflow-x: auto;
+      border-collapse: collapse;
+    }
+
+    & :is(th, td) {
+      padding: var(--padding-control-block) var(--padding-control-inline);
+      border: var(--border-thick) solid var(--color-ink);
+      text-align: start;
+    }
+
+    & img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    & hr {
+      border: 0;
+      border-top: var(--border-pixel) dashed var(--color-border);
+    }
+  }
+
+  [data-look="wrapped"] .prose {
+    & a:not(.star) {
+      color: var(--color-title-on-sky);
+
+      &:hover {
+        color: var(--color-text-on-sky);
+      }
+    }
+
+    & :is(h3, h4) {
+      color: var(--color-title-on-sky);
+    }
+  }
+}

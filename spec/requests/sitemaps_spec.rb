@@ -10,5 +10,14 @@ describe "/sitemap.xml" do
       expect(Nokogiri::XML(response.body).remove_namespaces!.xpath("//loc").map(&:text))
         .to eq(SitePage.all.map { "http://localhost:3000#{it.path}" })
     end
+
+    it "lists the published posts" do
+      create(:post, title: "Out now")
+      create(:post, :draft, title: "Not yet")
+
+      is_expected.to have_http_status(:ok)
+      expect(response.body).to include("http://localhost:3000/blog/out-now")
+      expect(response.body).not_to include("not-yet")
+    end
   end
 end
