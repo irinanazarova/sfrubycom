@@ -30,11 +30,13 @@ describe Astro::HostsImport do
     expect(Company.find_by!(slug: "sdkco").logo).to have_attributes(attached?: true, filename: ActiveStorage::Filename.new("startup_vector.png"))
   end
 
-  it "marks a host as a Ruby product only when the product runs on Ruby" do
+  it "leaves the Ruby product mark to the startups list, so a host built with Rails is not listed as a startup" do
+    listed = create(:company, slug: "sdkco", name: "SDK Co", ruby_product: true)
+
     import.call
 
-    expect(Company.find_by!(slug: "railsco")).to be_ruby_product
-    expect(Company.find_by!(slug: "sdkco")).not_to be_ruby_product
+    expect(Company.find_by!(slug: "railsco")).not_to be_ruby_product
+    expect(listed.reload).to be_ruby_product
   end
 
   it "finds a company another source created, and keeps the facts it already has" do

@@ -1,6 +1,5 @@
 class Astro::HostsImport
   ORGANIZERS = %w[evilmartians].freeze
-  NOT_PRODUCT_COMPANIES = %w[ycombinator].freeze
 
   def initialize(astro: AstroData.new(root: AstroConfig.root_path))
     @astro = astro
@@ -32,12 +31,9 @@ class Astro::HostsImport
       name: company.name.presence || host["name"],
       url: company.url.presence || host["url"],
       founded_year: company.founded_year || host["founded"]&.to_i,
-      description: company.description.presence || host["summary"],
-      ruby_product: company.ruby_product || ruby_product?(host)
+      description: company.description.presence || host["summary"]
     }
   end
-
-  def ruby_product?(host) = HostProfile::RUBY_TAG.match?(host["tag"].to_s) && NOT_PRODUCT_COMPANIES.exclude?(host["id"])
 
   def profile_attributes(host)
     {
