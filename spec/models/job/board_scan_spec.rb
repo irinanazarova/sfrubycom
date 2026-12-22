@@ -94,14 +94,16 @@ describe Job::BoardScan do
       )
     end
 
-    it "does not count the jobs of a board whose changes were rolled back" do
-      postings.replace([rails_role])
+    it "takes a closed job off the list even when the job is not valid and a new posting of its board cannot be saved" do
+      postings.replace([rails_role, rails_role.with(id: "701", url: "not a url")])
       Job.find_by!(slug: "staff-engineer-gusto").update_columns(description: nil)
 
       result = scan.call
 
-      expect(result).to have_attributes(proposed: be_empty, failed_boards: contain_exactly(have_attributes(org: "gusto")))
+      expect(result).to have_attributes(proposed: be_empty, gone: contain_exactly(have_attributes(slug: "staff-engineer-gusto")),
+        failed_boards: contain_exactly(have_attributes(org: "gusto")))
       expect(Job.where(board_posting_id: "700")).to be_empty
+      expect(Job.listed).to be_empty
     end
 
     it "does not leave behind the company of a board whose changes were rolled back" do

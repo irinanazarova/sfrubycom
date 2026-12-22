@@ -4,7 +4,6 @@ class Company < ApplicationRecord
 
   UNICORN_VALUATION_USD = 1_000_000_000
   FUNDING_STAGES = %w[pre_seed seed series_a series_b series_c_plus bootstrapped public acquired pe_owned].freeze
-  LAST_EARLY_FUNDING_STAGE = "series_b"
   GROWTH_STAGES = %w[seed early growth large].freeze
   LOGO_SHAPES = %w[wide tall].freeze
   LOGO_CARD_MAX_SIZE_PX = [480, 224].freeze
@@ -28,7 +27,7 @@ class Company < ApplicationRecord
   has_many :job_boards, dependent: :nullify
   has_many :conference_teams, class_name: "Conference::Team", dependent: :destroy
   has_many :news_items, dependent: :nullify
-  has_many :live_jobs, -> { live.newest_first }, class_name: "Job", inverse_of: :company
+  has_many :listed_jobs, -> { listed.newest_first }, class_name: "Job", inverse_of: :company
 
   enum :funding_stage, FUNDING_STAGES.index_with(&:itself), prefix: true, validate: {allow_nil: true}
   enum :growth_stage, GROWTH_STAGES.index_with(&:itself), prefix: true, validate: {allow_nil: true}
@@ -47,7 +46,6 @@ class Company < ApplicationRecord
   scope :listed_startups, -> { ruby_products.and(spoke.or(where(startups_on_rails_interview: true))) }
   scope :demos_first, -> { order(Talk.joins(:video_chapter).where(Talk.arel_table[:company_id].eq(arel_table[:id])).arel.exists.desc, :id) }
   scope :job_board_sponsors, -> { where(id: Sponsorship.joins(:sponsor_tier).merge(SponsorTier.job_board).select(:company_id)) }
-  scope :community_supporters, -> { job_board_sponsors.or(hosts) }
 
   def self.industries = where.not(industry: nil).distinct.order(:industry).pluck(:industry)
 
@@ -65,15 +63,11 @@ class Company < ApplicationRecord
     )
   end
 
-  def early_stage_unclear? = funding_stage.nil? || (funding_stage == LAST_EARLY_FUNDING_STAGE && valuation_usd.nil?)
-
-  def supports_community? = self.class.community_supporters.exists?(id)
-
   def fill_in!(**facts)
     with_lock { update!(facts.compact_blank.reject { |fact, _| self[fact].present? }) }
   end
 
-  def hiring? = live_jobs.any?
+  def hiring? = listed_jobs.any?
 
   def unicorn? = valuation_usd.to_i >= UNICORN_VALUATION_USD
 

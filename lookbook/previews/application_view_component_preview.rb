@@ -85,7 +85,7 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
   end
 
   def build_open_roles(company, titles)
-    titles.each { |title| company.live_jobs.build(slug: title.parameterize, title:, location: "Remote (US)") }
+    titles.each { |title| company.listed_jobs.build(slug: title.parameterize, title:, location: "Remote (US)") }
     company
   end
 

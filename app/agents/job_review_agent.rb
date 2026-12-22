@@ -4,6 +4,7 @@ class JobReviewAgent < ApplicationAgent
   MAX_POSTING_TEXT_LENGTH = 15_000
   MAX_TOOL_ROUNDS = 2
   UNLISTED_INDUSTRY = "unlisted"
+  DECISIONS = (Job::Suggestion::DECISIONS - ["hold"]).freeze
 
   instructions chip_kinds: -> { Job::CHIP_KINDS }, employment_types: -> { Job::EMPLOYMENT_TYPES },
     unlisted_industry: -> { UNLISTED_INDUSTRY },
@@ -14,11 +15,11 @@ class JobReviewAgent < ApplicationAgent
 
   inputs :job, :posting
 
-  tools { [(FundingStageTool.new(job.company) if job.company.early_stage_unclear? && !job.company.supports_community?)].compact }
+  tools { [(FundingStageTool.new(job.company) if job.company.growth_stage.nil?)].compact }
   tool_options rounds: MAX_TOOL_ROUNDS
 
   schema do
-    string :decision, enum: Job::Suggestion::DECISIONS
+    string :decision, enum: DECISIONS
     string :reason, description: "A few words, at most #{Job::Suggestion::MAX_REASON_LENGTH} characters"
     optional(:location) { string }
     optional(:salary) { string }
@@ -53,17 +54,17 @@ class JobReviewAgent < ApplicationAgent
   end
   private_class_method :answer_about
 
-  def review = ask({company: company_facts, listed_jobs:, posting: posting_facts}.to_json)
+  def review = ask({company: company_facts, known_jobs:, posting: posting_facts}.to_json)
 
   private
 
   def company_facts
     company = job.company
     company.slice(:name, :url, :funding_stage, :growth_stage, :funding, :valuation_usd, :industry)
-      .merge(supports_community: company.supports_community?, ruby_evidence: company.job_boards.pluck(:evidence).compact_blank)
+      .merge(ruby_evidence: company.job_boards.pluck(:evidence).compact_blank)
   end
 
-  def listed_jobs = job.company.jobs.where(status: %w[live held]).order(:id).map { it.slice(:title, :location, :status, :url) }
+  def known_jobs = job.company.jobs.listed.or(job.company.jobs.held).order(:id).map { it.slice(:title, :location, :status, :url) }
 
   def posting_facts
     {title: posting.title, department: posting.department, location: posting.location, pay: posting.pay,

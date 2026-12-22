@@ -40,10 +40,10 @@ describe JobBoards::Greenhouse do
       expect(described_class.postings("thatch").map(&:id)).to eq(["5113759008"])
     end
 
-    it "is nil when the board is not there" do
+    it "is empty when the board is not there" do
       allow(http).to receive(:get).and_return(Net::HTTPNotFound.new("1.1", "404", "Not Found"))
 
-      expect(described_class.postings("thatch")).to be_nil
+      expect(described_class.postings("thatch")).to eq([])
     end
   end
 end

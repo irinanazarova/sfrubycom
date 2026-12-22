@@ -52,6 +52,7 @@ class Job < ApplicationRecord
   validate :chips_known
 
   scope :gone_from_board, -> { where.not(gone_from_board_at: nil) }
+  scope :listed, -> { live.where(gone_from_board_at: nil) }
   scope :newest_first, -> { order(posted_on: :desc, id: :asc) }
 
   def self.chip_kind(chip) = CHIP_KINDS.find { |_, chips| chips.include?(chip) }&.first
@@ -68,6 +69,8 @@ class Job < ApplicationRecord
   def hold(reason:) = change_status("held", hold_reason: reason)
 
   def archive(reason:, replaced_by: nil, at: Time.current) = change_status("archived", archive_reason: reason, replaced_by:, archived_at: at)
+
+  def record_posting_presence!(found:, at:) = update_columns(gone_from_board_at: (gone_from_board_at || at unless found))
 
   def approve!(...) = approve(...) || raise(ActiveRecord::RecordInvalid, self)
 

@@ -30,5 +30,11 @@ describe JobBoards::Lever do
 
       expect(described_class.postings("angellist")).to be_nil
     end
+
+    it "is empty when the company left the site, and nil when the site fails" do
+      allow(http).to receive(:get).and_return(Net::HTTPNotFound.new("1.1", "404", "Not Found"), Net::HTTPBadGateway.new("1.1", "502", "Bad Gateway"))
+
+      expect(Array.new(2) { described_class.postings("angellist") }).to eq([[], nil])
+    end
   end
 end

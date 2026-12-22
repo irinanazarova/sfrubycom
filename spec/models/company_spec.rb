@@ -105,23 +105,12 @@ describe Company do
     end
   end
 
-  describe "#early_stage_unclear?" do
-    it "is true without a stage, and for a Series B company that could be worth $1B already" do
-      expect(build(:company, funding_stage: nil)).to be_early_stage_unclear
-      expect(build(:company, funding_stage: "series_b", valuation_usd: nil)).to be_early_stage_unclear
-      expect(build(:company, funding_stage: "series_b", valuation_usd: 400_000_000)).not_to be_early_stage_unclear
-      expect(build(:company, funding_stage: "series_a", valuation_usd: nil)).not_to be_early_stage_unclear
-    end
-  end
+  describe "#hiring?" do
+    it "is false once the posting of its only live job is gone" do
+      company = create(:company)
+      job = create(:job, company:)
 
-  describe "#supports_community?" do
-    it "is true for a sponsor with job postings and for a host, the first rule of the job board's inclusion policy" do
-      sponsor, travel_sponsor, host, other = create_list(:company, 4)
-      create(:sponsorship, company: sponsor, sponsor_tier: create(:sponsor_tier, job_board: true))
-      create(:sponsorship, company: travel_sponsor, sponsor_tier: create(:sponsor_tier, job_board: false))
-      create(:event, kind: "meetup", host_company: host)
-
-      expect([sponsor, travel_sponsor, host, other].map(&:supports_community?)).to eq([true, false, true, false])
+      expect { job.update!(gone_from_board_at: Time.current) }.to change { company.reload.hiring? }.from(true).to(false)
     end
   end
 
