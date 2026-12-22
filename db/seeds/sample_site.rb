@@ -93,8 +93,8 @@ end
 [conference_2025, conference_2026].each do |conference|
   {
     {name: "Organizers", organizers: true, logo_size: "lg", heading_tone: "muted"} => [evil_martians],
-    {name: "Ruby Sponsors", logo_size: "lg", job_board: true} => [gearbox, harborline],
-    {name: "Emerald Sponsors", logo_size: "md", heading_tone: "emerald", job_board: true} => [lanternworks]
+    {name: "Ruby Sponsors", logo_size: "lg", job_board: conference != conference_2025} => [gearbox, harborline],
+    {name: "Emerald Sponsors", logo_size: "md", heading_tone: "emerald", job_board: conference != conference_2025} => [lanternworks]
   }.each_with_index do |(tier_attributes, sponsors), tier_position|
     tier = conference.sponsor_tiers.create!(position: tier_position, **tier_attributes)
     sponsors.each_with_index { |sponsor, position| tier.sponsorships.create!(company: sponsor, position:) }
