@@ -2,6 +2,9 @@ production:
   luma_sync:
     class: LumaSyncJob
     schedule: every hour at minute 5
+  check_ins_import:
+    class: CheckInsImportJob
+    schedule: every hour at minute 45
   repositories_sync:
     class: RepositoriesSyncJob
     schedule: every hour at minute 25
