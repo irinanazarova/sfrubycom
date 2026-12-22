@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_22_120000) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_22_130000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -49,6 +49,17 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_120000) do
     t.datetime "updated_at", null: false
     t.index ["token_digest"], name: "index_api_tokens_on_token_digest", unique: true
     t.index ["user_id"], name: "index_api_tokens_on_user_id"
+  end
+
+  create_table "check_ins", force: :cascade do |t|
+    t.string "gathering_type", null: false
+    t.integer "gathering_id", null: false
+    t.string "email_digest", null: false
+    t.datetime "checked_in_at", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email_digest"], name: "index_check_ins_on_email_digest"
+    t.index ["gathering_type", "gathering_id", "email_digest"], name: "index_check_ins_on_gathering_and_email_digest", unique: true
   end
 
   create_table "cloud_cards", force: :cascade do |t|
@@ -145,6 +156,10 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_120000) do
     t.string "luma_url", null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "luma_id"
+    t.datetime "check_ins_attempted_at"
+    t.datetime "check_ins_imported_at"
+    t.index ["luma_id"], name: "index_conferences_on_luma_id", unique: true
     t.index ["year"], name: "index_conferences_on_year", unique: true
   end
 
@@ -177,6 +192,8 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_120000) do
     t.boolean "featured", default: false, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "check_ins_attempted_at"
+    t.datetime "check_ins_imported_at"
     t.index ["conference_id"], name: "index_events_on_conference_id"
     t.index ["host_company_id"], name: "index_events_on_host_company_id"
     t.index ["luma_id"], name: "index_events_on_luma_id", unique: true

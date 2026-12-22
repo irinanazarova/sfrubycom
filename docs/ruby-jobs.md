@@ -38,7 +38,7 @@ New columns: `jobs.tracking_query`, `jobs.live_at`, `jobs.ruby_requirement`, `co
 |---|---|
 | Presentation | `ProfilesController` (public page), `My::` controllers (profile, emails, jobs, alerts, introductions, account), `Recruiting::` controllers (candidates, jobs, settings), `ProductReviewsController` (organizers), Avo resources and actions |
 | Application | Forms for writes that touch more than one record, jobs, mailers |
-| Domain | The records above, `CheckIn::LumaImport`, `Gathering` (what events and conferences share for check-ins), `Job#apply_url`, `ProductReview` (the funnel, a query object) |
+| Domain | The records above, `CheckIn::LumaImport`, `Attendable` (what events and conferences share for check-ins), `Job#apply_url`, `ProductReview` (the funnel, a query object) |
 | Infrastructure | `Luma::Client#guests` |
 
 - Controllers find records through their owner (`current_user.job_alerts.find(...)`, `current_recruiter.company.introductions.visible_to_company.find(...)`), so access follows from the association and there is no policy layer.
@@ -52,7 +52,7 @@ New columns: `jobs.tracking_query`, `jobs.live_at`, `jobs.ruby_requirement`, `co
 
 **Speakers.** Talks show on the profile of the user that a `Person` links to. Only an accepted invitation or an organizer makes this link. The GitHub login in a speaker's links is a hint for the organizer in Avo, because an old login can have a new owner.
 
-**Attendance.** `CheckInsImportJob` runs every hour and takes a few ended gatherings, the least recently attempted first: the ones never imported, and the ones that ended in the last week. `CheckIn::LumaImport` reads all pages first, then replaces the check-ins of the gathering in one transaction. An answer with no check-ins does not replace the ones that we have; the import reports it. When Luma answers 429, the run stops and the next hour goes on. The attendance of a user is a query: the check-ins with a digest of one of the user's confirmed addresses. So a new address, or a late check-in, needs no other step. A guest counts when a ticket of that guest is checked in. `Event::LumaSync` writes `conferences.luma_id`, since the conferences have Luma pages of their own.
+**Attendance.** `CheckInsImportJob` runs every hour and takes a few ended gatherings, the least recently attempted first: the ones never imported, and the ones that ended in the last week, each at most once a day. `CheckIn::LumaImport` reads all pages first, then replaces the check-ins of the gathering in one transaction. An answer with no check-ins does not replace the ones that we have. When Luma answers 429, the run stops and the next hour goes on. The attendance of a user is a query: the check-ins with a digest of one of the user's confirmed addresses. So a new address, or a late check-in, needs no other step. A guest counts when a ticket of that guest is checked in. `Event::LumaSync` writes `conferences.luma_id`, since the conferences have Luma pages of their own.
 
 **An extra address.** The person adds an address and gets a link to it. The link opens a page with a "Confirm" button, which works only in the session of the user who added the address.
 

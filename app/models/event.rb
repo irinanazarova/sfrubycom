@@ -1,4 +1,5 @@
 class Event < ApplicationRecord
+  include Attendable
   include Revisable
 
   KINDS = %w[meetup workshop hackathon social community].freeze
@@ -22,6 +23,7 @@ class Event < ApplicationRecord
   scope :hosted, -> { where(kind: HOSTED_KINDS) }
   scope :not_over, ->(now = Time.current) { where(ends_at: now..) }
   scope :over, ->(now = Time.current) { where(ends_at: ...now) }
+  scope :ended_since, ->(time) { where(ends_at: time..) }
   scope :recordable, -> { over.meetup.or(where(id: Video.meetup_recordings.select(:event_id))) }
   scope :latest_first, -> { order(starts_at: :desc) }
   scope :soonest_first, -> { order(:starts_at) }

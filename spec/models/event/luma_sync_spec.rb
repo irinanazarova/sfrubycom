@@ -28,6 +28,12 @@ describe Event::LumaSync do
     expect(Event.pluck(:luma_id)).to contain_exactly("evt-1", "evt-2", "evt-3", "evt-6")
   end
 
+  it "keeps the Luma id of a conference, for its check-ins" do
+    sync.call
+
+    expect(conference.reload.luma_id).to eq("evt-4")
+  end
+
   it "guesses the host, the kind and the conference of a new event" do
     sync.call
 

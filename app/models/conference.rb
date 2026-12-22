@@ -1,4 +1,5 @@
 class Conference < ApplicationRecord
+  include Attendable
   include Revisable
 
   FIRST_YEAR = 2025
@@ -18,11 +19,14 @@ class Conference < ApplicationRecord
 
   validates :year, :name, :starts_on, :ends_on, :venue, :luma_url, presence: true
   validates :year, uniqueness: true
+  validates :luma_id, uniqueness: true, allow_nil: true
   validates :time_zone, inclusion: {in: TZInfo::Timezone.all_identifiers}
   validates :luma_url, format: {with: HTTPS_URL}
   validates :ends_on, comparison: {greater_than_or_equal_to: :starts_on, message: :before_start}, allow_nil: true, if: :starts_on?
 
   scope :not_over, ->(today = Date.current) { where(ends_on: today..) }
+  scope :over, ->(now = Time.current) { where(ends_on: ...now.to_date) }
+  scope :ended_since, ->(time) { where(ends_on: time.to_date..) }
   scope :sponsored, -> { where(id: SponsorTier.sponsoring.where.associated(:sponsorships).select(:conference_id)) }
 
   def self.upcoming(today = Date.current) = soonest(today) || latest
