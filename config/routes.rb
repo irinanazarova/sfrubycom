@@ -8,8 +8,9 @@ Rails.application.routes.draw do
   get "llms.txt", to: "llms#show", as: :llms_txt, format: false, defaults: {format: :md}
   get "llms-full.txt", to: "llms#full", as: :llms_full_txt, format: false, defaults: {format: :md}
   get "index", to: "home#show", format: true, constraints: {format: :md}
-  get "*page/index", format: true, constraints: {format: :md}, to: redirect { |params, request|
-    ["/#{params[:page]}.md", request.query_string.presence].compact.join("?")
+  get "*page/index", format: true, constraints: {format: :md}, to: redirect { |_params, request|
+    encoded_page_path = request.path.squeeze("/").delete_suffix("/index.md")
+    ["#{encoded_page_path}.md", request.query_string.presence].compact.join("?")
   }
 
   namespace :api do

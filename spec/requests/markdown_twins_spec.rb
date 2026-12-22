@@ -104,6 +104,24 @@ describe "/index.md" do
   end
 end
 
+describe "/%2Fevil.example/jobs/index.md" do
+  describe "GET /" do
+    let(:request) { get "/%2Fevil.example/jobs/index.md" }
+
+    it "stays on this site" do
+      is_expected.to redirect_to("/%2Fevil.example/jobs.md")
+    end
+  end
+end
+
+describe "/a%20page/index.md" do
+  describe "GET /" do
+    let(:request) { get "/a%20page/index.md" }
+
+    it { is_expected.to redirect_to("/a%20page.md") }
+  end
+end
+
 describe "/jobs/index.md" do
   describe "GET /" do
     let(:params) { {} }

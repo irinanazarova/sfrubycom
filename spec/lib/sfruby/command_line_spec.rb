@@ -39,6 +39,11 @@ describe SFRuby::CommandLine do
       expect(stderr.string).to include("update takes no options: --dry-run")
     end
 
+    it "reports a file that it cannot read" do
+      expect(command_line.run(["update", "jobs", "rails-engineer-acme", "description=@#{Dir.tmpdir}"])).to eq(1)
+      expect(stderr.string).to include("Is a directory")
+    end
+
     it "explains how to send a text that starts with a bracket" do
       expect(command_line.run(["update", "jobs", "rails-engineer-acme", "title=[Urgent] Lead"])).to eq(1)
       expect(stderr.string).to include("ATTR=@path")

@@ -16,7 +16,7 @@ class Luma::Client
       cursor = nil
       loop do
         page = get(LIST_EVENTS_PATH, calendar_api_id: calendar_id, pagination_cursor: cursor)
-        page.fetch("entries").each { yielder << it.fetch("event") }
+        page.fetch("entries").each { yielder << it["event"] }
         break unless page["has_more"]
 
         cursor = page.fetch("next_cursor")

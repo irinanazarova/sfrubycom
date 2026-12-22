@@ -15,6 +15,10 @@ class Api::BaseController < ActionController::API
     render json: {error: "The database refused these values: #{error.cause.message}"}, status: :unprocessable_content
   end
 
+  rescue_from ActiveModel::RangeError do |error|
+    render json: {error: "The database refused these values: #{error.message}"}, status: :unprocessable_content
+  end
+
   private
 
   attr_reader :api_token

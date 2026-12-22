@@ -17,6 +17,12 @@ describe "/api/news_items" do
       expect(response.parsed_body["error"]).to start_with("The database refused these values")
     end
 
+    specify "with a number that is too large for the database" do
+      form_params[:company_id] = 10**20
+
+      is_expected.to have_http_status(:unprocessable_content)
+    end
+
     specify "without a position" do
       form_params[:position] = nil
 

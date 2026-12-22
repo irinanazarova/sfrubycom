@@ -1,6 +1,9 @@
 class Api::RecordsController < Api::BaseController
   DEFAULT_LIMIT = 100
   MAX_LIMIT = 500
+  MAX_OFFSET = 1_000_000
+  WHOLE_NUMBER = /\A-?\d+\z/
+  BOOLEANS = [true, false, "true", "false"].freeze
 
   class_attribute :model
   class_attribute :key_attribute, default: :id
@@ -48,16 +51,23 @@ class Api::RecordsController < Api::BaseController
   end
 
   def reject_malformed_values
-    malformed = sent_attributes.keys.reject { well_formed?(it, sent_attributes[it]) }
+    malformed = sent_attributes.keys.reject { well_formed?(model.type_for_attribute(it), sent_attributes[it]) }
     return if malformed.empty?
 
-    render json: {error: "Malformed: #{malformed.join(", ")}. A list attribute takes a list of plain values, [] to empty it. Any other attribute takes one plain value."}, status: :unprocessable_content
+    names_with_types = malformed.map { "#{it} (#{model.type_for_attribute(it).type})" }.join(", ")
+    render json: {error: "Malformed: #{names_with_types}. A date is written as 2026-12-31, and json is a list of plain values, [] to empty it."}, status: :unprocessable_content
   end
 
-  def well_formed?(name, value)
-    return plain?(value) unless list_attribute?(name)
+  def well_formed?(type, value)
+    return value.is_a?(Array) && value.all? { plain?(it) } if type.type == :json
+    return true if value.nil? || value == ""
 
-    value.is_a?(Array) && value.all? { plain?(it) }
+    case type.type
+    when :date, :datetime then value.is_a?(String) && type.cast(value).present?
+    when :integer then WHOLE_NUMBER.match?(value.to_s)
+    when :boolean then BOOLEANS.include?(value)
+    else plain?(value)
+    end
   end
 
   def plain?(value) = !value.is_a?(Array) && !value.is_a?(ActionController::Parameters)
@@ -77,5 +87,5 @@ class Api::RecordsController < Api::BaseController
 
   def limit = params.fetch(:limit, DEFAULT_LIMIT).to_i.clamp(1, MAX_LIMIT)
 
-  def offset = params[:offset].to_i.clamp(0..)
+  def offset = params[:offset].to_i.clamp(0, MAX_OFFSET)
 end

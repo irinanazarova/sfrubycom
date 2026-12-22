@@ -34,7 +34,7 @@ class Job::BoardScan
     result.proposed.concat(proposed)
     result.gone.concat(gone)
   rescue => error
-    Rails.error.report(error, handled: true)
+    Rails.error.report(error, handled: true, context: {job_board: board.org})
     record_failure(board)
   end
 

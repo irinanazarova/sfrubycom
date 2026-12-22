@@ -64,7 +64,7 @@ module SFRuby
         return 1
       end
       0
-    rescue ApiClient::Error, UsageError, Errno::ENOENT => e
+    rescue ApiClient::Error, UsageError, SystemCallError => e
       @stderr.puts e.message
       1
     end
@@ -113,7 +113,7 @@ module SFRuby
       return list_of(value) if value.start_with?(LIST_VALUE_START)
 
       file = FILE_VALUE.match(value)
-      file ? File.read(file[:path]) : value
+      file ? File.read(file[:path]).chomp : value
     end
 
     def list_of(value)
