@@ -4,7 +4,7 @@
 <% abstract = talk.display_abstract %>
 <% links = speakers.flat_map { it.person.social_links } %>
 
-### <%= speakers.map { it.person.name }.to_sentence.presence || talk.display_title %><%= " (keynote)" if talk.keynote? %>
+### <%= talk.speaker_names.to_sentence.presence || talk.display_title %><%= " (keynote)" if talk.keynote? %>
 <% speakers.each do |speaker| %>
 <% if speaker.company || speaker.role %>
 

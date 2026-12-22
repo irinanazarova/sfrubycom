@@ -137,7 +137,7 @@
 <section id="recap" class="recap" aria-labelledby="recap-title">
   <div class="inner">
     <div class="head">
-      <span class="plate px-plate px-font text-pixel-8"><%= l(conference.starts_on, format: :month_day) %>-<%= conference.ends_on.day %>, <%= conference.year %> · <%= conference.venue %></span>
+      <span class="plate px-plate px-font text-pixel-8"><%= conference_dates(conference) %> · <%= conference.venue %></span>
       <h2 id="recap-title" class="title px-font text-hero-title">Thank you, <%= conference.year %></h2>
       <p class="lede text-lead">Thank you to every speaker, sponsor, volunteer and attendee. The talks are out. Photos are coming.</p>
     </div>

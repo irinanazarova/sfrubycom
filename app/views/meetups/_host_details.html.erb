@@ -211,7 +211,7 @@
       <h3 class="heading px-font text-pixel-8">Ruby &amp; Rails Ecosystem</h3>
       <p class="prose text-body-sm"><%= profile.ruby_ecosystem %></p>
       <% if profile.ruby_source_url %>
-        <a href="<%= profile.ruby_source_url %>" target="_blank" rel="noopener noreferrer" class="source text-body-sm"><%= svg "ph/book-open-light" %> Read more: <%= profile.ruby_source_label || display_host(profile.ruby_source_url) %></a>
+        <a href="<%= profile.ruby_source_url %>" target="_blank" rel="noopener noreferrer" class="source text-body-sm"><%= svg "ph/book-open-light" %> Read more: <%= profile.ruby_source_label || display_url(profile.ruby_source_url) %></a>
       <% end %>
       <% if company.open_source_projects.any? %>
         <ul class="projects">

@@ -2,6 +2,8 @@ class Event < ApplicationRecord
   include Revisable
 
   KINDS = %w[meetup workshop hackathon social community].freeze
+  HOSTED_KINDS = %w[meetup workshop].freeze
+  UTC_DATE_SPREAD_DAYS = 1
 
   belongs_to :host_company, class_name: "Company", optional: true, inverse_of: :hosted_events
   belongs_to :conference, optional: true
@@ -9,23 +11,20 @@ class Event < ApplicationRecord
   has_many :videos, dependent: :nullify
   has_many :photo_albums, dependent: :nullify
 
-  HOSTED_KINDS = %w[meetup workshop].freeze
-  COVER_URL_FORMAT = %r{\Ahttps://\S+\z}
-  UTC_DATE_SPREAD_DAYS = 1
-
   enum :kind, KINDS.index_with(&:itself), validate: true
-
-  scope :hosted, -> { where(kind: HOSTED_KINDS) }
-  scope :not_over, ->(now = Time.current) { where(ends_at: now..).order(:starts_at) }
-
-  def self.next_meetup(now = Time.current) = not_over(now).meetup.first
 
   validates :luma_id, :luma_url, :name, :starts_at, :ends_at, :time_zone, presence: true
   validates :luma_id, :luma_url, uniqueness: true
   validates :time_zone, inclusion: {in: TZInfo::Timezone.all_identifiers}
-  validates :cover_url, format: {with: COVER_URL_FORMAT}, allow_blank: true
+  validates :cover_url, format: {with: HTTPS_URL}, allow_blank: true
   validates :spots_remaining, numericality: {only_integer: true, greater_than_or_equal_to: 0}, allow_nil: true
   validates :ends_at, comparison: {greater_than_or_equal_to: :starts_at}, if: -> { starts_at && ends_at }
+
+  scope :hosted, -> { where(kind: HOSTED_KINDS) }
+  scope :not_over, ->(now = Time.current) { where(ends_at: now..) }
+  scope :soonest_first, -> { order(:starts_at) }
+
+  def self.next_meetup(now = Time.current) = not_over(now).meetup.soonest_first.first
 
   def self.on_local_date(date)
     where(starts_at: (date - UTC_DATE_SPREAD_DAYS).beginning_of_day..(date + UTC_DATE_SPREAD_DAYS).end_of_day).find { it.local_date == date }

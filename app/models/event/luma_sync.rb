@@ -44,7 +44,7 @@ class Event::LumaSync
       time_zone: luma.fetch("timezone"),
       venue: address["description"].presence || address["address"],
       address: address["full_address"],
-      cover_url: luma["cover_url"].to_s[Event::COVER_URL_FORMAT],
+      cover_url: luma["cover_url"].to_s[Event::HTTPS_URL],
       registration_open: luma["registration_open"] == true,
       spots_remaining: (luma["spots_remaining"].clamp(0..) if luma["spots_remaining"].is_a?(Integer))
     }

@@ -35,9 +35,8 @@ Every talk is on YouTube. The full library: <%= markdown_url(videos_path) %>.
 <%= [l(video.recorded_on, format: :long_month_day_year), video.event.host_company&.name || video.event.venue].compact.join(" · ") %>. Full video: <%= video.watch_url %>
 
 <% video.chapters.each do |chapter| %>
-<% speakers = chapter.talk.speakers %>
-<% companies = speakers.filter_map(&:company).map(&:name).uniq %>
-- [<%= chapter.talk.display_title %>](<%= chapter.watch_url %>), by <%= speakers.map { it.person.name }.to_sentence %><%= ", #{companies.join(", ")}" if companies.any? %>
+<% companies = chapter.talk.speaker_company_names %>
+- [<%= chapter.talk.display_title %>](<%= chapter.watch_url %>), by <%= chapter.talk.speaker_names.to_sentence %><%= ", #{companies.join(", ")}" if companies.any? %>
 <% end %>
 <% end %>
 <% end %>

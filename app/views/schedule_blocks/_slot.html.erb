@@ -128,7 +128,7 @@
     <button type="button" class="open" commandfor="<%= sheet_id %>" command="show-modal" aria-haspopup="dialog">
       <span class="title text-card-title"><%= talk.display_title %></span>
       <% if speakers.any? %>
-        <span class="byline text-body-sm"><span class="speaker"><%= speakers.map { it.person.name }.to_sentence %></span><%= ", #{speakers.first.company.name}" if speakers.one? && speakers.first.company %></span>
+        <span class="byline text-body-sm"><span class="speaker"><%= talk.speaker_names.to_sentence %></span><%= ", #{speakers.first.company.name}" if speakers.one? && speakers.first.company %></span>
       <% end %>
     </button>
     <% if video %>

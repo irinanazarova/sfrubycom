@@ -6,5 +6,5 @@ class CloudCard < ApplicationRecord
   has_one_attached :sprite
 
   validates :person_name, presence: true
-  validates :url, presence: true, uniqueness: {scope: :team_id}, format: {with: %r{\Ahttps://\S+\z}}
+  validates :url, presence: true, uniqueness: {scope: :team_id}, format: {with: HTTPS_URL}
 end

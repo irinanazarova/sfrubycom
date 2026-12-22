@@ -7,13 +7,15 @@ module ScheduleHelper
     "#{l(starts_at, format: same_half_of_day ? :clock_without_meridiem : :clock_lowercase)}-#{l(ends_at, format: :clock_lowercase)}"
   end
 
-  def conference_dates(conference) = "#{conference_days(conference)}, #{conference.ends_on.year}"
+  def conference_dates(conference) = "#{conference_dates_without_year(conference)}, #{conference.ends_on.year}"
 
-  def conference_days(conference)
+  def conference_dates_without_year(conference)
     first_day, last_day = conference.starts_on, conference.ends_on
-    return l(first_day, format: :month_day) if first_day == last_day
+    first_text = l(first_day, format: :month_day)
+    return first_text if first_day == last_day
 
-    "#{l(first_day, format: :month_day)}-#{(first_day.month == last_day.month) ? last_day.day : l(last_day, format: :month_day)}"
+    same_month = first_day.month == last_day.month
+    "#{first_text}-#{same_month ? last_day.day : l(last_day, format: :month_day)}"
   end
 
   def day_anchor(day) = "day#{day.number}"

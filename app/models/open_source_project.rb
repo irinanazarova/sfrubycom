@@ -5,5 +5,5 @@ class OpenSourceProject < ApplicationRecord
 
   validates :name, :url, presence: true
   validates :name, uniqueness: {scope: :company_id}
-  validates :url, format: {with: %r{\Ahttps?://\S+\z}}
+  validates :url, format: {with: WebUrlValidator::FORMAT}
 end

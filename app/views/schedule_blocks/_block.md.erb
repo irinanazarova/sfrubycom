@@ -7,7 +7,7 @@
 <% block.slots.each do |slot| %>
 <% talk = slot.talk %>
 <% speakers = talk.speakers %>
-  - <%= "#{conference_time(slot.starts_at, conference)}: " if block.timed_slots? %>**<%= talk.display_title %>**<%= ", #{speakers.map { it.person.name }.to_sentence}" if speakers.any? %><%= " (#{speakers.first.company.name})" if speakers.one? && speakers.first.company %><%= ". Video: #{talk.video.watch_url}" if talk.video %>
+  - <%= "#{conference_time(slot.starts_at, conference)}: " if block.timed_slots? %>**<%= talk.display_title %>**<%= ", #{talk.speaker_names.to_sentence}" if speakers.any? %><%= " (#{speakers.first.company.name})" if speakers.one? && speakers.first.company %><%= ". Video: #{talk.video.watch_url}" if talk.video %>
 <% end %>
 <% if group %>
   - Meanwhile, <%= t(group.audience, scope: "schedule.audiences") %>: conversation group "<%= group.title %>", <%= group.host_names.any? ? "with #{group.host_names.to_sentence(two_words_connector: " and ", last_word_connector: " and ")}" : "host to be confirmed" %>

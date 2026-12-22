@@ -37,10 +37,10 @@ class Astro::JobComments::ListingSection
   end
 
   def read_role(text)
-    return read_url(text) if Job::URL_FORMAT.match?(text)
+    return read_url(text) if WebUrlValidator::FORMAT.match?(text)
 
     title, *details = text.split(PART_SEPARATOR)
-    url = details.pop if Job::URL_FORMAT.match?(details.last.to_s)
+    url = details.pop if WebUrlValidator::FORMAT.match?(details.last.to_s)
     url ? add(title, details, url) : @role = Role.new(title:, details:)
   end
 

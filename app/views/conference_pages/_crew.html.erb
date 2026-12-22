@@ -131,7 +131,7 @@
 
 <% max_people_per_island = 6 %>
 <% with_sprites = members.select { it.sprite.attached? } %>
-<% islands = with_sprites.empty? ? [] : with_sprites.in_groups(with_sprites.size.fdiv(max_people_per_island).ceil, false) %>
+<% islands = with_sprites.empty? ? [] : with_sprites.in_groups(with_sprites.size.ceildiv(max_people_per_island), false) %>
 
 <section id="crew" class="crew px-sky-grad-sunset" aria-labelledby="crew-title">
   <img src="/px-cloud-lg.png" alt="" width="72" height="28" class="cloud cloud-lg px-float">

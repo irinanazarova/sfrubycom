@@ -1,9 +1,8 @@
 module EventsHelper
   def registration_status(event)
-    if !event.registration_open? then nil
-    elsif event.fully_booked? then "Fully booked"
-    elsif event.spots_left? then "#{pluralize(event.spots_remaining, "spot")} left"
-    else "Registration open"
-    end
+    return unless event.registration_open?
+    return "Fully booked" if event.fully_booked?
+
+    event.spots_left? ? "#{pluralize(event.spots_remaining, "spot")} left" : "Registration open"
   end
 end

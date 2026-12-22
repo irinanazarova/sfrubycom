@@ -70,7 +70,7 @@ organizer approves them in Avo, and an `after_commit` on approval posts to Slack
 ## Phases
 
 1. **Read-only slices, imported from the Astro files.** `/startups` first (29 records, one model, no bots), then
-   `/jobs` with its filters as Herb client state, then `/meetup`, `/videos`, `/news` with RSS. Each slice: model,
+   `/jobs` with its filters in the URL, then `/meetup`, `/videos`, `/news` with RSS. Each slice: model,
    import task, controller, views, Avo resource, request spec with N+1 checks, Lookbook previews, and a screenshot
    diff against the Astro page.
 2. **Live data.** Luma sync and the CFP feed as recurring Solid Queue jobs; Avo becomes the place to edit.

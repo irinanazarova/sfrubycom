@@ -4,10 +4,8 @@
 <% provide :description, "Free tickets to the San Francisco Ruby Conference 2026 for students learning Ruby. Recent grads and career changers are welcome to apply too." %>
 <% application_url = CommunityConfig.scholarship_application_url %>
 <% email = CommunityConfig.conference_email %>
-<% deadline = Date.new(2026, 10, 30).in_time_zone(AppConfig.time_zone).end_of_day %>
-<% deadline_display = "#{deadline.strftime("%B %-d, %-l:%M %P")} Pacific" %>
-<% days_left = ((deadline - Time.current) / 1.day).floor %>
-<% deadline_status = if Time.current > deadline
+<% days_left = ((scholarship_deadline - Time.current) / 1.day).floor %>
+<% deadline_status = if Time.current > scholarship_deadline
   "applications are now closed"
 elsif days_left.positive?
   "#{pluralize(days_left, "day")} left"
@@ -18,7 +16,7 @@ end %>
   {question: "Who can apply?", answer: "The program is for students first: high school, college, or bootcamp. Recent grads, career changers, and self-taught developers are welcome to apply too."},
   {question: "Do I need Ruby experience?", answer: "No. Many scholars have never written a line of Ruby. Curiosity is enough."},
   {question: "What does the scholarship cover?", answer: "A free ticket to all three days of the conference, November 10–12, 2026 at SFJAZZ. Travel, lodging, and meals are not included."},
-  {question: "When will I hear back?", answer: "We review applications as they come in and reply to everyone within a few days of the deadline, #{deadline_display}."},
+  {question: "When will I hear back?", answer: "We review applications as they come in and reply to everyone within a few days of the deadline, #{scholarship_deadline_text}."},
   {question: "Do I need to live in the U.S.?", answer: "No. You can apply from anywhere, as long as you can be in San Francisco for the conference."},
   {question: "I'll need a U.S. visa to attend. Can you help?", answer: "Unfortunately, we're unable to support the visa process this year, including invitation letters. You're welcome to apply from outside the U.S. if you can already travel here, for example with a valid U.S. visa or through the Visa Waiver Program (ESTA)."},
   {question: "I have accessibility needs. Can you accommodate them?", answer: "Yes. Tell us in your application and we'll do our best."},
@@ -191,7 +189,7 @@ end %>
   <%= render "shared/hero_stats", aria_label: "The 2026 scholarship", stats: [
     {value: "Free", label: "Ticket"},
     {value: "Nov 10–12", label: "SFJAZZ", tone: "coin"},
-    {value: deadline.strftime("%b %-d"), label: "Apply by", tone: "sky"}
+    {value: scholarship_deadline.strftime("%b %-d"), label: "Apply by", tone: "sky"}
   ] %>
   <a href="<%= application_url %>" target="_blank" rel="noopener noreferrer" class="apply px-btn px-btn--gold px-font text-pixel-9 tap-press">Apply</a>
 <% end %>
@@ -251,7 +249,7 @@ end %>
   <section aria-labelledby="timeline-title">
     <h2 id="timeline-title" class="heading px-font text-pixel-title">Timeline</h2>
     <div class="panel px-card">
-      <p class="text text-body"><strong class="strong">Apply by <%= deadline_display %></strong> <span class="status">(<%= deadline_status %>)</span>. We review applications as they come in and reply to everyone within a few days of the deadline.</p>
+      <p class="text text-body"><strong class="strong">Apply by <%= scholarship_deadline_text %></strong> <span class="status">(<%= deadline_status %>)</span>. We review applications as they come in and reply to everyone within a few days of the deadline.</p>
     </div>
   </section>
 

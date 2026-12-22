@@ -2,7 +2,6 @@ class Job < ApplicationRecord
   include Revisable
 
   STATUSES = %w[pending_review held live archived].freeze
-  URL_FORMAT = %r{\Ahttps?://\S+\z}
   STATUS_DETAILS_CLEARED = {hold_reason: nil, archived_at: nil, archive_reason: nil, replaced_by: nil, gone_from_board_at: nil}.freeze
   WORK_TYPES = %w[remote hybrid onsite].freeze
   GEOS = %w[sf-bay california remote-us].freeze
@@ -19,7 +18,8 @@ class Job < ApplicationRecord
   CALIFORNIA = /los angeles|santa monica|irvine|san diego|fresno|sacramento|santa barbara|newport beach|rocklin|el segundo|orange county/
   OTHER_CITY = /new york|nyc|denver|chicago|seattle|austin|boston|portland|post falls|grand rapids/
   CITY = Regexp.union(BAY_AREA, CALIFORNIA, OTHER_CITY)
-  ONSITE = /in-person|on-site|onsite/
+  WORK_TYPE_PATTERNS = {"hybrid" => /hybrid/, "onsite" => /in-person|on-site|onsite/, "remote" => /remote/}.freeze
+  GEO_WHEN_UNSTATED = "sf-bay"
 
   MANAGER_TITLE = /\bhead of\b|\bmanager\b|\bdirector\b|\bvp\b|\bvice president\b|\bcto\b/
   STAFF_TITLE = /principal|staff/
@@ -45,7 +45,7 @@ class Job < ApplicationRecord
   validates :hold_reason, presence: true, if: :held?
   validates :archive_reason, presence: true, if: :archived?
   validate :replaced_by_another_live_job, if: -> { replaced_by && will_save_change_to_replaced_by_id? }
-  validates :url, format: {with: URL_FORMAT}
+  validates :url, format: {with: WebUrlValidator::FORMAT}
   validate :chips_known
 
   scope :gone_from_board, -> { where.not(gone_from_board_at: nil) }
@@ -53,9 +53,12 @@ class Job < ApplicationRecord
 
   def self.chip_kind(chip) = CHIP_KINDS.find { |_, chips| chips.include?(chip) }&.first
 
-  def to_param = slug
+  def self.unused_slug(base)
+    numbered = (2..).lazy.map { "#{base}-#{it}" }
+    [base].chain(numbered).find { !exists?(slug: it) }
+  end
 
-  def self.unused_slug(base) = (1..).lazy.map { (it == 1) ? base : "#{base}-#{it}" }.find { !exists?(slug: it) }
+  def to_param = slug
 
   def approve(posted_on_if_blank: Date.current) = change_status("live", posted_on: posted_on || posted_on_if_blank)
 
@@ -78,23 +81,16 @@ class Job < ApplicationRecord
   end
 
   def work_types
-    place = location.downcase
-    types = []
-    types << "hybrid" if place.include?("hybrid")
-    types << "onsite" if ONSITE.match?(place)
-    types << "remote" if place.include?("remote")
-    types << "onsite" if types.empty? || (CITY.match?(place) && types == ["remote"])
-    types.uniq
+    named = WORK_TYPE_PATTERNS.select { |_, pattern| pattern.match?(place) }.keys
+    office_implied = named.empty? || (named == ["remote"] && CITY.match?(place))
+    office_implied ? [*named, "onsite"] : named
   end
 
   def geos
-    place = location.downcase
-    regions = []
-    if BAY_AREA.match?(place) then regions << "sf-bay"
-    elsif CALIFORNIA.match?(place) then regions << "california"
-    end
-    regions << "remote-us" if place.include?("remote")
-    regions.presence || (OTHER_CITY.match?(place) ? [] : ["sf-bay"])
+    named = [california_region, ("remote-us" if place.include?("remote"))].compact
+    return named if named.any? || OTHER_CITY.match?(place)
+
+    [GEO_WHEN_UNSTATED]
   end
 
   def disclosed_salary? = SALARY_FIGURE.match?(salary.to_s)
@@ -109,6 +105,15 @@ class Job < ApplicationRecord
   def ordered_chips = chips.sort_by.with_index { |chip, index| [CHIP_KINDS.keys.index(self.class.chip_kind(chip)), index] }
 
   private
+
+  def place = location.downcase
+
+  def california_region
+    case place
+    when BAY_AREA then "sf-bay"
+    when CALIFORNIA then "california"
+    end
+  end
 
   def title_level
     case title.downcase

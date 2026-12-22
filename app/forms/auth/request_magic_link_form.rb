@@ -8,14 +8,7 @@ module Auth
 
     def submit!
       user = User.find_by(email:)
-      return true unless user
-
-      token = MagicLink.generate_for(user)
-
-      ActiveRecord.after_all_transactions_commit do
-        UserMailer.with(user:).magic_link(token).deliver_later
-      end
-
+      UserMailer.with(user:).magic_link(MagicLink.generate_for(user)).deliver_later if user
       true
     end
   end

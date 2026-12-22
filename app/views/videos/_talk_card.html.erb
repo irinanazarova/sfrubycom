@@ -103,7 +103,7 @@
   <span class="thumbnail">
     <%= image_tag video.thumbnail_url, alt: "", width: 480, height: 360, loading: "lazy", class: "thumbnail-image" %>
     <% if video.duration %>
-      <span class="duration px-plate px-font text-pixel-8"><%= video.duration.in_minutes.round %> min</span>
+      <span class="duration px-plate px-font text-pixel-8"><%= video_duration(video) %></span>
     <% end %>
   </span>
   <span class="text">
@@ -113,7 +113,7 @@
     <span class="title text-label"><%= talk.display_title %></span>
     <% if speakers.any? %>
       <span class="byline text-meta">
-        <span class="speaker"><%= speakers.map { it.person.name }.to_sentence %></span><% if (company = speakers.first.company) %>, <%= company.name %><% end %>
+        <span class="speaker"><%= talk.speaker_names.to_sentence %></span><% if (company = speakers.first.company) %>, <%= company.name %><% end %>
       </span>
     <% end %>
   </span>

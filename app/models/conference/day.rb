@@ -8,5 +8,5 @@ class Conference::Day < ApplicationRecord
   validates :date, presence: true, uniqueness: {scope: :conference_id}
   validates :date, inclusion: {in: ->(day) { day.conference.starts_on..day.conference.ends_on }, message: :outside_conference}, allow_nil: true, if: :conference
 
-  def number = (date - conference.starts_on).to_i + 1
+  def number = conference.day_number(date)
 end

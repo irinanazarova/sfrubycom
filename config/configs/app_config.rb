@@ -31,10 +31,5 @@ class AppConfig < ApplicationConfig
 
   private
 
-  def origin(host_name)
-    proto = ssl? ? "https://" : "http://"
-    port_addr = ":#{port}" unless port == 443 || port == 80
-
-    "#{proto}#{host_name}#{port_addr}"
-  end
+  def origin(host_name) = (ssl? ? URI::HTTPS : URI::HTTP).build(host: host_name, port:).to_s
 end
