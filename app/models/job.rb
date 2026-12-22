@@ -45,7 +45,7 @@ class Job < ApplicationRecord
   validates :hold_reason, presence: true, if: :held?
   validates :archive_reason, presence: true, if: :archived?
   validate :replaced_by_another_live_job, if: -> { replaced_by && will_save_change_to_replaced_by_id? }
-  validates :url, web_url: true
+  validates :url, format: {with: WebUrlValidator::FORMAT}
   validate :chips_known
 
   scope :gone_from_board, -> { where.not(gone_from_board_at: nil) }

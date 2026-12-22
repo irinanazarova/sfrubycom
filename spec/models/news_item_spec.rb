@@ -20,6 +20,12 @@ describe NewsItem do
       expect(item.lead_sentence).to eq("May 15-16. Blue Ridge Ruby returns to Asheville with two days of talks.")
     end
 
+    it "keeps going past a short lead when the rest ends in a quote" do
+      item = build(:news_item, summary: "Big news. The founder said \"We love Ruby.\"")
+
+      expect(item.lead_sentence).to eq("Big news. The founder said \"We love Ruby.\"")
+    end
+
     it "takes the whole summary when it has no sentence end" do
       expect(build(:news_item, summary: "Rails 8.2 is out").lead_sentence).to eq("Rails 8.2 is out")
     end
