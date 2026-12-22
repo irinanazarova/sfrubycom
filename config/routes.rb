@@ -22,7 +22,7 @@ Rails.application.routes.draw do
 
     resources :companies, :company_aliases, :host_profiles, :open_source_projects, :conferences, :people, :talks, :news_items, :news_item_reactions,
       :sponsor_tiers, :sponsorships, :sponsor_packages, :photo_albums, :conference_teams, :cloud_cards, :ticket_tiers, :jobs,
-      :conference_days, :schedule_blocks, :schedule_block_slots, :conversation_groups, :conference_crew_members,
+      :conference_days, :schedule_blocks, :schedule_block_slots, :conversation_groups, :conference_crew_members, :posts,
       only: %i[index show create update], concerns: :revisable
     resources :events, only: %i[index show update], concerns: :revisable
   end
@@ -44,6 +44,7 @@ Rails.application.routes.draw do
 
   draw :dev
 
+  mount Marksmith::Engine => Marksmith.configuration.mount_path
   mount_avo
 
   resource :meetup, only: :show
@@ -58,6 +59,11 @@ Rails.application.routes.draw do
   get "sponsor-2026", to: "sponsor_pages#sponsor_2026", as: :sponsor_2026
   get "sponsor-2027", to: "sponsor_pages#sponsor_2027", as: :sponsor_2027
   get "news/rss.xml", to: "news#rss", as: :news_rss, defaults: {format: :rss}
+  get "blog/rss.xml", to: "posts#rss", as: :blog_rss, defaults: {format: :rss}
+  resources :posts, only: %i[index show], path: "blog", param: :slug do
+    resource :star, only: :create
+  end
+  get "stars/callback", to: "stars#callback", as: :stars_callback
   resources :startups, only: :index
   resources :photo_albums, only: :index, path: "photos"
   get "about", to: "pages#about"

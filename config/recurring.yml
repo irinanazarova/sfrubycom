@@ -2,6 +2,9 @@ production:
   luma_sync:
     class: LumaSyncJob
     schedule: every hour at minute 5
+  repositories_sync:
+    class: RepositoriesSyncJob
+    schedule: every hour at minute 25
   job_board_scan:
     class: JobBoardScanJob
     schedule: every day at 6:23am America/Los_Angeles

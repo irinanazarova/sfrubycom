@@ -1,5 +1,5 @@
 class Video < ApplicationRecord
-  YOUTUBE_ID_FORMAT = /\A[\w-]{11}\z/
+  YOUTUBE_ID_FORMAT = YoutubeUrl::ID
   EMBED_RELATED_FROM_SAME_CHANNEL = {rel: 0}.freeze
 
   belongs_to :event, optional: true
@@ -22,6 +22,12 @@ class Video < ApplicationRecord
   def meetup_recording? = event.present?
 
   def conference_talk = chapters.first&.talk
+
+  def chapter_at(second)
+    return chapters.first if chapters.one?
+
+    chapters.select { it.start_second && it.start_second <= second }.last
+  end
 
   def duration = duration_seconds&.seconds
 

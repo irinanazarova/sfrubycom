@@ -24,6 +24,8 @@ class Talk < ApplicationRecord
 
   def display_abstract = published(cfp_abstract) || description
 
+  def held_on = event&.local_date || conference.starts_on
+
   def speaker_names = speakers.map { it.person.name }
 
   def speaker_company_names = speakers.filter_map(&:company).map(&:name).uniq
