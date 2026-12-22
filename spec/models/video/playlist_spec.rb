@@ -62,6 +62,14 @@ describe Video::Playlist do
     end
   end
 
+  describe "#playing?" do
+    it "marks one row when the first talk of a recording starts with the video" do
+      first_talk = create(:video_chapter, video: create(:video, recorded_on: Date.new(2026, 12, 15)), position: 0, start_second: 0)
+
+      expect(playlist.rows.select { playlist.playing?(it) }.map(&:chapter)).to eq([first_talk])
+    end
+  end
+
   describe "#categories" do
     it "counts the rows of each category that has any, in a fixed order" do
       expect(playlist.categories.map { [it.key, it.count] }).to eq([["studio", 1], ["meetups", 2], ["openmic", 1], ["keynotes", 1]])

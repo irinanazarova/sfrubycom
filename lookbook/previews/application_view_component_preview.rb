@@ -51,6 +51,10 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
     })
   end
 
+  def build_shortlist
+    Job::Shortlist.new([build_job, build_job(title: "New Grad Engineer")].each.with_index(1) { |job, id| job.assign_attributes(id:, company_id: id) })
+  end
+
   def build_news_item(headline: "Gusto raises $200M Series F at a $10B valuation", **attributes)
     NewsItem.new(slug: headline.parameterize, headline:, published_on: Date.new(2026, 11, 3), category: "funding", source: "TechCrunch",
       summary: "Gusto raised $200M led by Fidelity, at a $10B valuation. The round funds its payroll platform and 300 hires.",

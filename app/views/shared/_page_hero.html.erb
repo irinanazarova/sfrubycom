@@ -42,12 +42,14 @@
     .cloud-md {
       bottom: 1rem;
       left: -2.5rem;
+      display: none;
       width: 5rem;
       animation-delay: -3s;
 
       @media (width >= 40rem) {
         bottom: 2rem;
         left: auto;
+        display: block;
         right: -1.5rem;
         width: 7rem;
       }
@@ -55,12 +57,6 @@
       @media (width >= 48rem) {
         right: 5%;
         width: 9rem;
-      }
-
-      &:is([data-bottom="compact"] *) {
-        @media (width < 40rem) {
-          display: none;
-        }
       }
     }
 

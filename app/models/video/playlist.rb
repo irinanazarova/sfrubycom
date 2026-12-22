@@ -48,7 +48,7 @@ class Video::Playlist
     @playing ||= rows.find { it.key == [@youtube_id, @start_second] } || rows.find { it.video.youtube_id == @youtube_id } || results.first || rows.first
   end
 
-  def playing?(row) = row.key == playing&.key
+  def playing?(row) = row == playing
 
   def categories
     counts = rows.map(&:category).tally

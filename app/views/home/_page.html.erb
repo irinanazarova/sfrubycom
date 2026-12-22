@@ -1,4 +1,4 @@
-<%# locals: (conference:, ticket_tier:, sponsored_conference:, ticker_tiers:, skyline:, crowd:, recap_conference:, recap_videos:, next_meetup:, more_upcoming:, soonest_conference:) -%>
+<%# locals: (conference:, ticket_tier:, sponsored_conference:, ticker_tiers:, skyline:, crowd:, shortlist:, latest_post:, latest_recording:, lowest_sponsorship_usd:, recap_conference:, recap_videos:, next_meetup:, more_upcoming:, soonest_conference:) -%>
 
 <style scoped>
   @layer components {
@@ -162,6 +162,22 @@
   <%= render "home/hero", conference:, ticket_tier:, ticker_tiers:, sponsored_conference:, skyline:, crowd: %>
 <% else %>
   <%= render "shared/page_hero", title: "SF Ruby", lede: "Monthly meetups, talks, jobs, and the San Francisco Ruby Conference." %>
+<% end %>
+
+<% if conference %>
+  <%= render "home/sponsor_pitch", conference:, lowest_price_usd: lowest_sponsorship_usd %>
+<% end %>
+
+<% if shortlist.any? %>
+  <%= render "home/newest_jobs", shortlist:, roles_count: skyline.roles_count %>
+<% end %>
+
+<% if latest_post %>
+  <%= render "home/latest_post", post: latest_post %>
+<% end %>
+
+<% if latest_recording %>
+  <%= render "home/latest_recording", video: latest_recording %>
 <% end %>
 
 <% if recap_conference %>

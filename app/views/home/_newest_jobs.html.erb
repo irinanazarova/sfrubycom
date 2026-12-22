@@ -1,0 +1,89 @@
+<%# locals: (shortlist:, roles_count:) -%>
+
+<style scoped>
+  @layer components {
+    .columns {
+      display: grid;
+      gap: var(--gap-band-content);
+
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+        grid-auto-columns: minmax(0, 1fr);
+        grid-auto-flow: column;
+      }
+    }
+
+    .heading {
+      margin: 0 0 var(--gap-heading);
+      color: var(--color-text-strong);
+    }
+
+    .jobs {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .job {
+      display: block;
+      padding-block: var(--padding-card-compact);
+      border-top: var(--border-thin) solid var(--color-border);
+      color: var(--color-text-strong);
+      text-decoration: none;
+
+      &:hover .job-title {
+        text-decoration: underline;
+        text-underline-offset: var(--offset-underline);
+      }
+    }
+
+    .job-title {
+      display: block;
+      font-family: var(--font-display);
+    }
+
+    .job-meta {
+      display: block;
+      color: var(--color-text-secondary);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--gap-actions-wide);
+      margin-top: var(--gap-band-content);
+    }
+
+    .action {
+      padding: var(--padding-button-pixel-block) var(--padding-button-pixel-inline);
+    }
+  }
+</style>
+
+<%= render layout: "home/band", locals: {id: "newest-jobs", title: "New Ruby jobs", lede: "Hand-picked roles, from new grad to staff."} do %>
+  <div class="columns">
+    <% {"Just posted" => shortlist.newest, "Entry level" => shortlist.entry_level}.each do |heading, jobs| %>
+      <% next if jobs.empty? %>
+      <div>
+        <h3 class="heading text-section-title"><%= heading %></h3>
+        <ul class="jobs">
+          <% jobs.each do |job| %>
+            <li>
+              <a href="<%= jobs_path(anchor: job.slug) %>" class="job">
+                <span class="job-title text-label"><%= job.title %></span>
+                <span class="job-meta text-body-sm"><%= job.company.name %>, <%= job.location %></span>
+              </a>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+  </div>
+  <div class="actions">
+    <a href="<%= jobs_path %>" class="action px-btn px-btn--gold px-font text-pixel-10 tap-press">See all <%= pluralize(roles_count, "job") %></a>
+    <% if shortlist.entry_level.any? %>
+      <a href="<%= jobs_path(level: "entry") %>" class="action px-btn px-btn--white px-font text-pixel-10 tap-press">All entry-level jobs</a>
+    <% end %>
+  </div>
+<% end %>

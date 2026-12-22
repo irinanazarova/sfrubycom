@@ -1,0 +1,97 @@
+<%# locals: (video:) -%>
+
+<style scoped>
+  @layer components {
+    .recording {
+      display: grid;
+      gap: var(--gap-actions-wide);
+      align-items: start;
+
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--gap-band-content);
+      }
+    }
+
+    .thumbnail {
+      position: relative;
+      display: block;
+      aspect-ratio: 16 / 9;
+      background-color: var(--color-ink);
+    }
+
+    .thumbnail-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .play {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: var(--color-cloud);
+      font-size: var(--icon-lg);
+    }
+
+    .heading {
+      margin: 0 0 var(--gap-heading);
+      color: var(--color-text-strong);
+    }
+
+    .talks {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .talk {
+      display: block;
+      padding-block: var(--padding-card-compact);
+      border-top: var(--border-thin) solid var(--color-border);
+      color: var(--color-text-strong);
+      text-decoration: none;
+
+      &:hover .talk-title {
+        text-decoration: underline;
+        text-underline-offset: var(--offset-underline);
+      }
+    }
+
+    .talk-title {
+      display: block;
+      font-family: var(--font-display);
+    }
+
+    .talk-speakers {
+      display: block;
+      color: var(--color-text-secondary);
+    }
+  }
+</style>
+
+<%= render layout: "home/band", locals: {id: "latest-recording", title: "The last meetup, on video", lede: "Missed it? Watch every talk."} do %>
+  <div class="recording">
+    <a href="<%= video.watch_url %>" target="_blank" rel="noopener noreferrer" class="thumbnail px-card" aria-label="Watch <%= video.title %>">
+      <img src="<%= video.thumbnail_url %>" alt="" loading="lazy" class="thumbnail-image">
+      <span class="play"><%= svg "ph/play-fill" %></span>
+    </a>
+    <div>
+      <h3 class="heading text-section-title"><%= video.title %></h3>
+      <ol class="talks">
+        <% video.chapters.each do |chapter| %>
+          <li>
+            <a href="<%= chapter.watch_url %>" target="_blank" rel="noopener noreferrer" class="talk">
+              <span class="talk-title text-label"><%= chapter.talk.display_title %></span>
+              <span class="talk-speakers text-body-sm"><%= [chapter.talk.speaker_names.join(" & "), *chapter.talk.speaker_company_names].join(", ") %></span>
+            </a>
+          </li>
+        <% end %>
+      </ol>
+    </div>
+  </div>
+  <%= render "home/more_link", href: videos_path, label: "All videos" %>
+<% end %>

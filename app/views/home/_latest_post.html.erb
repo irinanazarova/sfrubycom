@@ -1,0 +1,6 @@
+<%# locals: (post:) -%>
+
+<%= render layout: "home/band", locals: {id: "latest-post", title: "From the blog", lede: "Notes on Ruby, Rails, AI and our community.", tone: "paper"} do %>
+  <%= render "posts/card", post:, cover_url: post.document.cover_url %>
+  <%= render "home/more_link", href: posts_path, label: "Read the blog" %>
+<% end %>
