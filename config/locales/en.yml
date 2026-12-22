@@ -27,9 +27,7 @@ en:
     errors:
       models:
         company:
-          attributes:
-            logo:
-              not_resizable: "must be a PNG, JPEG or WebP, so it can be resized"
+          not_resizable: "must be a PNG, JPEG or WebP, so it can be resized"
         job:
           attributes:
             replaced_by:
