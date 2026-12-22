@@ -540,7 +540,6 @@
 
 <%= render "sponsor_packages/inquiry_sheet", id: inquiry_id, year:, inquiry: "#{year} sponsorship", title: "Email us about sponsoring #{year}" %>
 <% @packages.each do |package| %>
-  <% price = package.price_usd ? number_to_currency(package.price_usd, precision: 0) : package.price_label || "custom quote" %>
-  <%= render "sponsor_packages/inquiry_sheet", id: dom_id(package, :inquiry), year:, inquiry: "#{package.name} (#{price})", title: contact_labels.fetch(package),
+  <%= render "sponsor_packages/inquiry_sheet", id: dom_id(package, :inquiry), year:, inquiry: "#{package.name} (#{short_sponsor_package_price(package)})", title: contact_labels.fetch(package),
     lede: "#{package.name}: #{sponsor_package_price(package)}. Email #{CommunityConfig.sponsorship_contact_name} to discuss availability and terms." %>
 <% end %>

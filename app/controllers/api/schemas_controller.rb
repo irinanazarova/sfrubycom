@@ -16,13 +16,13 @@ class Api::SchemasController < Api::BaseController
   def resource_schema(resource_path, actions)
     controller = "#{resource_path}_controller".camelize.constantize
     model = controller.model
-    required_names = required_attributes(model)
+    required = required_attribute_names(model)
 
     {
       resource: resource_path.delete_prefix("api/"),
       key: controller.key_attribute,
       actions:,
-      attributes: model.column_names.map { attribute_schema(model, it, writable: controller.writable_attributes.include?(it.to_sym), required: required_names.include?(it)) }
+      attributes: model.column_names.map { attribute_schema(model, it, writable: controller.writable_attributes.include?(it.to_sym), required: required.include?(it)) }
     }
   end
 
@@ -36,7 +36,7 @@ class Api::SchemasController < Api::BaseController
     }.compact
   end
 
-  def required_attributes(model)
+  def required_attribute_names(model)
     refused_blanks = model.new.tap(&:validate).errors.select { it.type == :blank }.map { it.attribute.to_s }
     foreign_keys = model.reflect_on_all_associations(:belongs_to).to_h { [it.name.to_s, it.foreign_key] }
     not_null_names = model.columns.select { !it.null && it.default.nil? }.map(&:name)

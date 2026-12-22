@@ -1,12 +1,9 @@
 class ApplicationForm
   include ActiveModel::API
   include ActiveModel::Attributes
+  include ActiveModel::Attributes::Normalization
 
   class << self
-    def before_validation(...)
-      set_callback(:validate, :before, ...)
-    end
-
     def model_name
       @model_name ||= ActiveModel::Name.new(self, nil, name.sub(/Form$/, ""))
     end

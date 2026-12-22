@@ -5,5 +5,5 @@ class OpenSourceProject < ApplicationRecord
 
   validates :name, :url, presence: true
   validates :name, uniqueness: {scope: :company_id}
-  validates :url, format: {with: WEB_URL}
+  validates :url, web_url: true
 end
