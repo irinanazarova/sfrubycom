@@ -9,7 +9,7 @@
       bottom: 0.25rem;
       left: 1rem;
       display: grid;
-      grid-template-rows: 4.25rem 1.25rem;
+      grid-template-rows: calc(4.25rem * var(--city-zoom)) calc(1.25rem * var(--city-zoom));
       grid-auto-columns: minmax(0, 1fr);
       grid-auto-flow: column;
       align-items: end;
@@ -43,12 +43,12 @@
       display: block;
       width: auto;
       max-width: none;
-      height: 4.25rem;
+      height: calc(4.25rem * var(--city-zoom));
     }
   }
 </style>
 
-<div class="crowd" aria-hidden="true">
+<div class="crowd" style="--city-zoom: 1" aria-hidden="true" data-city-crowd>
   <% cards.each do |card| %>
     <a href="<%= card.url %>" target="_blank" rel="noopener noreferrer" tabindex="-1" class="person" data-city-person="<%= card.person_name %>, <%= card.team.company.name %>">
       <%= image_tag polymorphic_url(card.sprite), alt: "", width: 73, height: 128, decoding: "async", fetchpriority: "low", class: "sprite" %>

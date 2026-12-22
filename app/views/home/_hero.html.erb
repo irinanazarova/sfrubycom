@@ -66,6 +66,10 @@
       @media (width >= 64rem) {
         padding: 6.5rem var(--padding-header-inline-lg) 19rem;
       }
+
+      @media (width >= 120rem) {
+        padding-top: 14svh;
+      }
     }
 
     .title {
@@ -77,10 +81,9 @@
     }
 
     .actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
       gap: var(--gap-actions-wide);
     }
 
@@ -114,21 +117,26 @@
       color: var(--color-text-on-sky);
       font-family: var(--font-display);
       text-shadow: var(--shadow-text-outlined);
-
-      @media (width >= 48rem) {
-        margin-bottom: 1.75rem;
-      }
+      text-wrap: balance;
 
       @media (width >= 64rem) {
-        max-width: var(--width-tagline-wide);
-        margin-bottom: 1.25rem;
+        max-width: none;
       }
     }
 
     .tickets {
       gap: var(--gap-cta);
+      max-width: 100%;
       padding: var(--padding-cta-block) var(--padding-cta-inline);
       text-align: start;
+
+      @media (width < 24rem) {
+        padding-inline: 1rem;
+
+        .px-coinslot {
+          display: none;
+        }
+      }
     }
 
     .tickets-text {
@@ -171,11 +179,16 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
       gap: var(--gap-inline) var(--gap-actions-wide);
       padding: var(--padding-card) var(--padding-header-inline-sm);
       background-color: var(--color-ink);
       color: var(--color-on-ink);
+      text-align: center;
+
+      @media (width >= 64rem) {
+        justify-content: space-between;
+      }
     }
 
     .caption {

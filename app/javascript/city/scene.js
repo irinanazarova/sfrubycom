@@ -1,7 +1,8 @@
 import { moonPhase, moonPosition, sunPosition } from "city/sky"
 import { buildingAt, layOutSkyline, seededRandom } from "city/skyline"
 
-export const CSS_PX_PER_PIXEL = 3
+export const SMALLEST_PIXEL_CSS_PX = 3
+const COMPOSED_FOR = { width: 480, height: 215 }
 
 const PROMENADE_HEIGHT = 25
 const BAY_HEIGHT = 17
@@ -71,8 +72,9 @@ export class Scene {
   }
 
   resize(cssWidth, cssHeight) {
-    this.width = this.canvas.width = Math.ceil(cssWidth / CSS_PX_PER_PIXEL)
-    this.height = this.canvas.height = Math.ceil(cssHeight / CSS_PX_PER_PIXEL)
+    this.pixelCssPx = Math.max(Math.floor(Math.min(cssWidth / COMPOSED_FOR.width, cssHeight / COMPOSED_FOR.height)), SMALLEST_PIXEL_CSS_PX)
+    this.width = this.canvas.width = Math.ceil(cssWidth / this.pixelCssPx)
+    this.height = this.canvas.height = Math.ceil(cssHeight / this.pixelCssPx)
     this.shore = this.height - PROMENADE_HEIGHT
     this.sky = null
     this.buildings = layOutSkyline(this.companies, this.width, {
@@ -80,13 +82,17 @@ export class Scene {
     })
   }
 
+  get zoom() {
+    return this.pixelCssPx / SMALLEST_PIXEL_CSS_PX
+  }
+
   buildingAt(cssX, cssY) {
-    return buildingAt(this.buildings, cssX / CSS_PX_PER_PIXEL, cssY / CSS_PX_PER_PIXEL)
+    return buildingAt(this.buildings, cssX / this.pixelCssPx, cssY / this.pixelCssPx)
   }
 
   get downtownCssX() {
     const pyramid = this.buildings.find((building) => building.pyramid)
-    return pyramid ? (pyramid.x + pyramid.width / 2) * CSS_PX_PER_PIXEL : 0
+    return pyramid ? (pyramid.x + pyramid.width / 2) * this.pixelCssPx : 0
   }
 
   draw(unixMs, chosen) {

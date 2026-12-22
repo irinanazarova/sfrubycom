@@ -19,6 +19,7 @@ export default {
   connect(element) {
     const canvas = element.querySelector("canvas")
     const panorama = element.querySelector("[data-city-panorama]")
+    const crowd = element.querySelector("[data-city-crowd]")
     const caption = element.querySelector("[data-city-caption]")
     const clock = element.querySelector("[data-city-clock]")
     const scene = new Scene(canvas, JSON.parse(element.dataset.city))
@@ -43,6 +44,7 @@ export default {
 
     function resize() {
       scene.resize(canvas.clientWidth, canvas.clientHeight)
+      crowd.style.setProperty("--city-zoom", scene.zoom)
       draw()
     }
 
