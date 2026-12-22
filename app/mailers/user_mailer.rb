@@ -1,7 +1,7 @@
 class UserMailer < ApplicationMailer
   def magic_link(token)
     @token = token
-    mail(to: params.fetch(:address), subject: t(".subject", app: AppConfig.app_name))
+    mail(to: params.fetch(:email), subject: t(".subject", app: AppConfig.app_name))
   end
 
   def email_confirmation

@@ -50,12 +50,12 @@
   <section class="section">
     <h2 class="heading text-section-title">What people see</h2>
     <p class="hint text-body-sm">
-      <% if @profile.published? %>
-        Your profile is public: <a href="<%= profile_path(@profile.handle) %>" class="link">sfruby.com/p/<%= @profile.handle %></a>.
+      <% if @profile.published_in_database %>
+        Your profile is public: <a href="<%= profile_path(@profile.handle_in_database) %>" class="link"><%= AppConfig.canonical_host %><%= profile_path(@profile.handle_in_database) %></a>.
       <% else %>
         Only you see this now. Publish it below when it looks right.
       <% end %>
-      <% unless @profile.shows_attendance? %>The events are hidden from others until you turn them on.<% end %>
+      <% unless @profile.shows_attendance_in_database %>The events are hidden from others until you turn them on.<% end %>
     </p>
     <%= render "profiles/profile", profile: @profile, talks: @profile.talks_newest_first, gatherings: current_user.attended_gatherings %>
   </section>

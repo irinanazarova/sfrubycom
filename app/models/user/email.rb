@@ -7,7 +7,7 @@ class User::Email < ApplicationRecord
 
   normalizes :email, with: -> { User.normalize_value_for(:email, it) }
 
-  validates :email, presence: true, format: {with: URI::MailTo::EMAIL_REGEXP}, uniqueness: {scope: :user_id}
+  validates :email, format: {with: URI::MailTo::EMAIL_REGEXP}, uniqueness: {scope: :user_id}
   validate :not_confirmed_elsewhere
 
   scope :confirmed, -> { where.not(confirmed_at: nil) }
@@ -19,6 +19,7 @@ class User::Email < ApplicationRecord
   private
 
   def not_confirmed_elsewhere
-    errors.add(:email, :taken) if email? && User.with_confirmed_address(email).then { it && (it != user || it.email == email) }
+    owner = User.with_confirmed_address(email)
+    errors.add(:email, :taken) if owner && (owner != user || owner.email == email)
   end
 end

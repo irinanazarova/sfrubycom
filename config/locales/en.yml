@@ -77,6 +77,7 @@ en:
     emails:
       create:
         sent: "We sent a link to %{email}. Open it in this browser to confirm the address"
+        already_confirmed: "%{email} is confirmed already"
         too_many: "Too many addresses for now. Try again in an hour"
       destroy:
         removed: "Address removed"

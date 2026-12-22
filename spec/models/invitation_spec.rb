@@ -16,7 +16,6 @@ describe Invitation do
     end
 
     it "works once" do
-      create(:invitation).accept(user:, github_login: "ada-dev")
       accept
 
       expect(invitation.accept(user: create(:user), github_login: "ada-dev")).to be(false)

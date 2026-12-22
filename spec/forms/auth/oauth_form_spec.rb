@@ -57,13 +57,24 @@ describe Auth::OAuthForm do
           expect(invitation.reload).to be_open
         end
 
-        it "creates no account when someone uses the invitation first" do
-          form.validate
-          Invitation.find(invitation.id).accept(user: create(:user), github_login: "ada")
-          allow(form).to receive(:valid?).and_return(true)
+        it "signs in a known person with another GitHub account and says why the invitation did not work" do
+          user = create(:user, email: "example@evilmartians.com")
+          params[:github_login] = "ada-work"
 
-          expect { form.save }.not_to change(User, :count)
-          expect(form.save).to be_nil
+          expect(form.save).to eq(user)
+          expect(form.errors.full_messages.sole).to start_with("This invitation is for the GitHub account ada")
+          expect(invitation.reload).to be_open
+        end
+
+        it "creates no account when someone uses the invitation first" do
+          rival = create(:user)
+          allow(User).to receive(:new).and_wrap_original do |build, *args, **attributes|
+            invitation.accept(user: rival, github_login: "ada")
+            build.call(*args, **attributes)
+          end
+
+          expect { expect(form.save).to be_nil }.not_to change(User, :count)
+          expect(form.errors).to be_added(:base, :registration_closed)
         end
       end
 

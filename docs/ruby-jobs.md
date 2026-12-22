@@ -98,7 +98,7 @@ Only an active recruiter can open the cabinet. A user has one recruiter record p
 
 **Unsubscribe.** Alerts and summaries carry the `List-Unsubscribe` and `List-Unsubscribe-Post` headers, and a link to a page with a button.
 
-**Delete an account.** The person deletes it on `/my/account`. The profile, the addresses, the marks, the alerts, the introductions with the notes of companies, and the recruiter records go. Feedback, events and revisions stay without the user, and an event loses its subject too. API tokens are deleted, and their revisions keep the name of the author; the page says so. Speakers stay on the site, since the talks are public. Each step below that adds a record of a user extends the deletion and its spec.
+**Delete an account.** The person deletes it on `/my/account`. The profile, the addresses, the invitation, the marks, the alerts, the introductions with the notes of companies, and the recruiter records go. Feedback, events and revisions stay without the user, and an event loses its subject too. API tokens are deleted, and their revisions keep the name of the author; the page says so. Speakers stay on the site, since the talks are public. Each step below that adds a record of a user extends the deletion and its spec.
 
 ## Steps
 

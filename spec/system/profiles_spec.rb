@@ -25,7 +25,7 @@ describe "Profiles" do
     expect(page).to have_text("Checked in at 1 SF Ruby event")
 
     fill_in "What you do", with: "Rails engineer"
-    check "Make my profile public at sfruby.com/p/ada"
+    check "Make my profile public"
     check "Show the events where I checked in"
     click_on "Save"
 

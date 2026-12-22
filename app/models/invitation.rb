@@ -15,7 +15,7 @@ class Invitation < ApplicationRecord
 
   validates :name, :expires_at, presence: true
   validates :github_login, presence: true, if: :person
-  validates :github_login, format: {with: User::Profile::HANDLE}, allow_nil: true
+  validates :github_login, format: {with: User::Profile::HANDLE_FORMAT}, allow_nil: true
 
   scope :open, ->(now = Time.current) { where(accepted_at: nil, revoked_at: nil, expires_at: now..) }
 

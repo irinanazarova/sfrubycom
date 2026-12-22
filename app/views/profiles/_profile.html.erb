@@ -126,11 +126,14 @@
 
     <% if profile.bio %><p class="bio text-body"><%= profile.bio %></p><% end %>
 
-    <ul class="links text-body-sm" aria-label="Links">
-      <% if profile.handle %><li><a href="<%= profile.github_url %>" class="link" target="_blank" rel="noopener noreferrer nofollow">GitHub</a></li><% end %>
-      <% if profile.linkedin_url %><li><a href="<%= profile.linkedin_url %>" class="link" target="_blank" rel="noopener noreferrer nofollow">LinkedIn</a></li><% end %>
-      <% if profile.website_url %><li><a href="<%= profile.website_url %>" class="link" target="_blank" rel="noopener noreferrer nofollow">Website</a></li><% end %>
-    </ul>
+    <% links = {"GitHub" => (profile.github_url if profile.handle), "LinkedIn" => profile.linkedin_url, "Website" => profile.website_url}.compact %>
+    <% if links.any? %>
+      <ul class="links text-body-sm" aria-label="Links">
+        <% links.each do |name, url| %>
+          <li><a href="<%= url %>" class="link" target="_blank" rel="noopener noreferrer nofollow"><%= name %></a></li>
+        <% end %>
+      </ul>
+    <% end %>
   </div>
 
   <% if talks.any? %>

@@ -7,7 +7,7 @@ class User < ApplicationRecord
   has_many :emails, class_name: "User::Email", dependent: :delete_all, inverse_of: :user
   has_many :oauth_providers, dependent: :delete_all
   has_many :api_tokens, dependent: :destroy
-  has_many :invitations, dependent: :nullify
+  has_many :invitations, dependent: :delete_all
   has_many :people, dependent: :nullify
   has_many :talks, -> { distinct }, through: :people
 

@@ -22,6 +22,17 @@ describe User::Profile do
     end
   end
 
+  describe "#shown_gatherings" do
+    let(:profile) { create(:user_profile) }
+    let(:meetup) { create(:event) }
+
+    before { create(:check_in, gathering: meetup, email: profile.user.email) }
+
+    it "has the events only when the person turned them on" do
+      expect { profile.update!(shows_attendance: true) }.to change(profile, :shown_gatherings).from([]).to([meetup])
+    end
+  end
+
   it "cannot be public without a handle" do
     expect(build(:user_profile, :published, handle: nil)).to be_invalid
   end

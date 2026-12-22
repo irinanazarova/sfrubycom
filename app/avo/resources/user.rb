@@ -13,7 +13,7 @@ class Avo::Resources::User < Avo::BaseResource
       email = User.normalize_value_for(:email, fields[:email])
 
       return error("Enter an email") if email.blank?
-      return error("A user with this email exists") if User.exists?(email:)
+      return error("A user with this email exists") if User.with_confirmed_address(email)
 
       token = Auth::InvitationToken.generate(email)
       UserMailer.with(email:).invitation(token).deliver_later

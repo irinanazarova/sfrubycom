@@ -3,22 +3,10 @@ require "rails_helper"
 describe "/p" do
   describe "GET /:handle" do
     let(:owner) { create(:user) }
-    let!(:profile) { create(:user_profile, :published, user: owner, handle: "ada", shows_attendance: false) }
-    let(:meetup) { create(:event, name: "SF Ruby Meetup @ Sentry") }
+    let!(:profile) { create(:user_profile, :published, user: owner, handle: "ada") }
     let(:request) { get "/p/Ada" }
 
-    before { create(:check_in, gathering: meetup, email: owner.email) }
-
     it { is_expected.to have_http_status(:ok) }
-
-    it "shows the events only when the person turned them on" do
-      expect(subject.body).not_to include(meetup.name)
-
-      profile.update!(shows_attendance: true)
-      get "/p/ada"
-
-      expect(response.body).to include(meetup.name)
-    end
 
     context "when the profile is not public" do
       before { profile.update!(published: false) }

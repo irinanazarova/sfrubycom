@@ -10,7 +10,7 @@ module Auth
 
     def submit!
       user = User.with_confirmed_address(email)
-      UserMailer.with(user:, address: email).magic_link(MagicLink.generate_for(user)).deliver_later if user
+      UserMailer.with(user:, email:).magic_link(MagicLink.generate_for(user)).deliver_later if user
       true
     end
   end

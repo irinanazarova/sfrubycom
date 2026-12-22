@@ -39,20 +39,20 @@ describe User do
   end
 
   describe "#destroy" do
-    it "removes the profile and the addresses, and keeps the talks and the history of changes" do
+    it "removes the profile, the addresses and the invitation, and keeps the talks and the history of changes" do
       person = create(:person, user:)
-      profile = create(:user_profile, user:)
-      address = create(:user_email, user:)
+      create(:user_profile, user:)
+      create(:user_email, user:)
+      create(:invitation, user:)
       company = create(:company)
       company.name = "Renamed"
       company.save_with_revision(api_token: create(:api_token, user:, name: "Laptop"))
 
       user.reload.destroy!
 
-      expect([User::Profile, User::Email].map(&:count)).to eq([0, 0])
+      expect([User::Profile, User::Email, Invitation].map(&:count)).to eq([0, 0, 0])
       expect(person.reload.user_id).to be_nil
       expect(company.revisions.sole).to have_attributes(author_name: "Laptop", api_token: nil)
-      expect { [profile, address].each(&:reload) }.to raise_error(ActiveRecord::RecordNotFound)
     end
   end
 end

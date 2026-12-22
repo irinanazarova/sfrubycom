@@ -5,7 +5,9 @@ class My::EmailsController < My::BaseController
     address = current_user.emails.find_or_initialize_by(email: params.expect(user_email: [:email])[:email])
     return redirect_to(my_profile_path, status: :see_other, alert: address.errors.full_messages.to_sentence) unless address.save
 
-    UserMailer.with(address:).email_confirmation.deliver_later unless address.confirmed?
+    return redirect_to(my_profile_path, status: :see_other, notice: t(".already_confirmed", email: address.email)) if address.confirmed?
+
+    UserMailer.with(address:).email_confirmation.deliver_later
     redirect_to my_profile_path, status: :see_other, notice: t(".sent", email: address.email)
   end
 
