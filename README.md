@@ -30,7 +30,7 @@ Your company can host one: [read what hosting takes](https://sfruby.com/host).
 ## Talk to the community
 
 - [Join the SF Ruby Slack](https://sfruby.com/slack): ask questions, share what you built, find a co-founder or a job.
-- [Read the newsletter](https://sfruby.substack.com).
+- [Read the blog](https://sfruby.com/blog).
 - Follow SF Ruby on [X](https://x.com/sfrubyconf), [Bluesky](https://bsky.app/profile/sfruby.com) and [LinkedIn](https://www.linkedin.com/company/sfrubyconf/).
 
 ## Find a Ruby job, or hire

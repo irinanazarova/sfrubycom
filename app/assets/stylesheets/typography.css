@@ -82,6 +82,26 @@
     }
   }
 
+  .text-reading {
+    font-size: var(--font-reading-size);
+    line-height: var(--font-reading-leading);
+    font-weight: var(--font-reading-weight);
+
+    @media (width >= 48rem) {
+      font-size: var(--font-reading-size-wide);
+    }
+  }
+
+  .text-pixel-stat {
+    font-size: var(--font-pixel-stat-size);
+    line-height: var(--font-pixel-stat-leading);
+    font-weight: var(--font-pixel-stat-weight);
+
+    @media (width >= 48rem) {
+      font-size: var(--font-pixel-stat-size-wide);
+    }
+  }
+
   .text-body {
     font-size: var(--font-body-size);
     line-height: var(--font-body-leading);

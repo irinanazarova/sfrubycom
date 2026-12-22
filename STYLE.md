@@ -72,6 +72,8 @@ Each kind of text has a role: a class in `typography.css` that sets the size, th
 | `.text-page-title` | The title of a page (larger from 40rem) |
 | `.text-section-title` | The title of a section |
 | `.text-card-title` | The title in a card |
+| `.text-reading` | The text of a blog post |
+| `.text-pixel-stat` | A big number in a blog post |
 | `.text-lead` | An introduction or a main text larger than the body |
 | `.text-body`, `.text-body-sm` | Body text, secondary text (hints, messages) |
 | `.text-label` | Names, labels, buttons |
@@ -164,7 +166,7 @@ Name a state and its attribute after the thing it is about (`editing_reply`, `ed
 
 **Company logos.** A company logo is its `:card` variant: `image_tag polymorphic_url(company.logo.variant(:card))` with the `width` and `height` of `logo_card_size(company)` (`CompaniesHelper`: the size of the variant, from the blob's metadata), so the page keeps its layout while the logos load. The CSS of the image sets `width: auto` and `height: auto` with its own `max-width` and `max-height`, so the attributes give the proportions and the CSS gives the size.
 
-**Filter chips.** A filter is a row of chip links with `aria-current`. The active chip keeps the color of its page on the Astro site: gold with a pixel shadow on /jobs, the brand color on /news, ink (`--color-on-ink` text) on /videos, where each category chip also shows its `videos/_category_dot`.
+**Filter chips.** A filter is a row of chip links with `aria-current`. The active chip keeps the color of its page: gold with a pixel shadow on /jobs, the brand color on /news, ink (`--color-on-ink` text) on /videos, where each category chip also shows its `videos/_category_dot`.
 
 **Brand logos.** Third-party logos (GitHub, Google) are SVG files in `app/assets/svgs/brands/`, with `class="icon"`; render them with the same helper (`svg "brands/github"`). Keep the brand colors of a logo in its file. The colors of the brand buttons are tokens in `tokens.css` (`--color-github*`, `--color-google*`), from the brand guidelines.
 

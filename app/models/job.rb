@@ -1,5 +1,6 @@
 class Job < ApplicationRecord
   include Revisable
+  include SlugNumberable
 
   STATUSES = %w[pending_review held live archived].freeze
   STATUS_DETAILS_CLEARED = {hold_reason: nil, archived_at: nil, archive_reason: nil, replaced_by: nil, gone_from_board_at: nil}.freeze
@@ -56,11 +57,6 @@ class Job < ApplicationRecord
   scope :newest_first, -> { order(posted_on: :desc, id: :asc) }
 
   def self.chip_kind(chip) = CHIP_KINDS.find { |_, chips| chips.include?(chip) }&.first
-
-  def self.unused_slug(base)
-    numbered = (2..).lazy.map { "#{base}-#{it}" }
-    [base].chain(numbered).find { !exists?(slug: it) }
-  end
 
   def to_param = slug
 

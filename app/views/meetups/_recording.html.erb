@@ -129,7 +129,7 @@
           <% companies = chapter.talk.speaker_company_names %>
           <a href="<%= chapter.watch_url %>" target="_blank" rel="noopener noreferrer" class="chapter text-body-sm">
             <% if (start_second = chapter.start_second) %>
-              <time class="timestamp" datetime="PT<%= start_second %>S"><%= Time.at(start_second).utc.strftime((start_second >= 1.hour) ? "%-H:%M:%S" : "%-M:%S") %></time>
+              <time class="timestamp" datetime="PT<%= start_second %>S"><%= clock_time(start_second) %></time>
             <% end %>
             <span><span class="speaker"><%= chapter.talk.speaker_names.join(" & ") %><% if companies.any? %> (<%= companies.join(", ") %>)<% end %></span> · <%= chapter.talk.display_title %></span>
           </a>

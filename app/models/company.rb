@@ -53,7 +53,7 @@ class Company < ApplicationRecord
     spelling = Company::Alias.normalize_value_for(:name, name.to_s)
     return if spelling.blank?
 
-    Company::Alias.find_by(name: spelling)&.company || find_by(slug: spelling.parameterize)
+    Company::Alias.find_by(name: spelling)&.company || find_by(slug: spelling.parameterize) || find_by("lower(name) = lower(?)", name.squish)
   end
 
   def self.identify_or_create!(name)

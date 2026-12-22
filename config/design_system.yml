@@ -17,6 +17,8 @@ typography:
     pixel-title: 'Press Start 2P for a section heading or a number in a hero''s stats. Larger from 48rem'
     hero-tagline: 'The one-line statement of the conference hero on the home page, in the display font. Larger from 48rem'
     pixel-cta: 'Press Start 2P for the ask of a large call-to-action block (Get 2027 tickets) and the name on a card over a full-width photo (the venue). Larger from 48rem'
+    reading: 'The text of a blog post, in the display font at a normal width (`.prose`). Larger from 48rem'
+    pixel-stat: 'Press Start 2P for a big number in a blog post. Larger from 48rem'
   groups:
     families:
       title: Font families
@@ -91,6 +93,8 @@ spacing:
         "--gap-list": Items of a list of cards
         "--gap-feed": Items of the main feed of a page
         "--gap-section": The title and the content of a section
+        "--gap-prose": The paragraphs of a blog post (`.prose`)
+        "--gap-scene": The blocks of a full-screen scene in a Wrapped post
         "--gap-page": The sections of a page (.page)
         "--gap-form": The fields of a form (.form)
         "--gap-field": A label, its input, and its hint (.field)
@@ -133,6 +137,8 @@ spacing:
       title: "--padding-*"
       note: 'The inside of a box. -block: top and bottom; -inline: the sides.'
       tokens:
+        "--padding-dialogue": Inside a text box of a Wrapped post and a post card on /blog
+        "--padding-dialogue-wide": The same text box from 48rem
         "--padding-page-block": Top and bottom of a page (.page)
         "--padding-header-block": Top and bottom of the app header
         "--padding-header-block-wide": Top and bottom of the app header, from 40rem
@@ -654,6 +660,9 @@ layout:
         "--height-hero-top": 'Above a hero title on phones: the header and some sky'
         "--height-hero-top-sm": Above a hero title from 40rem
         "--height-hero-top-lg": Above a hero title from 64rem
+        "--width-reading": The column of a blog post, so a line stays easy to read
+        "--height-scene": The least height of a scene in a Wrapped post, a full screen
+        "--height-storyteller": The author's sprite standing on a text box of a Wrapped post, from 48rem
         "--width-hero": The content of a hero
         "--width-hero-wide": The content of a wide hero
         "--width-lede": A lede under a title

@@ -3,7 +3,6 @@ class Event < ApplicationRecord
 
   KINDS = %w[meetup workshop hackathon social community].freeze
   HOSTED_KINDS = %w[meetup workshop].freeze
-  UTC_DATE_SPREAD_DAYS = 1
 
   belongs_to :host_company, class_name: "Company", optional: true, inverse_of: :hosted_events
   belongs_to :conference, optional: true
@@ -22,13 +21,14 @@ class Event < ApplicationRecord
 
   scope :hosted, -> { where(kind: HOSTED_KINDS) }
   scope :not_over, ->(now = Time.current) { where(ends_at: now..) }
+  scope :over, ->(now = Time.current) { where(ends_at: ...now) }
+  scope :recordable, -> { over.meetup.or(where(id: Video.meetup_recordings.select(:event_id))) }
+  scope :latest_first, -> { order(starts_at: :desc) }
   scope :soonest_first, -> { order(:starts_at) }
 
   def self.next_meetup(now = Time.current) = not_over(now).meetup.soonest_first.first
 
-  def self.on_local_date(date)
-    where(starts_at: (date - UTC_DATE_SPREAD_DAYS).beginning_of_day..(date + UTC_DATE_SPREAD_DAYS).end_of_day).find { it.local_date == date }
-  end
+  def recording = videos.min_by(&:id)
 
   def local_starts_at = starts_at.in_time_zone(time_zone)
 

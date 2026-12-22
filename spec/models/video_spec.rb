@@ -20,6 +20,10 @@ describe Video do
     end
   end
 
+  it "keeps no blank text, so that a page falls back to the description" do
+    expect(build(:video, summary: " ", series: "")).to have_attributes(summary: nil, series: nil)
+  end
+
   describe ".newest_first" do
     it "orders the videos by the day they were recorded, then by their place on that day" do
       older = create(:video, recorded_on: Date.new(2026, 1, 22))
@@ -53,5 +57,23 @@ describe Video do
 
   it "accepts only a YouTube video id" do
     expect(build(:video, youtube_id: "https://youtu.be/9-PWz9nbrT8")).not_to be_valid
+  end
+
+  describe "#chapter_at" do
+    let_it_be(:recording) { create(:video) }
+    let_it_be(:opening) { create(:video_chapter, video: recording, position: 0, start_second: 0) }
+    let_it_be(:second_talk) { create(:video_chapter, video: recording, position: 1, start_second: 600) }
+    let_it_be(:later_talk) { create(:video_chapter, video: recording, position: 2, start_second: nil) }
+
+    it "is the talk that runs at that second, and never one with no known start" do
+      expect(recording.chapter_at(599)).to eq(opening)
+      expect(recording.chapter_at(700)).to eq(second_talk)
+    end
+
+    it "is the only chapter of a conference talk" do
+      only = create(:video_chapter, start_second: nil)
+
+      expect(only.video.chapter_at(60)).to eq(only)
+    end
   end
 end

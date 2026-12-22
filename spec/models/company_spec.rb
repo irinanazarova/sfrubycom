@@ -1,7 +1,7 @@
 require "rails_helper"
 
 describe Company do
-  it "turns an Astro id into a slug" do
+  it "turns capitals and underscores into a slug" do
     expect(build(:company, slug: " Bolt_New ").slug).to eq("bolt-new")
   end
 

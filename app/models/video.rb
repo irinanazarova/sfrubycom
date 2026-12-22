@@ -1,5 +1,5 @@
 class Video < ApplicationRecord
-  YOUTUBE_ID_FORMAT = /\A[\w-]{11}\z/
+  YOUTUBE_ID_FORMAT = YoutubeUrl::ID
   EMBED_RELATED_FROM_SAME_CHANNEL = {rel: 0}.freeze
 
   belongs_to :event, optional: true
@@ -7,6 +7,8 @@ class Video < ApplicationRecord
   belongs_to :presenter_company, class_name: "Company", optional: true
   has_many :chapters, -> { order(:position) }, class_name: "Video::Chapter", dependent: :delete_all, inverse_of: :video
   has_many :talks, through: :chapters
+
+  normalizes :series, :presenter_name, :presenter_role, :interviewer_name, :summary, :description, with: -> { it.strip.presence }
 
   validates :youtube_id, :title, :recorded_on, presence: true
   validates :youtube_id, uniqueness: true, format: {with: YOUTUBE_ID_FORMAT}
@@ -19,9 +21,17 @@ class Video < ApplicationRecord
   scope :with_talks, -> { where.associated(:chapters) }
   scope :in_stage_order, -> { order(:recorded_on, :position) }
 
+  def self.youtube_id_in(link_or_id) = link_or_id.to_s[YOUTUBE_ID_FORMAT] || YoutubeUrl.parse(link_or_id.to_s)&.youtube_id
+
   def meetup_recording? = event.present?
 
   def conference_talk = chapters.first&.talk
+
+  def chapter_at(second)
+    return chapters.first if chapters.one?
+
+    chapters.select { it.start_second && it.start_second <= second }.last
+  end
 
   def duration = duration_seconds&.seconds
 

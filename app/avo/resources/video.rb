@@ -6,18 +6,20 @@ class Avo::Resources::Video < Avo::BaseResource
 
   def fields
     field :id, as: :id
-    field :title, as: :text, readonly: true, link_to_record: true, help: "Imported from the Astro site until /videos moves"
-    field :youtube_id, as: :text, readonly: true, name: "YouTube ID"
-    field :recorded_on, as: :date, readonly: true, help: "The day of the meetup or the conference; an interview's YouTube publish date"
-    field :event, as: :belongs_to, readonly: true
-    field :conference, as: :belongs_to, readonly: true
-    field :series, as: :text, readonly: true, hide_on: :index
-    field :presenter_name, as: :text, readonly: true, hide_on: :index
-    field :presenter_role, as: :text, readonly: true, hide_on: :index
-    field :presenter_company, as: :belongs_to, readonly: true, hide_on: :index, use_resource: Avo::Resources::Company
-    field :interviewer_name, as: :text, readonly: true, hide_on: :index
-    field :summary, as: :textarea, readonly: true, hide_on: :index
-    field :description, as: :textarea, readonly: true, hide_on: :index
-    field :talks, as: :has_many, through: :chapters, readonly: true
+    field :title, as: :text, link_to_record: true
+    field :youtube_id, as: :text, name: "YouTube ID"
+    field :recorded_on, as: :date, help: "The day of the meetup or the conference; an interview's YouTube publish date"
+    field :event, as: :belongs_to
+    field :conference, as: :belongs_to
+    field :series, as: :text, hide_on: :index
+    field :presenter_name, as: :text, hide_on: :index
+    field :presenter_role, as: :text, hide_on: :index
+    field :presenter_company, as: :belongs_to, hide_on: :index, use_resource: Avo::Resources::Company
+    field :interviewer_name, as: :text, hide_on: :index
+    field :summary, as: :textarea, hide_on: :index
+    field :description, as: :textarea, hide_on: :index
+    field :position, as: :number, hide_on: :index, help: "The order among the videos of one day: lower ran first on stage"
+    field :duration_seconds, as: :number, hide_on: :index, name: "Duration (seconds)", help: "Blank when it is not known"
+    field :talks, as: :has_many, through: :chapters, visible: -> { resource.record&.conference_id }
   end
 end

@@ -203,6 +203,14 @@
     --font-pixel-cta-size-wide: var(--text-sm);
     --font-pixel-cta-leading: var(--text-px-leading);
     --font-pixel-cta-weight: var(--font-weight-regular);
+    --font-reading-size: var(--text-base);
+    --font-reading-size-wide: var(--text-lg);
+    --font-reading-leading: var(--text-leading-relaxed);
+    --font-reading-weight: var(--font-weight-regular);
+    --font-pixel-stat-size: var(--text-2xl);
+    --font-pixel-stat-size-wide: var(--text-4xl);
+    --font-pixel-stat-leading: var(--text-leading-normal);
+    --font-pixel-stat-weight: var(--font-weight-regular);
     --font-body-size: var(--text-base);
     --font-body-leading: var(--text-base-leading);
     --font-body-weight: var(--font-weight-light);
@@ -277,7 +285,11 @@
     --gap-band-group: var(--space-12);
     --gap-cta: var(--space-4);
     --gap-cta-lines: var(--space-1-5);
+    --gap-prose: var(--space-5);
+    --gap-scene: var(--space-10);
     --padding-page-block: var(--space-8);
+    --padding-dialogue: var(--space-6);
+    --padding-dialogue-wide: var(--space-10);
     --padding-header-block: var(--space-2);
     --padding-header-block-wide: var(--space-4);
     --padding-header-inline: var(--space-4);
@@ -476,6 +488,9 @@
     --height-hero-top: calc(var(--space) * 23);
     --height-hero-top-sm: calc(var(--space) * 28);
     --height-hero-top-lg: calc(var(--space) * 32);
+    --width-reading: 44rem;
+    --height-scene: 100svh;
+    --height-storyteller: calc(var(--space) * 28);
     --width-hero: 48rem;
     --width-hero-wide: 56rem;
     --width-lede: 42rem;
