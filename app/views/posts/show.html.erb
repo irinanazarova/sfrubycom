@@ -11,9 +11,9 @@
 <%= render "stars/form", post: @post %>
 <article data-look="<%= @post.look %>" data-lightbox>
   <% if @post.wrapped? %>
-    <%= render "posts/wrapped", post: @post, document: @document, repositories: @repositories, videos: @videos %>
+    <%= render "posts/wrapped", post: @post, author_sprite: @author_sprite, document: @document, repositories: @repositories, videos: @videos %>
   <% else %>
-    <%= render "posts/article", post: @post, document: @document, repositories: @repositories, videos: @videos %>
+    <%= render "posts/article", post: @post, author_sprite: @author_sprite, document: @document, repositories: @repositories, videos: @videos %>
   <% end %>
   <%= render "shared/lightbox" %>
 </article>

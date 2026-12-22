@@ -28,8 +28,8 @@ module Post::Block
 
   Clip = Data.define(:youtube_id, :start_second, :caption) do
     def self.from_url(url, caption: nil)
-      youtube_id, start_second = YoutubeUrl.parse(url)
-      new(youtube_id:, start_second:, caption: (caption unless caption == url)) if youtube_id
+      location = YoutubeUrl.parse(url)
+      new(**location.to_h, caption: (caption unless caption == url)) if location
     end
 
     def video = Video.new(youtube_id:)

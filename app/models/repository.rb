@@ -9,7 +9,13 @@ class Repository < ApplicationRecord
   def self.sync(names, client: Github::Client.new)
     fresh_names = fresh.pluck(:full_name).to_set(&:downcase)
     names.reject { fresh_names.include?(it.downcase) }.each do |name|
-      Rails.error.handle(Github::Client::Error) { find_or_initialize_by(full_name: name).update_from(client.repository(name)) }
+      find_or_initialize_by(full_name: name).update_from(client.repository(name))
+    rescue Github::Client::NotFound
+      next
+    rescue Github::Client::RateLimited => error
+      break Rails.error.report(error)
+    rescue Github::Client::Error => error
+      Rails.error.report(error)
     end
   end
 

@@ -7,5 +7,5 @@ module GithubUrl
     name unless name.nil? || PAGES_WITHOUT_REPOSITORIES.include?(name.split("/").first)
   end
 
-  def self.repository(name) = "https://github.com/#{name}"
+  def self.for_repository(name) = "https://github.com/#{name}"
 end

@@ -1,4 +1,4 @@
-<%# locals: (post:) -%>
+<%# locals: (post:, author_sprite:) -%>
 
 <style scoped>
   @layer components {
@@ -26,9 +26,8 @@
   }
 </style>
 
-<% sprite = author_sprite(post.author) %>
 <p class="byline text-label">
-  <% if sprite %><%= image_tag polymorphic_url(sprite), class: "sprite", alt: "" %><% end %>
+  <% if author_sprite %><%= image_tag polymorphic_url(author_sprite), class: "sprite", alt: "" %><% end %>
   <span><%= post.author.name %></span>
   <% if post.published? %>
     <span aria-hidden="true">·</span>

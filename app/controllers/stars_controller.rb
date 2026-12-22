@@ -8,7 +8,7 @@ class StarsController < ApplicationController
   def create
     @repository_name = @post.document.repository_names.find { it.casecmp?(params[:repository].to_s) }
     return head(:not_found) unless @repository_name
-    return redirect_to(GithubUrl.repository(@repository_name), allow_other_host: true) unless GithubConfig.stars_configured?
+    return redirect_to(GithubUrl.for_repository(@repository_name), allow_other_host: true) unless GithubConfig.stars_configured?
     return ask_for_permission unless github_connected?
 
     star(@repository_name)
@@ -52,6 +52,8 @@ class StarsController < ApplicationController
   end
 
   def ask_for_permission
+    return redirect_to(post_path(@post), status: :see_other, alert: t("stars.permission_ended")) if request.format.turbo_stream?
+
     state = SecureRandom.urlsafe_base64
     session[:pending_star] = {"state" => state, "post" => @post.slug, "repository" => @repository_name}
     redirect_to authorization.url(state:, redirect_uri: stars_callback_url), allow_other_host: true, status: :see_other

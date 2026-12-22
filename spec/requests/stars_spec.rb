@@ -32,6 +32,12 @@ describe "/blog/:slug/star" do
         expect(client).not_to have_received(:star)
       end
 
+      it "reloads a page that still thinks it has the permission" do
+        post("/blog/#{blog_post.slug}/star", params:, as: :turbo_stream)
+
+        expect(response).to redirect_to("/blog/#{blog_post.slug}")
+      end
+
       context "when the reader has given permission" do
         let(:state) { "known-state" }
 
@@ -51,6 +57,7 @@ describe "/blog/:slug/star" do
 
           expect(response).to have_http_status(:ok)
           expect(response.media_type).to eq("text/vnd.turbo-stream.html")
+          expect(response.body).to include("data-starred")
           expect(client).to have_received(:star).twice
         end
 

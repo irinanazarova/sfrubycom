@@ -8,6 +8,12 @@ Rails.configuration.to_prepare do
     include Authenticated
 
     before_action :authenticate!
-    before_action -> { raise ActionController::RoutingError, "Not Found" unless current_user.admin? }
+    before_action :require_organizer
+
+    private
+
+    def require_organizer
+      raise ActionController::RoutingError, "Not Found" unless current_user.admin?
+    end
   end
 end

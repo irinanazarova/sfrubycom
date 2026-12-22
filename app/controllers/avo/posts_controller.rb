@@ -12,6 +12,6 @@ class Avo::PostsController < Avo::ResourcesController
   private
 
   def sync_repositories
-    RepositoriesSyncJob.perform_later if @record&.persisted?
+    RepositoriesSyncJob.perform_later if @record&.saved_changes?
   end
 end

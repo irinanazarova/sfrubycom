@@ -1,4 +1,4 @@
-<%# locals: (post:, document:, repositories:, videos:) -%>
+<%# locals: (post:, author_sprite:, document:, repositories:, videos:) -%>
 
 <style scoped>
   @layer components {
@@ -30,7 +30,7 @@
 </style>
 
 <%= render layout: "shared/page_hero", locals: {title: post.title, lede: post.summary, next_color: "paper"} do %>
-  <%= render "posts/byline", post: %>
+  <%= render "posts/byline", post:, author_sprite: %>
 <% end %>
 
 <div class="body">

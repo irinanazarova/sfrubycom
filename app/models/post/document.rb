@@ -6,6 +6,7 @@ class Post::Document
   SECTION_HEADING_LEVEL = 2
   STATS_FENCE = "stats"
   RELATIVE_URL = %r{\A/(?!/)}
+  IMAGE_URL = %r{\A(?:https?://|/(?!/))}
   LINE_BREAKS = %i[softbreak linebreak].freeze
   TEXT_NODES = %i[text code].freeze
 
@@ -42,15 +43,18 @@ class Post::Document
   def cover_url = blocks.grep(Post::Block::Photos).first&.photos&.first&.url || clips.first&.thumbnail_url
 
   def to_html(base_url:)
-    root.walk { it.url = URI.join(base_url, it.url).to_s if RELATIVE_URL.match?(url_of(it)) }
-    root.to_html(options: MARKDOWN_OPTIONS)
+    copy = parse
+    copy.walk { it.url = base_url.chomp("/") + it.url if RELATIVE_URL.match?(url_of(it)) }
+    copy.to_html(options: MARKDOWN_OPTIONS)
   end
 
   private
 
   attr_reader :markdown
 
-  def root = @root ||= Commonmarker.parse(markdown, options: MARKDOWN_OPTIONS)
+  def root = @root ||= parse
+
+  def parse = Commonmarker.parse(markdown, options: MARKDOWN_OPTIONS)
 
   def section_heading?(node) = node.type == :heading && node.header_level == SECTION_HEADING_LEVEL
 
@@ -66,7 +70,7 @@ class Post::Document
 
   def media_in(paragraph)
     elements = paragraph.each.reject { LINE_BREAKS.include?(it.type) }
-    return photos(elements) if elements.all? { it.type == :image }
+    return photos(elements) if elements.all? { it.type == :image && IMAGE_URL.match?(it.url) }
     return unless elements.all? { it.type == :link }
 
     repositories(elements) || clips_from(elements)

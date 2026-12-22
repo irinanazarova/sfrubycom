@@ -27,7 +27,7 @@
 </style>
 
 <% if starred?(name) %>
-  <a href="<%= GithubUrl.repository(name) %>" class="star px-btn px-btn--gold px-font text-pixel-8" data-starred="true">
+  <a href="<%= GithubUrl.for_repository(name) %>" class="star px-btn px-btn--gold px-font text-pixel-8" data-starred="true">
     <span class="icon"><%= svg "tabler/filled/star" %></span>
     <% if compact %><span class="sr-only">You starred <%= name %></span><% else %>Starred<% end %>
   </a>

@@ -53,6 +53,12 @@ describe Post::Document do
     end
   end
 
+  describe "#blocks with a script in an image" do
+    let(:markdown) { "![x](javascript:alert(1))" }
+
+    specify { expect(document.blocks.sole.html).not_to include("javascript:") }
+  end
+
   describe "#repository_names" do
     let(:markdown) { "See [it](https://github.com/crmne/ruby_llm).\n\nhttps://github.com/CRMNE/ruby_llm\n\nAnd [Herb](https://github.com/marcoroth/herb)." }
 
@@ -66,6 +72,15 @@ describe Post::Document do
     let(:markdown) { "https://youtu.be/8YZKBtf2a_w\n\nhttps://youtu.be/8YZKBtf2a_w?t=60\n\nhttps://youtu.be/lsYyTPKoHEM" }
 
     specify { expect(document.clips.map { document.first_clip_of_video?(it) }).to eq([true, false, true]) }
+  end
+
+  describe "#to_html with letters outside ASCII" do
+    let(:markdown) { "[a](/é) ![Us](/us.jpg)" }
+
+    it "keeps the document as it is" do
+      expect(document.to_html(base_url: "https://sfruby.com/")).to include("https://sfruby.com/%C3%A9")
+      expect(document.blocks.sole.html).to include('href="/%C3%A9"')
+    end
   end
 
   describe "#to_html" do

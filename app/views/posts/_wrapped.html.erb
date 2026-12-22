@@ -1,4 +1,4 @@
-<%# locals: (post:, document:, repositories:, videos:) -%>
+<%# locals: (post:, author_sprite:, document:, repositories:, videos:) -%>
 
 <style scoped>
   @layer components {
@@ -10,10 +10,10 @@
       height: var(--gap-inline);
       background-color: var(--color-coin);
       transform-origin: left;
+      animation: wrapped-progress linear both;
 
       @supports (animation-timeline: scroll()) {
         display: block;
-        animation: wrapped-progress linear both;
         animation-timeline: scroll(root);
       }
     }
@@ -25,10 +25,9 @@
       justify-content: center;
       min-height: var(--height-scene);
       padding-block: var(--padding-room-block);
-      overflow: hidden;
+      overflow: clip;
       border-top: var(--border-pixel) solid var(--color-ink);
       color: var(--color-text-on-sky);
-      scroll-margin-top: 0;
     }
 
     .stage {
@@ -40,8 +39,9 @@
       max-width: var(--width-content);
 
       @media (prefers-reduced-motion: no-preference) {
+        animation: wrapped-enter linear both;
+
         @supports (animation-timeline: view()) {
-          animation: wrapped-enter linear both;
           animation-timeline: view();
           animation-range: entry 0% entry 45%;
         }
@@ -52,6 +52,7 @@
       margin: 0;
       color: var(--color-title-on-sky);
       text-align: center;
+      scroll-margin-top: var(--offset-anchor);
     }
 
     .dialogue {
@@ -101,11 +102,10 @@
 </style>
 
 <% skies = %w[px-sky-grad-sunset px-sky-grad-dusk px-night px-royal-grad px-sky-grad-day] %>
-<% sprite = author_sprite(post.author) %>
 <div class="progress" aria-hidden="true"></div>
 
 <%= render layout: "shared/page_hero", locals: {title: post.title, lede: post.summary, next_color: nil} do %>
-  <%= render "posts/byline", post: %>
+  <%= render "posts/byline", post:, author_sprite: %>
 <% end %>
 
 <% document.sections.each_with_index do |section, index| %>
@@ -115,7 +115,7 @@
       <% section.blocks.each_with_index do |block, position| %>
         <% if block.is_a?(Post::Block::Prose) %>
           <div class="dialogue px-dialog">
-            <% if sprite && position.zero? %><%= image_tag polymorphic_url(sprite), class: "storyteller", alt: "" %><% end %>
+            <% if author_sprite && position.zero? %><%= image_tag polymorphic_url(author_sprite), class: "storyteller", alt: "" %><% end %>
             <%= render "posts/blocks/prose", block:, repositories: %>
           </div>
         <% else %>

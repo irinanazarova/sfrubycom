@@ -11,10 +11,10 @@ class Avo::Resources::Post < Avo::BaseResource
     self.message = "Puts the post on /blog and in the RSS feed, dated now."
 
     def handle(query:, **)
-      drafts = query.reject(&:publish)
-      return succeed("Published") if drafts.empty?
+      not_published = query.reject(&:publish)
+      return succeed("Published") if not_published.empty?
 
-      error("Not published: #{drafts.map { "#{it.title} (#{it.errors.full_messages.to_sentence})" }.join("; ")}")
+      error("Not published: #{not_published.map { "#{it.title} (#{it.errors.full_messages.to_sentence})" }.join("; ")}")
     end
   end
 
@@ -23,8 +23,10 @@ class Avo::Resources::Post < Avo::BaseResource
     self.message = "Takes the post off /blog. Only organizers can open it then."
 
     def handle(query:, **)
-      query.each(&:unpublish)
-      succeed("Back to draft")
+      still_public = query.reject(&:unpublish)
+      return succeed("Back to draft") if still_public.empty?
+
+      error("Still public: #{still_public.map { "#{it.title} (#{it.errors.full_messages.to_sentence})" }.join("; ")}")
     end
   end
 
