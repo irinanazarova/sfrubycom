@@ -18,6 +18,7 @@ The app renders all its templates with [Herb](https://herb-tools.dev), an HTML-a
 | `ComponentTags::Visitor` with `dot_notation_tags` | Component tags: `<Shared.Poll />` |
 | `ScopedStyle::Visitor` with `deliver: :hoist` | Scoped styles, written once per page in `<head>` |
 | `HerbExt::RegionVisitor` (ours) | The `herb:region` directive (see below) |
+| `HerbExt::SerialCompilation` (ours) | One template compiles at a time. The visitors are shared objects that keep the state of the current template, so two requests that compile at once after a restart would lose scoped styles until the next restart |
 
 ## Templates
 
