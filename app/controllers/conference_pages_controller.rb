@@ -6,6 +6,11 @@ class ConferencePagesController < ApplicationController
     @tiers = @conference.sponsor_tiers.includes(sponsorships: {company: {logo_attachment: :blob}})
     @crew = @conference.crew_members.by_name
     @next_conference = @conference.next
+
+    respond_to do |format|
+      format.html
+      format.md { @teams = @conference.teams.includes(:company).order(attendees_count: :desc, id: :asc) }
+    end
   end
 
   def schedule_2025
