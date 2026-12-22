@@ -35,6 +35,9 @@ gem "ruby_llm", "~> 2.2"
 gem "solid_queue"
 gem "mission_control-jobs"
 
+gem "litestream"
+gem "aws-sdk-s3", require: false
+
 gem "bootsnap", require: false
 
 gem "kamal", require: false

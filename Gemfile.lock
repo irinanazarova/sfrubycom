@@ -140,6 +140,26 @@ GEM
       zeitwerk (>= 2.6.12)
     avo-icons (1.1.0)
       inline_svg
+    aws-eventstream (1.4.1)
+    aws-partitions (1.1325.0)
+    aws-sdk-core (3.277.0)
+      aws-eventstream (~> 1, >= 1.4.1)
+      aws-partitions (~> 1, >= 1.992.0)
+      aws-sigv4 (~> 1.9)
+      base64
+      bigdecimal
+      jmespath (~> 1, >= 1.6.1)
+      logger
+      rexml (~> 3.4, >= 3.4.2)
+    aws-sdk-kms (1.148.0)
+      aws-sdk-core (~> 3, >= 3.277.0)
+      aws-sigv4 (~> 1.5)
+    aws-sdk-s3 (1.249.0)
+      aws-sdk-core (~> 3, >= 3.277.0)
+      aws-sdk-kms (~> 1)
+      aws-sigv4 (~> 1.5)
+    aws-sigv4 (1.12.1)
+      aws-eventstream (~> 1, >= 1.0.2)
     base64 (0.3.0)
     bcrypt_pbkdf (1.1.2)
     benchmark (0.5.0)
@@ -277,6 +297,7 @@ GEM
       reline (>= 0.4.2)
     isolator (1.2.1)
       sniffer (>= 0.5.0)
+    jmespath (1.7.0)
     json (2.21.2)
     json_schemer (2.5.0)
       bigdecimal
@@ -317,6 +338,27 @@ GEM
     lightningcss (1.33.0.3-x86_64-linux-gnu)
     lightningcss (1.33.0.3-x86_64-linux-musl)
     lint_roller (1.1.0)
+    litestream (0.17.0-aarch64-linux)
+      actionpack (>= 7.0)
+      actionview (>= 7.0)
+      activejob (>= 7.0)
+      activesupport (>= 7.0)
+      railties (>= 7.0)
+      sqlite3
+    litestream (0.17.0-arm64-darwin)
+      actionpack (>= 7.0)
+      actionview (>= 7.0)
+      activejob (>= 7.0)
+      activesupport (>= 7.0)
+      railties (>= 7.0)
+      sqlite3
+    litestream (0.17.0-x86_64-linux)
+      actionpack (>= 7.0)
+      actionview (>= 7.0)
+      activejob (>= 7.0)
+      activesupport (>= 7.0)
+      railties (>= 7.0)
+      sqlite3
     logger (1.7.0)
     loofah (2.25.3)
       crass (~> 1.0.2)
@@ -689,6 +731,7 @@ DEPENDENCIES
   archspec
   avo (~> 4.4)
   avo-icons
+  aws-sdk-s3
   benchmark
   bootsnap
   brakeman
@@ -711,6 +754,7 @@ DEPENDENCIES
   lefthook
   letter_opener_web
   lightningcss
+  litestream
   lookbook (>= 2.2.0)
   mission_control-jobs
   n_plus_one_control
@@ -771,6 +815,12 @@ CHECKSUMS
   auth-sanitizer (0.2.5) sha256=eec0f5ee354931a1431be6f7025bc38d03db1731a2185726cbe6248e49bee177
   avo (4.4.5) sha256=3d5e4097aa4716ca494f3882cf6fbcacb5a8dfcfea1e61cfa46dfd46fad17226
   avo-icons (1.1.0) sha256=9ef06f0e6f27840a8bce6972c4edd78c75b9ea4ec73d91fabb194c887114ec18
+  aws-eventstream (1.4.1) sha256=ceb6a99c61df4bb00344e54aed0351574beca24f87a0d1487d1d2ed80929ce96
+  aws-partitions (1.1325.0) sha256=ba6162ac9c95514030c51e822cf42a7efd185e4e82b8e11b824193ca72e61095
+  aws-sdk-core (3.277.0) sha256=ca7416bdbf39c72360c18e44c316989a7c4b0655916e6cf661631417f0be42da
+  aws-sdk-kms (1.148.0) sha256=7cbce5a6735b2bf10b27b1aafae36eaedacff49b84269079fd1a6e6897006f35
+  aws-sdk-s3 (1.249.0) sha256=f63e6f97ca743f613490dc3dd64c7e6a37f04094d90e305a247032693e6059fc
+  aws-sigv4 (1.12.1) sha256=6973ff95cb0fd0dc58ba26e90e9510a2219525d07620c8babeb70ef831826c00
   base64 (0.3.0) sha256=27337aeabad6ffae05c265c450490628ef3ebd4b67be58257393227588f5a97b
   bcrypt_pbkdf (1.1.2) sha256=c2414c23ce66869b3eb9f643d6a3374d8322dfb5078125c82792304c10b94cf6
   benchmark (0.5.0) sha256=465df122341aedcb81a2a24b4d3bd19b6c67c1530713fd533f3ff034e419236c
@@ -847,6 +897,7 @@ CHECKSUMS
   io-console (0.9.5) sha256=83dd9bbf4c4680416629245b39cd4212eb5f4d9a4ea91804870c1f6b846414d5
   irb (1.19.0) sha256=55ee56acbdd6c9fe06a2e6909f46a24e5c41f45f16906bab04e8049cf46f1d27
   isolator (1.2.1) sha256=902f79d332efe894b0ec54b85f53732a323e4aa65d9a481952afdf5949154244
+  jmespath (1.7.0) sha256=bc157b11bf3fd676b1156d64370f62c65d9d5a9b5dd827360957f42321d76ca7
   json (2.21.2) sha256=1f1d3b7cf2b3ba1a69beca0bb6db13d5438b80bff3cd54cdaaa620b9b07c1c6a
   json_schemer (2.5.0) sha256=2f01fb4cce721a4e08dd068fc2030cffd0702a7f333f1ea2be6e8991f00ae396
   jwt (3.5.0) sha256=ae3eee40256437d0109098107a46c97e7593a39c0f54a2a2dae7eec172eea6ef
@@ -864,6 +915,9 @@ CHECKSUMS
   lightningcss (1.33.0.3-x86_64-linux-gnu) sha256=e47bb3afb95bf8cec7c7b3ccaeda66b2d4c292e7312e6d6334bdbc34c0b2de8c
   lightningcss (1.33.0.3-x86_64-linux-musl) sha256=aee026d79820c69beef2333f20561ca11598b5ec8e7ee90fca1c2de8cf035cd3
   lint_roller (1.1.0) sha256=2c0c845b632a7d172cb849cc90c1bce937a28c5c8ccccb50dfd46a485003cc87
+  litestream (0.17.0-aarch64-linux) sha256=f8d9e82dc949cb36084c704197e30c9a3c5f3509f4e148899a0eb3235e4282e3
+  litestream (0.17.0-arm64-darwin) sha256=fba9852a31ef236ab2862f06ac1dcde2d8704d972523c9f251f24fd77c5b74dc
+  litestream (0.17.0-x86_64-linux) sha256=c079fe835540749f4b87b76c903b2ddbcec222fdc08e61d091664f1ef30a84e3
   logger (1.7.0) sha256=196edec7cc44b66cfb40f9755ce11b392f21f7967696af15d274dde7edff0203
   loofah (2.25.3) sha256=545f14eef0cc2a7de80df560530d593232b7c07e515c5c4e37532d9cb5b0185c
   lookbook (2.3.17) sha256=15fa7afb502c386768a04a5116ce6212123255829fdd2bf35c0a454e2cf756ff

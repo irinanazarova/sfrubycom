@@ -1,0 +1,14 @@
+snapshot:
+  interval: 24h
+  retention: 720h
+
+dbs:
+  - path: storage/production.sqlite3
+    replica:
+      type: s3
+      path: database
+      bucket: $LITESTREAM_REPLICA_BUCKET
+      region: $LITESTREAM_REPLICA_REGION
+      endpoint: $LITESTREAM_REPLICA_ENDPOINT
+      access-key-id: $LITESTREAM_ACCESS_KEY_ID
+      secret-access-key: $LITESTREAM_SECRET_ACCESS_KEY

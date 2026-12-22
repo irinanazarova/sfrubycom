@@ -5,3 +5,16 @@ test:
 local:
   service: Disk
   root: <%= Rails.root.join("storage") %>
+
+uploads_backup:
+  service: S3
+  bucket: <%= BackupConfig.bucket.to_json %>
+  region: <%= BackupConfig.region.to_json %>
+  access_key_id: <%= BackupConfig.access_key_id.to_json %>
+  secret_access_key: <%= BackupConfig.secret_access_key.to_json %>
+  request_checksum_calculation: when_required
+  response_checksum_validation: when_required
+  <% if BackupConfig.endpoint.present? %>
+  endpoint: <%= BackupConfig.endpoint.to_json %>
+  force_path_style: true
+  <% end %>
