@@ -1,6 +1,8 @@
 class SponsorPackage < ApplicationRecord
   include Revisable
 
+  BANK_TRANSFER_MIN_PRICE_USD = 10_000
+
   belongs_to :conference
 
   normalizes :emoji, :badge, :payment_url, :price_label, :contact_label, with: -> { it.strip.presence }
@@ -17,6 +19,10 @@ class SponsorPackage < ApplicationRecord
   def sold_out? = slots.present? && slots_claimed >= slots
 
   def available? = on_sale? && !sold_out?
+
+  def payable_online? = payment_url.present? && available?
+
+  def offers_bank_transfer? = payable_online? && price_usd.to_i >= BANK_TRANSFER_MIN_PRICE_USD
 
   private
 
