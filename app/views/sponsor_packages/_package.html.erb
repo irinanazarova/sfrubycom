@@ -106,6 +106,11 @@
         background-color: var(--color-ruby-light);
       }
     }
+
+    .payment-methods {
+      margin: var(--gap-card) 0 0;
+      color: var(--color-text-secondary);
+    }
   }
 </style>
 
@@ -127,6 +132,9 @@
       <li class="benefit text-body-sm"><span class="check"><%= svg "tabler/outline/check" %></span><%= benefit %></li>
     <% end %>
   </ul>
+  <% if package.payment_url && package.available? && package.suits_bank_transfer? %>
+    <p class="payment-methods text-meta">Pay by card or bank transfer.</p>
+  <% end %>
   <div class="actions">
     <button type="button" class="action px-btn px-btn--white px-font text-pixel-9" commandfor="<%= contact_id %>" command="show-modal"><%= contact_label %></button>
     <% if package.payment_url && package.available? %>

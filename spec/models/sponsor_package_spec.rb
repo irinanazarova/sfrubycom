@@ -37,4 +37,12 @@ describe SponsorPackage do
       expect(build(:sponsor_package, on_sale: false)).not_to be_available
     end
   end
+
+  describe "#suits_bank_transfer?" do
+    it "suits a bank transfer from $10,000" do
+      expect(build(:sponsor_package, price_usd: 10_000)).to be_suits_bank_transfer
+      expect(build(:sponsor_package, price_usd: 4_000)).not_to be_suits_bank_transfer
+      expect(build(:sponsor_package, price_usd: nil)).not_to be_suits_bank_transfer
+    end
+  end
 end

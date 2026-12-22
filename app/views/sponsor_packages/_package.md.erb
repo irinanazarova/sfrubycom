@@ -8,5 +8,5 @@
 <% end %>
 <% if package.payment_url && package.available? %>
 
-Pay by card: <%= package.payment_url %>
+<%= package.suits_bank_transfer? ? "Pay by card or bank transfer" : "Pay by card" %>: <%= package.payment_url %>
 <% end %>

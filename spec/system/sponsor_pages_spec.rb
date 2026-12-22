@@ -44,6 +44,20 @@ describe "Sponsor 2027" do
     end
   end
 
+  it "offers a bank transfer next to the payment link of a big package only" do
+    conference = Conference.find_by!(year: 2027)
+    create(:sponsor_package, conference:, name: "Ruby", price_usd: 10_000, payment_url: "https://buy.stripe.com/ruby")
+    create(:sponsor_package, conference:, name: "Emerald", price_usd: 4_000, payment_url: "https://buy.stripe.com/emerald")
+
+    visit "/sponsor-2027"
+
+    within("article", text: "$10,000") { expect(page).to have_text("Pay by card or bank transfer") }
+    within("article", text: "$4,000") do
+      expect(page).to have_link("Pay (Stripe)")
+      expect(page).to have_no_text("bank transfer")
+    end
+  end
+
   it "offers hosting a community event with the packages that include it" do
     visit "/sponsor-2027"
 
