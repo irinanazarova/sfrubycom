@@ -60,6 +60,15 @@ describe "Home" do
     expect(find(".px-ticker__group[aria-hidden='true']")).to have_css("img[alt='']")
   end
 
+  it "draws the logo of the organizers larger than the logo of a sponsor" do
+    visit "/"
+
+    within(".px-ticker__group[aria-hidden='false']") do
+      logo_height = ->(name) { first("img[alt='#{name}']").evaluate_script("this.getBoundingClientRect().height") }
+      expect(logo_height.call("Evil Martians")).to be > logo_height.call("Buildkite")
+    end
+  end
+
   it "shows the next meetup and the community links, without the news" do
     visit "/"
 
