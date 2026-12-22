@@ -1,5 +1,6 @@
 class Video < ApplicationRecord
   YOUTUBE_ID_FORMAT = /\A[\w-]{11}\z/
+  YOUTUBE_URL_ID = %r{(?:youtu\.be/|youtube(?:-nocookie)?\.com/(?:watch\?(?:\S*&)?v=|live/|embed/|shorts/))([\w-]{11})(?![\w-])}
   EMBED_RELATED_FROM_SAME_CHANNEL = {rel: 0}.freeze
 
   belongs_to :event, optional: true
@@ -18,6 +19,8 @@ class Video < ApplicationRecord
   scope :newest_first, -> { order(recorded_on: :desc, position: :asc, id: :desc) }
   scope :with_talks, -> { where.associated(:chapters) }
   scope :in_stage_order, -> { order(:recorded_on, :position) }
+
+  def self.youtube_id_in(text) = text.to_s[YOUTUBE_URL_ID, 1] || text.to_s[YOUTUBE_ID_FORMAT]
 
   def meetup_recording? = event.present?
 

@@ -1,5 +1,6 @@
 class Talk < ApplicationRecord
   include Revisable
+  include SlugNumberable
 
   KINDS = %w[keynote talk lightning workshop panel demo].freeze
   PLACEHOLDER_TEXT = /\A\s*(?:tbd|tba|to be (?:announced|decided|confirmed))\.?\s*\z/i
@@ -27,6 +28,19 @@ class Talk < ApplicationRecord
   def speaker_names = speakers.map { it.person.name }
 
   def speaker_company_names = speakers.filter_map(&:company).map(&:name).uniq
+
+  def speaker_credits_text = speakers.map { Talk::SpeakerCredit.of(it) }.join(", ")
+
+  def credit_speakers!(credits)
+    credited = credits.each_with_index.map do |credit, position|
+      speaker = speakers.find { Talk::SpeakerCredit.of(it).name.casecmp?(credit.name) } ||
+        speakers.find_or_initialize_by(person: Person.identify_or_create!(credit.name))
+      speaker.company = credit.company_name && Company.identify_or_create!(credit.company_name) unless speaker.company&.name == credit.company_name
+      speaker.update!(position:)
+      speaker
+    end
+    speakers.where.not(id: credited).delete_all
+  end
 
   private
 

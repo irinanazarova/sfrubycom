@@ -21,9 +21,14 @@ class Event < ApplicationRecord
 
   scope :hosted, -> { where(kind: HOSTED_KINDS) }
   scope :not_over, ->(now = Time.current) { where(ends_at: now..) }
+  scope :over, ->(now = Time.current) { where(ends_at: ...now) }
+  scope :recordable, -> { over.meetup.or(where(id: Video.meetup_recordings.select(:event_id))) }
+  scope :latest_first, -> { order(starts_at: :desc) }
   scope :soonest_first, -> { order(:starts_at) }
 
   def self.next_meetup(now = Time.current) = not_over(now).meetup.soonest_first.first
+
+  def recording = videos.min_by(&:id)
 
   def local_starts_at = starts_at.in_time_zone(time_zone)
 

@@ -19,6 +19,24 @@ en:
           attributes:
             base:
               registration_closed: "Sign up with this account is not available. Ask an organizer for an invitation"
+        recording:
+          attributes:
+            youtube_id:
+              blank: "Paste the YouTube link of the recording"
+              taken: "This video is already on the site as \"%{title}\""
+            talks:
+              invalid:
+                one: "One talk needs a fix"
+                other: "%{count} talks need a fix"
+              deleted_elsewhere: "Someone deleted one of these talks after you opened this page. Reload the page to see the current list."
+        recording_form/talk_row:
+          attributes:
+            title:
+              blank: "Add a title"
+            start:
+              invalid: "Write the time as 1:02:33"
+            speakers:
+              not_sluggable: "Write each name with Latin letters, as Name (Company)"
   activerecord:
     attributes:
       user/oauth_provider:
@@ -105,6 +123,12 @@ en:
   layouts:
     flash:
       close: "Close"
+  recordings:
+    update:
+      saved:
+        zero: "Saved with no talks"
+        one: "Saved 1 talk"
+        other: "Saved %{count} talks"
   news:
     all: "All"
     reactions: "Reactions:"

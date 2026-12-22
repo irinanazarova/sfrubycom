@@ -79,6 +79,16 @@ describe "/admin resources", :signed_in do
   end
 end
 
+describe "/admin sidebar", :signed_in do
+  let(:user) { create(:user, :admin) }
+
+  it "links the meetup recordings" do
+    get "/admin/resources/users"
+
+    expect(response.body).to include('href="/admin/recordings"')
+  end
+end
+
 describe "/dev/jobs" do
   describe "GET /" do
     let(:request) { get "/dev/jobs" }
