@@ -10,7 +10,7 @@ class CheckIn < ApplicationRecord
     def digest(email) = OpenSSL::HMAC.hexdigest("SHA256", digest_key, User.normalize_value_for(:email, email))
 
     def due_gatherings(now: Time.current)
-      [Event, Conference].flat_map { it.check_ins_due(now).to_a }.sort_by { it.check_ins_attempted_at || Time.zone.at(0) }
+      [Event, Conference].flat_map { it.check_ins_due(now).to_a }.sort_by { it.check_ins_attempted_at.to_i }
     end
 
     private

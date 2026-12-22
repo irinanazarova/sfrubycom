@@ -12,12 +12,13 @@ describe CheckInsImportJob do
   before { allow(CheckIn::LumaImport).to receive(:new).and_return(import) }
 
   it "goes on after a gathering that Luma cannot read" do
-    allow(import).to receive(:call).with(first_event).and_raise(Luma::Client::Error)
+    allow(import).to receive(:call).with(first_event).and_raise(Net::ReadTimeout)
     allow(import).to receive(:call).with(second_event)
 
     perform
 
     expect(import).to have_received(:call).with(second_event)
+    expect(first_event.reload.check_ins_attempted_at).to be_within(1.minute).of(Time.current)
   end
 
   it "stops when Luma asks to slow down" do
@@ -26,5 +27,6 @@ describe CheckInsImportJob do
     perform
 
     expect(import).to have_received(:call).once
+    expect(first_event.reload.check_ins_attempted_at).to be < 1.day.ago
   end
 end

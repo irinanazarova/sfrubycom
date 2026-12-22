@@ -41,11 +41,19 @@ describe CheckIn::LumaImport do
     expect(event.check_ins.reload).to contain_exactly(check_in)
   end
 
+  it "reads two spellings of an address as one guest" do
+    guests << {"user_email" => "ada@example.com", "event_tickets" => [{"checked_in_at" => "2026-02-27T04:00:00Z"}]}
+
+    import
+
+    expect(event.check_ins.sole.checked_in_at).to eq(Time.utc(2026, 2, 27, 2, 30))
+  end
+
   it "changes nothing when a page fails" do
     check_in = create(:check_in, gathering: event)
     allow(client).to receive(:guests).and_raise(Luma::Client::Error)
 
     expect { import }.to raise_error(Luma::Client::Error)
-    expect(event.reload).to have_attributes(check_ins: [check_in], check_ins_attempted_at: at, check_ins_imported_at: nil)
+    expect(event.reload).to have_attributes(check_ins: [check_in], check_ins_attempted_at: nil, check_ins_imported_at: nil)
   end
 end

@@ -14,22 +14,22 @@ class Luma::Client
     @api_host = api_host
   end
 
-  def events = entries(LIST_EVENTS_PATH, calendar_api_id: calendar_id).map { it&.dig("event") }
+  def events = entries(LIST_EVENTS_PATH, calendar_api_id: calendar_id) { it&.dig("event") }
 
   def guests(event_id)
-    entries(LIST_GUESTS_PATH, event_id:, approval_status: "approved", pagination_limit: GUESTS_PER_PAGE).map { it["guest"] || it }
+    entries(LIST_GUESTS_PATH, event_id:, approval_status: "approved", pagination_limit: GUESTS_PER_PAGE) { it["guest"] || it }
   end
 
   private
 
   attr_reader :api_key, :calendar_id, :api_host
 
-  def entries(path, **params)
+  def entries(path, **params, &reader)
     Enumerator.new do |yielder|
       cursor = nil
       loop do
         page = get(path, **params, pagination_cursor: cursor)
-        page.fetch("entries").each { yielder << it }
+        page.fetch("entries").map(&reader).each { yielder << it }
         break unless page["has_more"]
 
         cursor = page.fetch("next_cursor")
@@ -40,7 +40,7 @@ class Luma::Client
   def get(path, **params)
     uri = URI::HTTPS.build(host: api_host, path:, query: params.compact.to_query)
     response = Net::HTTP.get_response(uri, {"x-luma-api-key" => api_key, "accept" => "application/json"})
-    raise RateLimited, "Luma #{path} answered 429" if response.code == "429"
+    raise RateLimited, "Luma #{path} answered 429" if response.is_a?(Net::HTTPTooManyRequests)
     raise Error, "Luma #{path} answered #{response.code}" unless response.is_a?(Net::HTTPSuccess)
 
     JSON.parse(response.body)

@@ -14,14 +14,15 @@ module Attendable
     end
   end
 
-  def replace_check_ins!(checked_in_at_by_email, at:)
+  def replace_check_ins!(checked_in_at_by_digest, at:)
     transaction do
-      update!(check_ins_imported_at: at)
-      next check_ins.count if checked_in_at_by_email.empty?
+      update_columns(check_ins_attempted_at: at, check_ins_imported_at: at)
+      next if checked_in_at_by_digest.empty?
 
       check_ins.delete_all
-      checked_in_at_by_email.transform_keys { CheckIn.digest(it) }.each { |email_digest, checked_in_at| check_ins.create!(email_digest:, checked_in_at:) }
-      check_ins.size
+      checked_in_at_by_digest.each { |email_digest, checked_in_at| check_ins.create!(email_digest:, checked_in_at:) }
     end
   end
+
+  def record_failed_check_ins_import!(at: Time.current) = update_columns(check_ins_attempted_at: at)
 end

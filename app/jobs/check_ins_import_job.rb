@@ -12,7 +12,8 @@ class CheckInsImportJob < ApplicationJob
     rescue Luma::Client::RateLimited => error
       Rails.error.report(error)
       break
-    rescue Luma::Client::Error => error
+    rescue => error
+      gathering.record_failed_check_ins_import!
       Rails.error.report(error, context: {gathering: gathering.to_gid.to_s})
     end
   end
