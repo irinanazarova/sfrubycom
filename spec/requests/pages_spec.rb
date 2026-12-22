@@ -13,6 +13,13 @@ describe "/about" do
       end
 
       it { is_expected.to have_http_status(:ok) }
+
+      specify ".md" do
+        get "/about.md"
+
+        expect(response).to have_http_status(:ok)
+        expect(response.media_type).to eq("text/markdown")
+      end
     end
   end
 end
@@ -62,6 +69,13 @@ describe "/scholarship" do
       travel_to Time.zone.local(2026, 10, 1)
 
       is_expected.to have_http_status(:ok)
+    end
+
+    specify ".md" do
+      get "/scholarship.md"
+
+      expect(response).to have_http_status(:ok)
+      expect(response.media_type).to eq("text/markdown")
     end
   end
 end
