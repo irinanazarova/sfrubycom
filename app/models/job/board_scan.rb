@@ -16,32 +16,44 @@ class Job::BoardScan
   def call
     JobBoard.track_job_urls
     @known_urls_and_ids = Job.pluck(:url, :board_posting_id).flatten.compact.join("\n")
+    @result = Result.new(proposed: [], gone: [], failed_boards: [])
     live_jobs_by_board = Job.live.group_by { JobBoard.locate(it.url) }
-    result = Result.new(proposed: [], gone: [], failed_boards: [])
 
-    JobBoard.includes(:company).find_each do |board|
-      postings = read_board.call(board)
-      if postings.nil?
-        board.update!(failed_at: at)
-        result.failed_boards << board
-        next
-      end
-
-      board.transaction do
-        result.proposed.concat(postings.select { Job::PostingFit.fits?(it) && !known?(it.id) }.map { propose(board, it) })
-        result.gone.concat(mark_gone(live_jobs_by_board.fetch(board.location, []), postings))
-        board.update!(scanned_at: at)
-      end
-    rescue ActiveRecord::RecordInvalid, URI::InvalidURIError
-      board.update!(failed_at: at)
-      result.failed_boards << board
-    end
+    JobBoard.includes(:company).find_each { scan(it, live_jobs_by_board.fetch(it.location, [])) }
     result
   end
 
   private
 
-  attr_reader :at, :read_board, :known_urls_and_ids
+  attr_reader :at, :read_board, :known_urls_and_ids, :result
+
+  def scan(board, live_jobs)
+    postings = read_board.call(board) or return record_failure(board)
+
+    proposed, gone = save_changes(board, live_jobs, postings)
+    result.proposed.concat(proposed)
+    result.gone.concat(gone)
+  rescue => error
+    Rails.error.report(error, handled: true)
+    record_failure(board)
+  end
+
+  def save_changes(board, live_jobs, postings)
+    board.transaction do
+      changes = [propose_new(board, postings), mark_gone(live_jobs, postings)]
+      board.update!(scanned_at: at)
+      changes
+    end
+  end
+
+  def record_failure(board)
+    board.update!(failed_at: at)
+    result.failed_boards << board
+  end
+
+  def propose_new(board, postings)
+    postings.select { Job::PostingFit.fits?(it) && !known?(it.id) }.map { propose(board, it) }
+  end
 
   def known?(posting_id) = mentions?(known_urls_and_ids, posting_id)
 

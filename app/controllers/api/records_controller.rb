@@ -7,7 +7,7 @@ class Api::RecordsController < Api::BaseController
   class_attribute :writable_attributes, default: []
 
   before_action :set_record, only: %i[show update revisions]
-  before_action :reject_unknown_attributes, only: %i[create update]
+  before_action :reject_unknown_attributes, :reject_malformed_lists, only: %i[create update]
 
   def index
     render json: model.where(request.query_parameters.slice(*model.column_names)).order(:id).limit(limit).offset(offset)
@@ -41,10 +41,22 @@ class Api::RecordsController < Api::BaseController
   def list_attribute?(name) = model.type_for_attribute(name).type == :json
 
   def reject_unknown_attributes
-    unknown = params.fetch(:attributes, {}).try(:keys).to_a - writable_attributes.map(&:to_s)
+    unknown = sent_attributes.keys - writable_attributes.map(&:to_s)
     return if unknown.empty?
 
     render json: {error: "Not writable: #{unknown.join(", ")}", writable: writable_attributes}, status: :unprocessable_content
+  end
+
+  def reject_malformed_lists
+    malformed = sent_attributes.keys.select { list_attribute?(it) && !sent_attributes[it].is_a?(Array) }
+    return if malformed.empty?
+
+    render json: {error: "Send a list, or [] to empty it: #{malformed.join(", ")}"}, status: :unprocessable_content
+  end
+
+  def sent_attributes
+    attributes = params[:attributes]
+    attributes.is_a?(ActionController::Parameters) ? attributes : {}
   end
 
   def save_and_render(record, status:)

@@ -9,11 +9,8 @@ No meetup is on the calendar yet. Dates appear on [Luma](<%= CommunityConfig.lum
 <% end %>
 <% [@next_meetup, *@more_upcoming].compact.each do |event| %>
 
-<% registration = if !event.registration_open? then nil
-  elsif event.spots_left? then "Registration open, #{pluralize(event.spots_remaining, "spot")} left."
-  else "Registration open."
-  end %>
-- **<%= event.name %>**: <%= l(event.local_starts_at, format: :weekday_day) %>, <%= l(event.local_starts_at, format: :clock) %> to <%= l(event.local_ends_at, format: :clock) %><%= " at #{event.venue}" if event.venue %>. <%= registration %> [RSVP](<%= event.luma_url %>)
+<% status = registration_status(event) %>
+- **<%= event.name %>**: <%= l(event.local_starts_at, format: :weekday_day) %>, <%= l(event.local_starts_at, format: :clock) %> to <%= l(event.local_ends_at, format: :clock) %><%= " at #{event.venue}" if event.venue %>. <%= "#{status}. " if status %>[RSVP](<%= event.luma_url %>)
 <% end %>
 <% if @conference %>
 

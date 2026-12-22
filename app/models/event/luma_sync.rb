@@ -14,12 +14,14 @@ class Event::LumaSync
 
   def call
     conference_urls = Conference.pluck(:luma_url)
-    client.events.reject { conference_urls.include?(it["url"]) }.map { sync(it) }
+    client.events.reject { conference_urls.include?(it["url"]) }.filter_map { sync_or_report(it) }
   end
 
   private
 
   attr_reader :client
+
+  def sync_or_report(luma) = Rails.error.handle(ActiveRecord::RecordInvalid, KeyError) { sync(luma) }
 
   def sync(luma)
     event = Event.find_or_initialize_by(luma_id: luma.fetch("api_id"))

@@ -48,6 +48,7 @@ module SFRuby
     def run(argv)
       command, *args = argv
       options, args = args.partition { it.start_with?("--") }
+      raise UsageError, "#{command} takes no options: #{options.join(" ")}" if options.any? && command != "list"
 
       case [command, args.size]
       in ["help", 0] | [nil, 0] then @stdout.puts USAGE
@@ -109,11 +110,16 @@ module SFRuby
 
     def value_of(value)
       return if value.empty?
-
-      return JSON.parse(value) if value.start_with?(LIST_VALUE_START)
+      return list_of(value) if value.start_with?(LIST_VALUE_START)
 
       file = FILE_VALUE.match(value)
       file ? File.read(file[:path]) : value
+    end
+
+    def list_of(value)
+      JSON.parse(value)
+    rescue JSON::ParserError
+      raise UsageError, "Not a JSON list: #{value}. For a text that starts with [, write it to a file and pass ATTR=@path"
     end
 
     def query_options(options)

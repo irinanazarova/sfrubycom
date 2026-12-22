@@ -107,11 +107,7 @@
 </style>
 
 <% starts_at = event.local_starts_at %>
-<% status = if !event.registration_open? then nil
-             elsif event.spots_remaining&.zero? then "Fully booked"
-             elsif event.spots_left? then "#{pluralize(event.spots_remaining, "spot")} left"
-             else "Registration open"
-             end %>
+<% status = registration_status(event) %>
 
 <article class="next px-card">
   <a href="<%= event.luma_url %>" target="_blank" rel="noopener noreferrer" class="cover" tabindex="-1" aria-hidden="true">

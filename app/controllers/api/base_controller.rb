@@ -11,6 +11,10 @@ class Api::BaseController < ActionController::API
     render json: {error: "Send the attributes as an object: #{error.message}"}, status: :bad_request
   end
 
+  rescue_from ActiveRecord::NotNullViolation, ActiveRecord::InvalidForeignKey, ActiveRecord::CheckViolation, ActiveRecord::RecordNotUnique do |error|
+    render json: {error: "The database refused these values: #{error.cause.message}"}, status: :unprocessable_content
+  end
+
   private
 
   attr_reader :api_token

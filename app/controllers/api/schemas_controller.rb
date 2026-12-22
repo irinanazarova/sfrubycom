@@ -16,27 +16,31 @@ class Api::SchemasController < Api::BaseController
   def resource_schema(resource_path, actions)
     controller = "#{resource_path}_controller".camelize.constantize
     model = controller.model
+    required_names = required_attributes(model)
 
     {
       resource: resource_path.delete_prefix("api/"),
       key: controller.key_attribute,
       actions:,
-      attributes: model.column_names.map { attribute_schema(model, it, writable: controller.writable_attributes.include?(it.to_sym)) }
+      attributes: model.column_names.map { attribute_schema(model, it, writable: controller.writable_attributes.include?(it.to_sym), required: required_names.include?(it)) }
     }
   end
 
-  def attribute_schema(model, name, writable:)
+  def attribute_schema(model, name, writable:, required:)
     {
       name:,
       type: model.type_for_attribute(name).type,
       writable:,
-      required: writable && required?(model, name),
+      required: writable && required,
       values: model.defined_enums[name]&.keys
     }.compact
   end
 
-  def required?(model, name)
-    column = model.columns_hash[name]
-    (!column.null && column.default.nil?) || model.validators_on(name).any?(ActiveRecord::Validations::PresenceValidator)
+  def required_attributes(model)
+    refused_blanks = model.new.tap(&:validate).errors.select { it.type == :blank }.map { it.attribute.to_s }
+    foreign_keys = model.reflect_on_all_associations(:belongs_to).to_h { [it.name.to_s, it.foreign_key] }
+    not_null_names = model.columns.select { !it.null && it.default.nil? }.map(&:name)
+
+    not_null_names | refused_blanks.map { foreign_keys.fetch(it, it) }
   end
 end

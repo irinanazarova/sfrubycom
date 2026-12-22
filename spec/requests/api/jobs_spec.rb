@@ -35,5 +35,20 @@ describe "/api/jobs" do
     specify do
       expect { request }.to change { job.reload.salary }.to("$180K - $220K")
     end
+
+    specify "with text in place of a list" do
+      form_params[:chips] = "Hotwire"
+
+      expect { request }.not_to change { job.reload.salary }
+      is_expected.to have_http_status(:unprocessable_content)
+      expect(response.parsed_body["error"]).to include("chips")
+    end
+
+    specify "with an empty list" do
+      job.update!(chips: ["Hotwire"])
+      form_params[:chips] = []
+
+      expect { request }.to change { job.reload.chips }.to([])
+    end
   end
 end

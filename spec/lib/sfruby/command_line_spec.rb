@@ -34,6 +34,16 @@ describe SFRuby::CommandLine do
       expect(stderr.string).to include("--limit=N or --offset=N: --offest=5")
     end
 
+    it "refuses an option that the command does not take, and sends nothing" do
+      expect(command_line.run(%w[update jobs rails-engineer-acme title=Lead --dry-run])).to eq(1)
+      expect(stderr.string).to include("update takes no options: --dry-run")
+    end
+
+    it "explains how to send a text that starts with a bracket" do
+      expect(command_line.run(["update", "jobs", "rails-engineer-acme", "title=[Urgent] Lead"])).to eq(1)
+      expect(stderr.string).to include("ATTR=@path")
+    end
+
     it "updates a record, reads a value from a file, and sets an empty value to null" do
       file = File.join(directory, "description.md").tap { File.write(it, "Payroll.") }
       allow(client).to receive(:patch).and_return({})

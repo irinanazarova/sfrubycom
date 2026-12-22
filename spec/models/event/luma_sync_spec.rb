@@ -70,6 +70,14 @@ describe Event::LumaSync do
     expect(Event.find_by!(luma_id: "evt-1")).to have_attributes(cover_url: nil, spots_remaining: 0)
   end
 
+  it "skips an event it cannot save, and goes on to the next one" do
+    luma_events.first["end_at"] = nil
+
+    sync.call
+
+    expect(Event.pluck(:luma_id)).to contain_exactly("evt-2", "evt-3", "evt-6")
+  end
+
   it "updates what Luma owns and keeps what an organizer set" do
     sync.call
     Event.find_by!(luma_id: "evt-1").update!(host_company: mux, kind: "social", featured: true)
