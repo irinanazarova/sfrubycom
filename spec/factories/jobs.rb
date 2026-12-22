@@ -12,6 +12,15 @@ FactoryBot.define do
     posted_on { Date.new(2026, 11, 1) }
     status { "live" }
 
+    trait :proposed_by_scan do
+      status { "pending_review" }
+      sequence(:board_posting_id) { (700 + it).to_s }
+      url { "https://job-boards.greenhouse.io/#{company.slug.delete("-")}/jobs/#{board_posting_id}" }
+      employment_type { nil }
+      description { nil }
+      chips { [] }
+    end
+
     trait :pending_review do
       status { "pending_review" }
     end

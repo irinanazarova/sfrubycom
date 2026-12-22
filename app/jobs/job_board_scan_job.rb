@@ -6,5 +6,6 @@ class JobBoardScanJob < ApplicationJob
 
     result = Job::BoardScan.new.call
     Rails.logger.info("Job board scan: #{result.proposed.size} proposed, #{result.gone.size} gone, no answer from #{result.failed_boards.map(&:url).join(", ").presence || "none"}")
+    JobReviewJob.enqueue_daily_batch
   end
 end

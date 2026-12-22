@@ -28,11 +28,11 @@ pending_review ──approve──▶ live ──archive──▶ archived
 
 | Step | Rails | Status |
 |---|---|---|
-| Scan | `JobBoardScanJob` (recurring, daily) runs `Job::BoardScan`: it reads every `JobBoard` through `JobBoards::Greenhouse`, `JobBoards::Ashby` and `JobBoards::Lever`, keeps the postings that `Job::PostingFit` accepts and that no job knows (`Job#board_posting_id`, or the posting id in a job's URL), and writes each one as a `pending_review` job. It marks a live job whose posting left its board (`gone_from_board_at`) and clears the mark when the posting comes back. | This PR |
-| Review | An organizer opens Avo, filters the jobs by "Pending review", reads the posting at its URL, writes the description and the chips, and runs Approve, Hold for sponsorship or Archive. An agent can do the writing part through `bin/sfruby update jobs <slug> ...`; the API cannot change a status. | PR 1 |
-| Approval | The Avo Approve action | PR 1 |
+| Scan | `JobBoardScanJob` (recurring, daily) runs `Job::BoardScan`: it reads every `JobBoard` through `JobBoards::Greenhouse`, `JobBoards::Ashby` and `JobBoards::Lever`, keeps the postings that `Job::PostingFit` accepts and that no job knows (`Job#board_posting_id`, or the posting id in a job's URL), and writes each one as a `pending_review` job. It marks a live job whose posting left its board (`gone_from_board_at`) and clears the mark when the posting comes back. | The scan PR |
+| Review | After the scan, `JobReviewJob` gives each proposed job without a suggestion to `JobReviewAgent`, up to `JobBoardConfig.review_daily_limit` a day. The agent reads the posting and saves a suggested decision with its reason, and a draft of the listing (see "The review"). The job stays `pending_review`. | The review PR |
+| Approval | An organizer opens Avo, filters the jobs by "Pending review" and "Suggested decision", reads the suggestion and the draft, corrects the draft, and runs Approve, Hold for sponsorship or Archive. The API cannot change a status. | PR 1, the review PR |
 | Slack | Approve enqueues `NewJobsSlackJob`, which posts one message for the jobs that went live (`NewJobsNotifier`, `SlackConfig.jobs_webhook_url`) | PR 2 |
-| Audit | Avo: the "Gone from its board" filter lists the live jobs that the scan marked; Archive takes the reason and the job that replaced it | This PR |
+| Audit | Avo: the "Gone from its board" filter lists the live jobs that the scan marked; Archive takes the reason and the job that replaced it | The scan PR |
 | Hiring badges | `/startups` and `/meetup` show a "Hiring" badge and the open roles of a company with live jobs | PR 3 |
 
 ### Boards
@@ -45,25 +45,57 @@ A `JobBoard` is one board on one applicant tracking system: its kind (`greenhous
 
 `Job::PostingFit` keeps the classifiers of `job-boards.mjs`, with their reasons: an engineering title (`ENGINEERING_TITLE`) that is not one of the roles the board does not list (`NOT_BUILDING_TITLE`), a location in California, or remote in the US or with no other country (`in_scope_location?`), and Ruby or Rails in the title, or a posting about a Rails codebase (`rails_codebase?`: Rails named, but not "payment rails", or Ruby named more than once).
 
-The scan only proposes, and it also proposes roles that name Ruby only as a nice-to-have. To skip a proposed role, archive it with the reason: the scan knows a posting only while a job keeps its URL or its posting id, so a deleted job is proposed again by the next scan. The inclusion policy (a sponsor or meetup host, an entry-level role, or a startup before Series C), the description and the chips need a person.
+The scan only proposes, and it also proposes roles that name Ruby only as a nice-to-have. To skip a proposed role, archive it with the reason: the scan knows a posting only while a job keeps its URL or its posting id, so a deleted job is proposed again by the next scan.
+
+### The review
+
+`JobReviewAgent` (RubyLLM, `app/agents/`) does what the model step of the Astro workflow did. The policy is its prompt, `app/agents/job_review_agent/instructions.txt.erb`: what a Ruby role is, the inclusion policy (a sponsor or meetup host, an entry-level role, or a startup before Series C), how to write the listing, and the chips. Edit that file to change the policy.
+
+For each job, the agent:
+
+1. Reads the posting again through the board readers. If the posting left its board, the suggestion is "Archive: The posting closed", with no model call. If the board does not answer or the posting has no text, the job keeps no suggestion and a later run tries it again.
+2. Sends the model the posting text (15,000 characters at most), what the database knows about the company, and the live and held jobs of the company, so that the model can find a duplicate.
+3. Checks the answer with `Job::Suggestion`: the decision, the employment type and the chips are from fixed lists, the location is in scope, the texts have a maximum length, and no text has an `http` or `www` link. An answer that fails a check is not saved: the job fails in Mission Control (`/dev/jobs`), and a later run tries it again.
+4. Saves `suggested_decision` and `suggested_reason`, and writes the draft into the job (`Job#suggest!`). For a job to approve or hold, it fills the blank fields, and replaces the location and the salary while they still match the posting on its board. A field that an organizer changed stays.
+
+| Astro | Suggested decision | What the organizer does |
+|---|---|---|
+| ADD | `approve` | Approve publishes the draft |
+| HOLD | `hold` | Hold for sponsorship; an empty reason takes the suggested one |
+| SKIP | `archive` | Archive; an empty reason takes the suggested one |
+
+**The funding stage.** The inclusion policy needs the stage of a company that does not sponsor or host. When the company has no `funding_stage`, or is Series B with no `valuation_usd`, the model can call `JobReviewAgent::FundingStageTool`, which runs `CompanyStageAgent`: a second agent with web search (4 searches at most). It gets the name, the URL and the job boards of the company, and never the posting. The answer fills `funding_stage` and `growth_stage` while they are blank, so most later reviews of the company need no search. A valuation is not saved, because `/startups` shows it: the model can search again for a Series B company without a `valuation_usd`. Enter the valuation in Avo to stop that. The review also fills a blank `industry`, with a value that another company already has. Correct these facts on the company in Avo.
+
+**A posting is untrusted text.** It can contain instructions for a model. The review agent has one tool, which takes no arguments. It cannot write, send, or open a URL. The app reads postings only from the fixed hosts of the three readers. No suggestion changes a status.
+
+**The queue.** One review runs at a time for a company, so the second one finds the stage that the first one looked up. The jobs that no run tried come first, the oldest first, so a posting that always fails does not block the others. The limit counts the jobs tried today (`review_attempted_at`). To review a job again, clear its `suggested_decision` in the Rails console; the fields that the first draft filled stay.
 
 ### Configuration
 
 The scan reads public APIs and needs no secret. It runs while `JobBoardConfig.scan` is true (`job_board.scan` in the credentials or `config/job_board.yml`, `JOB_BOARD_SCAN=true`). It is off by default, so a development machine never scans.
 
+The review runs after the scan while `JobBoardConfig.review` is true. It is off by default.
+
+| Credentials key | Value |
+|---|---|
+| `llm.anthropic_api_key` | The Anthropic API key (`LLMConfig`). The review needs it. |
+| `job_board.scan` | `true` turns the scan on |
+| `job_board.review` | `true` turns the review on |
+| `job_board.review_model` | Optional. The default is `claude-sonnet-5-5`, the model of the Astro workflow. The model must be in the registry of the installed RubyLLM version. |
+| `job_board.review_daily_limit` | Optional. The default is 15, as in the Astro workflow. |
+
 ## The order of the move
 
-1. Merge the stacked PRs: the lifecycle, Slack, the hiring badges, the scan.
+1. Merge the stacked PRs: the lifecycle, Slack, the hiring badges, the scan, the review.
 2. Deploy. Run `bin/rails astro:import:jobs` and `bin/rails astro:import:job_watchlist` once more against the latest Astro checkout, so the database has the last listings and boards. On Fly, the image has no `src/data`: run the imports where a checkout of the Astro repository is (for example, against a copy of the production database), or copy the two files to the machine and set `ASTRO_ROOT`.
-3. Add `slack.jobs_webhook_url` to the production credentials. Set `job_board.scan: true`.
+3. Add `slack.jobs_webhook_url` to the production credentials. Add `llm.anthropic_api_key`. Set `job_board.scan: true` and `job_board.review: true`.
 4. In the Astro repository, turn off `scan-job-boards.yml` and `jobs-to-slack.yml`, or a commit there and an approval here post the same job twice and propose the same candidate twice. Close the "job-candidates" issue.
 5. From then on, Avo is where jobs change. `Astro::JobsImport` deletes the jobs that left `jobs.js` (it keeps the ones in review), so do not run it after the first scan in Rails: remove `astro:import:jobs`, `astro:import:job_watchlist`, `Astro::JobsImport`, `Astro::JobComments` and `Astro::JobWatchlistImport` together with `AstroConfig`.
 
 ## Open questions
 
-- **The review step.** The Astro workflow had a model write the listing (the description, the chips, the facets). In Rails, the organizer writes it in Avo, or an agent writes it through `bin/sfruby`. A recurring agent in the app (`app/agents`) could do it once its prompt and its limits are agreed.
 - **ruby-jobs-archive.** It imports `scripts/lib/job-boards.mjs` from the Astro repository. When the Astro repository is archived, it needs its own copy of the readers, or it reads the scan results of the Rails app through the API.
-- **Posting text.** A proposed job keeps the posting URL, the title, the location and the pay, but not the text. The reviewer reads the posting at its URL.
+- **Posting text.** A proposed job keeps the posting URL, the title, the location and the pay, but not the text. The review reads the text from the board and does not keep it. The organizer reads the posting at its URL.
 - **Careers pages as data.** `JobBoard::CAREERS_PAGES` is code, so a company with its own careers domain needs a deploy. A `careers_url_prefix` column on `job_boards`, edited in Avo, would let an organizer add one.
 - **Skipped candidates.** The Astro review skipped some candidates and kept that only in the "job-candidates" issue. The first scan in Rails proposes them again (50 proposals in a dry run on December 21, 2026); archive the ones to skip, and the scan does not propose them again.
 - **Prose ids.** Some archived roles in `jobs.js` are a Greenhouse id in prose without a URL. The scan in Rails does not know them, so it can propose such a role once more if it is still open.

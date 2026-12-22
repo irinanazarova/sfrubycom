@@ -30,6 +30,8 @@ gem "omniauth-rails_csrf_protection"
 
 gem "anyway_config"
 
+gem "ruby_llm", "~> 2.2"
+
 gem "solid_queue"
 gem "mission_control-jobs"
 
@@ -76,6 +78,7 @@ group :test do
   gem "fuubar"
   gem "test-prof"
   gem "n_plus_one_control"
+  gem "ruby_llm-test"
   gem "capybara-thruster"
 
   gem "capybara"

@@ -6,6 +6,7 @@ class Job < ApplicationRecord
   WORK_TYPES = %w[remote hybrid onsite].freeze
   GEOS = %w[sf-bay california remote-us].freeze
   LEVELS = %w[entry mid senior staff manager].freeze
+  EMPLOYMENT_TYPES = ["Full-time", "Part-time", "Contract", "Internship"].freeze
   CHIP_KINDS = {
     "focus" => ["Fullstack", "Backend", "Frontend", "Platform", "Infra", "DevOps", "Data", "AI/ML", "Security", "Payments", "Product Eng", "Mobile"],
     "stack" => ["Hotwire", "ViewComponent", "Packwerk", "Sidekiq", "React", "React Native", "Vue", "Next.js", "TypeScript", "GraphQL",
@@ -37,6 +38,8 @@ class Job < ApplicationRecord
   has_many :replaced_jobs, class_name: "Job", foreign_key: :replaced_by_id, inverse_of: :replaced_by, dependent: :nullify
 
   enum :status, STATUSES.index_with(&:itself), default: "pending_review", validate: true
+
+  include Reviewable
 
   validates :slug, :url, presence: true
   validates :slug, uniqueness: true

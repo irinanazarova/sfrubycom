@@ -12,6 +12,14 @@ describe JobBoardScanJob do
       expect(scan).to have_received(:call)
     end
 
+    it "enqueues the reviews of the proposed jobs after the scan" do
+      job = create(:job, :proposed_by_scan)
+
+      JobBoardConfig.with(scan: true, review: true) do
+        expect { described_class.perform_now }.to have_enqueued_job(JobReviewJob).with(job)
+      end
+    end
+
     it "does nothing while the scan is off" do
       described_class.perform_now
 
