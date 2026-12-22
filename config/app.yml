@@ -22,6 +22,7 @@ test:
   port: 3000
   oauth_registration: closed
   oauth_registration_domains: []
+  proxy_ips: []
   magic_link_ttl_minutes: 60
   invitation_ttl_days: 7
 
