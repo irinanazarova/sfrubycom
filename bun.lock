@@ -5,9 +5,9 @@
     "": {
       "name": "redprints-advent",
       "devDependencies": {
-        "@herb-tools/core": "0.11.2",
-        "@herb-tools/language-server": "0.11.2",
-        "@herb-tools/linter": "0.11.2",
+        "@herb-tools/core": "0.11.3",
+        "@herb-tools/language-server": "0.11.3",
+        "@herb-tools/linter": "0.11.3",
         "acorn": "8.19.0",
         "postcss": "8.5.33",
         "postcss-value-parser": "4.2.0",
@@ -16,31 +16,31 @@
     },
   },
   "packages": {
-    "@herb-tools/analysis": ["@herb-tools/analysis@0.11.2", "", { "dependencies": { "@herb-tools/core": "0.11.2", "picomatch": "^4.0.7", "tinyglobby": "^0.2.15" } }, "sha512-kAsliQmpP9HIIv2OliSLrCXX0etfC5CIkWNM+zx1wRzeC/hVD4drQs4uCKdWlXcIVqva34gsDIqI5dDOdZfaVQ=="],
+    "@herb-tools/analysis": ["@herb-tools/analysis@0.11.3", "", { "dependencies": { "@herb-tools/core": "0.11.3", "picomatch": "^4.0.7", "tinyglobby": "^0.2.15" } }, "sha512-vK39JJ+f0YLso39slZQfDi4C5xJw1E2IOWvcl7suCzjKTxIpyQxwXp04V04mxXBRsNwPkvih4Ipcqp005W0d8Q=="],
 
-    "@herb-tools/client": ["@herb-tools/client@0.11.2", "", {}, "sha512-B/IvlDZcg6LNsFKfk9xKWWx8aNc/oAtgRcFZo0gXhOGwVuSh9rQOUIuE6KHC/Iv9IcvkewrGSxAJMeMY2tYwqw=="],
+    "@herb-tools/client": ["@herb-tools/client@0.11.3", "", {}, "sha512-LSEYGMOMG6UqTEkO8bfBbIk5flDZKSHJN+D3698/UF/FxJr2Ye3Hazd+FQlMEnV3x47dXNYDLHwN8vMfYYzdew=="],
 
-    "@herb-tools/config": ["@herb-tools/config@0.11.2", "", { "dependencies": { "@herb-tools/core": "0.11.2", "picomatch": "^4.0.7", "tinyglobby": "^0.2.16", "yaml": "^2.9.1" } }, "sha512-7zP+xr2QGlarJx1E95eIkeCALnnv6wEyX6NIgtdZ+nmBlVtoTugMMr83upjmpxxR4iwLmLTU4p24chZzP5LcJw=="],
+    "@herb-tools/config": ["@herb-tools/config@0.11.3", "", { "dependencies": { "@herb-tools/core": "0.11.3", "picomatch": "^4.0.7", "tinyglobby": "^0.2.16", "yaml": "^2.9.1" } }, "sha512-10YQKIG2OIjoyCu+Psr4onZUcBHcxfsd0cXnzAoWPKxFClGlOWLVSu4cK2raw3+wlqpjRTIRQ4WIQoPgNLtMsQ=="],
 
-    "@herb-tools/core": ["@herb-tools/core@0.11.2", "", { "dependencies": { "@ruby/prism": "2.1.0" } }, "sha512-5v4cd4PZ882tWHHBTKXXxbacN31PeH/i6UT8na43JWlw81qev2WRCpMTNe4LSLGAYuEA/nH12BO69IoKiYLn0Q=="],
+    "@herb-tools/core": ["@herb-tools/core@0.11.3", "", { "dependencies": { "@ruby/prism": "2.1.0" } }, "sha512-2TOeWikojgu+PuP3eM51xHy9jUsmG6dUsq2vAWm4W73kq8FcLyhMJVthI3SQyteO3QAJSZLr5CnpKlQx2a2Oxg=="],
 
-    "@herb-tools/formatter": ["@herb-tools/formatter@0.11.2", "", { "dependencies": { "@herb-tools/config": "0.11.2", "@herb-tools/core": "0.11.2", "@herb-tools/highlighter": "0.11.2", "@herb-tools/node-wasm": "0.11.2", "@herb-tools/printer": "0.11.2", "@herb-tools/rewriter": "0.11.2", "@ruby/prism": "2.1.0", "tinyglobby": "^0.2.15" }, "bin": { "herb-format": "bin/herb-format" } }, "sha512-XzwBEDitVImC0rvknBZXIWg6rRYyQWWykurbGczbYoKZuAf/t2EHsK0Ljc82rcefv7H7ymZeubeWNxjIaFkJ5w=="],
+    "@herb-tools/formatter": ["@herb-tools/formatter@0.11.3", "", { "dependencies": { "@herb-tools/config": "0.11.3", "@herb-tools/core": "0.11.3", "@herb-tools/highlighter": "0.11.3", "@herb-tools/node-wasm": "0.11.3", "@herb-tools/printer": "0.11.3", "@herb-tools/rewriter": "0.11.3", "@ruby/prism": "2.1.0", "tinyglobby": "^0.2.15" }, "bin": { "herb-format": "bin/herb-format" } }, "sha512-64slDfqDx7P76UQny/5fmoxbgJp+XabTwwmWSytctCR2NaN20EjMtjR2+1txgY5WbmJBakk+8YVbVsS/DAa9wQ=="],
 
-    "@herb-tools/highlighter": ["@herb-tools/highlighter@0.11.2", "", { "dependencies": { "@herb-tools/core": "0.11.2", "@herb-tools/node-wasm": "0.11.2", "ansi_up": "^6.0.6" }, "bin": { "herb-highlight": "bin/herb-highlight" } }, "sha512-GHvqh5/DoDX3hYQRFiLCWxqOGP03vwhu0054dDgNj67p1zGItdTLR9GChb0YnMPd6cPhdR7sVPbVxG0h3u9Reg=="],
+    "@herb-tools/highlighter": ["@herb-tools/highlighter@0.11.3", "", { "dependencies": { "@herb-tools/core": "0.11.3", "@herb-tools/node-wasm": "0.11.3", "ansi_up": "^6.0.6" }, "bin": { "herb-highlight": "bin/herb-highlight" } }, "sha512-iW/zieZ5Y4ch9inP/fTTfTZlv2Qgmy5Q5LRfZsPXtJhs3NEE07pz5sB5qcQLA1MDBoe/QbTsvQgifO7EtrEwtA=="],
 
-    "@herb-tools/language-server": ["@herb-tools/language-server@0.11.2", "", { "dependencies": { "@herb-tools/analysis": "0.11.2", "@herb-tools/config": "0.11.2", "@herb-tools/core": "0.11.2", "@herb-tools/formatter": "0.11.2", "@herb-tools/language-service": "0.11.2", "@herb-tools/linter": "0.11.2", "@herb-tools/node-wasm": "0.11.2", "@herb-tools/printer": "0.11.2", "@herb-tools/rewriter": "0.11.2", "vscode-html-languageservice": "^5.1.0", "vscode-languageserver": "^10.1.2", "vscode-languageserver-textdocument": "^1.0.15" }, "bin": { "herb-language-server": "bin/herb-language-server" } }, "sha512-pX3XQLyDb8tg+owicW5XArK3Tpm/gXqVQk9/ocj2xTuRFwQJQNm6tRZKBqgSOKEh0b4rduRZpEePFOKOlI59pg=="],
+    "@herb-tools/language-server": ["@herb-tools/language-server@0.11.3", "", { "dependencies": { "@herb-tools/analysis": "0.11.3", "@herb-tools/config": "0.11.3", "@herb-tools/core": "0.11.3", "@herb-tools/formatter": "0.11.3", "@herb-tools/language-service": "0.11.3", "@herb-tools/linter": "0.11.3", "@herb-tools/node-wasm": "0.11.3", "@herb-tools/printer": "0.11.3", "@herb-tools/rewriter": "0.11.3", "vscode-html-languageservice": "^5.1.0", "vscode-languageserver": "^11.0.0", "vscode-languageserver-textdocument": "^1.0.15" }, "bin": { "herb-language-server": "bin/herb-language-server" } }, "sha512-F4mW9MPIOH983rf/UvhgUUDwKv3oaLy9m/rcF9fw+A/KCp7j0Na81M1Ic7UFA1RZY6wjG4I+oyDl8kd9uT6peQ=="],
 
-    "@herb-tools/language-service": ["@herb-tools/language-service@0.11.2", "", { "dependencies": { "@herb-tools/analysis": "0.11.2", "@herb-tools/client": "0.11.2", "@herb-tools/config": "0.11.2", "@herb-tools/core": "0.11.2", "@herb-tools/printer": "0.11.2", "@herb-tools/rewriter": "0.11.2", "vscode-html-languageservice": "^5.1.0", "vscode-languageserver-textdocument": "^1.0.15", "vscode-languageserver-types": "^3.18.3" } }, "sha512-ffFydGbPWUZ0hsMvGV2axD25sBjf1QP5TquU2QsTfYMQQEn1IAPYDfYFJkQqLKTN00IYd1xPX1J6tZmBIDSwyA=="],
+    "@herb-tools/language-service": ["@herb-tools/language-service@0.11.3", "", { "dependencies": { "@herb-tools/analysis": "0.11.3", "@herb-tools/client": "0.11.3", "@herb-tools/config": "0.11.3", "@herb-tools/core": "0.11.3", "@herb-tools/printer": "0.11.3", "@herb-tools/rewriter": "0.11.3", "vscode-html-languageservice": "^5.1.0", "vscode-languageserver-textdocument": "^1.0.15", "vscode-languageserver-types": "^3.18.6" } }, "sha512-8bkPX1P74ajsmPVq2lc1JwfM8zKvYaYFR9mbzUSmY7VKzTlzH+lof1n7ZKlHRdr+qUUBPyEgQg27swRJzhfj9w=="],
 
-    "@herb-tools/linter": ["@herb-tools/linter@0.11.2", "", { "dependencies": { "@herb-tools/analysis": "0.11.2", "@herb-tools/client": "0.11.2", "@herb-tools/config": "0.11.2", "@herb-tools/core": "0.11.2", "@herb-tools/highlighter": "0.11.2", "@herb-tools/node-wasm": "0.11.2", "@herb-tools/printer": "0.11.2", "@herb-tools/rewriter": "0.11.2", "@ruby/prism": "2.1.0", "picomatch": "^4.0.7", "postcss": "^8.5.29", "postcss-selector-parser": "^7.1.7", "tinyglobby": "^0.2.15" }, "bin": { "herb-lint": "bin/herb-lint" } }, "sha512-7doeONcRI01kl0anyAcv+kxd+H3zx2ApgpXWwoQt4N0W2iSxSqNZg+itHyom+f0SDq3LS902Z4lNn1QNmECE8Q=="],
+    "@herb-tools/linter": ["@herb-tools/linter@0.11.3", "", { "dependencies": { "@herb-tools/analysis": "0.11.3", "@herb-tools/client": "0.11.3", "@herb-tools/config": "0.11.3", "@herb-tools/core": "0.11.3", "@herb-tools/highlighter": "0.11.3", "@herb-tools/node-wasm": "0.11.3", "@herb-tools/printer": "0.11.3", "@herb-tools/rewriter": "0.11.3", "@ruby/prism": "2.1.0", "picomatch": "^4.0.7", "postcss": "^8.5.29", "postcss-selector-parser": "^7.2.1", "tinyglobby": "^0.2.15" }, "bin": { "herb-lint": "bin/herb-lint" } }, "sha512-MRe4ruUoHmellW5bi7O0xX1pE49QhkVGfh7iRKfUMFiUM2xATvv3lt/WNx0UxVEt1kv/El16yHn4GT0qscx/tg=="],
 
-    "@herb-tools/node-wasm": ["@herb-tools/node-wasm@0.11.2", "", { "dependencies": { "@herb-tools/core": "0.11.2", "@ruby/prism": "2.1.0" } }, "sha512-o8k2wjePfym17jdqzKypek+LyGzvLvJsQPpnVqAxRl4bg+CVtlbZonFW+1ScYgrffcJKdiUVeruOn//iOxFJug=="],
+    "@herb-tools/node-wasm": ["@herb-tools/node-wasm@0.11.3", "", { "dependencies": { "@herb-tools/core": "0.11.3", "@ruby/prism": "2.1.0" } }, "sha512-ouCtSuhteHjyzERHzZwMhwSIW8xD/5VtidR1MUYWTHGMMk1F6cd2x6f9UGpeYRlUJ70qTcXa+37HRU7NPdj5eg=="],
 
-    "@herb-tools/printer": ["@herb-tools/printer@0.11.2", "", { "dependencies": { "@herb-tools/config": "0.11.2", "@herb-tools/core": "0.11.2", "@herb-tools/node-wasm": "0.11.2", "tinyglobby": "^0.2.15" }, "bin": { "herb-print": "bin/herb-print" } }, "sha512-D6VDvRZrz0a56l1XW0l+zJoxlF57w7WrrvA3Zfhg4c0hGRTL8cjEQWxr69gasn539K5Zs72gXlvUEIfbLuTlWg=="],
+    "@herb-tools/printer": ["@herb-tools/printer@0.11.3", "", { "dependencies": { "@herb-tools/config": "0.11.3", "@herb-tools/core": "0.11.3", "@herb-tools/node-wasm": "0.11.3", "tinyglobby": "^0.2.15" }, "bin": { "herb-print": "bin/herb-print" } }, "sha512-zmkZq6VcCAfZoHz0zZyBkJ19dArQhbFQNUqWfA9i/UXKGnwwiIpg7jfRgOhNrfs9G5pxHRLS4lZCdeAPJbubsg=="],
 
-    "@herb-tools/rewriter": ["@herb-tools/rewriter@0.11.2", "", { "dependencies": { "@herb-tools/core": "0.11.2", "@herb-tools/printer": "0.11.2", "@herb-tools/tailwind-class-sorter": "0.11.2", "@ruby/prism": "2.1.0", "tinyglobby": "^0.2.15" } }, "sha512-ilIU2DbqSYK0wahP3HzFp5zSlMxqzYhXyCr8ZHNvDcIjc6E/PnbF6cLl+IJS1A+6hGJLc6DOyjk+UYd4t5MZOw=="],
+    "@herb-tools/rewriter": ["@herb-tools/rewriter@0.11.3", "", { "dependencies": { "@herb-tools/core": "0.11.3", "@herb-tools/printer": "0.11.3", "@herb-tools/tailwind-class-sorter": "0.11.3", "@ruby/prism": "2.1.0", "tinyglobby": "^0.2.15" } }, "sha512-AGV7N55NXxxyjE6O5hK2Kr4njFTqzAG7jrJdhAUivPiO21jM7uvy3tmmTuqbTIY5aaAijYSsTuJ67AiAJ3w4YQ=="],
 
-    "@herb-tools/tailwind-class-sorter": ["@herb-tools/tailwind-class-sorter@0.11.2", "", { "dependencies": { "clear-module": "^4.1.3", "escalade": "^3.2.0", "jiti": "^2.7.0", "postcss": "^8.5.29", "postcss-import": "^17.0.1" }, "peerDependencies": { "tailwindcss": "^3.0 || ^4.0" }, "optionalPeers": ["tailwindcss"] }, "sha512-DiAfzGIjiYz4IIZUkeqfThTli2eSskc8R/ccUNCFsAlgK7CW+Y+Rrhf4DjlYMHrITMnAoQ8iwQVju7TqNBuXjg=="],
+    "@herb-tools/tailwind-class-sorter": ["@herb-tools/tailwind-class-sorter@0.11.3", "", { "dependencies": { "clear-module": "^4.1.3", "escalade": "^3.2.0", "jiti": "^2.7.0", "postcss": "^8.5.29", "postcss-import": "^17.0.1" }, "peerDependencies": { "tailwindcss": "^3.0 || ^4.0" }, "optionalPeers": ["tailwindcss"] }, "sha512-yYQx7vYkDaOKhB9ogKkMvAHpgWSDV9Vz+z4w5qCe2YnWYFTo2soIXw4KolRGqlLHaQLLxwpUxEpIc7ZxE0aTDA=="],
 
     "@ruby/prism": ["@ruby/prism@2.1.0", "", {}, "sha512-+lMGoxR5YQ8HEX7e2EuLn4H9GBpaDIrIkwtaAdTo/+lhzCxijAOhjrNBMFJtFr+DhbX+32CrA+j0R/WsLYrefw=="],
 
@@ -102,18 +102,20 @@
 
     "vscode-html-languageservice": ["vscode-html-languageservice@5.6.2", "", { "dependencies": { "@vscode/l10n": "^0.0.18", "vscode-languageserver-textdocument": "^1.0.12", "vscode-languageserver-types": "^3.17.5", "vscode-uri": "^3.1.0" } }, "sha512-ulCrSnFnfQ16YzvwnYUgEbUEl/ZG7u2eV27YhvLObSHKkb8fw1Z9cgsnUwjTEeDIdJDoTDTDpxuhQwoenoLNMg=="],
 
-    "vscode-jsonrpc": ["vscode-jsonrpc@9.0.3", "", {}, "sha512-qETYf9PCl1lVfwR+oBmMfc4vP2nqLNA35ABxorw3j06+xlKRgDVxbLgKm4Y/xPL0YWdeDjLoI4ImICIT3nB0zQ=="],
+    "vscode-jsonrpc": ["vscode-jsonrpc@10.0.2", "", {}, "sha512-U6K7wa1t8jTZf7eoHJLKSNdHE0oi9r/+/4TSXWPSLQ2FSQVMYLR5TvzQHrYjwW/lLjq0eTm+pi8vWz4jSV7o4w=="],
 
-    "vscode-languageserver": ["vscode-languageserver@10.1.2", "", { "dependencies": { "vscode-languageserver-protocol": "3.18.4" }, "bin": { "installServerIntoExtension": "bin/installServerIntoExtension" } }, "sha512-pXPWde3RytdeBVEs6PulOOT5OpeXC5GkWRpcT11f5rNn41jviQsAYPyAqJ/0oVGETQLKPJtYbHNiMPlfLb0NTQ=="],
+    "vscode-languageserver": ["vscode-languageserver@11.0.2", "", { "dependencies": { "vscode-languageserver-protocol": "3.18.7" }, "bin": { "installServerIntoExtension": "bin/installServerIntoExtension" } }, "sha512-H9kpIzliLfhF+zWpixEQErHqcLzu2dC4iWL4Wdvls0WVWRfsEABntsAInZvJ8eikmftjIeQiASWgR9Gt/2eGuQ=="],
 
-    "vscode-languageserver-protocol": ["vscode-languageserver-protocol@3.18.4", "", { "dependencies": { "vscode-jsonrpc": "9.0.3", "vscode-languageserver-types": "3.18.4" } }, "sha512-CCXbyr99dafRJzJH/0Ryk7ly5T8XPmSR0//OuF2w4m+9JiOin7zcAT5iET8GRE7Z9taFBejb3GbM0a0mbjdbrg=="],
+    "vscode-languageserver-protocol": ["vscode-languageserver-protocol@3.18.7", "", { "dependencies": { "vscode-jsonrpc": "10.0.2", "vscode-languageserver-types": "3.18.6" } }, "sha512-5oItSZDTTehe0zXzwJCFUMso6RfUb2FWVTFfQxAesV3nTbkY1hjW3O6q8872M9TACEXFcALaU5xU37sGudYI8g=="],
 
     "vscode-languageserver-textdocument": ["vscode-languageserver-textdocument@1.0.16", "", {}, "sha512-qeNEuOi9a3qkqRf7Gfez2WL2VwlBTLCNekHBGO9kxPVUp9XuY15yfTJ9jwvOwKI0I2MhUUfZq95NSp+LK1CLQg=="],
 
-    "vscode-languageserver-types": ["vscode-languageserver-types@3.18.4", "", {}, "sha512-nQsacoiijvl0fRf2q28uFDrAVwRhdCa3QveiF7/CX0r18mLR5FU/1WskSsCKOjmEbtteKUnY8x8Yzxop+k0zwg=="],
+    "vscode-languageserver-types": ["vscode-languageserver-types@3.18.6", "", {}, "sha512-DEDtik4YupS+nOg4JxqJ2H5ec/m4tTD9a5mGcBVGYkQKZQo1AIF3ZToiP8+A0kUzyhyqX5dMnPDEnhtmzts7GA=="],
 
     "vscode-uri": ["vscode-uri@3.2.0", "", {}, "sha512-m2gXo3bn0G1kT9InzMf07fTbqMbGtyckj3bH5ktLO+1Ssv+yiATZ4dhwaQv9UZWxJh6E9IFGnQyjgWVDWVBDrg=="],
 
     "yaml": ["yaml@2.9.1", "", { "bin": { "yaml": "bin.mjs" } }, "sha512-3NxN8+78OdzbT7C/WjGsyfPAtJaN3FNDsWxv7Y7mcDsT/oOmgW8BpyQQFFBnvZE3j9Y2Sdz1ULFLezL7Eb2yFw=="],
+
+    "vscode-html-languageservice/vscode-languageserver-types": ["vscode-languageserver-types@3.18.4", "", {}, "sha512-nQsacoiijvl0fRf2q28uFDrAVwRhdCa3QveiF7/CX0r18mLR5FU/1WskSsCKOjmEbtteKUnY8x8Yzxop+k0zwg=="],
   }
 }

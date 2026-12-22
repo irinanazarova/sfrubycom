@@ -8,7 +8,6 @@
   <%= auto_discovery_link_tag :rss, news_rss_url, title: t("news.feed.title") %>
 <% end %>
 
-<%# herb:disable herb-scoped-style-no-unused-selector 2 %>
 <style scoped>
   @layer components {
     .feed {
@@ -179,7 +178,7 @@
     <div class="inbox-actions">
       <%= link_to "Newsletter", CommunityConfig.substack_url, target: "_blank", rel: "noopener noreferrer", class: "inbox-action px-btn px-btn--gold px-font text-pixel-10 tap-press" %>
       <%= link_to "RSS feed", news_rss_path, class: "inbox-action px-btn px-btn--white px-font text-pixel-10 tap-press" %>
-      <%= mail_to CommunityConfig.contact_email, "Share a tip", class: "inbox-action px-btn px-btn--white px-font text-pixel-10 tap-press" %>
+      <%= link_to "Share a tip", mailto_url(CommunityConfig.contact_email), class: "inbox-action px-btn px-btn--white px-font text-pixel-10 tap-press" %>
     </div>
   </div>
 </section>
