@@ -1,6 +1,17 @@
 Rails.application.routes.draw do
   get "up", to: "rails/health#show", as: :rails_health_check
 
+  draw :redirects
+
+  get "robots.txt", to: "robots#show", as: :robots, format: false, defaults: {format: :text}
+  get "sitemap.xml", to: "sitemaps#show", as: :sitemap, format: false, defaults: {format: :xml}
+  get "llms.txt", to: "llms#show", as: :llms_txt, format: false, defaults: {format: :md}
+  get "llms-full.txt", to: "llms#full", as: :llms_full_txt, format: false, defaults: {format: :md}
+  get "index", to: "home#show", format: true, constraints: {format: :md}
+  get "*page/index", format: true, constraints: {format: :md}, to: redirect { |params, request|
+    ["/#{params[:page]}.md", request.query_string.presence].compact.join("?")
+  }
+
   namespace :api do
     resource :schema, only: :show
 
@@ -9,7 +20,8 @@ Rails.application.routes.draw do
     end
 
     resources :companies, :company_aliases, :host_profiles, :open_source_projects, :conferences, :people, :talks, :news_items, :news_item_reactions,
-      :sponsor_tiers, :sponsorships, :sponsor_packages,
+      :sponsor_tiers, :sponsorships, :sponsor_packages, :photo_albums, :conference_teams, :cloud_cards, :ticket_tiers, :jobs,
+      :conference_days, :schedule_blocks, :schedule_block_slots, :conversation_groups, :conference_crew_members,
       only: %i[index show create update], concerns: :revisable
     resources :events, only: %i[index show update], concerns: :revisable
   end
@@ -35,14 +47,23 @@ Rails.application.routes.draw do
 
   resource :meetup, only: :show
   resources :jobs, only: :index
+  get "jobs/post", to: redirect("/jobs")
   resources :videos, only: :index
   resources :news, only: :index
+  get "2026", to: "conference_pages#conference_2026", as: :conference_2026
+  get "schedule-2025", to: "conference_pages#schedule_2025", as: :schedule_2025
+  get "speakers-2025", to: "conference_pages#speakers_2025", as: :speakers_2025
   get "sponsors-2025", to: "sponsor_pages#sponsors_2025", as: :sponsors_2025
   get "sponsor-2026", to: "sponsor_pages#sponsor_2026", as: :sponsor_2026
   get "sponsor-2027", to: "sponsor_pages#sponsor_2027", as: :sponsor_2027
-  get "sponsors", to: redirect("/sponsor-2027")
   get "news/rss.xml", to: "news#rss", as: :news_rss, defaults: {format: :rss}
   resources :startups, only: :index
+  resources :photo_albums, only: :index, path: "photos"
+  get "about", to: "pages#about"
+  get "contact", to: "pages#contact"
+  get "host", to: "pages#host"
+  get "scholarship", to: "pages#scholarship"
+  get "cc", to: "pages#code_of_conduct", as: :code_of_conduct
 
   root "home#show"
 end

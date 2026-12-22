@@ -2,6 +2,7 @@ class SponsorTier < ApplicationRecord
   include Revisable
 
   LOGO_SIZES = %w[xl lg md sm xs].freeze
+  LARGE_LOGO_SIZES = %w[xl lg].freeze
   HEADING_TONES = %w[accent community emerald muted].freeze
 
   belongs_to :conference
@@ -15,4 +16,7 @@ class SponsorTier < ApplicationRecord
 
   scope :job_board, -> { where(job_board: true) }
   scope :sponsoring, -> { where(organizers: false) }
+  scope :organizing, -> { where(organizers: true) }
+  scope :large_logos, -> { where(logo_size: LARGE_LOGO_SIZES) }
+  scope :headline, -> { sponsoring.large_logos }
 end

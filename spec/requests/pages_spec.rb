@@ -1,0 +1,75 @@
+require "rails_helper"
+
+describe "/about" do
+  describe "GET /" do
+    let(:request) { get "/about" }
+
+    it { is_expected.to have_http_status(:ok) }
+
+    context "with startups, videos and jobs" do
+      before do
+        create(:company, :with_demo_video, ruby_product: true)
+        create(:job)
+      end
+
+      it { is_expected.to have_http_status(:ok) }
+    end
+  end
+end
+
+describe "/contact" do
+  describe "GET /" do
+    let(:request) { get "/contact" }
+
+    it { is_expected.to have_http_status(:ok) }
+  end
+end
+
+describe "/host" do
+  describe "GET /" do
+    let(:request) { get "/host" }
+
+    it { is_expected.to have_http_status(:ok) }
+
+    context "with hosts with and without a logo" do
+      before do
+        create(:company, :host, :with_logo)
+        create(:company, :host, url: nil)
+      end
+
+      it { is_expected.to have_http_status(:ok) }
+    end
+
+    context "N+1", :n_plus_one do
+      populate do |n|
+        create_list(:company, n, :host, :with_logo)
+      end
+
+      specify do
+        expect { get "/host" }.to perform_constant_number_of_queries
+      end
+    end
+  end
+end
+
+describe "/scholarship" do
+  describe "GET /" do
+    let(:request) { get "/scholarship" }
+
+    it { is_expected.to have_http_status(:ok) }
+
+    it "is there before the deadline too" do
+      travel_to Time.zone.local(2026, 10, 1)
+
+      is_expected.to have_http_status(:ok)
+    end
+  end
+end
+
+describe "/cc" do
+  describe "GET /" do
+    let(:request) { get "/cc" }
+
+    it { is_expected.to have_http_status(:ok) }
+  end
+end

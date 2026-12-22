@@ -30,12 +30,45 @@ describe Astro::JobsImport do
     expect(hudu.logo).to be_attached
   end
 
+  it "imports the commented roles: the held ones with their company and the archived ones with the reason and the audit date" do
+    import.call
+
+    expect(Job.find_by!(url: "https://jobs.example.com/fleetio/11")).to have_attributes(status: "held", slug: "senior-product-engineer-parts-fleetio",
+      title: "Senior Product Engineer, Parts", company: Company.find_by!(name: "Fleetio"), hold_reason: "Series D, $450M",
+      description: "remote US; Rails and Postgres")
+    expect(Job.find_by!(url: "https://jobs.example.com/neuralink/12")).to have_attributes(status: "held", title: "SWE, Robot Manufacturing",
+      hold_reason: "Series E")
+    expect(Job.find_by!(url: "https://jobs.example.com/fin/10")).to have_attributes(status: "archived", title: "Senior Product Engineer, Dublin",
+      archive_reason: "Outside the board's scope: Outside the US")
+    expect(Job.find_by!(slug: "engineer-gusto")).to have_attributes(status: "archived", posted_on: Date.new(2026, 10, 25),
+      archived_at: Time.zone.local(2026, 11, 3), archive_reason: "Gusto — both roles are 404s on Greenhouse.", company: Company.find_by!(name: "Gusto"))
+    expect(Job.find_by!(slug: "fullstack-engineer-reset")).to have_attributes(status: "archived", title: "Full Stack Engineer",
+      description: "Builds earned-wage access.", archived_at: Time.zone.local(2026, 9, 4), archive_reason: "Ashby board is empty")
+    expect(Job.find_by!(slug: "engineer-patch")).to have_attributes(status: "archived", url: "https://jobs.example.com/patch/16")
+  end
+
+  it "keeps a live job over a commented role with its slug or its URL" do
+    import.call
+
+    expect(Job.find_by!(slug: "staff-engineer-planetscale")).to have_attributes(status: "live", url: "https://jobs.example.com/planetscale/1")
+    expect(Job.where(url: "https://jobs.example.com/planetscale/1").count).to eq(1)
+    expect(Job.exists?(url: "https://jobs.example.com/planetscale/17")).to be(false)
+  end
+
   it "deletes a job that left the board" do
     gone = create(:job)
 
     import.call
 
     expect(Job.exists?(gone.id)).to be(false)
+  end
+
+  it "keeps a job that waits for review, which the file does not know" do
+    proposed = create(:job, :pending_review)
+
+    import.call
+
+    expect(Job.exists?(proposed.id)).to be(true)
   end
 
   it "can run again" do

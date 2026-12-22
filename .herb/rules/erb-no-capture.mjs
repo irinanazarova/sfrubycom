@@ -1,10 +1,12 @@
 import { BaseRuleVisitor, ParserRule } from "@herb-tools/linter"
 
 const CAPTURE_CALL = /(^|[^.\w:])capture\b/
+const STRING_LITERAL_TEXT = /"(?:[^"\\#]|\\.|#(?!\{))*"|'(?:[^'\\]|\\.)*'/g
 
 class ErbNoCaptureVisitor extends BaseRuleVisitor {
   visitERBNode(node) {
-    if (CAPTURE_CALL.test(node.content?.value || "")) {
+    const code = (node.content?.value || "").replace(STRING_LITERAL_TEXT, "\"\"")
+    if (CAPTURE_CALL.test(code)) {
       this.addOffense("Extract reusable markup into a partial instead of `capture` (see STYLE.md).", node.location)
     }
 

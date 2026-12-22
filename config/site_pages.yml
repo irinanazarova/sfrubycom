@@ -1,0 +1,45 @@
+- path: /
+  twin:
+    section: Conference
+    title: San Francisco Ruby Conference 2027
+    description: "The next conference at SFJAZZ: tickets, sponsorship packages, the next monthly meetups and the rest of SF Ruby."
+- path: /sponsor-2027
+  twin:
+    section: Conference
+    title: Sponsor the 2027 conference
+    description: 2027 sponsorship packages with prices and benefits, the format, the 2026 sponsors, and how to reach us.
+- path: /sponsor-2026
+  twin:
+    section: Conference
+    title: Sponsor the 2026 conference
+    description: 2026 sponsorship tiers with prices and benefits, and the 2026 sponsors.
+- path: /2026
+- path: /schedule-2025
+- path: /speakers-2025
+- path: /sponsors-2025
+- path: /meetup
+  twin:
+    section: Community
+    title: Meetup
+    description: "The monthly SF Ruby meetup: the next dates, the latest recordings, and the companies that host it."
+- path: /jobs
+  twin:
+    section: Community
+    title: Jobs
+    description: Ruby and Rails engineering roles at SF-area startups, audited monthly.
+- path: /startups
+  twin:
+    section: Community
+    title: Startups
+    description: Companies building on Ruby, many of which have demoed at SF Ruby.
+- path: /videos
+  twin:
+    section: Community
+    title: Videos
+    description: Conference talks, meetup recordings and founder interviews, with links to each talk.
+- path: /photos
+- path: /about
+- path: /host
+- path: /scholarship
+- path: /contact
+- path: /cc

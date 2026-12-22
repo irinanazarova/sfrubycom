@@ -185,6 +185,10 @@
     background: var(--color-ruby);
     color: var(--color-cloud);
   }
+  .px-plate--hiring {
+    background: var(--color-hiring);
+    color: var(--color-cloud);
+  }
   .px-sold-stamp {
     position: absolute;
     transform: translate(-50%, -50%) rotate(-9deg);
@@ -227,6 +231,10 @@
   .px-btn--sky {
     background: var(--color-sky);
     color: var(--color-ink);
+  }
+  .px-btn--ink {
+    background: var(--color-ink);
+    color: var(--color-on-ink);
   }
   .px-btn--disabled {
     background: var(--color-disabled);

@@ -9,6 +9,9 @@ module Startups
 
     def yc_seed = render_with(company: build_startup(name: "Finta", yc: true, founded_year: 2022, funding: "$2M seed"))
 
+    def hiring = render_with(company: build_startup(name: "Bolt.new", funding: "$105M Series B",
+      open_roles: ["Senior Rails Engineer", "Software Engineer, New Grad"]))
+
     def bootstrapped = render_with(company: build_startup(name: "Recognize", funding: "Bootstrapped"))
 
     def description_only = render_with(company: build_startup(name: "Koah Labs"))

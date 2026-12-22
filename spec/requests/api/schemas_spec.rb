@@ -15,7 +15,7 @@ describe "/api/schema" do
         {"name" => "kind", "type" => "string", "writable" => true, "required" => true, "values" => Event.kinds.keys},
         {"name" => "name", "type" => "string", "writable" => false, "required" => false}
       )
-      expect(response.parsed_body.pluck("resource")).to include("companies", "talks", "conferences")
+      expect(response.parsed_body.pluck("resource")).to include("companies", "talks", "conferences", "ticket_tiers")
     end
   end
 end

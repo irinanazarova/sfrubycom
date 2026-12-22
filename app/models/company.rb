@@ -5,9 +5,13 @@ class Company < ApplicationRecord
   FUNDING_STAGES = %w[pre_seed seed series_a series_b series_c_plus bootstrapped public acquired pe_owned].freeze
   GROWTH_STAGES = %w[seed early growth large].freeze
   LOGO_SHAPES = %w[wide tall].freeze
+  LOGO_CARD_MAX_SIZE_PX = [480, 224].freeze
 
   has_one_attached :logo do |logo|
-    logo.variant :card, resize_to_limit: [480, 224], format: :webp, process: :later
+    logo.variant :card, resize_to_limit: LOGO_CARD_MAX_SIZE_PX, format: :webp, process: :later
+  end
+  has_one_attached :logo_on_dark do |logo|
+    logo.variant :card, resize_to_limit: LOGO_CARD_MAX_SIZE_PX, format: :webp, process: :later
   end
 
   has_many :aliases, class_name: "Company::Alias", dependent: :delete_all
@@ -19,6 +23,8 @@ class Company < ApplicationRecord
   has_many :open_source_projects, -> { order(:position) }, dependent: :delete_all, inverse_of: :company
   has_many :sponsorships, dependent: :delete_all
   has_many :jobs, dependent: :destroy
+  has_many :conference_teams, class_name: "Conference::Team", dependent: :destroy
+  has_many :live_jobs, -> { live.newest_first }, class_name: "Job", inverse_of: :company
 
   enum :funding_stage, FUNDING_STAGES.index_with(&:itself), prefix: true, validate: {allow_nil: true}
   enum :growth_stage, GROWTH_STAGES.index_with(&:itself), prefix: true, validate: {allow_nil: true}
@@ -31,7 +37,7 @@ class Company < ApplicationRecord
   validates :url, :funding_url, :valuation_url, :news_url, format: {with: %r{\Ahttps?://\S+\z}}, allow_blank: true
   validates :founded_year, numericality: {only_integer: true, in: 1990..2100}, allow_nil: true
   validates :valuation_usd, numericality: {only_integer: true, greater_than: 0}, allow_nil: true
-  validate :logo_resizable, if: -> { logo.attached? }
+  validate :logos_resizable
 
   scope :ruby_products, -> { where(ruby_product: true) }
   scope :hosts, -> { where(id: Event.hosted.select(:host_company_id)) }
@@ -41,7 +47,7 @@ class Company < ApplicationRecord
   scope :demos_first, -> { order(Talk.joins(:video_chapter).where(Talk.arel_table[:company_id].eq(arel_table[:id])).arel.exists.desc, :id) }
   scope :job_board_sponsors, -> { where(id: Sponsorship.joins(:sponsor_tier).merge(SponsorTier.job_board).select(:company_id)) }
 
-  def self.identify_or_create!(name) = identify(name) || create!(slug: Company::Alias.normalize_value_for(:name, name).parameterize, name:)
+  def self.identify_or_create!(name) = identify(name) || create!(slug: Company::Alias.normalize_value_for(:name, name).parameterize, name: name.sub(Company::Alias::LEGAL_SUFFIX, ""))
 
   def self.identify(name)
     key = Company::Alias.normalize_value_for(:name, name.to_s)
@@ -52,15 +58,19 @@ class Company < ApplicationRecord
 
   def to_param = slug
 
+  def hiring? = live_jobs.any?
+
   def unicorn? = valuation_usd.to_i >= UNICORN_VALUATION_USD
 
   def demo_video = demo_talks.filter_map { it.video_chapter&.video }.first
 
   def demo? = demo_video.present?
 
+  def funding_raised? = funding.to_s.start_with?("$")
+
   private
 
-  def logo_resizable
-    errors.add(:logo, :not_resizable) unless logo.variable?
+  def logos_resizable
+    {logo:, logo_on_dark:}.each { |name, file| errors.add(name, :not_resizable) if file.attached? && !file.variable? }
   end
 end

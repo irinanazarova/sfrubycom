@@ -70,10 +70,15 @@ describe "/sponsor-2026" do
           create(:sponsorship, sponsor_tier:, company: create(:company, :with_logo))
           create(:sponsorship, sponsor_tier:)
         end
+        create_list(:conference_team, n, conference:, attendees_count: 3).each { create(:cloud_card, :with_sprite, team: it) }
       end
 
       specify do
         expect { get "/sponsor-2026" }.to perform_constant_number_of_queries
+      end
+
+      specify "/sponsor-2026.md" do
+        expect { get "/sponsor-2026.md" }.to perform_constant_number_of_queries
       end
     end
   end
@@ -92,13 +97,15 @@ describe "/sponsor-2027" do
 
       before_all do
         create(:sponsor_package, conference:, badge: "Year-round hiring", featured: true)
-        create(:sponsor_package, conference:, price_usd: nil)
+        create(:sponsor_package, conference:, price_usd: nil, price_label: "With Ruby or Pickaxe", contact_label: "Ask about hosting")
       end
 
       it { is_expected.to have_http_status(:ok) }
 
-      it "shows the sponsors of 2026 and the count of 2025" do
-        create(:sponsorship, sponsor_tier: create(:sponsor_tier, conference: create(:conference, year: 2026)), company: create(:company, :with_logo))
+      it "shows the sponsors of 2026, the teams in the 2026 room and the count of 2025" do
+        conference_2026 = create(:conference, year: 2026)
+        create(:sponsorship, sponsor_tier: create(:sponsor_tier, conference: conference_2026), company: create(:company, :with_logo, slug: "figma"))
+        create(:cloud_card, :with_sprite, team: create(:conference_team, conference: conference_2026, attendees_count: 3))
         create(:sponsorship, sponsor_tier: create(:sponsor_tier, conference: create(:conference, year: 2025)))
 
         is_expected.to have_http_status(:ok)
@@ -115,10 +122,15 @@ describe "/sponsor-2027" do
           create(:sponsorship, sponsor_tier:, company: create(:company, :with_logo))
           create(:sponsorship, sponsor_tier:)
         end
+        create_list(:conference_team, n, conference: previous_conference, attendees_count: 3).each { create(:cloud_card, :with_sprite, team: it) }
       end
 
       specify do
         expect { get "/sponsor-2027" }.to perform_constant_number_of_queries
+      end
+
+      specify "/sponsor-2027.md" do
+        expect { get "/sponsor-2027.md" }.to perform_constant_number_of_queries
       end
     end
   end

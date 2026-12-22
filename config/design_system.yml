@@ -15,6 +15,8 @@ typography:
     hero-title: The pixel title of a PageHero
     hero-lede: The one-line lede under a hero title
     pixel-title: 'Press Start 2P for a section heading or a number in a hero''s stats. Larger from 48rem'
+    hero-tagline: 'The one-line statement of the conference hero on the home page, in the display font. Larger from 48rem'
+    pixel-cta: 'Press Start 2P for the ask of a large call-to-action block (Get 2027 tickets) and the name on a card over a full-width photo (the venue). Larger from 48rem'
   groups:
     families:
       title: Font families
@@ -111,6 +113,22 @@ spacing:
         "--gap-sponsor-rows": Between the rows of the sponsor wall
         "--gap-sponsor-shared-row": Between the tiers that share a row of the sponsor wall
         "--gap-sponsor-heading": Under the heading of a sponsor tier
+        "--gap-ticker": Between the labels and the logos of the sponsor ticker on the home page
+        "--gap-band-plate": Between the plate and the title of a full-width band of the home page
+        "--gap-band-lede": Between the title and the lede of a band, and between a day heading of a band and its cards
+        "--gap-band-content": Between the head of a band and its content
+        "--gap-band-group": Between the groups of a band (the days of the 2026 recap) and before its action
+        "--gap-cta": Between the coin and the text of a large call-to-action block
+        "--gap-cta-lines": Between the ask and the price line of a large call-to-action block
+        "--gap-islands": Between the islands of a row of the companies in the room, on phones
+        "--gap-islands-wide": Between the islands of a row of the companies in the room, from 40rem
+        "--gap-islands-spread": Between the small islands (pairs and threes) of the companies in the room, from 48rem
+        "--gap-island-bands": Between the rows of islands of the companies in the room, on phones
+        "--gap-island-bands-wide": Between the rows of islands of the companies in the room, from 40rem
+        "--gap-island-people": Between the characters standing on an island
+        "--gap-island-name": Above the company name under an island
+        "--gap-island-plate": Under the Organizers plate over the organizers' island
+        "--gap-room-islands": Between the heading of the companies in the room and its islands
     padding:
       title: "--padding-*"
       note: 'The inside of a box. -block: top and bottom; -inline: the sides.'
@@ -129,6 +147,10 @@ spacing:
         "--padding-sponsor-md-wide": The sides of a logo card of an md or sm tier, on wide screens
         "--padding-sponsor-xs": The sides of a logo card of an xs tier, on phones
         "--padding-sponsor-xs-wide": The sides of a logo card of an xs tier, on wide screens
+        "--padding-island-inline": The sides of the group of characters on an island, on phones
+        "--padding-island-inline-wide": The sides of the group of characters on an island, from 40rem
+        "--padding-room-block": Above and below the companies in the room, on phones
+        "--padding-room-block-wide": Above and below the companies in the room, from 48rem
         "--padding-hero": Text on a large cover image
         "--padding-row-block": Top and bottom of a row in a list or a panel
         "--padding-row-inline": The sides of a row in a list or a panel
@@ -136,12 +158,17 @@ spacing:
         "--padding-banner-inline": The sides of a banner
         "--padding-icon-button": A button with only an icon
         "--padding-empty-block": Top and bottom of an empty state
+        "--padding-band-block": Top and bottom of a full-width band of the home page (the 2026 recap, the meetup)
+        "--padding-band-block-wide": The same, on wide screens
+        "--padding-band-block-compact": Top and bottom of a short band (SF Ruby, all year round)
+        "--padding-band-top-under-ticker": Above a band that follows the sponsor ticker of the hero, on wide screens (the 2026 recap)
         "--padding-modal": A modal dialog
         "--padding-popover": A popover
         "--padding-menu": A small menu
         "--padding-tooltip-block": Top and bottom of a tooltip
         "--padding-tooltip-inline": The sides of a tooltip
         "--padding-chip-inline": The sides of a chip
+        "--padding-chip-block": The top and bottom of a chip that sizes to its text (the demo chip of a startup card)
         "--padding-badge-inline": The sides of a badge
         "--padding-header-inline": The sides of the header, the footer and the tab
           bar on phones
@@ -151,6 +178,8 @@ spacing:
           64rem
         "--padding-button-pixel-block": The top and bottom of a pixel button
         "--padding-button-pixel-inline": The sides of a pixel button
+        "--padding-cta-block": The top and bottom of a large call-to-action block (Get 2027 tickets)
+        "--padding-cta-inline": The sides of a large call-to-action block
         "--padding-footer-block": The top and bottom of the footer body
         "--padding-footer-legal": Above the legal line of the footer
         "--padding-footer-link-block": 'A footer link on phones: a 44px tap row'
@@ -193,6 +222,7 @@ spacing:
           the screen
         "--offset-toast": The space between the header and the flash messages
         "--offset-anchor": Where an anchor lands under the sticky header (scroll-padding-top)
+        "--offset-island-bleed": How far a row of big islands runs past the content width on wide screens, so a row of three never wraps
         "--offset-underline": How far the hover underline of a nav link sits under
           the text
     overlap:
@@ -200,6 +230,7 @@ spacing:
       note: How much items overlap.
       tokens:
         "--overlap-avatar": How much the avatars of a stack overlap
+        "--overlap-island": How far the characters stand into the grass of their island
     details:
       title: Small details
       note: Small sizes made from the spacing scale that are not spaces.
@@ -213,6 +244,14 @@ spacing:
         "--size-dialog-logo": The logo tile at the top of a details dialog
         "--height-event-cover": The least height of an event's cover beside its details, on wide screens
         "--height-host-logo": The tallest a logo gets in a host card, so wide and square logos look the same size
+        "--height-island-sprite": The bobbing sprite above a floating island button (`shared/_island_nav`)
+        "--width-island": The floating island of an island button, on phones
+        "--width-island-wide": The floating island of an island button, from 48rem
+        "--height-sprite-icon": A pixel sprite beside a line of text (the heart, the ticket, the briefcase of /about and /scholarship)
+        "--width-sprite-column": The column of the sprites in a list, so the texts beside sprites of different widths line up (/scholarship)
+        "--size-timeline-step": The numbered circle of a step in a timeline (/host)
+        "--width-evening-time": The column of the start times in an evening schedule (/host)
+        "--height-organizer-logo": The organizer's logo on /about
         "--size-row-logo": The logo tile of a row in a list (a job)
     scale:
       title: Scale
@@ -273,6 +312,16 @@ colors:
         "--color-text-on-night-muted": Secondary text and links on the night sky
         "--color-title-on-sky": A pixel title on the sky (the gold of PageHero and
           the section headings)
+        "--color-stat-ruby-on-sky": 'A hero stat number in ruby on the sky (Conference
+          Videos on /about)'
+        "--color-stat-sky-on-sky": 'A hero stat number in pale sky on the sky (Slack
+          Members on /about, the deadline on /scholarship)'
+        "--color-scholarship-note": The text of the warning note on /scholarship (what the scholarship does not cover)
+        "--color-scholarship-note-surface": The background of the warning note on /scholarship
+        "--color-host-accent": 'The ruby of /host: the icons, the start times, the timeline steps and the links'
+        "--color-host-accent-surface": The pale ruby tile behind an icon on /host
+        "--color-host-callout-surface": The background of the Saturday format callout on /host
+        "--color-lightbox": The near-black behind a photo opened full screen on /photos
     lines:
       title: Borders and focus
       tokens:
@@ -302,6 +351,7 @@ colors:
         for their role in the art.
       tokens:
         "--color-ink": 'Outlines and hard shadows: the logo is drawn in pure black'
+        "--color-on-ink": Text and icons on ink (an ink button, the active video category)
         "--color-ink-shadow": A hard shadow that lets a little of the background through
         "--color-cloud": Clouds, paper, white plates and bubbles
         "--color-cloud-shade": The shade under a cloud
@@ -328,6 +378,8 @@ colors:
         "--color-tag-signal-border": The border of a signal chip
         "--color-badge-entry": The "Entry level" badge of a job
         "--color-badge-yc": The "YC" badge of a company backed by Y Combinator
+        "--color-hiring": The "Hiring" badge of a company with live jobs, and the heading of its open roles
+        "--color-hiring-surface": The background of the open roles of a company in its dialog
         "--color-video-studio": The dot of an interview on /videos
         "--color-video-meetups": The dot of a meetup talk or a full meetup recording on /videos
         "--color-video-openmic": The dot of an open mic slot of a meetup on /videos
@@ -345,6 +397,7 @@ colors:
         "--color-package-available": The "Available" badge of a sponsor package on sale with a slot left
         "--color-package-available-surface": The background of that badge
         "--color-salary": The salary of a job
+        "--color-funding": The amount a startup raised, on its card
         "--color-glow": A soft white light (the spotlight behind a sprite)
     brands:
       title: Third-party brands
@@ -363,6 +416,8 @@ colors:
         "--color-linkedin-hover": A LinkedIn button under the pointer
         "--color-youtube": YouTube buttons
         "--color-youtube-hover": A YouTube button under the pointer
+        "--color-social-other": A link to a speaker's site that has no brand (a personal site)
+        "--color-social-other-hover": A speaker's site link under the pointer
     palette:
       title: Palette
       palette: true
@@ -501,11 +556,13 @@ sizes:
         "--avatar-sm": An avatar next to a comment or in a list
         "--avatar-md": An avatar next to a reply
         "--avatar-lg": A large avatar (a profile)
+        "--sprite-slot": The height of a speaker's pixel sprite beside a talk in the schedule
     media:
       title: Media
       tokens:
         "--media-card": The height of the cover of a calendar card
         "--media-hero": The height of a question cover and a large image
+        "--media-video-thumb": The width of a video thumbnail beside its title, in a phone card (the 2026 recap)
         "--height-preview": The height of a cut reply preview
     divider:
       title: Dividers
@@ -541,6 +598,41 @@ sizes:
         "--sponsor-logo-wide-max": 'The widest a wide logo (a mark and two words on one
           line) gets, so it does not dwarf its row'
         "--sponsor-logo-roster": The height of a logo in the list of a past conference's sponsors
+        "--ticker-logo": The height of a sponsor logo in the ticker under the home page hero
+        "--ticker-logo-wide": The same, on wide screens
+        "--ticker-logo-organizer": The height of an organizer's logo in the ticker, a step larger than a sponsor's
+        "--ticker-logo-organizer-wide": The same, on wide screens
+        "--ticker-logo-wide-max": 'The widest a wide logo gets in the ticker, so it runs
+          no longer than the others'
+    island:
+      title: Companies in the room
+      note: 'Each company that sent a team to a conference is an island with its people on it.
+        The island grows with the team: xl from 8 people, lg from 4, md for 3, sm for 2. A headline
+        sponsor stands a fifth taller and its name goes up a step. Each sprite and name size has a phone value
+        and a -wide value from 48rem; the min width of an island widens from 40rem.'
+      tokens:
+        "--island-min-width": The narrowest an island gets, on phones
+        "--island-min-width-wide": The narrowest an island gets, from 40rem
+        "--island-sprite-xl": The height of a character on an xl island
+        "--island-sprite-xl-wide": The same, on wide screens
+        "--island-sprite-lg": The height of a character on an lg island
+        "--island-sprite-lg-wide": The same, on wide screens
+        "--island-sprite-md": The height of a character on an md island
+        "--island-sprite-md-wide": The same, on wide screens
+        "--island-sprite-sm": The height of a character on an sm island
+        "--island-sprite-sm-wide": The same, on wide screens
+        "--island-sprite-sponsor-scale": How much taller the characters of a headline sponsor stand
+        "--island-name-xxl": The company name under the xl island of a headline sponsor
+        "--island-name-xxl-wide": The same, on wide screens
+        "--island-name-xl": The company name under an xl island, or the lg island of a headline sponsor
+        "--island-name-xl-wide": The same, on wide screens
+        "--island-name-lg": The company name under an lg island, or the md island of a headline sponsor
+        "--island-name-lg-wide": The same, on wide screens
+        "--island-name-md": The company name under an md island, or the sm island of a headline sponsor
+        "--island-name-md-wide": The same, on wide screens
+        "--island-name-sm": The company name under an sm island
+        "--island-name-sm-wide": The same, on wide screens
+        "--island-name-leading": The line height of a company name under an island
 radius:
   groups:
     radius:
@@ -565,13 +657,22 @@ layout:
         "--width-hero": The content of a hero
         "--width-hero-wide": The content of a wide hero
         "--width-lede": A lede under a title
+        "--width-band": The content of the home page hero and of its 2026 recap
+        "--width-tagline": The statement of the conference hero, so it breaks into two lines
+        "--width-tagline-wide": The same, on wide screens
+        "--height-venue": The height of the venue photo band of the home page
+        "--height-venue-wide": The same, on wide screens
     widths:
       title: Widths
       tokens:
         "--width-content": 'A page of text: a question, a person, the about page'
+        "--width-packages": 'The packages of a sponsor page: three cards in a row'
         "--width-form": A page with a form (sign-in, profile settings)
         "--width-dialog": "A details dialog on a wide screen (a startup); a bottom sheet on phones"
         "--width-playlist": The width of the playlist column beside the player on /videos
+        "--width-schedule-time": The time column of a break row in a conference schedule
+        "--width-schedule-slot-time": The time column of a talk inside a schedule block
+        "--width-schedule-aside": The conversation group beside a talks block in the 2026 schedule
         "--width-filters": The filter column beside a list on wide screens (the job board)
         "--width-tooltip": A tooltip
         "--width-dropdown": A dropdown panel or a toast (notifications, flash messages)
@@ -615,7 +716,12 @@ effects:
       title: Motion
       tokens:
         "--transition-colors": The change of colors on hover and focus
+        "--transition-opacity": The fade of a link that dims on hover
     states:
       title: States
       tokens:
         "--opacity-disabled": A disabled control or button
+        "--opacity-hover-fade": A logo link under the pointer, or a secondary line
+          that sits back from its call to action
+        "--opacity-empty-seat": 'The silhouette of a ticket holder without a Cloud Card: it reads
+          as an empty seat'

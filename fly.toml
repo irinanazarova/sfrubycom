@@ -7,7 +7,6 @@ swap_size_mb = 512
 
 [env]
   APP_HOST = "sfruby-rails.fly.dev"
-  ASTRO_ROOT = "/rails/astro"
   HTTP_PORT = "8080"
   SOLID_QUEUE_IN_PUMA = "true"
 

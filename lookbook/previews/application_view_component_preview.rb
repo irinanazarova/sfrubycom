@@ -15,6 +15,15 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
       luma_url: "https://luma.com/sfruby-december", venue: "Sentry HQ", **attributes)
   end
 
+  def build_conference(year: 2027, starts_on: Date.new(year, 9, 9), ends_on: starts_on, **attributes)
+    Conference.new(year:, name: "San Francisco Ruby Conference #{year}", starts_on:, ends_on:, venue: "SFJAZZ", luma_url: "https://luma.com/sfrubyconf#{year}", **attributes)
+  end
+
+  def build_talk_video(title, speaker:, company:, kind: "talk", youtube_id: "lsYyTPKoHEM", recorded_on: Date.new(2026, 11, 10), duration_seconds: 2231)
+    talk = Talk.new(title:, kind:, speakers: [Talk::Speaker.new(person: Person.new(name: speaker), company: company && Company.new(name: company))])
+    Video.new(youtube_id:, title:, recorded_on:, duration_seconds:).tap { it.chapters.build(talk:) }
+  end
+
   def build_recording(title: "SF Bay Area Ruby Meetup - August 2026", host: "Gusto", talks: [])
     chapters = talks.map do |talk_title, speaker_names, company_name, start_second|
       speakers = speaker_names.map { Talk::Speaker.new(person: Person.new(name: it), company: company_name && Company.new(name: company_name)) }
@@ -41,6 +50,11 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
       url: "https://news.example.com/gusto", **attributes)
   end
 
+  def build_photo_album(title: "Conference Film Roll 1", photos_count: 8, **attributes)
+    photo_urls = (1..photos_count).map { "https://storage.googleapis.com/sfruby-photo-gallery/conf2025-film1/film1_#{it.to_s.rjust(2, "0")}.jpg" }
+    PhotoAlbum.new(id: 1, slug: title.parameterize, title:, description: "Film photography from SF Ruby Conference 2025", photo_urls:, **attributes)
+  end
+
   def build_sponsor_package(name: "Ruby tier", **attributes)
     SponsorPackage.new(name:, price_usd: 10_000, summary: "High visibility",
       benefits: ["Dedicated exhibition space", "Up to 5 conference tickets", "3 SF Ruby job board postings"], **attributes)
@@ -52,20 +66,46 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
     end
   end
 
-  def build_host(name: "Sentry", profile: {}, open_source: [])
-    Company.new(slug: name.parameterize, name:, url: "https://#{name.parameterize}.example.com", founded_year: 2008,
+  def build_host(name: "Sentry", profile: {}, open_source: [], open_roles: [])
+    host = Company.new(slug: name.parameterize, name:, url: "https://#{name.parameterize}.example.com", founded_year: 2008,
       host_profile: HostProfile.new(summary: "Application monitoring that helps developers see what actually matters.",
         ruby_connection: "Maintains sentry-ruby, the error tracking SDK most Rails apps ship with.", tag: "Ruby SDK", **profile),
       open_source_projects: open_source.map { |project_name, description| OpenSourceProject.new(name: project_name, description:, url: "https://github.com/getsentry/#{project_name}") })
+    build_open_roles(host, open_roles)
   end
 
-  def build_startup(name: "Bolt.new", demo_youtube_id: nil, **attributes)
+  def build_startup(name: "Bolt.new", demo_youtube_id: nil, open_roles: [], **attributes)
     company = Company.new(slug: name.parameterize, name:, url: "https://#{name.parameterize}.example.com", ruby_product: true,
       description: "AI-native browser tool for building and deploying full-stack web apps with zero code.", **attributes)
     if demo_youtube_id
       video = Video.new(youtube_id: demo_youtube_id, title: "#{name} demo", recorded_on: Date.new(2025, 11, 19))
       company.demo_talks.build(kind: "demo", title: "#{name} demo").build_video_chapter(video:)
     end
+    build_open_roles(company, open_roles)
+  end
+
+  def build_open_roles(company, titles)
+    titles.each { |title| company.live_jobs.build(slug: title.parameterize, title:, location: "Remote (US)") }
     company
+  end
+
+  def build_conference_2026
+    Conference.new(year: 2026, name: "San Francisco Ruby Conference 2026", starts_on: Date.new(2026, 11, 10), ends_on: Date.new(2026, 11, 12),
+      venue: "SFJAZZ", time_zone: "America/Los_Angeles")
+  end
+
+  def build_conference_talk(speaker:, title:, company: nil, kind: "talk", **speaker_attributes)
+    person = Person.new(name: speaker, slug: speaker.parameterize, socials: speaker_attributes.delete(:socials).to_a)
+    Talk.new(slug: "2026-#{person.slug}", title:, kind:, cfp_abstract: speaker_attributes.delete(:abstract),
+      speakers: [Talk::Speaker.new(person:, company: company && Company.new(name: company, url: "https://#{company.parameterize}.example.com"), **speaker_attributes)])
+  end
+
+  def build_schedule_block(kind:, starts: "10:05", ends: "11:55", talks: [], group: nil, conference: build_conference_2026, **attributes)
+    day = ActiveSupport::TimeZone[conference.time_zone].parse("2026-11-10")
+    starts_at, ends_at = [starts, ends].map { day.change(hour: it.split(":").first.to_i, min: it.split(":").last.to_i) }
+    ScheduleBlock.new(conference:, kind:, starts_at:, ends_at:, **attributes).tap do |block|
+      talks.each_with_index { |talk, position| block.slots.build(talk:, starts_at: starts_at + (position * 40).minutes, position:) }
+      block.build_conversation_group(**group) if group
+    end
   end
 end

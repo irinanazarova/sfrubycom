@@ -11,21 +11,6 @@
       gap: var(--gap-section);
     }
 
-    .empty {
-      padding: var(--padding-card);
-      background-color: var(--color-surface);
-      color: var(--color-text-secondary);
-    }
-
-    .empty-title {
-      margin: 0 0 var(--gap-icon);
-      color: var(--color-text-strong);
-    }
-
-    .empty-text {
-      margin: 0;
-    }
-
     .actions {
       display: flex;
       flex-wrap: wrap;
@@ -110,22 +95,11 @@
 
 <%= render layout: "shared/page_hero", locals: {title: "Join the Next SF Ruby Meetup", label: "Monthly Meetup", lede: "Connect with founders and engineers building with Ruby. Learn, share, and make friends for life!", next_color: "surface-muted", width: "wide"} do %>
   <div class="upcoming">
-    <% if @next_meetup %>
-      <%= render "meetups/next_meetup", event: @next_meetup %>
-    <% else %>
-      <div class="empty px-card">
-        <p class="empty-title text-lead">No meetup on the calendar just yet.</p>
-        <p class="empty-text text-body">We host monthly. Follow us on Luma to catch the next one.</p>
-      </div>
-    <% end %>
-
-    <% if @more_upcoming.any? || @conference %>
-      <%= render "meetups/more_upcoming", events: @more_upcoming, conference: @conference %>
-    <% end %>
+    <%= render "meetups/upcoming", next_meetup: @next_meetup, more_upcoming: @more_upcoming, conference: @conference %>
 
     <div class="actions">
       <a href="<%= CommunityConfig.luma_url %>" target="_blank" rel="noopener noreferrer" class="action px-btn px-btn--white px-font text-pixel-10 tap-press"><%= svg "ph/calendar-blank-light" %> See all events</a>
-      <a href="<%= CommunityConfig.talk_form_url %>" target="_blank" rel="noopener noreferrer" class="action px-btn px-btn--gold px-font text-pixel-10 tap-press"><%= svg "ph/pencil-simple-light" %> Submit a talk</a>
+      <a href="<%= CommunityConfig.talk_form_url %>" target="_blank" rel="noopener noreferrer" class="action px-btn px-btn--ink px-font text-pixel-10 tap-press"><%= svg "ph/pencil-simple-light" %> Submit a talk</a>
       <a href="<%= CommunityConfig.startup_demo_form_url %>" target="_blank" rel="noopener noreferrer" class="action px-btn px-btn--white px-font text-pixel-10 tap-press"><%= svg "ph/lightning-light" %> Demo your startup</a>
     </div>
   </div>
@@ -162,7 +136,7 @@
     </div>
 
     <div class="more">
-      <a href="/host" class="action px-btn px-btn--gold px-font text-pixel-10 tap-press">Host the meetup <%= svg "ph/arrow-right-light" %></a>
+      <a href="/host" class="action px-btn px-btn--ink px-font text-pixel-10 tap-press">Host the meetup <%= svg "ph/arrow-right-light" %></a>
     </div>
   </div>
 </section>
@@ -177,7 +151,7 @@
     </div>
 
     <div class="actions">
-      <a href="<%= CommunityConfig.slack_url %>" target="_blank" rel="noopener noreferrer" class="action px-btn px-btn--gold px-font text-pixel-10 tap-press">Join SF Ruby Slack</a>
+      <a href="<%= CommunityConfig.slack_url %>" target="_blank" rel="noopener noreferrer" class="action px-btn px-btn--ink px-font text-pixel-10 tap-press">Join SF Ruby Slack</a>
       <a href="<%= CommunityConfig.substack_url %>" target="_blank" rel="noopener noreferrer" class="action px-btn px-btn--white px-font text-pixel-10 tap-press">Newsletter</a>
       <a href="/photos" class="action px-btn px-btn--white px-font text-pixel-10 tap-press">Photos</a>
     </div>

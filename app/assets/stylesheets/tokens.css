@@ -28,6 +28,7 @@
     --color-placeholder: var(--color-dark-100);
 
     --color-ink: var(--theme-ink);
+    --color-on-ink: var(--color-white);
     --color-ink-shadow: oklch(0% 0 0 / 0.9);
     --color-cloud: var(--color-white);
     --color-cloud-shade: var(--color-cloudshade);
@@ -54,7 +55,10 @@
     --color-tag-signal-border: var(--color-gold-600);
     --color-badge-entry: var(--color-grass-300);
     --color-badge-yc: var(--color-pumpkin-500);
+    --color-hiring: var(--color-grass-700);
+    --color-hiring-surface: oklch(from var(--color-grass-300) l c h / 0.3);
     --color-salary: var(--color-grass-700);
+    --color-funding: var(--color-grass-700);
     --color-video-studio: var(--color-pink-500);
     --color-video-meetups: var(--color-sky-500);
     --color-video-openmic: var(--color-grass-500);
@@ -75,6 +79,14 @@
     --color-text-on-disabled: oklch(0% 0 0 / 0.6);
     --color-text-on-sky: var(--color-white);
     --color-title-on-sky: var(--color-gold-400);
+    --color-stat-ruby-on-sky: var(--color-ruby-300);
+    --color-stat-sky-on-sky: var(--color-sky-100);
+    --color-scholarship-note: var(--color-gold-700);
+    --color-scholarship-note-surface: var(--color-gold-100);
+    --color-host-accent: var(--color-ruby-600);
+    --color-host-accent-surface: var(--color-ruby-100);
+    --color-host-callout-surface: var(--color-ruby-50);
+    --color-lightbox: oklch(0% 0 0 / 0.95);
     --color-glow: oklch(100% 0 0 / 0.3);
     --color-glass: oklch(100% 0 0 / 0.14);
     --color-glass-hover: oklch(100% 0 0 / 0.3);
@@ -92,6 +104,8 @@
     --color-linkedin-hover: var(--color-linkedin-600);
     --color-youtube: var(--color-youtube-500);
     --color-youtube-hover: var(--color-youtube-600);
+    --color-social-other: var(--color-dark-700);
+    --color-social-other-hover: var(--color-dark-600);
 
     --font-sans: var(--theme-font-sans);
     --font-display: var(--theme-font-display);
@@ -181,6 +195,14 @@
     --font-pixel-title-size-wide: var(--text-lg);
     --font-pixel-title-leading: var(--text-leading-normal);
     --font-pixel-title-weight: var(--font-weight-regular);
+    --font-hero-tagline-size: var(--text-base);
+    --font-hero-tagline-size-wide: var(--text-xl);
+    --font-hero-tagline-leading: var(--text-leading-normal);
+    --font-hero-tagline-weight: var(--font-weight-semibold);
+    --font-pixel-cta-size: var(--text-xs);
+    --font-pixel-cta-size-wide: var(--text-sm);
+    --font-pixel-cta-leading: var(--text-px-leading);
+    --font-pixel-cta-weight: var(--font-weight-regular);
     --font-body-size: var(--text-base);
     --font-body-leading: var(--text-base-leading);
     --font-body-weight: var(--font-weight-light);
@@ -239,6 +261,22 @@
     --gap-sponsor-rows: var(--space-10);
     --gap-sponsor-shared-row: var(--space-12);
     --gap-sponsor-heading: var(--space-5);
+    --gap-islands: var(--space-3);
+    --gap-islands-wide: var(--space-6);
+    --gap-islands-spread: var(--space-10);
+    --gap-island-bands: var(--space-6);
+    --gap-island-bands-wide: var(--space-10);
+    --gap-island-people: var(--space-1);
+    --gap-island-name: var(--space-2);
+    --gap-island-plate: var(--space-3);
+    --gap-room-islands: var(--space-12);
+    --gap-ticker: var(--space-10);
+    --gap-band-plate: var(--space-6);
+    --gap-band-lede: var(--space-5);
+    --gap-band-content: var(--space-10);
+    --gap-band-group: var(--space-12);
+    --gap-cta: var(--space-4);
+    --gap-cta-lines: var(--space-1-5);
     --padding-page-block: var(--space-8);
     --padding-header-block: var(--space-2);
     --padding-header-block-wide: var(--space-4);
@@ -247,6 +285,8 @@
     --padding-header-inline-lg: var(--space-8);
     --padding-button-pixel-block: var(--space-3);
     --padding-button-pixel-inline: var(--space-5);
+    --padding-cta-block: var(--space-4);
+    --padding-cta-inline: var(--space-7);
     --padding-footer-block: var(--space-16);
     --padding-footer-legal: var(--space-8);
     --padding-footer-link-block: var(--space-2-5);
@@ -276,6 +316,10 @@
     --padding-sponsor-md-wide: var(--space-5);
     --padding-sponsor-xs: var(--space-3);
     --padding-sponsor-xs-wide: var(--space-4);
+    --padding-island-inline: var(--space-2);
+    --padding-island-inline-wide: var(--space-4);
+    --padding-room-block: var(--space-20);
+    --padding-room-block-wide: var(--space-24);
     --padding-hero: var(--space-8);
     --padding-row-block: var(--space-3);
     --padding-row-inline: var(--space-4);
@@ -283,12 +327,17 @@
     --padding-banner-inline: var(--space-4);
     --padding-icon-button: var(--space-2);
     --padding-empty-block: var(--space-6);
+    --padding-band-block: var(--space-20);
+    --padding-band-block-wide: var(--space-24);
+    --padding-band-block-compact: var(--space-16);
+    --padding-band-top-under-ticker: var(--space-12);
     --padding-modal: var(--space-6);
     --padding-popover: var(--space-2);
     --padding-menu: var(--space-1);
     --padding-tooltip-block: var(--space-1);
     --padding-tooltip-inline: var(--space-2);
     --padding-chip-inline: var(--space-2);
+    --padding-chip-block: var(--space-0-5);
     --padding-badge-inline: var(--space-1);
     --indent-thread: var(--space-4);
     --indent-thread-wide: var(--space-6);
@@ -302,7 +351,9 @@
     --offset-toast: var(--space-3);
     --offset-underline: var(--space-1);
     --offset-anchor: var(--space-20);
+    --offset-island-bleed: var(--space-16);
     --overlap-avatar: var(--space-2);
+    --overlap-island: var(--space-1-5);
     --ring-indicator-width: var(--space-1);
     --arrow-size: var(--space-2);
     --fade-height: var(--space-12);
@@ -313,6 +364,14 @@
     --height-event-cover: calc(var(--space) * 75);
     --height-host-logo: var(--space-10);
     --size-row-logo: var(--space-12);
+    --height-island-sprite: var(--space-9);
+    --width-island: var(--space-32);
+    --width-island-wide: calc(var(--space) * 36);
+    --height-sprite-icon: var(--space-8);
+    --width-sprite-column: var(--space-16);
+    --size-timeline-step: var(--space-12);
+    --width-evening-time: var(--space-20);
+    --height-organizer-logo: var(--space-16);
 
     --radius: var(--theme-radius);
     --radius-lg: calc(var(--theme-radius) * 1.5);
@@ -338,8 +397,10 @@
     --avatar-sm: calc(var(--space) * 6);
     --avatar-md: calc(var(--space) * 8);
     --avatar-lg: calc(var(--space) * 16);
+    --sprite-slot: calc(var(--space) * 12);
     --media-card: calc(var(--space) * 40);
     --media-hero: calc(var(--space) * 100);
+    --media-video-thumb: calc(var(--space) * 36);
     --height-preview: calc(var(--space) * 64);
     --divider-width: calc(var(--space) * 32);
     --divider-thickness: var(--space-1);
@@ -365,6 +426,33 @@
     --sponsor-logo-tall-wide: calc(var(--space) * 20);
     --sponsor-logo-wide-max: calc(var(--space) * 64);
     --sponsor-logo-roster: calc(var(--space) * 16);
+    --island-min-width: calc(var(--space) * 26);
+    --island-min-width-wide: calc(var(--space) * 32);
+    --island-sprite-xl: calc(var(--space) * 16);
+    --island-sprite-xl-wide: calc(var(--space) * 20);
+    --island-sprite-lg: calc(var(--space) * 14);
+    --island-sprite-lg-wide: calc(var(--space) * 16);
+    --island-sprite-md: calc(var(--space) * 12);
+    --island-sprite-md-wide: calc(var(--space) * 14);
+    --island-sprite-sm: calc(var(--space) * 10);
+    --island-sprite-sm-wide: calc(var(--space) * 12);
+    --island-sprite-sponsor-scale: 1.2;
+    --island-name-xxl: var(--text-lg);
+    --island-name-xxl-wide: var(--text-3xl);
+    --island-name-xl: var(--text-base);
+    --island-name-xl-wide: var(--text-2xl);
+    --island-name-lg: var(--text-sm);
+    --island-name-lg-wide: var(--text-lg);
+    --island-name-md: var(--text-px10);
+    --island-name-md-wide: var(--text-sm);
+    --island-name-sm: var(--text-px9);
+    --island-name-sm-wide: var(--text-xs);
+    --island-name-leading: var(--text-leading-relaxed);
+    --ticker-logo: calc(var(--space) * 6);
+    --ticker-logo-wide: calc(var(--space) * 7);
+    --ticker-logo-organizer: calc(var(--space) * 8);
+    --ticker-logo-organizer-wide: calc(var(--space) * 9);
+    --ticker-logo-wide-max: calc(var(--space) * 40);
 
     --border-thin: 1px;
     --border-thick: 2px;
@@ -391,12 +479,21 @@
     --width-hero: 48rem;
     --width-hero-wide: 56rem;
     --width-lede: 42rem;
+    --width-band: 72rem;
+    --width-tagline: 28rem;
+    --width-tagline-wide: 32rem;
+    --height-venue: 40vh;
+    --height-venue-wide: 60vh;
     --height-sheet: 80dvh;
     --width-blurb: 24rem;
     --width-content: 56rem;
+    --width-packages: 72rem;
     --width-dialog: 42rem;
     --width-filters: calc(var(--space) * 64);
     --width-playlist: calc(var(--space) * 100);
+    --width-schedule-time: calc(var(--space) * 32);
+    --width-schedule-slot-time: calc(var(--space) * 18);
+    --width-schedule-aside: 16rem;
     --width-form: 24rem;
     --width-tooltip: 12.5rem;
     --width-dropdown: 22rem;
@@ -408,7 +505,10 @@
     --container-padding: var(--space-4);
 
     --transition-colors: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
+    --transition-opacity: opacity 150ms ease;
 
     --opacity-disabled: 0.5;
+    --opacity-empty-seat: 0.4;
+    --opacity-hover-fade: 0.8;
   }
 }

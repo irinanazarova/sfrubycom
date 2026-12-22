@@ -21,6 +21,8 @@
       background-color: var(--color-surface-muted);
 
       .logo-image {
+        width: auto;
+        height: auto;
         max-width: 100%;
         max-height: 100%;
         object-fit: contain;
@@ -123,13 +125,17 @@
 <%= render layout: "shared/sheet", locals: {id: "startup-#{company.slug}", labelled_by: "startup-#{company.slug}-name"} do %>
   <div class="header">
     <% if company.logo.attached? %>
-      <div class="logo"><%= image_tag polymorphic_url(company.logo.variant(:card)), class: "logo-image", alt: "", loading: "lazy" %></div>
+      <% logo_size = logo_card_size(company) %>
+      <div class="logo"><%= image_tag polymorphic_url(company.logo.variant(:card)), class: "logo-image", alt: "", loading: "lazy", width: logo_size[:width], height: logo_size[:height] %></div>
     <% end %>
     <div>
       <h2 id="startup-<%= company.slug %>-name" class="title text-section-title">
         <%= company.name %>
         <% if company.yc? %>
           <span class="badge px-plate px-plate--orange px-font text-pixel-8">YC</span>
+        <% end %>
+        <% if company.hiring? %>
+          <span class="badge px-plate px-plate--hiring px-font text-pixel-8">Hiring</span>
         <% end %>
       </h2>
       <a href="<%= company.url %>" target="_blank" rel="noopener noreferrer" class="site text-body-sm">
@@ -152,6 +158,10 @@
 
   <% if company.description %>
     <p class="about text-body"><%= company.description %></p>
+  <% end %>
+
+  <% if company.hiring? %>
+    <%= render "jobs/open_roles", jobs: company.live_jobs %>
   <% end %>
 
   <% if company.demo? %>

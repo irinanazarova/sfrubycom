@@ -22,6 +22,8 @@ class AstroData
     JSON.parse(json)
   end
 
+  def source(file) = root.join(file).read
+
   def public_file(path) = root.join("public", path.delete_prefix("/"))
 
   def public_image(path)

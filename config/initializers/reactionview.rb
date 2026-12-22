@@ -1,3 +1,4 @@
+require "herb/engine/runtime/middleware"
 require "herb/engine/scoped_style/visitor"
 require "herb/engine/component_tags/visitor"
 
@@ -20,3 +21,5 @@ end
 Rails.application.config.after_initialize do
   ReActionView.config.engine.visitors.use(HerbExt::RegionVisitor.new)
 end
+
+Rails.application.config.middleware.move_before ActionDispatch::ShowExceptions, Herb::Engine::Runtime::Middleware

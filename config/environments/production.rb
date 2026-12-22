@@ -9,7 +9,11 @@ Rails.application.configure do
 
   config.action_controller.perform_caching = true
 
-  config.public_file_server.headers = {"cache-control" => "public, max-age=#{1.year.to_i}"}
+  config.public_file_server.headers = {"cache-control" => "public, max-age=0, must-revalidate"}
+
+  config.middleware.insert_before ActionDispatch::Static, Rack::Static,
+    root: Rails.public_path.to_s, urls: %w[/assets /fonts], cascade: true,
+    header_rules: [[:all, {"cache-control" => "public, max-age=#{1.year.to_i}, immutable"}]]
 
   config.active_storage.service = :local
 

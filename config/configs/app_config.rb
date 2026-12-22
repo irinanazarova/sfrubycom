@@ -1,7 +1,7 @@
 class AppConfig < ApplicationConfig
   OAUTH_REGISTRATIONS = %w[open domains closed].freeze
 
-  attr_config :host, :port, :asset_host,
+  attr_config :host, :port, :asset_host, :canonical_host, :plausible_domain,
     app_name: "SF Ruby",
     time_zone: "America/Los_Angeles",
     oauth_registration: "closed",
@@ -21,12 +21,20 @@ class AppConfig < ApplicationConfig
 
   def ssl? = port == 443
 
-  def asset_host
-    super || begin
-      proto = ssl? ? "https://" : "http://"
-      port_addr = ":#{port}" unless port == 443 || port == 80
+  def url_options = {host:, port:, protocol: ssl? ? "https" : "http"}
 
-      "#{proto}#{host}#{port_addr}"
-    end
+  def asset_host = super || origin(host)
+
+  def canonical_host = super || host
+
+  def canonical_url(path) = "#{origin(canonical_host)}#{path}"
+
+  private
+
+  def origin(host_name)
+    proto = ssl? ? "https://" : "http://"
+    port_addr = ":#{port}" unless port == 443 || port == 80
+
+    "#{proto}#{host_name}#{port_addr}"
   end
 end

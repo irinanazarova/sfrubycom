@@ -18,7 +18,7 @@ The layout links all files in `app/assets/stylesheets/` in alphabetical order. `
 | `reset` | `reset.css` | A small reset of browser defaults |
 | `theme` | `palette.css`, `theme.css`, `tokens.css` | The palette, the theme, and the design tokens |
 | `vendor` | `rich_text.css` | The Lexxy styles (rich text content and editor), with their colors mapped to the tokens |
-| `base` | `base.css`, `forms.css`, `pixel.css`, `transitions.css`, `typography.css` | Element styles, icons, the page layout (`.page`), form controls (inputs, `select`, `textarea`, checkboxes and radios), the form layout (`.form`, `.field`, `.field-error`, `.checkbox`, `.form-actions`), the 8-bit components (`.px-card`, `.px-btn`, `.px-plate`, the skies, the crenels), the view transitions between pages, the text roles (`.text-*`), and buttons (`.button`, `.button-secondary`, `.button-block`; `.button-github` and `.button-google` for the sign-in buttons). A `.button` is a smaller `.px-btn`: gold with ink text, an ink frame and a pixel shadow, 44px tall like every input. Disabled controls and buttons (`disabled`, `aria-disabled="true"`) use `--opacity-disabled` |
+| `base` | `base.css`, `forms.css`, `pixel.css`, `transitions.css`, `typography.css` | Element styles, icons, the page layout (`.page`), form controls (inputs, `select`, `textarea`, checkboxes and radios), the form layout (`.form`, `.field`, `.field-error`, `.checkbox`, `.form-actions`), the 8-bit components (`.px-card`, `.px-btn`, `.px-plate`, the skies, the crenels), the view transitions between pages, the text roles (`.text-*`), and buttons (`.button`, `.button-secondary`, `.button-block`; `.button-github` and `.button-google` for the sign-in buttons). A `.button` is a smaller `.px-btn`: gold with ink text, an ink frame and a pixel shadow, 44px tall like every input. A `.px-btn` takes a color variant: `--gold` for the one main action of a section (tickets, apply), `--ink` for a call to action beside it or on its own (submit a talk, host the meetup, join Slack), `--white` and `--sky` for the rest. Disabled controls and buttons (`disabled`, `aria-disabled="true"`) use `--opacity-disabled` |
 | `components` | `<style scoped>` in templates | Styles of one page or partial |
 | `utilities` | `utilities.css` | Small helper classes |
 
@@ -36,7 +36,7 @@ Add a utility class only when a template uses it. `.tap-press` gives a primary a
   | `--theme-ink` | Outlines and hard shadows: the logo is drawn in black ink |
   | `--theme-page`, `--theme-text` | The page background and the text |
   | `--theme-font-sans` | Body text: Martian Mono, its fixed width matches the pixel grid |
-  | `--theme-font-display` | Long headings: Martian Grotesk |
+  | `--theme-font-display` | Headings: Martian Grotesk. `base.css` sets it on every `h1`, `h2` and `h3`, so a heading with a text role (`.text-card-title`) needs no font of its own; `.px-font` still wins for a pixel heading |
   | `--theme-font-pixel` | Short display strings: Press Start 2P. It has one weight: never make it bold or italic |
   | `--theme-radius` | `0rem`: everything is square. Keep the unit, because the tokens use it in `calc()` |
   | `--theme-pixel` | The ink border of cards and buttons, and the hard shadow under them |
@@ -56,7 +56,7 @@ Add a utility class only when a template uses it. `.tap-press` gives a primary a
 - Size tokens have semantic names by component kind (`--avatar-sm`, `--icon-md`), not a general scale. Name a new token by its role, not by its value. Make it from `--space` when it must scale with the density.
 - Exception: the breakpoint `40rem` in `@media (width >= 40rem)`. Custom properties do not work in media conditions.
 - Exception: optional, self-contained components (for example, `layouts/_decorations`) can keep their own values.
-- Exception: scene art keeps its own positions and sizes (the clouds of `shared/_page_hero`), with `<%# herb:disable style-no-literal-values all %>`.
+- Exception: scene art keeps its own positions and sizes (the clouds of `shared/_page_hero` and `conference_teams/_room`), with `<%# herb:disable style-no-literal-values all %>`.
 
 ## Typography
 
@@ -77,6 +77,8 @@ Each kind of text has a role: a class in `typography.css` that sets the size, th
 | `.text-label` | Names, labels, buttons |
 | `.text-meta` | Small details: dates, counts |
 | `.text-badge` | Text in a badge or a counter |
+| `.text-hero-tagline` | The statement of the conference hero on the home page (display font) |
+| `.text-pixel-cta` | The ask of a large call-to-action block (Get 2027 tickets), and the name on a card over a full-width photo (the venue) |
 
 - Use the class. Scoped CSS can override it for a one-off, with the role tokens (`--font-<role>-size`, `--font-<role>-leading`, `--font-<role>-weight`) or a weight token (`--font-weight-medium`). For example, a date is `.text-meta`, and from 40rem it uses `--font-body-sm-size`.
 - `font-size`, `line-height`, and `font-weight` in scoped CSS take a token (a role, an icon size, a component variable such as `--avatar-size`), never a literal or a `--text-*` primitive. Exceptions: `inherit` and `line-height: 1`.
@@ -154,9 +156,17 @@ Name a state and its attribute after the thing it is about (`editing_reply`, `ed
 
 **Active Storage images.** Herb compiles `image_tag` to HTML with `image_path`, which cannot resolve an Active Storage object: pass a full URL, `image_tag polymorphic_url(blob.variant(:thumb))` (not `url_for`: in a view it returns a path, and the imgproxy host is lost).
 
+**Links inside copy that a template keeps in a Ruby list.** A link that `link_to` or `tag` builds inside a Ruby expression (`safe_join`) is a ready string, so it has no scope attribute and no style. Write the text as an array of segments and render it with `shared/_segments` (`["See ", {link: "/sponsor-2027", href: sponsor_2027_path}, "."]`; also `{strong:}`, `{em:}`, `{aside:}`), which styles the link in its own scope.
+
 **Icons.** The `svg` helper (avo-icons, Tabler set) returns markup without the scope. `base.css` gives icons the size `1em` and the color `currentColor`. To size or color an icon, set `font-size` and `color` on a scoped element around it. A button sizes its icon (`--icon-sm`).
 
+**Company logos.** A company logo is its `:card` variant: `image_tag polymorphic_url(company.logo.variant(:card))` with the `width` and `height` of `logo_card_size(company)` (`CompaniesHelper`: the size of the variant, from the blob's metadata), so the page keeps its layout while the logos load. The CSS of the image sets `width: auto` and `height: auto` with its own `max-width` and `max-height`, so the attributes give the proportions and the CSS gives the size.
+
+**Filter chips.** A filter is a row of chip links with `aria-current`. The active chip keeps the color of its page on the Astro site: gold with a pixel shadow on /jobs, the brand color on /news, ink (`--color-on-ink` text) on /videos, where each category chip also shows its `videos/_category_dot`.
+
 **Brand logos.** Third-party logos (GitHub, Google) are SVG files in `app/assets/svgs/brands/`, with `class="icon"`; render them with the same helper (`svg "brands/github"`). Keep the brand colors of a logo in its file. The colors of the brand buttons are tokens in `tokens.css` (`--color-github*`, `--color-google*`), from the brand guidelines.
+
+**A ticker (`.px-ticker`) scrolls two identical groups.** `pixel.css` slides two `.px-ticker__group` children one group's width to the left, and the second group takes the place of the first, so the loop has no seam. The second group is `aria-hidden` and has no links, so a screen reader reads each brand once and the keyboard reaches each link once. Each group repeats its content enough times to be wider than a wide screen (`sponsor_tiers/_ticker`). Every image in a group has its intrinsic `width` and `height` and `loading="eager"`: an image that loads late changes the width of its group in the middle of the animation, and Safari then jumps.
 
 **Variants: pass a name, map it to a token.** herb-lint cannot match a selector to a dynamic class or attribute value. So a partial takes a variant name in its strict locals and sets a custom property from a token:
 

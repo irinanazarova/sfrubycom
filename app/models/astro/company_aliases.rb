@@ -19,7 +19,8 @@ class Astro::CompanyAliases
     "temporal" => ["Temporal", "Temporal Technologies"],
     "one-medical" => ["One Medical", "Amazon One Medical"],
     "spinel" => ["Spinel", "Spinel Cooperative"],
-    "coracomputer" => ["Cora Computer", "Cora"]
+    "coracomputer" => ["Cora Computer", "Cora"],
+    "laravel-cloud" => ["Laravel Cloud", "Laravel"]
   }.freeze
 
   def call

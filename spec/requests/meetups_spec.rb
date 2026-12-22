@@ -27,6 +27,7 @@ describe "/meetup" do
         create_list(:event, n, starts_at: 1.week.from_now)
         create_list(:company, n, :host, :with_logo).each do |company|
           create(:open_source_project, company:)
+          create(:job, company:)
           talk = create(:talk, event: company.hosted_events.first)
           create(:talk_speaker, talk:, company:)
           create(:video_chapter, talk:, video: create(:video, event: talk.event))
@@ -35,6 +36,10 @@ describe "/meetup" do
 
       specify do
         expect { get "/meetup" }.to perform_constant_number_of_queries
+      end
+
+      specify "/meetup.md" do
+        expect { get "/meetup.md" }.to perform_constant_number_of_queries
       end
     end
   end

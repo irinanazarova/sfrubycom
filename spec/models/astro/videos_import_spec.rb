@@ -24,13 +24,13 @@ describe Astro::VideosImport do
     expect(Company.find_by!(slug: "unicorn-co").demo_video).to eq(demo.video_chapter.video)
   end
 
-  it "gives a 2026 talk its video by the speaker, after the opening words of its day" do
+  it "gives a 2026 talk its video by the speaker, titled as the CFP titles the talk, after the opening words of its day" do
     import.call
 
     opening = Video.find_by!(youtube_id: "opening0001")
-    expect(opening).to have_attributes(recorded_on: Date.new(2026, 11, 10), position: 0, presenter_name: "Amanda Kinney", talks: [])
+    expect(opening).to have_attributes(recorded_on: Date.new(2026, 11, 10), position: 0, presenter_name: "Amanda Kinney", talks: [], duration_seconds: 244)
     expect(opening.presenter_company.name).to eq("Evil Martians")
-    expect(Talk.find_by!(slug: "2026-grace-hopper").video_chapter.video).to have_attributes(youtube_id: "graceKey001", position: 1, title: "Compilers for agents")
+    expect(Talk.find_by!(slug: "2026-grace-hopper").video_chapter.video).to have_attributes(youtube_id: "graceKey001", position: 1, title: "Machine trust", duration_seconds: 1800)
   end
 
   it "dates an interview by its YouTube publish date, and skips a video with no date" do

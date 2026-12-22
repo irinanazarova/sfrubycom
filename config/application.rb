@@ -38,14 +38,20 @@ module SFRuby
     config.smtp = SMTPConfig
 
     if config.app.host
-      config.action_controller.default_url_options = config.action_mailer.default_url_options = {
-        host: config.app.host,
-        port: config.app.port,
-        protocol: config.app.ssl? ? "https" : "http"
-      }
+      config.action_controller.default_url_options = config.action_mailer.default_url_options = config.app.url_options
 
       config.action_controller.asset_host = config.app.asset_host
       config.action_mailer.asset_host = config.app.asset_host
+    end
+
+    config.action_view.escape_ignore_list = [Mime[:text].to_s, Mime[:md].to_s]
+
+    config.exceptions_app = ->(env) do
+      if env["PATH_INFO"] == "/#{Rack::Utils.status_code(:not_found)}"
+        ErrorsController.action(:not_found).call(env)
+      else
+        ActionDispatch::PublicExceptions.new(Rails.public_path).call(env)
+      end
     end
 
     config.action_mailer.default_options = config.mailer.to_default_options

@@ -11,6 +11,15 @@ describe Video do
     end
   end
 
+  describe ".conference_videos" do
+    it "lists the videos of a conference" do
+      talk = create(:video, :conference_talk)
+      create(:video)
+
+      expect(described_class.conference_videos).to contain_exactly(talk)
+    end
+  end
+
   describe ".newest_first" do
     it "orders the videos by the day they were recorded, then by their place on that day" do
       older = create(:video, recorded_on: Date.new(2026, 1, 22))

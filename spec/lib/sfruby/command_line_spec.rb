@@ -43,6 +43,14 @@ describe SFRuby::CommandLine do
       expect(client).to have_received(:patch).with("companies/gusto", {attributes: {"description" => "Payroll.", "news" => nil}})
     end
 
+    it "reads a value that starts with a bracket as a JSON list" do
+      allow(client).to receive(:patch).and_return({})
+
+      command_line.run(["update", "jobs", "rails-engineer-acme", 'chips=["Backend","Hotwire"]'])
+
+      expect(client).to have_received(:patch).with("jobs/rails-engineer-acme", {attributes: {"chips" => ["Backend", "Hotwire"]}})
+    end
+
     it "prints the error of the server and fails" do
       allow(client).to receive(:post).and_raise(SFRuby::ApiClient::Error, "422 slug is invalid")
 
