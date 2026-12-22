@@ -22,6 +22,16 @@ describe Avo::Resources::Job::ApproveAction do
       end
     end
 
+    it "publishes the listing that the review drafted" do
+      proposed = create(:job, :proposed_by_scan)
+      proposed.suggest!(Job::Suggestion.new(decision: "approve", reason: "Series A", location: "Remote (US)", salary: "Not disclosed",
+        employment_type: "Full-time", description: "Acme builds payroll on Rails.", chips: ["Backend"]))
+
+      action.handle(query: [proposed])
+
+      expect(proposed.reload).to have_attributes(status: "live", description: "Acme builds payroll on Rails.", chips: ["Backend"])
+    end
+
     it "names the jobs it could not approve and why" do
       incomplete = create(:job, :pending_review, description: nil)
 

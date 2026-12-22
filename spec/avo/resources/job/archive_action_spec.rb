@@ -13,6 +13,14 @@ describe Avo::Resources::Job::ArchiveAction do
       expect(job.reload).to have_attributes(status: "archived", archive_reason: "Reposted", replaced_by: replacement)
     end
 
+    it "takes the suggested reason when the organizer gives none" do
+      job.update!(suggested_decision: "archive", suggested_reason: "No Ruby in the stack")
+
+      action.handle(query: [job], fields: {reason: ""})
+
+      expect(job.reload.archive_reason).to eq("No Ruby in the stack")
+    end
+
     it "asks for a reason" do
       action.handle(query: [job], fields: {reason: " "})
 

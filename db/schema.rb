@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_21_100002) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_21_120000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -237,6 +237,9 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_21_100002) do
     t.integer "replaced_by_id"
     t.string "board_posting_id"
     t.datetime "gone_from_board_at"
+    t.string "suggested_decision"
+    t.text "suggested_reason"
+    t.datetime "review_attempted_at"
     t.index ["board_posting_id"], name: "index_jobs_on_board_posting_id"
     t.index ["company_id"], name: "index_jobs_on_company_id"
     t.index ["replaced_by_id"], name: "index_jobs_on_replaced_by_id"
