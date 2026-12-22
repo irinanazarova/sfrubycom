@@ -1,4 +1,6 @@
 class Avo::Resources::Company < Avo::BaseResource
+  include Avo::FoundBySlug
+
   self.icon = "tabler/outline/building"
   self.title = :name
   self.includes = []

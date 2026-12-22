@@ -55,6 +55,21 @@ describe "/admin resources", :signed_in do
     end
   end
 
+  {jobs: Job, companies: Company, people: Person}.each do |resource, model|
+    it "opens a record of the #{resource} by its slug, as the links of the list do, and by its id" do
+      record = model.first
+
+      expect(get("/admin/resources/#{resource}/#{record.slug}")).to eq(200)
+      expect(get("/admin/resources/#{resource}/#{record.id}")).to eq(200)
+    end
+  end
+
+  it "finds the selected jobs of an action by their slugs" do
+    jobs = [Job.first, create(:job)]
+
+    expect(Avo::Resources::Job.find_records(jobs.map(&:slug))).to eq(jobs)
+  end
+
   %w[ApproveAction HoldAction ArchiveAction].each do |action|
     it "shows the form of the job #{action}" do
       get "/admin/resources/jobs/actions/Avo::Resources::Job::#{action}"
