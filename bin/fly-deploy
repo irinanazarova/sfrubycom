@@ -4,4 +4,4 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 ruby_version="$(sed 's/^ruby-//' .ruby-version)"
-fly deploy --build-arg "RUBY_VERSION=$ruby_version" "$@"
+flyctl deploy --build-arg "RUBY_VERSION=$ruby_version" "$@"
