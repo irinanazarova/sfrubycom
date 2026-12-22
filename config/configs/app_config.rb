@@ -6,11 +6,13 @@ class AppConfig < ApplicationConfig
     time_zone: "America/Los_Angeles",
     oauth_registration: "closed",
     oauth_registration_domains: [],
+    proxy_ips: [],
     magic_link_ttl_minutes: 60,
     invitation_ttl_days: 7
 
   coerce_types port: :integer,
     oauth_registration_domains: {type: :string, array: true},
+    proxy_ips: {type: :string, array: true},
     magic_link_ttl_minutes: :integer, invitation_ttl_days: :integer
 
   on_load do
@@ -28,6 +30,8 @@ class AppConfig < ApplicationConfig
   def canonical_host = super || host
 
   def canonical_url(path) = "#{origin(canonical_host)}#{path}"
+
+  def trusted_proxies = ActionDispatch::RemoteIp::TRUSTED_PROXIES + proxy_ips.map { IPAddr.new(it) }
 
   private
 
