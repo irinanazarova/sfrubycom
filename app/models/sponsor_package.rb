@@ -20,7 +20,9 @@ class SponsorPackage < ApplicationRecord
 
   def available? = on_sale? && !sold_out?
 
-  def suits_bank_transfer? = price_usd.present? && price_usd >= BANK_TRANSFER_MIN_PRICE_USD
+  def payable_online? = payment_url.present? && available?
+
+  def offers_bank_transfer? = payable_online? && price_usd.to_i >= BANK_TRANSFER_MIN_PRICE_USD
 
   private
 

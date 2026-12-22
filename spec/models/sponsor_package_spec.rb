@@ -38,11 +38,15 @@ describe SponsorPackage do
     end
   end
 
-  describe "#suits_bank_transfer?" do
-    it "suits a bank transfer from $10,000" do
-      expect(build(:sponsor_package, price_usd: 10_000)).to be_suits_bank_transfer
-      expect(build(:sponsor_package, price_usd: 4_000)).not_to be_suits_bank_transfer
-      expect(build(:sponsor_package, price_usd: nil)).not_to be_suits_bank_transfer
+  describe "#offers_bank_transfer?" do
+    let(:package) { build(:sponsor_package, price_usd: 10_000, payment_url: "https://buy.stripe.com/ruby") }
+
+    it "offers a bank transfer from $10,000 while the package can be paid online" do
+      expect(package).to be_offers_bank_transfer
+      expect(package.tap { it.price_usd = 9_999 }).not_to be_offers_bank_transfer
+      expect(package.tap { it.price_usd = nil }).not_to be_offers_bank_transfer
+      expect(package.tap { it.assign_attributes(price_usd: 10_000, payment_url: nil) }).not_to be_offers_bank_transfer
+      expect(package.tap { it.assign_attributes(payment_url: "https://buy.stripe.com/ruby", on_sale: false) }).not_to be_offers_bank_transfer
     end
   end
 end
