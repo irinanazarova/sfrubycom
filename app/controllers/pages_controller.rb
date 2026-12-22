@@ -2,7 +2,7 @@ class PagesController < ApplicationController
   def about
     @startups_count = Company.listed_startups.count
     @conference_videos_count = Video.conference_videos.count
-    @jobs_count = Job.count
+    @jobs_count = Job.live.count
   end
 
   def contact
