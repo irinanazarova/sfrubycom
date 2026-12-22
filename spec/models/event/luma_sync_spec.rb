@@ -70,6 +70,25 @@ describe Event::LumaSync do
     expect(Event.find_by!(luma_id: "evt-1")).to have_attributes(cover_url: nil, spots_remaining: 0)
   end
 
+  {"end_at" => nil, "start_at" => nil, "name" => nil, "timezone" => "Pacific/Nowhere"}.each do |field, unreadable_value|
+    it "skips an event with an unreadable #{field}, and goes on to the next one" do
+      luma_events.first[field] = unreadable_value
+
+      sync.call
+
+      expect(Event.pluck(:luma_id)).to contain_exactly("evt-2", "evt-3", "evt-6")
+    end
+  end
+
+  it "logs the event it skips, and goes on when an entry has no event" do
+    luma_events.first["end_at"] = nil
+    luma_events.unshift(nil, "unreadable")
+    allow(Rails.logger).to receive(:error)
+
+    expect(sync.call.size).to eq(3)
+    expect(Rails.logger).to have_received(:error).with(/Handled ActiveRecord::RecordInvalid.*SF Ruby Meetup, May @ Checkr/)
+  end
+
   it "updates what Luma owns and keeps what an organizer set" do
     sync.call
     Event.find_by!(luma_id: "evt-1").update!(host_company: mux, kind: "social", featured: true)

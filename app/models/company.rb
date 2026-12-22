@@ -24,6 +24,7 @@ class Company < ApplicationRecord
   has_many :sponsorships, dependent: :delete_all
   has_many :jobs, dependent: :destroy
   has_many :conference_teams, class_name: "Conference::Team", dependent: :destroy
+  has_many :news_items, dependent: :nullify
   has_many :live_jobs, -> { live.newest_first }, class_name: "Job", inverse_of: :company
 
   enum :funding_stage, FUNDING_STAGES.index_with(&:itself), prefix: true, validate: {allow_nil: true}
@@ -34,7 +35,7 @@ class Company < ApplicationRecord
 
   validates :slug, :name, presence: true
   validates :slug, uniqueness: true, format: {with: /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/}
-  validates :url, :funding_url, :valuation_url, :news_url, format: {with: %r{\Ahttps?://\S+\z}}, allow_blank: true
+  validates :url, :funding_url, :valuation_url, :news_url, web_url: true, allow_blank: true
   validates :founded_year, numericality: {only_integer: true, in: 1990..2100}, allow_nil: true
   validates :valuation_usd, numericality: {only_integer: true, greater_than: 0}, allow_nil: true
   validate :logos_resizable

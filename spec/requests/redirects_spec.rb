@@ -42,6 +42,16 @@ describe "/jobs/" do
   end
 end
 
+describe "//evil.example/" do
+  describe "GET /" do
+    let(:request) { get "http://localhost//evil.example/" }
+
+    it "stays on this site" do
+      is_expected.to redirect_to("http://localhost/evil.example")
+    end
+  end
+end
+
 describe "/jobs" do
   describe "GET /" do
     let(:request) { get "/jobs", params: {level: "entry"} }

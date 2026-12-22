@@ -36,8 +36,9 @@ describe NewsItem do
 
     it "reads % and _ in the query as text" do
       create(:news_item, summary: "Downloads grew 100 times.")
+      with_percent = create(:news_item, summary: "Downloads grew 100% in a year.")
 
-      expect(described_class.matching("100%")).to be_empty
+      expect(described_class.matching("100%")).to contain_exactly(with_percent)
     end
   end
 

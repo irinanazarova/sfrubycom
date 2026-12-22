@@ -83,6 +83,36 @@ describe Job::BoardScan do
       expect(Job.where(board_posting_id: "701")).to be_empty
     end
 
+    it "goes on to the next board when the answer of one cannot be read" do
+      create(:job_board, kind: "ashby", org: "binti")
+      boards["binti"] = [rails_role.with(id: "b-1", company_name: "Binti", url: "https://jobs.ashbyhq.com/binti/b-1")]
+      boards.delete("gusto")
+
+      expect(scan.call).to have_attributes(
+        failed_boards: contain_exactly(have_attributes(org: "gusto", failed_at: at)),
+        proposed: contain_exactly(have_attributes(board_posting_id: "b-1"))
+      )
+    end
+
+    it "does not count the jobs of a board whose changes were rolled back" do
+      postings.replace([rails_role])
+      Job.find_by!(slug: "staff-engineer-gusto").update_columns(description: nil)
+
+      result = scan.call
+
+      expect(result).to have_attributes(proposed: be_empty, failed_boards: contain_exactly(have_attributes(org: "gusto")))
+      expect(Job.where(board_posting_id: "700")).to be_empty
+    end
+
+    it "does not leave behind the company of a board whose changes were rolled back" do
+      create(:job_board, kind: "ashby", org: "binti")
+      binti_role = rails_role.with(id: "b-1", company_name: "Binti", url: "https://jobs.ashbyhq.com/binti/b-1")
+      boards["binti"] = [binti_role, binti_role.with(id: "b-2", url: "not a URL")]
+
+      expect(scan.call.failed_boards).to contain_exactly(have_attributes(org: "binti"))
+      expect(Company.identify("Binti")).to be_nil
+    end
+
     it "names the company of a watched board after the posting" do
       create(:job_board, kind: "ashby", org: "binti")
       boards["binti"] = [rails_role.with(id: "b-1", company_name: "Binti", url: "https://jobs.ashbyhq.com/binti/b-1")]

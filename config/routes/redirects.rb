@@ -6,7 +6,7 @@ end
 requested_path_with_trailing_slash = ->(request) { request.original_fullpath.split("?", 2).first.then { it.end_with?("/") && it != "/" } }
 get "*path", constraints: requested_path_with_trailing_slash, format: false, to: redirect { |_params, request|
   requested_path, query = request.original_fullpath.split("?", 2)
-  [requested_path.chomp("/"), query].compact.join("?")
+  [requested_path.squeeze("/").chomp("/"), query].compact.join("?")
 }
 
 get "conference-2025", to: redirect("/")

@@ -10,6 +10,7 @@ class Conference < ApplicationRecord
   has_many :teams, class_name: "Conference::Team", dependent: :destroy, inverse_of: :conference
   has_many :ticket_tiers, -> { order(:position) }, dependent: :destroy, inverse_of: :conference
   has_many :videos, dependent: :nullify
+  has_many :events, dependent: :nullify
   has_many :days, -> { order(:date) }, class_name: "Conference::Day", dependent: :delete_all, inverse_of: :conference
   has_many :schedule_blocks, dependent: :destroy, inverse_of: :conference
   has_many :talks, dependent: :restrict_with_error, inverse_of: :conference

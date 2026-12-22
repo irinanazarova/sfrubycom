@@ -25,7 +25,7 @@ class NewsItem < ApplicationRecord
   scope :matching, ->(query) {
     next all if query.blank?
 
-    left_joins(:company).where(SEARCHED_COLUMNS.map { "#{it} LIKE :pattern" }.join(" OR "), pattern: "%#{sanitize_sql_like(query)}%")
+    left_joins(:company).where(SEARCHED_COLUMNS.map { "#{it} LIKE :pattern ESCAPE '\\'" }.join(" OR "), pattern: "%#{sanitize_sql_like(query)}%")
   }
 
   def lead_sentence

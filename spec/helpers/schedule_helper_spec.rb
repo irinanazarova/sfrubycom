@@ -15,6 +15,10 @@ describe ScheduleHelper do
       expect(helper.conference_dates(build(:conference, starts_on: Date.new(2026, 11, 10), ends_on: Date.new(2026, 11, 12)))).to eq("Nov 10-12, 2026")
       expect(helper.conference_dates(build(:conference, starts_on: Date.new(2026, 10, 31), ends_on: Date.new(2026, 11, 1)))).to eq("Oct 31-Nov 1, 2026")
     end
+
+    it "names the day once when the conference is one day" do
+      expect(helper.conference_dates(build(:conference, starts_on: Date.new(2027, 9, 9), ends_on: Date.new(2027, 9, 9)))).to eq("Sep 9, 2027")
+    end
   end
 
   describe "#talk_sheet_id" do

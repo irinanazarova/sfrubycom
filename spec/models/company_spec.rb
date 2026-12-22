@@ -5,6 +5,17 @@ describe Company do
     expect(build(:company, slug: " Bolt_New ").slug).to eq("bolt-new")
   end
 
+  it "takes only a URL that the pages can read" do
+    expect(build(:company, url: "https://example.com/über")).not_to be_valid
+    expect(build(:company, url: "https://example.com/%C3%BCber")).to be_valid
+  end
+
+  it "leaves its news when it is deleted" do
+    news_item = create(:news_item, company: create(:company))
+
+    expect { news_item.company.destroy! }.to change { news_item.reload.company }.to(nil)
+  end
+
   it "is a unicorn from a $1B valuation" do
     expect(build(:company, valuation_usd: 999_000_000)).not_to be_unicorn
     expect(build(:company, valuation_usd: 1_000_000_000)).to be_unicorn
