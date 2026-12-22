@@ -1,4 +1,4 @@
-<%# locals: (job:, promoted:) -%>
+<%# locals: (job:, promoted:, marks: nil) -%>
 
 <style scoped>
   @layer components {
@@ -131,6 +131,7 @@
 
     .terms,
     .tags,
+    .own-marks,
     .description {
       @media (width >= 40rem) {
         padding-inline-start: calc(var(--size-row-logo) + var(--gap-card-compact));
@@ -374,5 +375,9 @@
         <a href="<%= job.apply_url %>" target="_blank" rel="noopener noreferrer" class="posting text-body-sm">View full posting <%= svg "ph/arrow-square-out-light" %></a>
       </div>
     </details>
+
+    <% if marks %>
+      <div class="own-marks"><%= render "job_marks/marks", job:, marks: %></div>
+    <% end %>
   </div>
 </article>

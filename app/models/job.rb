@@ -38,6 +38,8 @@ class Job < ApplicationRecord
   belongs_to :replaced_by, class_name: "Job", optional: true
   has_many :replaced_jobs, class_name: "Job", foreign_key: :replaced_by_id, inverse_of: :replaced_by, dependent: :nullify
 
+  has_many :marks, class_name: "JobMark", dependent: :delete_all, inverse_of: :job
+
   enum :status, STATUSES.index_with(&:itself), default: "pending_review", validate: true
 
   include Reviewable
@@ -55,11 +57,16 @@ class Job < ApplicationRecord
 
   scope :gone_from_board, -> { where.not(gone_from_board_at: nil) }
   scope :listed, -> { live.where(gone_from_board_at: nil) }
+  scope :turned_live_between, ->(after, up_to) { where(arel_table[:live_at].gt(after)).where(live_at: ..up_to) }
   scope :newest_first, -> { order(posted_on: :desc, id: :asc) }
+
+  before_save(if: :turning_live?) { self.live_at = Time.current }
 
   def self.chip_kind(chip) = CHIP_KINDS.find { |_, chips| chips.include?(chip) }&.first
 
   def to_param = slug
+
+  def listed? = live? && gone_from_board_at.nil?
 
   def approve(posted_on_if_blank: Date.current) = change_status("live", posted_on: posted_on || posted_on_if_blank)
 
@@ -108,6 +115,8 @@ class Job < ApplicationRecord
   def ordered_chips = chips.sort_by.with_index { |chip, index| [CHIP_KINDS.keys.index(self.class.chip_kind(chip)), index] }
 
   private
+
+  def turning_live? = live? && will_save_change_to_status?
 
   def place = location.downcase
 

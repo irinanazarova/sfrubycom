@@ -54,8 +54,15 @@ Rails.application.routes.draw do
   namespace :my do
     resource :profile, only: %i[show update]
     resource :account, only: %i[show destroy]
+    resources :jobs, only: :index
+    resources :job_marks, only: %i[create destroy]
+    resources :job_alerts, only: %i[create destroy]
     resources :emails, only: %i[create destroy]
     resources :email_confirmations, only: %i[show update], param: :token
+  end
+
+  resources :job_alerts, only: [], param: :token do
+    resource :unsubscription, only: %i[show create]
   end
 
   resource :meetup, only: :show

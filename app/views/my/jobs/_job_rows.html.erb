@@ -1,0 +1,51 @@
+<%# locals: (marks:) -%>
+
+<style scoped>
+  @layer components {
+    .rows {
+      margin: 0;
+      padding: 0;
+      border-top: var(--border-thin) solid var(--color-border);
+      list-style: none;
+    }
+
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--gap-card-compact) var(--gap-row);
+      padding-block: var(--padding-row-block);
+      border-bottom: var(--border-thin) solid var(--color-border);
+    }
+
+    .link {
+      color: var(--color-brand);
+
+      &:hover {
+        color: var(--color-brand-hover);
+      }
+    }
+
+    .state {
+      color: var(--color-text-secondary);
+    }
+  }
+</style>
+
+<ul class="rows">
+  <% marks.each do |mark| %>
+    <% job = mark.job %>
+    <li class="row">
+      <span>
+        <% if job.listed? %>
+          <a href="<%= jobs_path(anchor: job.slug) %>" class="link text-label"><%= job.title %></a>
+        <% else %>
+          <span class="text-label"><%= job.title %></span>
+        <% end %>
+        <span class="state text-meta"><%= job.company&.name %></span>
+      </span>
+      <span class="state text-meta"><%= job.listed? ? l(mark.created_at.to_date, format: :month_day_year) : "The role is closed" %></span>
+    </li>
+  <% end %>
+</ul>

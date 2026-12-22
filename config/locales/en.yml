@@ -48,6 +48,10 @@ en:
       models:
         company:
           not_resizable: "must be a PNG, JPEG or WebP, so it can be resized"
+        job_alert:
+          attributes:
+            base:
+              too_many: "You can have %{count} alerts. Turn one off first"
         job:
           attributes:
             replaced_by:
@@ -85,6 +89,11 @@ en:
       invalid: "The link is not valid for this account or has expired. Add the address again"
       update:
         confirmed: "%{email} is confirmed"
+    job_alerts:
+      create:
+        created: "We will email you new jobs like these in the morning"
+      destroy:
+        removed: "The alert is off"
     accounts:
       destroy:
         deleted: "Your account is deleted"
@@ -128,6 +137,18 @@ en:
       subject: "Test email from %{app} [%{env}]"
       title: "This is a test email"
       link: "Open the site"
+  job_alert_mailer:
+    new_jobs:
+      subject:
+        one: "New Ruby job: %{title} at %{company}"
+        other: "%{count} new Ruby jobs, first %{title} at %{company}"
+      title:
+        one: "A new Ruby job for you"
+        other: "%{count} new Ruby jobs for you"
+      intro: "You asked for: %{filters}"
+      link: "See the job board"
+      why: "You get this email because you set up a job alert on SF Ruby."
+      unsubscribe: "Turn this alert off"
   user_mailer:
     magic_link:
       subject: "Your %{app} sign-in link"
@@ -221,6 +242,7 @@ en:
       demos: "Startup Demos"
   jobs:
     filters:
+      none: "All jobs"
       facets:
         worktype: "Work"
         geo: "Location"

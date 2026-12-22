@@ -40,6 +40,12 @@ describe "/jobs" do
         expect { get "/jobs" }.to perform_constant_number_of_queries
       end
 
+      context "with a signed-in person", :signed_in do
+        before { Job.find_each { |job| create(:job_mark, user:, job:) } }
+
+        specify { expect { get "/jobs" }.to perform_constant_number_of_queries }
+      end
+
       specify "/jobs.md" do
         expect { get "/jobs.md" }.to perform_constant_number_of_queries
       end

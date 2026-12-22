@@ -11,6 +11,9 @@ production:
   job_board_scan:
     class: JobBoardScanJob
     schedule: every day at 6:23am America/Los_Angeles
+  job_alerts:
+    class: JobAlertsJob
+    schedule: every day at 8:07am America/Los_Angeles
   uploads_backup:
     class: UploadsBackupJob
     schedule: every day at 3:41am America/Los_Angeles
