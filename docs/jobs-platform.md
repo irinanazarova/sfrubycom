@@ -54,7 +54,7 @@ The scan only proposes, and it also proposes roles that name Ruby only as a nice
 For each job, the agent:
 
 1. Reads the posting again through the board readers. If the posting left its board, the suggestion is "Archive: The posting closed", with no model call. If the board does not answer or the posting has no text, the job keeps no suggestion and a later run tries it again.
-2. Sends the model the posting text (15,000 characters at most), what the database knows about the company, and the live and held jobs of the company, so that the model can find a duplicate.
+2. Sends the model the posting text (15,000 characters at most), what the database knows about the company, the `evidence` of the company's job boards, and the live and held jobs of the company, so that the model can find a duplicate. When a company runs on Rails but its postings name Rails only as a plus, write that in the evidence of its job board in Avo: the review then counts its roles on the product's codebase.
 3. Checks the answer with `Job::Suggestion`: the decision, the employment type and the chips are from fixed lists, the location is in scope, the texts have a maximum length, and no text has an `http` or `www` link. An answer that fails a check is not saved: the job fails in Mission Control (`/dev/jobs`), and a later run tries it again.
 4. Saves `suggested_decision` and `suggested_reason`, and writes the draft into the job (`Job#suggest!`). For a job to approve or hold, it fills the blank fields, and replaces the location and the salary while they still match the posting on its board. A field that an organizer changed stays.
 

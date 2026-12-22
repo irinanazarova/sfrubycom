@@ -59,7 +59,8 @@ class JobReviewAgent < ApplicationAgent
 
   def company_facts
     company = job.company
-    company.slice(:name, :url, :funding_stage, :growth_stage, :funding, :valuation_usd, :industry).merge(supports_community: company.supports_community?)
+    company.slice(:name, :url, :funding_stage, :growth_stage, :funding, :valuation_usd, :industry)
+      .merge(supports_community: company.supports_community?, ruby_evidence: company.job_boards.pluck(:evidence).compact_blank)
   end
 
   def listed_jobs = job.company.jobs.where(status: %w[live held]).order(:id).map { it.slice(:title, :location, :status, :url) }
