@@ -8,7 +8,7 @@ class Avo::Resources::Event < Avo::BaseResource
   def fields
     field :id, as: :id
     field :name, as: :text, readonly: true, help: "From Luma"
-    field :starts_at, as: :date_time, readonly: true, timezone: "America/Los_Angeles"
+    field :starts_at, as: :date_time, readonly: true, timezone: AppConfig.time_zone
     field :venue, as: :text, readonly: true, hide_on: :index
     field :luma_url, as: :text, readonly: true, hide_on: :index
     field :kind, as: :select, enum: ::Event.kinds

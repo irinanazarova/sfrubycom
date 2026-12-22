@@ -5,5 +5,8 @@ module StartupsHelper
     number_to_human(amount, units: SHORT_USD_UNITS, format: "$%n%u", precision: 4, significant: true)
   end
 
-  def display_host(url) = URI(url).then { "#{it.host.delete_prefix("www.")}#{it.path.delete_suffix("/")}" }
+  def display_url(url)
+    uri = URI(url)
+    "#{uri.host.delete_prefix("www.")}#{uri.path.delete_suffix("/")}"
+  end
 end

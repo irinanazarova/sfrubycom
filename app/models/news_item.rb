@@ -5,9 +5,8 @@ class NewsItem < ApplicationRecord
   LEAD_MIN_LENGTH = 40
   LEADING_NON_LETTERS = /\A[^A-Za-z]*/
   SEARCHED_COLUMNS = %w[news_items.headline news_items.summary news_items.source companies.name].freeze
-  SENTENCE_ENDINGS = ".!?"
-  SENTENCE_START = /[A-Z0-9"“(]/
-  ABBREVIATION = /\b(?:[A-Z]|U\.S|Inc|Corp|Ltd|vs|Mr|Ms|Dr|Jr|Sr|St|e\.g|i\.e|No)\z/
+  SENTENCE_BREAK = /(?<=[.!?]) (?=[A-Z0-9"“(])/
+  ENDS_WITH_ABBREVIATION = /\b(?:[A-Z]|U\.S|Inc|Corp|Ltd|vs|Mr|Ms|Dr|Jr|Sr|St|e\.g|i\.e|No)[.!?]\z/
 
   belongs_to :company, optional: true
   has_many :reactions, -> { order(:position, :id) }, class_name: "NewsItem::Reaction", dependent: :delete_all, inverse_of: :news_item
@@ -29,24 +28,15 @@ class NewsItem < ApplicationRecord
   }
 
   def lead_sentence
-    text = summary.squish
-    sentences = []
-    start = 0
-    text.each_char.with_index do |char, index|
-      next unless SENTENCE_ENDINGS.include?(char) && sentence_ends_at?(text, index)
-      next if ABBREVIATION.match?(text[start...index])
-
-      sentences << text[start..index].strip
-      start = index + 1
-      lead = sentences.join(" ")
-      return lead if lead.sub(LEADING_NON_LETTERS, "").length >= LEAD_MIN_LENGTH
-    end
-    sentences.join(" ").presence || text
+    leads = (1..sentences.size).lazy.map { |count| sentences.first(count).join(" ") }
+    leads.find { it.sub(LEADING_NON_LETTERS, "").length >= LEAD_MIN_LENGTH } || summary.squish
   end
 
   private
 
-  def sentence_ends_at?(text, index)
-    index == text.length - 1 || (text[index + 1] == " " && SENTENCE_START.match?(text[index + 2].to_s))
+  def sentences
+    summary.squish.split(SENTENCE_BREAK)
+      .slice_when { |fragment, _next_fragment| !ENDS_WITH_ABBREVIATION.match?(fragment) }
+      .map { |fragments| fragments.join(" ") }
   end
 end

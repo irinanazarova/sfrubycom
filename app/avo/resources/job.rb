@@ -17,7 +17,18 @@ class Avo::Resources::Job < Avo::BaseResource
     def options = {gone: "Gone from its board"}
   end
 
-  class ApproveAction < Avo::BaseAction
+  class StatusChangeAction < Avo::BaseAction
+    private
+
+    def report(outcome, unchanged)
+      return succeed(outcome) if unchanged.empty?
+
+      reasons = unchanged.map { "#{it.slug} (#{it.errors.full_messages.to_sentence})" }.join("; ")
+      error("Not #{outcome.downcase}: #{reasons}")
+    end
+  end
+
+  class ApproveAction < StatusChangeAction
     self.name = "Approve"
     self.message = "Puts the selected jobs on /jobs and posts the new ones to #jobs in Slack. A job that misses a detail it needs to go live stays where it is, and the message says why."
 
@@ -25,13 +36,11 @@ class Avo::Resources::Job < Avo::BaseResource
       not_yet_live = query.reject(&:live?)
       not_approved = query.reject(&:approve)
       NewJobsNotifier.deliver_later(not_yet_live - not_approved)
-      return error("Not approved: #{Avo::Resources::Job.errors_of(not_approved)}") if not_approved.any?
-
-      succeed "Approved"
+      report "Approved", not_approved
     end
   end
 
-  class HoldAction < Avo::BaseAction
+  class HoldAction < StatusChangeAction
     self.name = "Hold for sponsorship"
     self.message = "Keeps a real Ruby role off the board until its company sponsors or hosts."
 
@@ -40,14 +49,11 @@ class Avo::Resources::Job < Avo::BaseResource
     end
 
     def handle(query:, fields:, **)
-      not_held = query.reject { it.hold(reason: fields[:reason]) }
-      return error("Not held: #{Avo::Resources::Job.errors_of(not_held)}") if not_held.any?
-
-      succeed "Held"
+      report "Held", query.reject { it.hold(reason: fields[:reason]) }
     end
   end
 
-  class ArchiveAction < Avo::BaseAction
+  class ArchiveAction < StatusChangeAction
     self.name = "Archive"
     self.message = "Takes the selected jobs off the board. The scan skips an archived posting."
 
@@ -59,14 +65,9 @@ class Avo::Resources::Job < Avo::BaseResource
 
     def handle(query:, fields:, **)
       replaced_by = ::Job.find_by(id: fields[:replaced_by_id])
-      not_archived = query.reject { it.archive(reason: fields[:reason], replaced_by:) }
-      return error("Not archived: #{Avo::Resources::Job.errors_of(not_archived)}") if not_archived.any?
-
-      succeed "Archived"
+      report "Archived", query.reject { it.archive(reason: fields[:reason], replaced_by:) }
     end
   end
-
-  def self.errors_of(jobs) = jobs.map { "#{it.slug} (#{it.errors.full_messages.to_sentence})" }.join("; ")
 
   self.icon = "tabler/outline/briefcase"
   self.title = :slug

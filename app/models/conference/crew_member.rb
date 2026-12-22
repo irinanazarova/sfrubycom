@@ -15,5 +15,5 @@ class Conference::CrewMember < ApplicationRecord
   scope :by_name, -> { joins(:person).includes(:person).with_attached_sprite.order(Person.arel_table[:name].lower) }
 
   validates :person, uniqueness: {scope: :conference_id}
-  validates :cloud_card_url, format: {with: %r{\Ahttps://\S+\z}}, allow_blank: true
+  validates :cloud_card_url, format: {with: HTTPS_URL}, allow_blank: true
 end

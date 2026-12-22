@@ -19,4 +19,5 @@ class SponsorTier < ApplicationRecord
   scope :organizing, -> { where(organizers: true) }
   scope :large_logos, -> { where(logo_size: LARGE_LOGO_SIZES) }
   scope :headline, -> { sponsoring.large_logos }
+  scope :with_company_logos, -> { includes(sponsorships: {company: {logo_attachment: :blob}}) }
 end

@@ -3,7 +3,7 @@ class MeetupsController < ApplicationController
 
   def show
     @next_meetup = Event.next_meetup
-    @more_upcoming = Event.not_over.excluding(@next_meetup)
+    @more_upcoming = Event.not_over.soonest_first.excluding(@next_meetup)
     @conference = Conference.soonest
     @recordings = Video.meetup_recordings.newest_first.limit(LATEST_RECORDINGS_COUNT)
       .includes(event: :host_company, chapters: {talk: {speakers: [:person, :company]}})

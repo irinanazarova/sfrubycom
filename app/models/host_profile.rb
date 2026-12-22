@@ -7,7 +7,7 @@ class HostProfile < ApplicationRecord
 
   validates :summary, presence: true
   validates :company, uniqueness: true
-  def ruby_tag? = RUBY_TAG.match?(tag.to_s)
-
   validates :ruby_source_url, web_url: true, allow_blank: true
+
+  def ruby_tag? = RUBY_TAG.match?(tag.to_s)
 end

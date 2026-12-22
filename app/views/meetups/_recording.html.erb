@@ -126,13 +126,12 @@
     <ol class="chapters">
       <% video.chapters.each do |chapter| %>
         <li>
-          <% speakers = chapter.talk.speakers %>
-          <% companies = speakers.filter_map(&:company).map(&:name).uniq %>
+          <% companies = chapter.talk.speaker_company_names %>
           <a href="<%= chapter.watch_url %>" target="_blank" rel="noopener noreferrer" class="chapter text-body-sm">
             <% if (start_second = chapter.start_second) %>
               <time class="timestamp" datetime="PT<%= start_second %>S"><%= Time.at(start_second).utc.strftime((start_second >= 1.hour) ? "%-H:%M:%S" : "%-M:%S") %></time>
             <% end %>
-            <span><span class="speaker"><%= speakers.map { it.person.name }.join(" & ") %><% if companies.any? %> (<%= companies.join(", ") %>)<% end %></span> · <%= chapter.talk.display_title %></span>
+            <span><span class="speaker"><%= chapter.talk.speaker_names.join(" & ") %><% if companies.any? %> (<%= companies.join(", ") %>)<% end %></span> · <%= chapter.talk.display_title %></span>
           </a>
         </li>
       <% end %>

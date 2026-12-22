@@ -1,5 +1,14 @@
 class Job::Board
-  FACETS = %w[worktype geo level industry stage].freeze
+  INDUSTRY_FACET = "industry"
+  FACET_READERS = {
+    "worktype" => ->(job) { job.work_types },
+    "geo" => ->(job) { job.geos },
+    "level" => ->(job) { [job.level] },
+    INDUSTRY_FACET => ->(job) { [job.company.industry&.parameterize].compact },
+    "stage" => ->(job) { [job.company.growth_stage].compact }
+  }.freeze
+  FACETS = FACET_READERS.keys.freeze
+  FACET_ORDERS = {"worktype" => Job::WORK_TYPES, "geo" => Job::GEOS, "level" => Job::LEVELS, "stage" => Company::GROWTH_STAGES}.freeze
   SALARY_FACET = "salary"
   SEARCH_PARAM = "q"
   PARAMS = [*FACETS, SALARY_FACET, SEARCH_PARAM].freeze
@@ -77,29 +86,21 @@ class Job::Board
     else
       jobs.count { matches?(it, selected: @selected.merge(facet => @selected[facet] + [value])) }
     end
-    Option.new(value:, name: (industry_names[value] if facet == "industry"), count:, selected:)
+    Option.new(value:, name: (industry_names[value] if facet == INDUSTRY_FACET), count:, selected:)
   end
 
   def facet_values_in_order(facet)
     present = jobs.flat_map { facet_values(it, facet) }
-    case facet
-    when "worktype" then Job::WORK_TYPES & present
-    when "geo" then Job::GEOS & present
-    when "level" then Job::LEVELS & present
-    when "stage" then Company::GROWTH_STAGES & present
-    when "industry" then present.tally.sort_by { |value, count| [-count, value] }.map(&:first)
-    end
+    return most_common_first(present) if facet == INDUSTRY_FACET
+
+    FACET_ORDERS.fetch(facet) & present
   end
+
+  def most_common_first(values) = values.tally.sort_by { |value, count| [-count, value] }.map(&:first)
 
   def facet_values(job, facet)
     @facet_values ||= {}
-    @facet_values[[job, facet]] ||= case facet
-    when "worktype" then job.work_types
-    when "geo" then job.geos
-    when "level" then [job.level]
-    when "industry" then [job.company.industry&.parameterize].compact
-    when "stage" then [job.company.growth_stage].compact
-    end
+    @facet_values[[job, facet]] ||= FACET_READERS.fetch(facet).call(job)
   end
 
   def industry_names = @industry_names ||= jobs.filter_map { it.company.industry }.index_by(&:parameterize)

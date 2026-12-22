@@ -1,8 +1,6 @@
 class PhotoAlbum < ApplicationRecord
   include Revisable
 
-  PHOTO_URL_FORMAT = %r{\Ahttps://\S+\z}
-
   belongs_to :conference, optional: true
   belongs_to :event, optional: true
 
@@ -21,6 +19,6 @@ class PhotoAlbum < ApplicationRecord
   private
 
   def photo_urls_are_https
-    errors.add(:photo_urls, :invalid) unless photo_urls.is_a?(Array) && photo_urls.all? { it.is_a?(String) && PHOTO_URL_FORMAT.match?(it) }
+    errors.add(:photo_urls, :invalid) unless photo_urls.is_a?(Array) && photo_urls.all? { it.is_a?(String) && HTTPS_URL.match?(it) }
   end
 end

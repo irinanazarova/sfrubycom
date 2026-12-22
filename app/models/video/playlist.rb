@@ -62,16 +62,16 @@ class Video::Playlist
   private
 
   def rows_of(video)
-    if video.meetup_recording?
-      chapters = video.chapters.to_a
-      chapter_rows = chapters.each_with_index.map do |chapter, index|
-        Row.new(video:, chapter:, category: chapter.open_mic_slot?(chapters[index + 1]) ? OPEN_MIC : MEETUPS)
-      end
-      [*chapter_rows, Row.new(video:, chapter: nil, category: MEETUPS)]
-    elsif video.chapters.any?
-      video.chapters.map { Row.new(video:, chapter: it, category: CATEGORY_BY_TALK_KIND.fetch(it.talk.kind)) }
-    else
-      [Row.new(video:, chapter: nil, category: video.conference_id ? TALKS : INTERVIEWS)]
+    return meetup_rows(video) if video.meetup_recording?
+    return [Row.new(video:, chapter: nil, category: video.conference_id ? TALKS : INTERVIEWS)] if video.chapters.empty?
+
+    video.chapters.map { Row.new(video:, chapter: it, category: CATEGORY_BY_TALK_KIND.fetch(it.talk.kind)) }
+  end
+
+  def meetup_rows(video)
+    talk_rows = [*video.chapters, nil].each_cons(2).map do |chapter, next_chapter|
+      Row.new(video:, chapter:, category: chapter.open_mic_slot?(next_chapter) ? OPEN_MIC : MEETUPS)
     end
+    [*talk_rows, Row.new(video:, chapter: nil, category: MEETUPS)]
   end
 end

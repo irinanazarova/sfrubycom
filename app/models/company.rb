@@ -1,5 +1,6 @@
 class Company < ApplicationRecord
   include Revisable
+  include Sluggable
 
   UNICORN_VALUATION_USD = 1_000_000_000
   FUNDING_STAGES = %w[pre_seed seed series_a series_b series_c_plus bootstrapped public acquired pe_owned].freeze
@@ -31,10 +32,7 @@ class Company < ApplicationRecord
   enum :growth_stage, GROWTH_STAGES.index_with(&:itself), prefix: true, validate: {allow_nil: true}
   enum :logo_shape, LOGO_SHAPES.index_with(&:itself), prefix: :logo, validate: {allow_nil: true}
 
-  normalizes :slug, with: -> { it.strip.downcase.tr("_", "-") }
-
-  validates :slug, :name, presence: true
-  validates :slug, uniqueness: true, format: {with: /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/}
+  validates :name, presence: true
   validates :url, :funding_url, :valuation_url, :news_url, web_url: true, allow_blank: true
   validates :founded_year, numericality: {only_integer: true, in: 1990..2100}, allow_nil: true
   validates :valuation_usd, numericality: {only_integer: true, greater_than: 0}, allow_nil: true
@@ -48,16 +46,19 @@ class Company < ApplicationRecord
   scope :demos_first, -> { order(Talk.joins(:video_chapter).where(Talk.arel_table[:company_id].eq(arel_table[:id])).arel.exists.desc, :id) }
   scope :job_board_sponsors, -> { where(id: Sponsorship.joins(:sponsor_tier).merge(SponsorTier.job_board).select(:company_id)) }
 
-  def self.identify_or_create!(name) = identify(name) || create!(slug: Company::Alias.normalize_value_for(:name, name).parameterize, name: name.sub(Company::Alias::LEGAL_SUFFIX, ""))
-
   def self.identify(name)
-    key = Company::Alias.normalize_value_for(:name, name.to_s)
-    return if key.blank?
+    spelling = Company::Alias.normalize_value_for(:name, name.to_s)
+    return if spelling.blank?
 
-    Company::Alias.find_by(name: key)&.company || find_by(slug: key.parameterize)
+    Company::Alias.find_by(name: spelling)&.company || find_by(slug: spelling.parameterize)
   end
 
-  def to_param = slug
+  def self.identify_or_create!(name)
+    identify(name) || create!(
+      name: name.sub(Company::Alias::LEGAL_SUFFIX, ""),
+      slug: Company::Alias.normalize_value_for(:name, name).parameterize
+    )
+  end
 
   def hiring? = live_jobs.any?
 

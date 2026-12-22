@@ -6,7 +6,7 @@ module Auth
     attribute :name, default: proc { "" }
 
     before_validation do
-      self.email = email&.downcase&.strip
+      self.email = User.normalize_value_for(:email, email)
     end
 
     validates :provider, :uid, :email, presence: true

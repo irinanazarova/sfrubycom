@@ -30,10 +30,10 @@ module Authenticated
   def login_user!(user)
     raise ArgumentError, "User must have auth token" unless user&.auth_token
 
-    was_auth_path = session.delete(:redirect_on_auth)
+    return_path = session.delete(:redirect_on_auth)
     reset_session
 
-    session[:redirect_on_auth] = was_auth_path if was_auth_path
+    session[:redirect_on_auth] = return_path if return_path
 
     cookies.signed.permanent[:session_token] = {value: user.auth_token, httponly: true}
     @current_user = user

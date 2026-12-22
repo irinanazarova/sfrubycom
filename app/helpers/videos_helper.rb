@@ -6,22 +6,29 @@ module VideosHelper
   end
 
   def video_row_byline(row)
-    video = row.video
-    return t("videos.hosted_by", name: video.interviewer_name) if !row.talk && video.hosted_only?
+    return talk_byline(row.talk) if row.talk
+    return t("videos.hosted_by", name: row.video.interviewer_name) if row.video.hosted_only?
 
-    names, company = if row.talk
-      [row.talk.speakers.map { it.person.name }.join(", "), row.talk.speakers.first&.company&.name]
-    else
-      [[video.presenter_name, video.presenter_role].compact_blank.join(", "), video.presenter_company&.name]
-    end
-    return if names.blank?
-
-    company ? "#{names} (#{company})" : names
+    presenter_byline(row.video)
   end
 
   def video_row_source(row) = row.video.event&.name || row.video.conference&.name || row.video.series || t("videos.evil_martians")
 
-  def video_duration(video) = t("videos.duration", count: video.duration_seconds.seconds.in_minutes.round)
+  def video_duration(video) = t("videos.duration", count: video.duration.in_minutes.round)
 
   def video_row_meta(row) = [video_row_byline(row), video_row_source(row), l(row.video.recorded_on, format: :month_year)].compact_blank.join(" · ")
+
+  private
+
+  def talk_byline(talk) = names_with_company(talk.speaker_names.join(", "), talk.speakers.first&.company)
+
+  def presenter_byline(video)
+    names_with_company([video.presenter_name, video.presenter_role].compact_blank.join(", "), video.presenter_company)
+  end
+
+  def names_with_company(names, company)
+    return if names.blank?
+
+    company ? "#{names} (#{company.name})" : names
+  end
 end

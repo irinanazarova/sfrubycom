@@ -3,7 +3,7 @@ class ConferencePagesController < ApplicationController
     @conference = Conference.find_by!(year: 2026)
     @schedule = Conference::Schedule.new(@conference)
     @selected_day = @schedule.selected_day(params[:speaker])
-    @tiers = @conference.sponsor_tiers.includes(sponsorships: {company: {logo_attachment: :blob}})
+    @tiers = @conference.sponsor_tiers.with_company_logos
     @crew = @conference.crew_members.by_name
     @next_conference = @conference.next
 

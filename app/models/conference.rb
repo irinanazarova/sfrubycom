@@ -19,7 +19,7 @@ class Conference < ApplicationRecord
   validates :year, :name, :starts_on, :ends_on, :venue, :luma_url, presence: true
   validates :year, uniqueness: true
   validates :time_zone, inclusion: {in: TZInfo::Timezone.all_identifiers}
-  validates :luma_url, format: {with: %r{\Ahttps://\S+\z}}
+  validates :luma_url, format: {with: HTTPS_URL}
   validates :ends_on, comparison: {greater_than_or_equal_to: :starts_on, message: :before_start}, allow_nil: true, if: :starts_on?
 
   scope :not_over, ->(today = Date.current) { where(ends_on: today..) }

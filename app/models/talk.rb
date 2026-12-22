@@ -20,15 +20,17 @@ class Talk < ApplicationRecord
   validates :cfp_id, uniqueness: true, allow_nil: true
   validate :held_somewhere
 
-  def display_title = cfp_title_published? ? cfp_title : title
+  def display_title = published(cfp_title) || title
 
-  def cfp_title_published? = cfp_title.present? && !PLACEHOLDER_TEXT.match?(cfp_title)
+  def display_abstract = published(cfp_abstract) || description
 
-  def display_abstract = cfp_abstract_published? ? cfp_abstract : description
+  def speaker_names = speakers.map { it.person.name }
 
-  def cfp_abstract_published? = cfp_abstract.present? && !PLACEHOLDER_TEXT.match?(cfp_abstract)
+  def speaker_company_names = speakers.filter_map(&:company).map(&:name).uniq
 
   private
+
+  def published(cfp_text) = (cfp_text if cfp_text.present? && !PLACEHOLDER_TEXT.match?(cfp_text))
 
   def held_somewhere
     errors.add(:base, :held_nowhere) unless conference_id || event_id || conference || event

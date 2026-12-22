@@ -9,18 +9,18 @@ class HomeController < ApplicationController
     @recap_conference = Conference.find_by(year: RECAP_YEAR)
     @recap_videos = @recap_conference ? recap_videos(@recap_conference) : Video.none
     @next_meetup = Event.next_meetup
-    @more_upcoming = Event.not_over.excluding(@next_meetup)
+    @more_upcoming = Event.not_over.soonest_first.excluding(@next_meetup)
     @soonest_conference = Conference.soonest
 
     respond_to do |format|
       format.html
-      format.md { @upcoming_events = Event.not_over.to_a }
+      format.md { @upcoming_events = Event.not_over.soonest_first.to_a }
     end
   end
 
   private
 
-  def ticker_tiers(conference) = conference.sponsor_tiers.includes(sponsorships: {company: [{logo_attachment: :blob}, {logo_on_dark_attachment: :blob}]})
+  def ticker_tiers(conference) = conference.sponsor_tiers.with_company_logos.includes(sponsorships: {company: {logo_on_dark_attachment: :blob}})
 
   def recap_videos(conference) = conference.videos.with_talks.in_stage_order.includes(chapters: {talk: {speakers: [:person, :company]}})
 end
