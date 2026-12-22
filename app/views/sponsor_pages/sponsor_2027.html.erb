@@ -14,7 +14,6 @@
 <% previous_sponsors = @previous_tiers.flat_map { |tier| tier.sponsorships.map(&:company) }.index_by(&:slug) %>
 <% featured_previous_sponsors = previous_sponsors.values_at("buildkite", "figma", "gusto", "persona", "chime", "workos").compact.select { it.logo.attached? && it.url.present? } %>
 
-<%# herb:disable herb-scoped-style-no-unused-selector 4 %>
 <style scoped>
   @layer components {
     .when {
@@ -396,8 +395,8 @@
     <% end %>
     <button type="button" class="action px-btn px-btn--white px-font text-pixel-9 tap-press" commandfor="<%= inquiry_id %>" command="show-modal">Discuss your hiring goals</button>
   </div>
-  <%= link_to "Download the PDF prospectus", "/sfruby-#{year}-prospectus.pdf", download: true,
-    class: "prospectus text-body-sm plausible-event-name=Prospectus+download plausible-event-year=#{year}" %>
+  <a href="/sfruby-<%= year %>-prospectus.pdf" download
+    class="prospectus text-body-sm plausible-event-name=Prospectus+download plausible-event-year=<%= year %>">Download the PDF prospectus</a>
 <% end %>
 
 <div class="offer">

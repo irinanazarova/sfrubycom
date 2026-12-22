@@ -121,7 +121,7 @@ Only the markup that the template writes. These do not get the scope attribute:
 - Markup that a helper returns as a ready string, for example the `<svg>` from `svg`.
 - The output of `raw`, `html_safe`, and `yield`.
 
-Herb compiles some helpers (`link_to`, `image_tag`) to HTML, and these get the scope attribute. Form helpers (`form_with`, `button_to`) do not: use the global classes from `forms.css` (`form_with ..., class: "form"`), or style an element inside the form.
+Herb compiles some helpers (`link_to`, `image_tag`) to HTML, and these get the scope attribute. `mail_to` does not get it: write `link_to "Email us", mailto_url(email, subject: "...")`. Inside a `render layout: ... do` block, `link_to` does not get it either, and herb-lint does not report this: write an `<a>` tag there. Form helpers (`form_with`, `button_to`) do not: use the global classes from `forms.css` (`form_with ..., class: "form"`), or style an element inside the form.
 
 Herb adds the attribute only to the last part of a selector (the element that you style). An ancestor in a selector can be outside the template.
 
@@ -220,10 +220,4 @@ The built-in rules `erb-strict-locals-required` and `actionview-strict-locals-fi
 
 herb-lint does not check the global stylesheets: `lookbook/spec/design_system_spec.rb` checks that they use the primitives only in `tokens.css`.
 
-herb-lint 0.11.2 does not see the elements that `link_to` and `image_tag` make (https://github.com/marcoroth/herb/pull/2922). A template with selectors for such elements has a counted disable comment. Set the count to the number of such selectors. The same goes for custom properties set in a `style:` option of such a helper (`style-no-unknown-tokens`, the calendar partials). When the fix is released, the linter reports the comment as out of date; then remove it.
-
-```erb
-<%# herb:disable herb-scoped-style-no-unused-selector 2 %>
-```
-
-The same rule does not see an attribute selector on an attribute whose value is ERB (`&[aria-current]`, `&[data-next="paper"]`). Wrap it in `:is()`: `&:is([aria-current="page"])`.
+`herb-scoped-style-no-unused-selector` does not see an attribute selector on an attribute whose value is ERB (`&[aria-current]`, `&[data-next="paper"]`). Wrap it in `:is()`: `&:is([aria-current="page"])`.

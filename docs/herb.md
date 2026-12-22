@@ -61,6 +61,7 @@ A template with `<%# herb:slots client %>` can keep state in the browser. `herb:
 
 - `data-herb-toggle="name"` switches a boolean.
 - `data-herb-set="name=value"` sets a value.
+- A template can compare a state only to a literal (`open_day == "day1"`). A comparison to a local or a loop variable is a compile error, so a list of tabs built in a loop uses a behavior (`data-tabs`).
 - The CSS reads the state from the attributes that the template renders (`[data-open-comments="false"] .panel { display: none }`).
 
 We use it for the comment threads (open or closed), the edit forms of answers and comments, and the reaction picker.
@@ -95,13 +96,19 @@ A component tag renders a partial with the attributes as locals:
 <Shared.Poll interval="30" jitter="30" />
 ```
 
-This renders `shared/_poll` with `interval: "30", jitter: "30"`. We use them for page-level pieces: `<Shared.PageHero />`, `<Shared.Poll />`, `<Shared.Lightbox />`.
+This renders `shared/_poll` with `interval: "30", jitter: "30"`.
 
 In development, Herb adds `data-herb-debug-*` attributes to a component tag and passes them to the partial as locals. A partial that a component tag renders ends its strict locals with `**` to take them: `<%# locals: (title:, label: nil, **) -%>`.
 
-Write a component tag self-closing, with `<%# herb:disable herb-component-requires-slots, html-attribute-name-valid-characters, html-no-self-closing %>` on the same line: herb-lint 0.11.2 cannot parse a closing `</Shared.X>` tag.
+herb-lint 0.11.3 cannot parse a closing `</Shared.X>` tag, so a component tag cannot take a block yet. Until it can, render a partial that takes a block with `render layout:`. A self-closing component tag passes with `<%# herb:disable herb-component-requires-slots, html-attribute-name-valid-characters, html-no-self-closing %>` on the same line.
 
-`<Shared.PageHero title="Jobs" label="..." lede="..." />` opens every inner page: the day sky with pixel clouds, an optional plate label, the gold pixel title, a lede, and the page's stats and buttons in its block. It ends in battlements of the next section's color (`next_color`: `page`, `paper`, or `surface-muted`), on a flat ink line with `next_color: nil`, or shorter with `compact: true`. It is short on phones so that a list page shows its content near the top at 390x844: measure the content's top before you make it taller.
+`shared/_page_hero` opens every inner page: the day sky with pixel clouds, an optional plate label, the gold pixel title, a lede, and the page's stats and buttons in its block. It ends in battlements of the next section's color (`next_color`: `page`, `paper`, or `surface-muted`), on a flat ink line with `next_color: nil`, or shorter with `compact: true`. It is short on phones so that a list page shows its content near the top at 390x844: measure the content's top before you make it taller. Most pages pass a block, so all pages call it with `render`:
+
+```erb
+<%= render layout: "shared/page_hero", locals: {title: "Jobs", next_color: nil} do %>
+  <%# ... %>
+<% end %>
+```
 
 ## Linting
 

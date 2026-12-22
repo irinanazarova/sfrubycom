@@ -1,6 +1,5 @@
 import "@hotwired/turbo"
 import "morphing"
-import "controllers"
 import "reactionview"
 import "turbo-herb"
 import "behaviors"

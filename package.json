@@ -5,9 +5,9 @@
     "herb:lint": "herb-lint"
   },
   "devDependencies": {
-    "@herb-tools/core": "0.11.2",
-    "@herb-tools/language-server": "0.11.2",
-    "@herb-tools/linter": "0.11.2",
+    "@herb-tools/core": "0.11.3",
+    "@herb-tools/language-server": "0.11.3",
+    "@herb-tools/linter": "0.11.3",
     "acorn": "8.19.0",
     "postcss": "8.5.33",
     "postcss-value-parser": "4.2.0",

@@ -6,7 +6,6 @@
 <% provide :og_image, "/og/sponsor.png" %>
 <% contact_id = "sponsor-#{year}-contact" %>
 
-<%# herb:disable herb-scoped-style-no-unused-selector 3 %>
 <style scoped>
   @layer components {
     .page {
@@ -385,8 +384,8 @@
         <li class="benefit text-body"><span class="check"><%= svg "tabler/outline/check" %></span><%= benefit %></li>
       <% end %>
     </ul>
-    <%= mail_to CommunityConfig.sponsorship_email, "Contact Us About This Tier", subject: "SF Ruby #{year} Sponsorship: #{package.name}",
-      class: "sheet-action px-btn px-btn--gold px-font text-pixel-9 tap-press" %>
+    <a href="<%= mailto_url(CommunityConfig.sponsorship_email, subject: "SF Ruby #{year} Sponsorship: #{package.name}") %>"
+      class="sheet-action px-btn px-btn--gold px-font text-pixel-9 tap-press">Contact Us About This Tier</a>
   <% end %>
 <% end %>
 
