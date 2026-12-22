@@ -489,7 +489,7 @@
     --width-content: 56rem;
     --width-packages: 72rem;
     --width-dialog: 42rem;
-    --width-filters: calc(var(--space) * 64);
+    --width-filters: calc(var(--space) * 72);
     --width-playlist: calc(var(--space) * 100);
     --width-schedule-time: calc(var(--space) * 32);
     --width-schedule-slot-time: calc(var(--space) * 18);
