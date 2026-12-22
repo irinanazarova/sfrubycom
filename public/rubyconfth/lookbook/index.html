@@ -1,0 +1,453 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link rel="icon" type="image/x-icon" href="/favicon.ico"><meta name="generator" content="Astro v5.14.1"><meta name="description" content="RubyConfTH Bangkok - A presentation about Ruby startups"><meta name="theme-color" content="#111111"><title>Presentation Lookbook - Design System</title><!-- Preload fonts --><link rel="preload" href="/fonts/MartianGrotesk.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/MartianMono.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/rubyconfth/assets/_astro/2026.iWKVe9oq.css">
+<link rel="stylesheet" href="/rubyconfth/assets/_astro/2026.D4r2BkaH.css">
+<link rel="stylesheet" href="/rubyconfth/assets/_astro/index.4HKgORcp.css">
+<style>body{font-family:Martian Mono,monospace;background:var(--dark-bg);color:#e2e8f0}.lookbook[data-astro-cid-bb6jdkqw]{max-width:1200px;margin:0 auto;padding:2rem}.section[data-astro-cid-bb6jdkqw]{margin-bottom:4rem;padding-bottom:2rem;border-bottom:1px solid rgba(255,45,149,.2)}.section-title[data-astro-cid-bb6jdkqw]{color:var(--neon-cyan);text-shadow:0 0 10px var(--neon-cyan);font-size:1.5rem;margin-bottom:.5rem;text-transform:uppercase;letter-spacing:.2em}.section-desc[data-astro-cid-bb6jdkqw]{color:gray;margin-bottom:1.5rem;font-size:.9rem}.component-grid[data-astro-cid-bb6jdkqw]{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}.component-box[data-astro-cid-bb6jdkqw]{background:var(--dark-card);border:1px solid var(--neon-purple);padding:1.5rem}.component-label[data-astro-cid-bb6jdkqw]{color:var(--neon-yellow);font-size:.7rem;text-transform:uppercase;letter-spacing:.15em;margin-bottom:1rem;display:block}.code-block[data-astro-cid-bb6jdkqw]{background:#00000080;border:1px solid rgba(255,255,255,.1);padding:1rem;margin-top:1rem;font-size:.7rem;overflow-x:auto;color:var(--neon-green);white-space:pre}.demo-row[data-astro-cid-bb6jdkqw]{display:flex;gap:1rem;flex-wrap:wrap;align-items:center;margin-bottom:1rem}.usage-note[data-astro-cid-bb6jdkqw]{background:#00ffff0d;border-left:2px solid var(--neon-cyan);padding:.75rem 1rem;margin:1rem 0;font-size:.85rem;color:#b0b0b0}.big-number[data-astro-cid-bb6jdkqw]{font-size:3rem;font-weight:700;line-height:1}.demo-btn[data-astro-cid-bb6jdkqw]{background:var(--neon-purple);color:#fff;border:none;padding:.5rem 1rem;font-size:.75rem;cursor:pointer;font-family:inherit}.anim-demo[data-astro-cid-bb6jdkqw]{padding:1rem;background:var(--dark-card);border:1px solid var(--neon-purple);min-width:150px;text-align:center}.full-width[data-astro-cid-bb6jdkqw]{grid-column:1 / -1}
+</style></head> <body class="bg-gray-900 text-white font-sans antialiased">   <div class="lookbook" data-astro-cid-bb6jdkqw> <header style="text-align: center; margin-bottom: 4rem;" data-astro-cid-bb6jdkqw> <h1 class="gradient-text" style="font-size: 2.5rem; margin-bottom: 1rem;" data-astro-cid-bb6jdkqw>
+Neon RPG Design System
+</h1> <p class="text-neon-cyan" data-astro-cid-bb6jdkqw>Usage Guide &amp; Reference</p> <p style="color: #606060; margin-top: 1rem; font-size: 0.85rem;" data-astro-cid-bb6jdkqw>
+Styles: /src/styles/neon-rpg.css
+</p> </header> <!-- ==================== ANIMATIONS ==================== --> <section class="section" data-astro-cid-bb6jdkqw> <h2 class="section-title" data-astro-cid-bb6jdkqw>Animations</h2> <p class="section-desc" data-astro-cid-bb6jdkqw>Add animation classes to any element. Combine with cards, text, or custom elements.</p> <!-- ENTRANCE ANIMATIONS --> <div class="component-box full-width" style="margin-bottom: 1.5rem;" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Entrance Animations (play once)</span> <p style="color: #909090; font-size: 0.85rem; margin-bottom: 1rem;" data-astro-cid-bb6jdkqw>
+These play once when the element appears. Click "Replay" to see them again.
+</p> <div class="demo-row" data-astro-cid-bb6jdkqw> <div class="anim-demo" id="demo-glitch" data-astro-cid-bb6jdkqw>anim-glitch</div> <div class="anim-demo" id="demo-jitter" data-astro-cid-bb6jdkqw>anim-jitter</div> <div class="anim-demo" id="demo-blink" data-astro-cid-bb6jdkqw>anim-blink-in</div> <div class="anim-demo" id="demo-slide-left" data-astro-cid-bb6jdkqw>anim-slide-left</div> <div class="anim-demo" id="demo-scale" data-astro-cid-bb6jdkqw>anim-scale-in</div> <div class="anim-demo" id="demo-typewriter" data-astro-cid-bb6jdkqw>anim-typewriter</div> <button class="demo-btn" onclick="replayEntrance()" data-astro-cid-bb6jdkqw>Replay All</button> </div> <div class="usage-note" data-astro-cid-bb6jdkqw> <strong data-astro-cid-bb6jdkqw>Usage:</strong> Add class directly to element<br data-astro-cid-bb6jdkqw> <code data-astro-cid-bb6jdkqw><h2 class="anim-glitch" data-astro-cid-bb6jdkqw>Title</h2></code><br data-astro-cid-bb6jdkqw> <code data-astro-cid-bb6jdkqw><div class="rpg-card anim-slide-left" data-astro-cid-bb6jdkqw>...</div></code><br data-astro-cid-bb6jdkqw><br data-astro-cid-bb6jdkqw> <strong data-astro-cid-bb6jdkqw>With reveal system:</strong> Animation waits for reveal<br data-astro-cid-bb6jdkqw> <code data-astro-cid-bb6jdkqw><div class="reveal-item anim-glitch" data-astro-cid-bb6jdkqw>...</div></code> </div> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;!-- Glitchy terminal boot effect --&gt;
+&lt;h2 class=&quot;anim-glitch&quot;&gt;Welcome&lt;/h2&gt;
+
+&lt;!-- Soft jitter --&gt;
+&lt;p class=&quot;anim-jitter&quot;&gt;Loading...&lt;/p&gt;
+
+&lt;!-- Typewriter blink --&gt;
+&lt;span class=&quot;anim-blink-in&quot;&gt;Ready&lt;/span&gt;
+
+&lt;!-- Slide entrances --&gt;
+&lt;div class=&quot;anim-slide-left&quot;&gt;From left&lt;/div&gt;
+&lt;div class=&quot;anim-slide-right&quot;&gt;From right&lt;/div&gt;
+&lt;div class=&quot;anim-slide-up&quot;&gt;From bottom&lt;/div&gt;
+
+&lt;!-- Pop effect --&gt;
+&lt;div class=&quot;anim-scale-in&quot;&gt;Pop!&lt;/div&gt;
+
+&lt;!-- Rotate in --&gt;
+&lt;div class=&quot;anim-rotate-in&quot;&gt;Spin&lt;/div&gt;
+
+&lt;!-- Terminal line reveal (clip-path) --&gt;
+&lt;p class=&quot;anim-typewriter&quot;&gt;Loading startup data...&lt;/p&gt;
+&lt;p class=&quot;anim-typewriter anim-typewriter-cursor&quot;&gt;With cursor&lt;/p&gt;</div> </div> <!-- QUOTE ANIMATIONS --> <div class="component-box full-width" style="margin-bottom: 1.5rem;" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Quote Animations (special)</span> <p style="color: #909090; font-size: 0.85rem; margin-bottom: 1rem;" data-astro-cid-bb6jdkqw>
+Dramatic entrance for hero quotes. Combines blur-scale entrance with breathing glow.
+</p> <div class="demo-row" data-astro-cid-bb6jdkqw> <div class="quote-card anim-quote-dramatic" id="demo-quote-dramatic" style="padding: 1.25rem 1.25rem 1.25rem 2rem; max-width: 500px;" data-astro-cid-bb6jdkqw> <p style="font-style: italic; color: #d0d0d0; font-size: 1.1rem;" data-astro-cid-bb6jdkqw>"Ruby makes programmers happy."</p> <p style="color: #808080; margin-top: 0.5rem;" data-astro-cid-bb6jdkqw>— Matz</p> </div> <button class="demo-btn" onclick="replayQuote()" data-astro-cid-bb6jdkqw>Replay Quote</button> </div> <div class="usage-note" data-astro-cid-bb6jdkqw> <strong data-astro-cid-bb6jdkqw>Best for:</strong> Center-stage quotes that need maximum impact. The glow continues pulsing after entrance.
+</div> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;!-- Hero quote with dramatic entrance --&gt;
+&lt;div class=&quot;reveal-item quote-card anim-quote-dramatic p-10&quot;&gt;
+  &lt;p class=&quot;text-3xl italic&quot;&gt;&quot;Ruby makes programmers happy.&quot;&lt;/p&gt;
+  &lt;p class=&quot;text-gray-500 mt-4&quot;&gt;— Matz&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;!-- Typewriter + cursor for terminal output --&gt;
+&lt;p class=&quot;reveal-item anim-typewriter anim-typewriter-cursor&quot;&gt;
+  Loading startup data...
+&lt;/p&gt;</div> </div> <!-- CONTINUOUS ANIMATIONS --> <div class="component-box full-width" style="margin-bottom: 1.5rem;" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Continuous Animations (loop forever)</span> <p style="color: #909090; font-size: 0.85rem; margin-bottom: 1rem;" data-astro-cid-bb6jdkqw>
+These loop continuously. Use sparingly to avoid distraction.
+</p> <div class="demo-row" data-astro-cid-bb6jdkqw> <div class="rpg-card anim-glow-pulse" style="padding: 1rem;" data-astro-cid-bb6jdkqw>anim-glow-pulse</div> <div class="rpg-card rpg-card-cyan anim-glow-pulse-cyan" style="padding: 1rem;" data-astro-cid-bb6jdkqw>anim-glow-pulse-cyan</div> <div class="anim-demo anim-float" data-astro-cid-bb6jdkqw>anim-float</div> <div class="anim-demo anim-flicker" data-astro-cid-bb6jdkqw>anim-flicker</div> <div class="rpg-card anim-rainbow" style="padding: 1rem;" data-astro-cid-bb6jdkqw>anim-rainbow</div> </div> <div class="usage-note" data-astro-cid-bb6jdkqw> <strong data-astro-cid-bb6jdkqw>Best for:</strong> Hero elements, CTAs, important stats, things you want to draw attention to
+</div> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;!-- Breathing glow on cards --&gt;
+&lt;div class=&quot;rpg-card anim-glow-pulse&quot;&gt;Important!&lt;/div&gt;
+&lt;div class=&quot;rpg-card rpg-card-cyan anim-glow-pulse-cyan&quot;&gt;Also important&lt;/div&gt;
+
+&lt;!-- Floating effect --&gt;
+&lt;div class=&quot;anim-float&quot;&gt;Floating&lt;/div&gt;
+&lt;div class=&quot;anim-float-delay-1&quot;&gt;Staggered 1&lt;/div&gt;
+&lt;div class=&quot;anim-float-delay-2&quot;&gt;Staggered 2&lt;/div&gt;
+
+&lt;!-- Neon sign flicker --&gt;
+&lt;span class=&quot;text-neon-magenta anim-flicker&quot;&gt;OPEN&lt;/span&gt;
+
+&lt;!-- Rainbow cycling border --&gt;
+&lt;div class=&quot;rpg-card anim-rainbow&quot;&gt;Special&lt;/div&gt;
+
+&lt;!-- Typing cursor --&gt;
+&lt;span class=&quot;anim-cursor&quot;&gt;Type here&lt;/span&gt;</div> </div> <!-- COMBINING ANIMATIONS --> <div class="component-box full-width" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Combining Animations</span> <div class="demo-row" data-astro-cid-bb6jdkqw> <div class="rpg-card rpg-card-green anim-slide-left" style="padding: 1rem;" data-astro-cid-bb6jdkqw> <span class="text-neon-green" data-astro-cid-bb6jdkqw>Card + Entrance</span> </div> <div class="metric-card anim-scale-in" style="padding: 1rem;" data-astro-cid-bb6jdkqw> <div class="big-number gradient-text" style="font-size: 2rem;" data-astro-cid-bb6jdkqw>42</div> <div style="color: #808080; font-size: 0.8rem;" data-astro-cid-bb6jdkqw>Metric + Pop</div> </div> </div> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;!-- Card with entrance animation --&gt;
+&lt;div class=&quot;rpg-card rpg-card-green anim-slide-left&quot;&gt;
+  Slides in from left
+&lt;/div&gt;
+
+&lt;!-- Metric with pop effect --&gt;
+&lt;div class=&quot;metric-card anim-scale-in&quot;&gt;
+  &lt;div class=&quot;big-number gradient-text&quot;&gt;42&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Text with glitch + glow --&gt;
+&lt;h1 class=&quot;gradient-text anim-glitch&quot;&gt;
+  Glitchy Gradient Title
+&lt;/h1&gt;</div> </div> </section> <!-- ==================== REVEAL SYSTEM ==================== --> <section class="section" data-astro-cid-bb6jdkqw> <h2 class="section-title" data-astro-cid-bb6jdkqw>Reveal System</h2> <p class="section-desc" data-astro-cid-bb6jdkqw>Progressive disclosure - elements appear one by one as you press arrow keys.</p> <div class="component-grid" data-astro-cid-bb6jdkqw> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>How It Works</span> <p style="color: #909090; font-size: 0.85rem; margin-bottom: 1rem;" data-astro-cid-bb6jdkqw>
+Elements with <code data-astro-cid-bb6jdkqw>reveal-item</code> start hidden. Press → or ↓ to reveal the next one.
+</p> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;!-- Each press reveals next item --&gt;
+&lt;p class=&quot;reveal-item&quot;&gt;First&lt;/p&gt;
+&lt;p class=&quot;reveal-item&quot;&gt;Second&lt;/p&gt;
+&lt;p class=&quot;reveal-item&quot;&gt;Third&lt;/p&gt;</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Staggered Reveals</span> <p style="color: #909090; font-size: 0.85rem; margin-bottom: 1rem;" data-astro-cid-bb6jdkqw>
+Add delay classes for cascade effect when items reveal together.
+</p> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;!-- Reveal together with stagger --&gt;
+&lt;div class=&quot;reveal-item&quot;&gt;Instant&lt;/div&gt;
+&lt;div class=&quot;reveal-item reveal-delay-1&quot;&gt;+0.1s&lt;/div&gt;
+&lt;div class=&quot;reveal-item reveal-delay-2&quot;&gt;+0.2s&lt;/div&gt;
+&lt;div class=&quot;reveal-item reveal-delay-3&quot;&gt;+0.3s&lt;/div&gt;
+&lt;div class=&quot;reveal-item reveal-delay-4&quot;&gt;+0.4s&lt;/div&gt;
+&lt;div class=&quot;reveal-item reveal-delay-5&quot;&gt;+0.5s&lt;/div&gt;</div> </div> <div class="component-box full-width" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Reveal + Animation (Recommended)</span> <p style="color: #909090; font-size: 0.85rem; margin-bottom: 1rem;" data-astro-cid-bb6jdkqw>
+When combined with <code data-astro-cid-bb6jdkqw>reveal-item</code>, entrance animations <strong data-astro-cid-bb6jdkqw>wait</strong> until the element is revealed.
+            This is the recommended pattern for slides.
+</p> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;!-- Animation waits for arrow press --&gt;
+&lt;h2 class=&quot;reveal-item anim-glitch&quot;&gt;
+  Hidden until revealed, then glitches in
+&lt;/h2&gt;
+
+&lt;div class=&quot;reveal-item anim-slide-left&quot;&gt;
+  Hidden until revealed, then slides from left
+&lt;/div&gt;
+
+&lt;!-- Staggered cards - each reveals and animates in sequence --&gt;
+&lt;div class=&quot;reveal-item rpg-card anim-scale-in&quot;&gt;Card 1&lt;/div&gt;
+&lt;div class=&quot;reveal-item reveal-delay-1 rpg-card anim-scale-in&quot;&gt;Card 2&lt;/div&gt;
+&lt;div class=&quot;reveal-item reveal-delay-2 rpg-card anim-scale-in&quot;&gt;Card 3&lt;/div&gt;
+
+&lt;!-- Without reveal-item: animates immediately on page load --&gt;
+&lt;div class=&quot;anim-glitch&quot;&gt;Animates right away&lt;/div&gt;</div> </div> </div> </section> <!-- ==================== COUNTER ==================== --> <section class="section" data-astro-cid-bb6jdkqw> <h2 class="section-title" data-astro-cid-bb6jdkqw>Counter Animation</h2> <p class="section-desc" data-astro-cid-bb6jdkqw>Animates numbers from 0 to target value. Great for metrics and stats.</p> <div class="component-grid" data-astro-cid-bb6jdkqw> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Live Demo</span> <div style="text-align: center; padding: 1rem;" data-astro-cid-bb6jdkqw> <div class="big-number gradient-text counter" data-target="40" data-prefix="$" data-suffix="M" data-astro-cid-bb6jdkqw>$0M</div> <div style="color: #808080; margin-top: 0.5rem;" data-astro-cid-bb6jdkqw>ARR</div> </div> <button class="demo-btn" onclick="replayCounter(this)" style="width: 100%; margin-top: 1rem;" data-astro-cid-bb6jdkqw>Replay Counter</button> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Usage</span> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;!-- Basic counter --&gt;
+&lt;span class=&quot;counter&quot; data-target=&quot;100&quot;&gt;0&lt;/span&gt;
+
+&lt;!-- With prefix/suffix --&gt;
+&lt;span class=&quot;counter&quot;
+  data-target=&quot;40&quot;
+  data-prefix=&quot;$&quot;
+  data-suffix=&quot;M&quot;&gt;$0M&lt;/span&gt;
+
+&lt;!-- Custom duration (ms) --&gt;
+&lt;span class=&quot;counter&quot;
+  data-target=&quot;1000&quot;
+  data-duration=&quot;2000&quot;&gt;0&lt;/span&gt;
+
+&lt;!-- In a metric card --&gt;
+&lt;div class=&quot;metric-card&quot;&gt;
+  &lt;div class=&quot;big-number gradient-text
+    counter&quot; data-target=&quot;26&quot;&gt;0&lt;/div&gt;
+  &lt;div&gt;Startups&lt;/div&gt;
+&lt;/div&gt;</div> </div> </div> <div class="usage-note" data-astro-cid-bb6jdkqw> <strong data-astro-cid-bb6jdkqw>Note:</strong> Counter requires JavaScript. The counter script is in presentation.astro.
+        Counters auto-start when visible or can be triggered manually.
+</div> </section> <!-- ==================== CARDS ==================== --> <section class="section" data-astro-cid-bb6jdkqw> <h2 class="section-title" data-astro-cid-bb6jdkqw>Cards</h2> <p class="section-desc" data-astro-cid-bb6jdkqw>RPG-style containers with neon borders and glow effects.</p> <div class="component-grid" data-astro-cid-bb6jdkqw> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>rpg-card (default)</span> <div class="rpg-card" data-astro-cid-bb6jdkqw> <h3 class="text-neon-magenta" style="margin-bottom: 0.5rem;" data-astro-cid-bb6jdkqw>Primary Card</h3> <p style="color: #a0a0a0;" data-astro-cid-bb6jdkqw>Use for main content, key points.</p> </div> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;div class=&quot;rpg-card&quot;&gt;
+  &lt;h3 class=&quot;text-neon-magenta&quot;&gt;Title&lt;/h3&gt;
+  &lt;p&gt;Content&lt;/p&gt;
+&lt;/div&gt;</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Color Variants</span> <div style="display: flex; flex-direction: column; gap: 0.75rem;" data-astro-cid-bb6jdkqw> <div class="rpg-card rpg-card-cyan" style="padding: 0.75rem;" data-astro-cid-bb6jdkqw> <span class="text-neon-cyan" data-astro-cid-bb6jdkqw>rpg-card-cyan</span> - Secondary
+</div> <div class="rpg-card rpg-card-green" style="padding: 0.75rem;" data-astro-cid-bb6jdkqw> <span class="text-neon-green" data-astro-cid-bb6jdkqw>rpg-card-green</span> - Success
+</div> <div class="rpg-card rpg-card-purple" style="padding: 0.75rem;" data-astro-cid-bb6jdkqw> <span class="text-neon-purple" data-astro-cid-bb6jdkqw>rpg-card-purple</span> - Neutral
+</div> <div class="rpg-card rpg-card-yellow" style="padding: 0.75rem;" data-astro-cid-bb6jdkqw> <span class="text-neon-yellow" data-astro-cid-bb6jdkqw>rpg-card-yellow</span> - Warning
+</div> </div> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;div class=&quot;rpg-card rpg-card-cyan&quot;&gt;...&lt;/div&gt;
+&lt;div class=&quot;rpg-card rpg-card-green&quot;&gt;...&lt;/div&gt;
+&lt;div class=&quot;rpg-card rpg-card-purple&quot;&gt;...&lt;/div&gt;
+&lt;div class=&quot;rpg-card rpg-card-yellow&quot;&gt;...&lt;/div&gt;</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>quote-card</span> <div class="quote-card" style="padding: 1.25rem 1.25rem 1.25rem 2rem;" data-astro-cid-bb6jdkqw> <p style="font-style: italic; color: #d0d0d0;" data-astro-cid-bb6jdkqw>"Ruby is designed to make programmers happy."</p> <p style="color: #808080; margin-top: 0.5rem;" data-astro-cid-bb6jdkqw>— Matz</p> </div> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;div class=&quot;quote-card&quot;&gt;
+  &lt;p&gt;&quot;Quote text&quot;&lt;/p&gt;
+  &lt;p&gt;— Attribution&lt;/p&gt;
+&lt;/div&gt;</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>metric-card</span> <div class="metric-card" data-astro-cid-bb6jdkqw> <div class="big-number gradient-text" data-astro-cid-bb6jdkqw>$40M</div> <div style="color: #808080;" data-astro-cid-bb6jdkqw>ARR in 8 weeks</div> </div> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;div class=&quot;metric-card&quot;&gt;
+  &lt;div class=&quot;big-number gradient-text&quot;&gt;
+    $40M
+  &lt;/div&gt;
+  &lt;div&gt;Label&lt;/div&gt;
+&lt;/div&gt;</div> </div> </div> </section> <!-- ==================== TEXT ==================== --> <section class="section" data-astro-cid-bb6jdkqw> <h2 class="section-title" data-astro-cid-bb6jdkqw>Text &amp; Colors</h2> <p class="section-desc" data-astro-cid-bb6jdkqw>Neon text colors with automatic glow effects.</p> <div class="component-grid" data-astro-cid-bb6jdkqw> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Neon Text Classes</span> <div style="font-size: 1.1rem; line-height: 2;" data-astro-cid-bb6jdkqw> <p class="text-neon-magenta" data-astro-cid-bb6jdkqw>text-neon-magenta</p> <p class="text-neon-cyan" data-astro-cid-bb6jdkqw>text-neon-cyan</p> <p class="text-neon-green" data-astro-cid-bb6jdkqw>text-neon-green</p> <p class="text-neon-yellow" data-astro-cid-bb6jdkqw>text-neon-yellow</p> <p class="text-neon-purple" data-astro-cid-bb6jdkqw>text-neon-purple</p> <p class="text-neon-orange" data-astro-cid-bb6jdkqw>text-neon-orange</p> </div> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;p class=&quot;text-neon-magenta&quot;&gt;...&lt;/p&gt;
+&lt;span class=&quot;text-neon-cyan&quot;&gt;...&lt;/span&gt;</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Special Text</span> <div style="margin-bottom: 1rem;" data-astro-cid-bb6jdkqw> <p class="gradient-text" style="font-size: 1.5rem; font-weight: bold;" data-astro-cid-bb6jdkqw>gradient-text</p> </div> <div style="margin-bottom: 1rem;" data-astro-cid-bb6jdkqw> <p class="section-label" data-astro-cid-bb6jdkqw>section-label</p> </div> <div style="margin-bottom: 1rem;" data-astro-cid-bb6jdkqw> <p class="fear-text" data-astro-cid-bb6jdkqw>fear-text (magenta)</p> <p class="hope-text" data-astro-cid-bb6jdkqw>hope-text (green)</p> </div> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;h1 class=&quot;gradient-text&quot;&gt;Big Title&lt;/h1&gt;
+&lt;p class=&quot;section-label&quot;&gt;Part One&lt;/p&gt;
+&lt;span class=&quot;fear-text&quot;&gt;Bad&lt;/span&gt;
+&lt;span class=&quot;hope-text&quot;&gt;Good&lt;/span&gt;</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Terminal Prompts</span> <div style="line-height: 2;" data-astro-cid-bb6jdkqw> <p class="prompt-green" data-astro-cid-bb6jdkqw>Command prompt</p> <p class="prompt-arrow" data-astro-cid-bb6jdkqw>Arrow prompt</p> <p class="prompt-warn" data-astro-cid-bb6jdkqw>Warning prompt</p> <p class="prompt-info" data-astro-cid-bb6jdkqw>Info prompt</p> <p class="prompt-question" data-astro-cid-bb6jdkqw>Question prompt</p> <p class="prompt-ok" data-astro-cid-bb6jdkqw>Success prompt</p> </div> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;p class=&quot;prompt-green&quot;&gt;$ command&lt;/p&gt;
+&lt;p class=&quot;prompt-arrow&quot;&gt;&gt; output&lt;/p&gt;
+&lt;p class=&quot;prompt-warn&quot;&gt;[!] warning&lt;/p&gt;
+&lt;p class=&quot;prompt-info&quot;&gt;[~] info&lt;/p&gt;
+&lt;p class=&quot;prompt-question&quot;&gt;[?] ask&lt;/p&gt;
+&lt;p class=&quot;prompt-ok&quot;&gt;[+] success&lt;/p&gt;</div> </div> </div> </section> <!-- ==================== FOUNDER GRID ==================== --> <section class="section" data-astro-cid-bb6jdkqw> <h2 class="section-title" data-astro-cid-bb6jdkqw>Founder Grid</h2> <p class="section-desc" data-astro-cid-bb6jdkqw>Display speaker/founder photos in a responsive grid.</p> <div class="component-box full-width" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Example</span> <div class="founder-grid" style="max-width: 500px;" data-astro-cid-bb6jdkqw> <div class="founder-item" data-astro-cid-bb6jdkqw> <div class="founder-avatar" style="background: var(--neon-purple);" data-astro-cid-bb6jdkqw></div> <span class="founder-name" data-astro-cid-bb6jdkqw>Name Here</span> </div> <div class="founder-item" data-astro-cid-bb6jdkqw> <div class="founder-avatar" style="background: var(--neon-cyan);" data-astro-cid-bb6jdkqw></div> <span class="founder-name" data-astro-cid-bb6jdkqw>Another Name</span> </div> <div class="founder-item" data-astro-cid-bb6jdkqw> <div class="founder-avatar" style="background: var(--neon-magenta);" data-astro-cid-bb6jdkqw></div> <span class="founder-name" data-astro-cid-bb6jdkqw>Third Person</span> </div> <div class="founder-item" data-astro-cid-bb6jdkqw> <div class="founder-avatar" style="background: var(--neon-green);" data-astro-cid-bb6jdkqw></div> <span class="founder-name" data-astro-cid-bb6jdkqw>Fourth One</span> </div> </div> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;div class=&quot;founder-grid&quot;&gt;
+  &lt;div class=&quot;founder-item&quot;&gt;
+    &lt;img src=&quot;/speaker_name.jpg&quot; class=&quot;founder-avatar&quot; /&gt;
+    &lt;span class=&quot;founder-name&quot;&gt;Name Here&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;!-- Repeat for each founder --&gt;
+&lt;/div&gt;</div> </div> </section> <!-- ==================== SLIDE COMPONENT ==================== --> <section class="section" data-astro-cid-bb6jdkqw> <h2 class="section-title" data-astro-cid-bb6jdkqw>Slide Component</h2> <p class="section-desc" data-astro-cid-bb6jdkqw>Use the <code data-astro-cid-bb6jdkqw>&lt;Slide></code> component for all slides. It handles layout and background automatically.</p> <div class="component-grid" data-astro-cid-bb6jdkqw> <div class="component-box full-width" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Import &amp; Basic Usage</span> <div class="code-block" data-astro-cid-bb6jdkqw>---
+import Slide from &quot;../../components/Slide.astro&quot;;
+---
+
+&lt;Slide layout=&quot;centered&quot; background=&quot;dark&quot;&gt;
+  &lt;div&gt;
+    &lt;h2 class=&quot;reveal-item text-4xl&quot;&gt;Title&lt;/h2&gt;
+    &lt;p class=&quot;reveal-item&quot;&gt;Content&lt;/p&gt;
+  &lt;/div&gt;
+&lt;/Slide&gt;</div> </div> <div class="component-box full-width" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Layout Options</span> <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1.5rem; margin: 1rem 0;" data-astro-cid-bb6jdkqw> <!-- centered --> <div data-astro-cid-bb6jdkqw> <div style="border: 1px solid var(--neon-cyan); padding: 1rem; height: 100px; display: flex; align-items: center; justify-content: center;" data-astro-cid-bb6jdkqw> <div style="border: 1px dashed var(--neon-magenta); padding: 0.5rem 1.5rem; text-align: center;" data-astro-cid-bb6jdkqw> <div style="font-size: 0.6rem; color: #808080;" data-astro-cid-bb6jdkqw>content</div> </div> </div> <p style="text-align: center; margin-top: 0.5rem; font-size: 0.8rem;" data-astro-cid-bb6jdkqw><code class="text-neon-cyan" data-astro-cid-bb6jdkqw>centered</code></p> <p style="text-align: center; font-size: 0.7rem; color: #606060;" data-astro-cid-bb6jdkqw>text-align: center</p> </div> <!-- stacked --> <div data-astro-cid-bb6jdkqw> <div style="border: 1px solid var(--neon-cyan); padding: 1rem; height: 100px; display: flex; align-items: center; justify-content: center;" data-astro-cid-bb6jdkqw> <div style="border: 1px dashed var(--neon-magenta); padding: 0.5rem 1.5rem; text-align: left; width: 70%;" data-astro-cid-bb6jdkqw> <div style="font-size: 0.6rem; color: #808080;" data-astro-cid-bb6jdkqw>content</div> </div> </div> <p style="text-align: center; margin-top: 0.5rem; font-size: 0.8rem;" data-astro-cid-bb6jdkqw><code class="text-neon-cyan" data-astro-cid-bb6jdkqw>stacked</code></p> <p style="text-align: center; font-size: 0.7rem; color: #606060;" data-astro-cid-bb6jdkqw>text-align: left</p> </div> <!-- two-column --> <div data-astro-cid-bb6jdkqw> <div style="border: 1px solid var(--neon-cyan); padding: 1rem; height: 100px; display: flex; align-items: center; justify-content: center;" data-astro-cid-bb6jdkqw> <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; width: 80%;" data-astro-cid-bb6jdkqw> <div style="border: 1px dashed var(--neon-magenta); padding: 0.25rem; text-align: center;" data-astro-cid-bb6jdkqw> <div style="font-size: 0.5rem; color: #808080;" data-astro-cid-bb6jdkqw>col 1</div> </div> <div style="border: 1px dashed var(--neon-magenta); padding: 0.25rem; text-align: center;" data-astro-cid-bb6jdkqw> <div style="font-size: 0.5rem; color: #808080;" data-astro-cid-bb6jdkqw>col 2</div> </div> </div> </div> <p style="text-align: center; margin-top: 0.5rem; font-size: 0.8rem;" data-astro-cid-bb6jdkqw><code class="text-neon-cyan" data-astro-cid-bb6jdkqw>two-column</code></p> <p style="text-align: center; font-size: 0.7rem; color: #606060;" data-astro-cid-bb6jdkqw>grid 1fr 1fr</p> </div> <!-- card-grid --> <div data-astro-cid-bb6jdkqw> <div style="border: 1px solid var(--neon-cyan); padding: 1rem; height: 100px; display: flex; align-items: center; justify-content: center;" data-astro-cid-bb6jdkqw> <div style="border: 1px dashed var(--neon-magenta); padding: 0.5rem; width: 80%;" data-astro-cid-bb6jdkqw> <div style="font-size: 0.6rem; color: #808080; text-align: center;" data-astro-cid-bb6jdkqw>content (max-w 64rem)</div> </div> </div> <p style="text-align: center; margin-top: 0.5rem; font-size: 0.8rem;" data-astro-cid-bb6jdkqw><code class="text-neon-cyan" data-astro-cid-bb6jdkqw>card-grid</code></p> <p style="text-align: center; font-size: 0.7rem; color: #606060;" data-astro-cid-bb6jdkqw>wide container</p> </div> <!-- fullscreen --> <div data-astro-cid-bb6jdkqw> <div style="border: 1px solid var(--neon-cyan); padding: 0.5rem; height: 100px; display: flex; align-items: center; justify-content: center;" data-astro-cid-bb6jdkqw> <div style="border: 1px dashed var(--neon-magenta); padding: 0.5rem; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;" data-astro-cid-bb6jdkqw> <div style="font-size: 0.6rem; color: #808080;" data-astro-cid-bb6jdkqw>100% width</div> </div> </div> <p style="text-align: center; margin-top: 0.5rem; font-size: 0.8rem;" data-astro-cid-bb6jdkqw><code class="text-neon-cyan" data-astro-cid-bb6jdkqw>fullscreen</code></p> <p style="text-align: center; font-size: 0.7rem; color: #606060;" data-astro-cid-bb6jdkqw>minimal padding</p> </div> </div> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;Slide layout=&quot;centered&quot;&gt;...&lt;/Slide&gt;
+&lt;Slide layout=&quot;stacked&quot;&gt;...&lt;/Slide&gt;
+&lt;Slide layout=&quot;two-column&quot;&gt;...&lt;/Slide&gt;
+&lt;Slide layout=&quot;fullscreen&quot;&gt;...&lt;/Slide&gt;</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Background Options</span> <div style="font-size: 0.85rem; color: #b0b0b0; line-height: 1.8;" data-astro-cid-bb6jdkqw> <p data-astro-cid-bb6jdkqw><code class="text-neon-cyan" data-astro-cid-bb6jdkqw>dark</code> — default dark background</p> <p data-astro-cid-bb6jdkqw><code class="text-neon-pink" data-astro-cid-bb6jdkqw>gradient-pink</code> — subtle pink glow</p> <p data-astro-cid-bb6jdkqw><code class="text-neon-purple" data-astro-cid-bb6jdkqw>gradient-purple</code> — subtle purple glow</p> <p data-astro-cid-bb6jdkqw><code class="text-neon-yellow" data-astro-cid-bb6jdkqw>gradient-yellow</code> — subtle yellow glow</p> <p data-astro-cid-bb6jdkqw><code class="text-neon-green" data-astro-cid-bb6jdkqw>gradient-green</code> — subtle green glow</p> </div> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;Slide background=&quot;dark&quot;&gt;...&lt;/Slide&gt;
+&lt;Slide background=&quot;gradient-pink&quot;&gt;...&lt;/Slide&gt;
+&lt;Slide background=&quot;gradient-purple&quot;&gt;...&lt;/Slide&gt;</div> </div> </div> <div class="usage-note" data-astro-cid-bb6jdkqw> <strong data-astro-cid-bb6jdkqw>Note:</strong> Slides are automatically numbered by DOM order. No need for manual <code data-astro-cid-bb6jdkqw>id="slide-X"</code> attributes.
+</div> </section> <!-- ==================== SLIDE TEMPLATES ==================== --> <section class="section" data-astro-cid-bb6jdkqw> <h2 class="section-title" data-astro-cid-bb6jdkqw>Slide Templates</h2> <p class="section-desc" data-astro-cid-bb6jdkqw>Copy-paste these into presentation.astro.</p> <div class="component-grid" data-astro-cid-bb6jdkqw> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Section Title Slide</span> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;Slide layout=&quot;centered&quot; background=&quot;gradient-purple&quot;&gt;
+  &lt;div&gt;
+    &lt;p class=&quot;reveal-item section-label&quot;&gt;
+      Part One
+    &lt;/p&gt;
+    &lt;h2 class=&quot;reveal-item text-5xl font-black&quot;&gt;
+      The Big Title
+    &lt;/h2&gt;
+  &lt;/div&gt;
+&lt;/Slide&gt;</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Quote Slide</span> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;Slide layout=&quot;stacked&quot; background=&quot;dark&quot;&gt;
+  &lt;div&gt;
+    &lt;div class=&quot;reveal-item quote-card p-8&quot;&gt;
+      &lt;p class=&quot;text-2xl italic&quot;&gt;
+        &quot;The quote goes here.&quot;
+      &lt;/p&gt;
+      &lt;p class=&quot;text-gray-500 mt-6&quot;&gt;
+        — Speaker Name
+      &lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/Slide&gt;</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Metrics Grid</span> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;Slide layout=&quot;centered&quot; background=&quot;dark&quot;&gt;
+  &lt;div&gt;
+    &lt;h2 class=&quot;reveal-item text-3xl mb-8&quot;&gt;
+      By The Numbers
+    &lt;/h2&gt;
+    &lt;div class=&quot;reveal-item grid md:grid-cols-4 gap-4&quot;&gt;
+      &lt;div class=&quot;metric-card&quot;&gt;
+        &lt;div class=&quot;big-number gradient-text&quot;&gt;26&lt;/div&gt;
+        &lt;div class=&quot;text-gray-400&quot;&gt;Startups&lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/Slide&gt;</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Two Column (Text + Image)</span> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;Slide layout=&quot;two-column&quot; background=&quot;dark&quot;&gt;
+  &lt;div class=&quot;grid md:grid-cols-2 gap-12 items-center&quot;&gt;
+    &lt;div&gt;
+      &lt;p class=&quot;reveal-item section-label&quot;&gt;Case Study&lt;/p&gt;
+      &lt;h2 class=&quot;reveal-item text-4xl&quot;&gt;Title&lt;/h2&gt;
+      &lt;p class=&quot;reveal-item text-gray-400&quot;&gt;Description&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;reveal-item&quot;&gt;
+      &lt;img src=&quot;/image.png&quot; class=&quot;rounded-lg&quot; /&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/Slide&gt;</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Cards Grid</span> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;Slide layout=&quot;stacked&quot; background=&quot;gradient-pink&quot;&gt;
+  &lt;div&gt;
+    &lt;h2 class=&quot;reveal-item text-3xl mb-8&quot;&gt;Title&lt;/h2&gt;
+    &lt;div class=&quot;grid md:grid-cols-3 gap-4&quot;&gt;
+      &lt;div class=&quot;reveal-item rpg-card&quot;&gt;
+        &lt;h3 class=&quot;text-neon-magenta&quot;&gt;Card 1&lt;/h3&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;reveal-item rpg-card-cyan&quot;&gt;
+        &lt;h3 class=&quot;text-neon-cyan&quot;&gt;Card 2&lt;/h3&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/Slide&gt;</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Fullscreen (Founders Grid)</span> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;Slide layout=&quot;fullscreen&quot; background=&quot;gradient-purple&quot;&gt;
+  &lt;div class=&quot;w-full text-center&quot;&gt;
+    &lt;h2 class=&quot;reveal-item text-2xl mb-8&quot;&gt;Title&lt;/h2&gt;
+    &lt;div class=&quot;reveal-item founder-grid-fullscreen&quot;&gt;
+      {founders.map(f =&gt; (
+        &lt;div class=&quot;founder-item&quot;&gt;
+          &lt;img src={f.image} class=&quot;founder-avatar&quot; /&gt;
+          &lt;span class=&quot;founder-name&quot;&gt;{f.name}&lt;/span&gt;
+          &lt;img src={f.logo} class=&quot;founder-logo&quot; /&gt;
+        &lt;/div&gt;
+      ))}
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/Slide&gt;</div> </div> </div> </section> <!-- ==================== BACKGROUND PATTERNS ==================== --> <section class="section" data-astro-cid-bb6jdkqw> <h2 class="section-title" data-astro-cid-bb6jdkqw>Background Patterns</h2> <p class="section-desc" data-astro-cid-bb6jdkqw>Animated backgrounds for themed slides. Add to slide container.</p> <div class="component-grid" data-astro-cid-bb6jdkqw> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>bg-circuit</span> <div class="bg-circuit" style="height: 120px; position: relative; border-radius: 8px; overflow: hidden;" data-astro-cid-bb6jdkqw> <div class="circuit-chip" style="width: 40px; height: 40px;" data-astro-cid-bb6jdkqw></div> </div> <p style="color: #808080; font-size: 0.8rem; margin-top: 0.5rem;" data-astro-cid-bb6jdkqw>CPU/tech theme</p> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;div class=&quot;bg-circuit&quot;&gt;
+  &lt;div class=&quot;circuit-chip&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;circuit-trace h&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;circuit-node&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>bg-matrix</span> <div class="bg-matrix" style="height: 120px; position: relative; border-radius: 8px; overflow: hidden;" data-astro-cid-bb6jdkqw> <div class="matrix-column" style="left: 20%; animation-duration: 3s;" data-astro-cid-bb6jdkqw>01Ruby</div> <div class="matrix-column" style="left: 60%; animation-duration: 4s; animation-delay: 0.5s;" data-astro-cid-bb6jdkqw>死廃0x</div> </div> <p style="color: #808080; font-size: 0.8rem; margin-top: 0.5rem;" data-astro-cid-bb6jdkqw>Hacker/fear theme</p> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;div class=&quot;bg-matrix&quot;&gt;
+  &lt;div class=&quot;matrix-column&quot; style=&quot;left: 10%; animation-duration: 8s;&quot;&gt;01Ruby&lt;/div&gt;
+&lt;/div&gt;</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>bg-hexagon</span> <div class="bg-hexagon" style="height: 120px; position: relative; border-radius: 8px; overflow: hidden;" data-astro-cid-bb6jdkqw> <div class="hexagon-grid" data-astro-cid-bb6jdkqw> <div class="hex" style="top: 20px; left: 30px;" data-astro-cid-bb6jdkqw></div> <div class="hex bright" style="top: 50px; left: 80px;" data-astro-cid-bb6jdkqw></div> </div> </div> <p style="color: #808080; font-size: 0.8rem; margin-top: 0.5rem;" data-astro-cid-bb6jdkqw>Sci-fi/futuristic</p> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;div class=&quot;bg-hexagon&quot;&gt;
+  &lt;div class=&quot;hexagon-grid&quot;&gt;
+    &lt;div class=&quot;hex&quot; style=&quot;top: 20%; left: 15%;&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;hex bright&quot; style=&quot;top: 40%; left: 50%;&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>bg-network</span> <div class="bg-network" style="height: 120px; position: relative; border-radius: 8px; overflow: hidden;" data-astro-cid-bb6jdkqw> <div class="network-container" data-astro-cid-bb6jdkqw> <div class="network-node" style="top: 30%; left: 20%;" data-astro-cid-bb6jdkqw></div> <div class="network-node large" style="top: 60%; left: 50%;" data-astro-cid-bb6jdkqw></div> <div class="network-node" style="top: 40%; right: 25%;" data-astro-cid-bb6jdkqw></div> </div> </div> <p style="color: #808080; font-size: 0.8rem; margin-top: 0.5rem;" data-astro-cid-bb6jdkqw>Connections/community</p> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;div class=&quot;bg-network&quot;&gt;
+  &lt;div class=&quot;network-container&quot;&gt;
+    &lt;div class=&quot;network-node&quot; style=&quot;top: 30%; left: 20%;&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;network-node large&quot; style=&quot;top: 60%; left: 50%;&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</div> </div> </div> </section> <!-- ==================== NEON BAR CHARTS ==================== --> <section class="section" data-astro-cid-bb6jdkqw> <h2 class="section-title" data-astro-cid-bb6jdkqw>Neon Bar Charts</h2> <p class="section-desc" data-astro-cid-bb6jdkqw>Animated bar charts for benchmarks and metrics.</p> <div class="component-box full-width" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Bar Variants</span> <div style="display: flex; flex-direction: column; gap: 1rem; margin: 1rem 0;" data-astro-cid-bb6jdkqw> <div class="neon-bar-container" style="height: 40px;" data-astro-cid-bb6jdkqw> <div class="neon-bar neon-bar-ruby" style="width: 95%;" data-astro-cid-bb6jdkqw><span class="benchmark-value" style="color: white;" data-astro-cid-bb6jdkqw>Rails 8</span></div> </div> <div class="neon-bar-container" style="height: 40px;" data-astro-cid-bb6jdkqw> <div class="neon-bar neon-bar-cyan" style="width: 75%;" data-astro-cid-bb6jdkqw><span class="benchmark-value" style="color: white;" data-astro-cid-bb6jdkqw>Node.js</span></div> </div> <div class="neon-bar-container" style="height: 40px;" data-astro-cid-bb6jdkqw> <div class="neon-bar neon-bar-green" style="width: 60%;" data-astro-cid-bb6jdkqw><span class="benchmark-value" style="color: white;" data-astro-cid-bb6jdkqw>Django</span></div> </div> <div class="neon-bar-container" style="height: 40px;" data-astro-cid-bb6jdkqw> <div class="neon-bar neon-bar-yellow" style="width: 50%;" data-astro-cid-bb6jdkqw><span class="benchmark-value" style="color: white;" data-astro-cid-bb6jdkqw>PHP</span></div> </div> <div class="neon-bar-container" style="height: 40px;" data-astro-cid-bb6jdkqw> <div class="neon-bar neon-bar-purple" style="width: 45%;" data-astro-cid-bb6jdkqw><span class="benchmark-value" style="color: white;" data-astro-cid-bb6jdkqw>Spring</span></div> </div> </div> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;!-- Benchmark bar chart --&gt;
+&lt;div class=&quot;neon-bar-container&quot; style=&quot;height: 40px;&quot;&gt;
+  &lt;div class=&quot;neon-bar neon-bar-ruby&quot; style=&quot;width: 95%;&quot;&gt;
+    &lt;span class=&quot;benchmark-value&quot;&gt;Rails 8&lt;/span&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;!-- Bar colors: neon-bar-ruby (magenta), neon-bar-cyan, neon-bar-green, neon-bar-yellow, neon-bar-purple --&gt;
+
+&lt;!-- Highlighted container --&gt;
+&lt;div class=&quot;neon-bar-container neon-bar-container-highlight&quot;&gt;...&lt;/div&gt;</div> </div> </section> <!-- ==================== AMBIENT ANIMATIONS ==================== --> <section class="section" data-astro-cid-bb6jdkqw> <h2 class="section-title" data-astro-cid-bb6jdkqw>Ambient Animations</h2> <p class="section-desc" data-astro-cid-bb6jdkqw>Subtle background animations that make slides feel alive. Applied automatically to cards and text.</p> <div class="component-grid" data-astro-cid-bb6jdkqw> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Card Breathing</span> <p style="color: #808080; font-size: 0.85rem; margin-bottom: 1rem;" data-astro-cid-bb6jdkqw>
+Cards gently float up/down. Applied automatically to <code data-astro-cid-bb6jdkqw>rpg-card</code>, <code data-astro-cid-bb6jdkqw>quote-card</code>, <code data-astro-cid-bb6jdkqw>metric-card</code>.
+</p> <div class="code-block" data-astro-cid-bb6jdkqw>/* Automatic on cards */
+animation: card-breathe 6s ease-in-out infinite;
+
+/* Different cards get staggered delays */
+:nth-child(2) { animation-delay: 1s; }
+:nth-child(3) { animation-delay: 2s; }</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Neon Text Pulse</span> <p style="color: #808080; font-size: 0.85rem; margin-bottom: 1rem;" data-astro-cid-bb6jdkqw>
+Text glows brighter/dimmer. Applied automatically to <code data-astro-cid-bb6jdkqw>text-neon-*</code> classes.
+</p> <div class="code-block" data-astro-cid-bb6jdkqw>/* Automatic on neon text */
+animation: neon-text-pulse 3s ease-in-out infinite;
+
+/* Each color gets slightly different timing
+   for organic feel */</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Gradient Shimmer</span> <p style="color: #808080; font-size: 0.85rem; margin-bottom: 1rem;" data-astro-cid-bb6jdkqw>
+Gradient text shimmers. Applied automatically to <code data-astro-cid-bb6jdkqw>gradient-text</code>.
+</p> <div class="code-block" data-astro-cid-bb6jdkqw>/* Automatic on gradient-text */
+animation: gradient-shimmer 5s ease-in-out infinite;</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Border Glow</span> <p style="color: #808080; font-size: 0.85rem; margin-bottom: 1rem;" data-astro-cid-bb6jdkqw>
+Cards have subtle border glow variations. Applied automatically.
+</p> <div class="code-block" data-astro-cid-bb6jdkqw>/* Color-specific glows */
+rpg-cyan-glow, rpg-green-glow, rpg-purple-glow, rpg-yellow-glow
+
+/* Quote-specific */
+quote-border-glow, quote-cyan-glow</div> </div> </div> </section> <!-- ==================== DECISION GUIDES ==================== --> <section class="section" data-astro-cid-bb6jdkqw> <h2 class="section-title" data-astro-cid-bb6jdkqw>Decision Guides</h2> <p class="section-desc" data-astro-cid-bb6jdkqw>When to use what.</p> <div class="component-grid" data-astro-cid-bb6jdkqw> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Animation Selection</span> <div style="font-size: 0.85rem; line-height: 1.8;" data-astro-cid-bb6jdkqw> <p style="margin-bottom: 0.75rem;" data-astro-cid-bb6jdkqw><span class="text-neon-magenta" data-astro-cid-bb6jdkqw>EMPHASIS:</span></p> <ul style="color: #b0b0b0; padding-left: 1rem; margin-bottom: 1rem;" data-astro-cid-bb6jdkqw> <li data-astro-cid-bb6jdkqw><code data-astro-cid-bb6jdkqw>anim-glow-pulse</code> — draw attention to card</li> <li data-astro-cid-bb6jdkqw><code data-astro-cid-bb6jdkqw>anim-neon-flicker</code> — neon sign turning on</li> <li data-astro-cid-bb6jdkqw><code data-astro-cid-bb6jdkqw>anim-text-glow</code> — pulsing text</li> </ul> <p style="margin-bottom: 0.75rem;" data-astro-cid-bb6jdkqw><span class="text-neon-cyan" data-astro-cid-bb6jdkqw>ENTRANCE:</span></p> <ul style="color: #b0b0b0; padding-left: 1rem; margin-bottom: 1rem;" data-astro-cid-bb6jdkqw> <li data-astro-cid-bb6jdkqw><code data-astro-cid-bb6jdkqw>anim-glitch</code> — hacker/terminal feel</li> <li data-astro-cid-bb6jdkqw><code data-astro-cid-bb6jdkqw>anim-slide-up</code> — subtle, professional</li> <li data-astro-cid-bb6jdkqw><code data-astro-cid-bb6jdkqw>anim-scale-in</code> — pop for metrics</li> <li data-astro-cid-bb6jdkqw><code data-astro-cid-bb6jdkqw>anim-typewriter</code> — terminal output</li> </ul> <p style="margin-bottom: 0.75rem;" data-astro-cid-bb6jdkqw><span class="text-neon-yellow" data-astro-cid-bb6jdkqw>AVOID:</span></p> <ul style="color: #808080; padding-left: 1rem;" data-astro-cid-bb6jdkqw> <li data-astro-cid-bb6jdkqw>Multiple looping animations on same slide</li> <li data-astro-cid-bb6jdkqw>Too many entrance animations at once</li> </ul> </div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Card Selection</span> <div style="font-size: 0.85rem; line-height: 1.8;" data-astro-cid-bb6jdkqw> <p style="margin-bottom: 0.75rem;" data-astro-cid-bb6jdkqw><span class="text-neon-magenta" data-astro-cid-bb6jdkqw>rpg-card</span></p> <p style="color: #808080; margin-bottom: 1rem;" data-astro-cid-bb6jdkqw>Primary content, key points, main ideas</p> <p style="margin-bottom: 0.75rem;" data-astro-cid-bb6jdkqw><span class="text-neon-cyan" data-astro-cid-bb6jdkqw>rpg-card-cyan</span></p> <p style="color: #808080; margin-bottom: 1rem;" data-astro-cid-bb6jdkqw>Technical details, code examples, specs</p> <p style="margin-bottom: 0.75rem;" data-astro-cid-bb6jdkqw><span class="text-neon-green" data-astro-cid-bb6jdkqw>rpg-card-green</span></p> <p style="color: #808080; margin-bottom: 1rem;" data-astro-cid-bb6jdkqw>Success stories, positive outcomes, wins</p> <p style="margin-bottom: 0.75rem;" data-astro-cid-bb6jdkqw><span class="text-neon-purple" data-astro-cid-bb6jdkqw>metric-card</span></p> <p style="color: #808080; margin-bottom: 1rem;" data-astro-cid-bb6jdkqw>Statistics with big numbers</p> <p style="margin-bottom: 0.75rem;" data-astro-cid-bb6jdkqw><span class="text-neon-yellow" data-astro-cid-bb6jdkqw>quote-card</span></p> <p style="color: #808080;" data-astro-cid-bb6jdkqw>Attributed quotes, testimonials</p> </div> </div> <div class="component-box full-width" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Background Selection</span> <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1rem; margin-top: 0.5rem;" data-astro-cid-bb6jdkqw> <div data-astro-cid-bb6jdkqw> <p class="text-neon-purple" style="margin-bottom: 0.25rem;" data-astro-cid-bb6jdkqw>gradient-purple</p> <p style="color: #808080; font-size: 0.8rem;" data-astro-cid-bb6jdkqw>Section titles, major transitions</p> </div> <div data-astro-cid-bb6jdkqw> <p class="text-neon-pink" style="margin-bottom: 0.25rem;" data-astro-cid-bb6jdkqw>gradient-pink</p> <p style="color: #808080; font-size: 0.8rem;" data-astro-cid-bb6jdkqw>Fear, danger, warnings</p> </div> <div data-astro-cid-bb6jdkqw> <p class="text-neon-green" style="margin-bottom: 0.25rem;" data-astro-cid-bb6jdkqw>gradient-green</p> <p style="color: #808080; font-size: 0.8rem;" data-astro-cid-bb6jdkqw>Hope, success, positive</p> </div> <div data-astro-cid-bb6jdkqw> <p class="text-neon-yellow" style="margin-bottom: 0.25rem;" data-astro-cid-bb6jdkqw>gradient-yellow</p> <p style="color: #808080; font-size: 0.8rem;" data-astro-cid-bb6jdkqw>Insights, revelations</p> </div> <div data-astro-cid-bb6jdkqw> <p style="color: #909090; margin-bottom: 0.25rem;" data-astro-cid-bb6jdkqw>dark</p> <p style="color: #808080; font-size: 0.8rem;" data-astro-cid-bb6jdkqw>Default, most content slides</p> </div> </div> </div> </div> </section> <!-- ==================== COPY-PASTE PATTERNS ==================== --> <section class="section" data-astro-cid-bb6jdkqw> <h2 class="section-title" data-astro-cid-bb6jdkqw>Copy-Paste Patterns</h2> <p class="section-desc" data-astro-cid-bb6jdkqw>Ready-to-use slide patterns.</p> <div class="component-grid" data-astro-cid-bb6jdkqw> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Staggered Card Reveals</span> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;div class=&quot;grid md:grid-cols-3 gap-4&quot;&gt;
+  &lt;div class=&quot;reveal-item rpg-card anim-scale-in&quot;&gt;
+    &lt;h3 class=&quot;text-neon-magenta&quot;&gt;Card 1&lt;/h3&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;reveal-item reveal-delay-1 rpg-card anim-scale-in&quot;&gt;
+    &lt;h3 class=&quot;text-neon-cyan&quot;&gt;Card 2&lt;/h3&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;reveal-item reveal-delay-2 rpg-card anim-scale-in&quot;&gt;
+    &lt;h3 class=&quot;text-neon-green&quot;&gt;Card 3&lt;/h3&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Metrics Grid</span> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;div class=&quot;grid md:grid-cols-4 gap-4&quot;&gt;
+  &lt;div class=&quot;metric-card&quot;&gt;
+    &lt;div class=&quot;big-number gradient-text counter&quot;
+      data-target=&quot;50&quot;&gt;0&lt;/div&gt;
+    &lt;div class=&quot;text-gray-400&quot;&gt;Founders&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;metric-card&quot;&gt;
+    &lt;div class=&quot;big-number gradient-text counter&quot;
+      data-target=&quot;26&quot; data-prefix=&quot;$&quot; data-suffix=&quot;B&quot;&gt;$0B&lt;/div&gt;
+    &lt;div class=&quot;text-gray-400&quot;&gt;Valuation&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Quote with Author Photo</span> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;QuoteSlide
+  quote=&quot;The quote text goes here.&quot;
+  author=&quot;Author Name&quot;
+  authorImage=&quot;/speaker_name.jpg&quot;
+  context=&quot;Title, Company&quot;
+  label=&quot;Topic&quot;
+  color=&quot;cyan&quot;
+  background=&quot;gradient-purple&quot;
+  notes=&quot;Speaker notes for this slide&quot;
+/&gt;</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Benchmark Bar Chart</span> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;div class=&quot;space-y-3&quot;&gt;
+  &lt;div&gt;
+    &lt;div class=&quot;flex justify-between mb-1&quot;&gt;
+      &lt;span class=&quot;benchmark-label&quot;&gt;Rails 8&lt;/span&gt;
+      &lt;span class=&quot;benchmark-value text-neon-magenta&quot;&gt;95%&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;neon-bar-container h-8&quot;&gt;
+      &lt;div class=&quot;neon-bar neon-bar-ruby&quot; style=&quot;width: 95%;&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div&gt;
+    &lt;div class=&quot;flex justify-between mb-1&quot;&gt;
+      &lt;span class=&quot;benchmark-label&quot;&gt;Node.js&lt;/span&gt;
+      &lt;span class=&quot;benchmark-value text-neon-cyan&quot;&gt;75%&lt;/span&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;neon-bar-container h-8&quot;&gt;
+      &lt;div class=&quot;neon-bar neon-bar-cyan&quot; style=&quot;width: 75%;&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</div> </div> </div> </section> <!-- ==================== NEW UTILITIES ==================== --> <section class="section" data-astro-cid-bb6jdkqw> <h2 class="section-title" data-astro-cid-bb6jdkqw>New Utilities</h2> <p class="section-desc" data-astro-cid-bb6jdkqw>Recently added helper classes.</p> <div class="component-grid" data-astro-cid-bb6jdkqw> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Animation Delays</span> <p style="color: #808080; font-size: 0.85rem; margin-bottom: 1rem;" data-astro-cid-bb6jdkqw>
+For staggered animations without using reveal-delay.
+</p> <div class="code-block" data-astro-cid-bb6jdkqw>anim-delay-200   /* 0.2s */
+anim-delay-500   /* 0.5s */
+anim-delay-1000  /* 1s */
+anim-delay-1500  /* 1.5s */
+anim-delay-2000  /* 2s */</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Centering</span> <div class="code-block" data-astro-cid-bb6jdkqw>.center-absolute {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Parameterized Glow</span> <p style="color: #808080; font-size: 0.85rem; margin-bottom: 1rem;" data-astro-cid-bb6jdkqw>
+Use CSS variable for any glow color.
+</p> <div class="code-block" data-astro-cid-bb6jdkqw>/* Pre-configured colors */
+anim-glow-magenta
+anim-glow-cyan
+anim-glow-green
+anim-glow-purple
+anim-glow-yellow
+anim-glow-orange
+
+/* Custom color */
+&lt;div style=&quot;--glow-color: #ff6b00;&quot;
+     class=&quot;animation: glow-pulse-var 2s infinite;&quot;&gt;
+&lt;/div&gt;</div> </div> <div class="component-box" data-astro-cid-bb6jdkqw> <span class="component-label" data-astro-cid-bb6jdkqw>Extra Card Colors</span> <div style="display: flex; gap: 1rem; margin-bottom: 1rem;" data-astro-cid-bb6jdkqw> <div class="rpg-card rpg-card-rose" style="padding: 0.75rem; flex: 1;" data-astro-cid-bb6jdkqw> <span style="color: #fb7185;" data-astro-cid-bb6jdkqw>rpg-card-rose</span> </div> <div class="rpg-card rpg-card-emerald" style="padding: 0.75rem; flex: 1;" data-astro-cid-bb6jdkqw> <span style="color: #4ade80;" data-astro-cid-bb6jdkqw>rpg-card-emerald</span> </div> </div> <div class="code-block" data-astro-cid-bb6jdkqw>&lt;div class=&quot;rpg-card rpg-card-rose&quot;&gt;Warning&lt;/div&gt;
+&lt;div class=&quot;rpg-card rpg-card-emerald&quot;&gt;Success&lt;/div&gt;</div> </div> </div> </section> <!-- ==================== QUICK REFERENCE ==================== --> <section class="section" style="border-bottom: none;" data-astro-cid-bb6jdkqw> <h2 class="section-title" data-astro-cid-bb6jdkqw>Quick Reference</h2> <div class="component-box full-width" data-astro-cid-bb6jdkqw> <div class="code-block" style="font-size: 0.8rem;" data-astro-cid-bb6jdkqw>/* ============ CARDS ============ */
+rpg-card                    Default magenta border
+rpg-card rpg-card-cyan      Cyan variant
+rpg-card rpg-card-green     Green variant
+rpg-card rpg-card-purple    Purple variant
+rpg-card rpg-card-yellow    Yellow variant
+rpg-card rpg-card-rose      Rose/pink variant (NEW)
+rpg-card rpg-card-emerald   Emerald/green variant (NEW)
+quote-card                  Quote with &gt; prefix
+metric-card                 Stats display
+
+/* ============ TEXT ============ */
+text-neon-magenta/cyan/green/yellow/purple/orange
+gradient-text               Magenta→yellow gradient
+section-label               Small cyan uppercase
+fear-text / hope-text       Magenta / Green emphasis
+prompt-green/arrow/warn/info/question/ok
+neon-sign-cyan/magenta/green   Neon sign text (NEW)
+
+/* ============ ANIMATIONS ============ */
+/* Entrance (play once) - WAIT for reveal if combined with reveal-item */
+anim-glitch                 Terminal boot glitch
+anim-jitter                 Soft shake
+anim-blink-in               Typewriter blink
+anim-slide-left/right/up    Slide entrances
+anim-scale-in               Pop effect
+anim-rotate-in              Rotate in
+anim-typewriter             Line reveal (clip-path, terminal output feel)
+anim-typewriter-cursor      Add blinking cursor after text
+anim-quote-dramatic         Hero quote entrance + glow pulse
+anim-neon-flicker           Neon sign turning on
+/* ^ These wait for .revealed class when on .reveal-item elements */
+
+/* Continuous (loop) */
+anim-glow-pulse             Breathing magenta glow
+anim-glow-pulse-cyan        Breathing cyan glow
+anim-glow-magenta/cyan/green/purple/yellow/orange  (NEW parameterized)
+anim-float                  Float up/down
+anim-float-delay-1/2/3      Staggered float
+anim-flicker                Neon flicker
+anim-rainbow                Color cycling
+anim-cursor                 Typing cursor
+
+/* Animation delays (NEW) */
+anim-delay-200/500/1000/1500/2000
+
+/* ============ REVEAL ============ */
+reveal-item                 Hidden until arrow press
+reveal-delay-1/2/3/4/5      Stagger delays (0.1s each)
+
+/* ============ UTILITIES (NEW) ============ */
+center-absolute             Absolute center positioning
+
+/* ============ COUNTER ============ */
+&lt;span class=&quot;counter&quot;
+  data-target=&quot;40&quot;
+  data-prefix=&quot;$&quot;
+  data-suffix=&quot;M&quot;
+  data-duration=&quot;1500&quot;&gt;$0M&lt;/span&gt;
+
+/* ============ GRIDS ============ */
+founder-grid + founder-item + founder-avatar + founder-name
+founder-logo                Logo below founder photo (white filter)
+founder-grid-fullscreen     Larger grid for fullscreen slides
+metric-grid (auto-fit grid for metric-cards)
+
+/* ============ BAR CHARTS ============ */
+neon-bar-container          Bar wrapper with scanlines
+neon-bar                    Bar base (add color class)
+neon-bar-ruby/cyan/green/yellow/purple  Bar colors
+neon-bar-container-highlight Pulsing highlight for winner
+
+/* ============ BACKGROUNDS ============ */
+bg-circuit                  CPU/tech circuit board
+bg-matrix                   Matrix rain effect
+bg-hexagon                  Sci-fi hexagon grid
+bg-network                  Network constellation
+
+/* ============ SLIDE COMPONENT ============ */
+import Slide from &quot;../../components/Slide.astro&quot;;
+
+&lt;Slide layout=&quot;...&quot; background=&quot;...&quot;&gt;
+  &lt;div&gt;...&lt;/div&gt;
+&lt;/Slide&gt;
+
+Layouts: centered | stacked | two-column | card-grid | fullscreen
+Backgrounds: dark | gradient-pink | gradient-purple | gradient-yellow | gradient-green</div> </div> </section> </div> <script type="module">document.addEventListener("DOMContentLoaded",()=>{document.getElementById("demo-glitch").classList.add("anim-glitch"),document.getElementById("demo-jitter").classList.add("anim-jitter"),document.getElementById("demo-blink").classList.add("anim-blink-in"),document.getElementById("demo-slide-left").classList.add("anim-slide-left"),document.getElementById("demo-scale").classList.add("anim-scale-in"),document.getElementById("demo-typewriter").classList.add("anim-typewriter")});</script>  </body></html>

@@ -5,7 +5,7 @@ import postcss from "postcss"
 import { Lexer } from "yaml"
 
 const MESSAGE = "say it in code: a name, a function, a constant, or a test (.claude/skills/self-documenting-code)"
-const SKIPPED = /^(vendor|node_modules|\.claude|log|tmp|storage|public\/assets|spec\/fixtures\/astro)\//
+const SKIPPED = /^(vendor|node_modules|\.claude|log|tmp|storage|public\/assets|public\/rubyconfth|spec\/fixtures\/astro)\//
 const TOKEN_ANNOTATION = /^\s*(--[\w-]+\s*)+$/
 const YAML_MARKERS = /^[\x02\x18\x1f﻿]$/
 const DOCKERFILE_DIRECTIVE = /^# (syntax|check)=/
