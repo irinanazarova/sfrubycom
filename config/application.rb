@@ -33,6 +33,7 @@ module SFRuby
     end
 
     config.app = AppConfig
+    config.action_dispatch.trusted_proxies = AppConfig.trusted_proxies
     config.time_zone = config.app.time_zone
     config.mailer = MailerConfig
     config.smtp = SMTPConfig
