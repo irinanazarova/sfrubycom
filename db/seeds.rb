@@ -32,17 +32,4 @@ Conference.find_or_create_by!(year: 2027) do |conference|
   conference.luma_url = "https://luma.com/sfrubyconf2027"
 end
 
-if AstroConfig.root_path.join("src/data").exist?
-  Astro::StartupsImport.new.call
-  Astro::HostsImport.new.call
-  Event::LumaSync.new.call if LumaConfig.configured?
-  Astro::TalksImport.new.call
-  Astro::VideosImport.new.call
-  Astro::ScheduleImport.new.call
-  Astro::CrewImport.new.call
-  Astro::SponsorsImport.new.call
-  Astro::TeamsImport.new.call
-  Astro::TicketTiersImport.new.call
-  Astro::JobsImport.new.call
-  Astro::NewsImport.new.call
-end
+ActiveRecord::Base.transaction { load Rails.root.join("db/seeds/sample_site.rb") } if Company.none?

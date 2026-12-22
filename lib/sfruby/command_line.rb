@@ -30,7 +30,6 @@ module SFRuby
       ATTR=@path sets the attribute to the text of the file at path. ATTR= sets it to null.
       ATTR='["A","B"]' sets a list attribute (a JSON array), such as the chips of a job.
       SFRUBY_URL and SFRUBY_TOKEN replace the saved login.
-      Until a part of the site moves from Astro, the next Astro import overwrites the records that it writes.
 
       Examples:
         bin/sfruby show companies gusto
