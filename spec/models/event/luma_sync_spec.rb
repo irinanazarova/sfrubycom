@@ -82,7 +82,7 @@ describe Event::LumaSync do
 
   it "logs the event it skips, and goes on when an entry has no event" do
     luma_events.first["end_at"] = nil
-    luma_events.unshift(nil)
+    luma_events.unshift(nil, "unreadable")
     allow(Rails.logger).to receive(:error)
 
     expect(sync.call.size).to eq(3)

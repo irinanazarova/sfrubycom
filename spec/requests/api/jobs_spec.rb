@@ -43,6 +43,8 @@ describe "/api/jobs" do
       "a list in place of text" => {title: ["Urgent"]},
       "a number in place of a date" => {posted_on: 20261220},
       "text in place of a date" => {posted_on: "soon"},
+      "a day that does not exist" => {posted_on: "2026-02-31"},
+      "a date in another order" => {posted_on: "10/11/12"},
       "text in place of a number" => {company_id: "gusto"},
       "text in place of a yes or no" => {featured: "maybe"},
       "an object in place of text" => {title: {en: "Urgent"}}

@@ -1,4 +1,5 @@
 class Event::LumaSync
+  LOGGED_EVENT_LENGTH = 200
   HOST_MARKER = /\s(?:@|at|by|with)\s/
   HOST_SUFFIX = /\s+HQ\z/i
   KIND_PATTERNS = {
@@ -15,7 +16,7 @@ class Event::LumaSync
   def call
     conference_urls = Conference.pluck(:luma_url)
     client.events.filter_map do |luma|
-      Rails.error.handle(context: {luma_event: luma.to_h["name"]}) { sync(luma) unless conference_urls.include?(luma["url"]) }
+      Rails.error.handle(context: {luma_event: luma.inspect.truncate(LOGGED_EVENT_LENGTH)}) { sync(luma) unless conference_urls.include?(luma["url"]) }
     end
   end
 

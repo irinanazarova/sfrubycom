@@ -2,6 +2,7 @@ class Api::RecordsController < Api::BaseController
   DEFAULT_LIMIT = 100
   MAX_LIMIT = 500
   MAX_OFFSET = 1_000_000
+  LEADING_ISO_DATE = /\A\d{4}-\d{2}-\d{2}/
   WHOLE_NUMBER = /\A-?\d+\z/
   BOOLEANS = [true, false, "true", "false"].freeze
 
@@ -55,7 +56,7 @@ class Api::RecordsController < Api::BaseController
     return if malformed.empty?
 
     names_with_types = malformed.map { "#{it} (#{model.type_for_attribute(it).type})" }.join(", ")
-    render json: {error: "Malformed: #{names_with_types}. A date is written as 2026-12-31, and json is a list of plain values, [] to empty it."}, status: :unprocessable_content
+    render json: {error: "Malformed: #{names_with_types}. A date starts as 2026-12-31, a boolean is true or false, and json is a list of plain values, [] to empty it."}, status: :unprocessable_content
   end
 
   def well_formed?(type, value)
@@ -63,12 +64,14 @@ class Api::RecordsController < Api::BaseController
     return true if value.nil? || value == ""
 
     case type.type
-    when :date, :datetime then value.is_a?(String) && type.cast(value).present?
+    when :date, :datetime then value.is_a?(String) && calendar_date?(value[LEADING_ISO_DATE]) && type.cast(value).present?
     when :integer then WHOLE_NUMBER.match?(value.to_s)
     when :boolean then BOOLEANS.include?(value)
     else plain?(value)
     end
   end
+
+  def calendar_date?(text) = ActiveModel::Type::Date.new.cast(text).present?
 
   def plain?(value) = !value.is_a?(Array) && !value.is_a?(ActionController::Parameters)
 
