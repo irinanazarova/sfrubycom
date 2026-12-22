@@ -13,4 +13,6 @@ if ENV["SOLID_QUEUE_IN_PUMA"]
   end
 end
 
+plugin :litestream if defined?(BackupConfig) && BackupConfig.configured?
+
 pidfile ENV["PIDFILE"] if ENV["PIDFILE"]

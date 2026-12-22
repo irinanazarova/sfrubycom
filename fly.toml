@@ -33,3 +33,7 @@ swap_size_mb = 512
   memory = "512mb"
   cpu_kind = "shared"
   cpus = 1
+
+[[restart]]
+  policy = "always"
+  retries = 10

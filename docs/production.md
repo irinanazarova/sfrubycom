@@ -16,7 +16,7 @@ Go through the list before the first deploy.
 The app uses SQLite: `storage/production.sqlite3` (the data) and `storage/production_queue.sqlite3` (the jobs).
 
 - [ ] The `storage/` folder is on a persistent volume. The Kamal configuration mounts one: `redprints_advent_storage:/rails/storage`. Without it, a deploy deletes the data.
-- [ ] Backups. We recommend [Litestream](https://litestream.io): it copies the database to S3-compatible storage all the time. Alternatively, copy the volume on a schedule.
+- [ ] Backups. Litestream copies the database to S3-compatible storage all the time, and a daily job copies the uploads. Both are off until the credentials have the storage keys. See [backups.md](backups.md).
 
 **PostgreSQL instead.** A platform without a persistent disk needs a managed database. The switch to PostgreSQL needs no code changes: replace the `sqlite3` gem with `pg`, point `config/database.yml` to the database (`DATABASE_URL`), and run `bin/rails solid_queue:install` to make the schema of the job queue for PostgreSQL. Backups: use the point-in-time restore of the provider.
 
@@ -24,7 +24,7 @@ The app uses SQLite: `storage/production.sqlite3` (the data) and `storage/produc
 
 Avatars, covers, and the images in answers are Active Storage files.
 
-- [ ] **On the volume** (the default): the `local` service writes the files to `storage/`, on the same persistent volume as the database. Include them in the backups.
+- [ ] **On the volume** (the default): the `local` service writes the files to `storage/`, on the same persistent volume as the database. `UploadsBackupJob` copies them to the backup bucket ([backups.md](backups.md)).
 - [ ] **Or in a bucket** (AWS S3, Cloudflare R2, or another S3-compatible storage): set `AWS_BUCKET`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and, for a provider other than AWS, `AWS_ENDPOINT_URL` (or `aws.*` in the credentials; see `S3Config`). The app then uses the `s3` service of `config/storage.yml`. Use a bucket when you run more than one server, or when the platform has no persistent disk. Check it after the deploy: `bin/rails checks:s3` (it writes, reads, and deletes a test file).
 
 The app serves the files and the image variants itself (`rails_storage_proxy` in `production.rb`) with permanent public cache headers, so a CDN in front of the app (and Thruster) can cache them. For more images or more traffic, see "imgproxy" below.
