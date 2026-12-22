@@ -20,6 +20,7 @@ end
 
 Rails.application.config.after_initialize do
   ReActionView.config.engine.visitors.use(HerbExt::RegionVisitor.new)
+  ReActionView::Template::Handlers::Herb.prepend(HerbExt::SerialCompilation)
 end
 
 Rails.application.config.middleware.move_before ActionDispatch::ShowExceptions, Herb::Engine::Runtime::Middleware
