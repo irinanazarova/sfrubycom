@@ -104,6 +104,15 @@ describe Job::BoardScan do
       expect(Job.where(board_posting_id: "700")).to be_empty
     end
 
+    it "does not leave behind the company of a board whose changes were rolled back" do
+      create(:job_board, kind: "ashby", org: "binti")
+      binti_role = rails_role.with(id: "b-1", company_name: "Binti", url: "https://jobs.ashbyhq.com/binti/b-1")
+      boards["binti"] = [binti_role, binti_role.with(id: "b-2", url: "not a URL")]
+
+      expect(scan.call.failed_boards).to contain_exactly(have_attributes(org: "binti"))
+      expect(Company.identify("Binti")).to be_nil
+    end
+
     it "names the company of a watched board after the posting" do
       create(:job_board, kind: "ashby", org: "binti")
       boards["binti"] = [rails_role.with(id: "b-1", company_name: "Binti", url: "https://jobs.ashbyhq.com/binti/b-1")]

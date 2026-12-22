@@ -47,7 +47,7 @@ class Job::BoardScan
   end
 
   def record_failure(board)
-    board.update!(failed_at: at)
+    board.reload.update!(failed_at: at)
     result.failed_boards << board
   end
 

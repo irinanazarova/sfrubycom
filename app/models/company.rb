@@ -35,10 +35,9 @@ class Company < ApplicationRecord
 
   validates :slug, :name, presence: true
   validates :slug, uniqueness: true, format: {with: /\A[a-z0-9]+(?:-[a-z0-9]+)*\z/}
-  validates :url, :funding_url, :valuation_url, :news_url, format: {with: %r{\Ahttps?://\S+\z}}, allow_blank: true
+  validates :url, :funding_url, :valuation_url, :news_url, web_url: true, allow_blank: true
   validates :founded_year, numericality: {only_integer: true, in: 1990..2100}, allow_nil: true
   validates :valuation_usd, numericality: {only_integer: true, greater_than: 0}, allow_nil: true
-  validate :url_parses, if: :url?
   validate :logos_resizable
 
   scope :ruby_products, -> { where(ruby_product: true) }
@@ -71,12 +70,6 @@ class Company < ApplicationRecord
   def funding_raised? = funding.to_s.start_with?("$")
 
   private
-
-  def url_parses
-    URI.parse(url)
-  rescue URI::InvalidURIError
-    errors.add(:url, :invalid)
-  end
 
   def logos_resizable
     {logo:, logo_on_dark:}.each { |name, file| errors.add(name, :not_resizable) if file.attached? && !file.variable? }

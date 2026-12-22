@@ -36,12 +36,20 @@ describe "/api/jobs" do
       expect { request }.to change { job.reload.salary }.to("$180K - $220K")
     end
 
-    specify "with text in place of a list" do
-      form_params[:chips] = "Hotwire"
+    {
+      "text in place of a list" => {chips: "Hotwire"},
+      "a list in a list" => {chips: [["Hotwire"]]},
+      "an object in a list" => {chips: [{name: "Hotwire"}]},
+      "a list in place of text" => {title: ["Urgent"]},
+      "an object in place of text" => {title: {en: "Urgent"}}
+    }.each do |malformation, malformed_params|
+      specify "with #{malformation}" do
+        form_params.merge!(malformed_params)
 
-      expect { request }.not_to change { job.reload.salary }
-      is_expected.to have_http_status(:unprocessable_content)
-      expect(response.parsed_body["error"]).to include("chips")
+        expect { request }.not_to change { job.reload.salary }
+        is_expected.to have_http_status(:unprocessable_content)
+        expect(response.parsed_body["error"]).to start_with("Malformed: #{malformed_params.keys.first}")
+      end
     end
 
     specify "with an empty list" do

@@ -21,7 +21,7 @@ class Event::LumaSync
 
   attr_reader :client
 
-  def sync_or_report(luma) = Rails.error.handle(ActiveRecord::RecordInvalid, KeyError) { sync(luma) }
+  def sync_or_report(luma) = Rails.error.handle { sync(luma) }
 
   def sync(luma)
     event = Event.find_or_initialize_by(luma_id: luma.fetch("api_id"))
