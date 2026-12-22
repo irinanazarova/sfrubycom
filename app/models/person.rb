@@ -11,5 +11,9 @@ class Person < ApplicationRecord
 
   validates :name, presence: true
 
+  def latest_sprite
+    talk_speakers.includes(talk: [:event, :conference]).with_attached_sprite.sort_by { it.talk.held_on }.reverse.map(&:sprite).find(&:attached?)
+  end
+
   def social_links = Person::SocialLink.parse(socials)
 end

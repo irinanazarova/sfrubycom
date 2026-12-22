@@ -72,6 +72,8 @@ Each kind of text has a role: a class in `typography.css` that sets the size, th
 | `.text-page-title` | The title of a page (larger from 40rem) |
 | `.text-section-title` | The title of a section |
 | `.text-card-title` | The title in a card |
+| `.text-reading` | The text of a blog post |
+| `.text-pixel-stat` | A big number in a blog post |
 | `.text-lead` | An introduction or a main text larger than the body |
 | `.text-body`, `.text-body-sm` | Body text, secondary text (hints, messages) |
 | `.text-label` | Names, labels, buttons |

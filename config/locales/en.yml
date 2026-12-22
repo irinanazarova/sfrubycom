@@ -117,6 +117,16 @@ en:
     feed:
       title: "SF Ruby News"
       description: "The latest from the Ruby ecosystem: funding rounds, product launches, acquisitions, and community events, curated by the San Francisco Ruby community."
+  posts:
+    watch: "Watch"
+    feed:
+      title: "SF Ruby Blog"
+      description: "Notes on Ruby, Rails, AI and the San Francisco Ruby community, by Irina Nazarova."
+  stars:
+    starred: "You starred %{repository}. Thank you!"
+    declined: "No star this time. You can still open the repository on GitHub."
+    failed: "GitHub did not take the star. Try again, or star it on GitHub."
+    permission_ended: "Your GitHub permission ended. Press the star again to renew it."
   conferences:
     edition_words:
       1: "One"
