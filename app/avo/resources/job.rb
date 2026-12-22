@@ -98,6 +98,8 @@ class Avo::Resources::Job < Avo::BaseResource
     field :featured, as: :boolean, hide_on: :index
     field :description, as: :textarea, hide_on: :index
     field :url, as: :text, hide_on: :index
+    field :tracking_query, as: :text, hide_on: :index, placeholder: ::Job::DEFAULT_TRACKING_QUERY,
+      help: "Added to the Apply link, for example utm_source=sfruby&utm_campaign=winter. Blank: #{::Job::DEFAULT_TRACKING_QUERY}. Keep it out of the URL, which the daily scan reads"
     field :slug, as: :text, hide_on: :index
     field :hold_reason, as: :textarea, readonly: true, hide_on: :index
     field :archived_at, as: :date_time, readonly: true, hide_on: :index

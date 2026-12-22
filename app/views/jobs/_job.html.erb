@@ -350,7 +350,7 @@
           <span class="salary"><span class="level">· </span><%= job.salary %></span>
         <% end %>
       </p>
-      <a href="<%= job.url %>" target="_blank" rel="noopener noreferrer" class="apply px-btn px-btn--gold px-font text-pixel-9 tap-press">
+      <a href="<%= job.apply_url %>" target="_blank" rel="noopener noreferrer" class="apply px-btn px-btn--gold px-font text-pixel-9 tap-press">
         Apply <%= svg "ph/arrow-right-light" %><span class="sr-only">: <%= job.title %>, <%= company.name %></span>
       </a>
     </div>
@@ -371,7 +371,7 @@
 
       <div class="description">
         <p class="description-text text-body-sm"><%= job.description %></p>
-        <a href="<%= job.url %>" target="_blank" rel="noopener noreferrer" class="posting text-body-sm">View full posting <%= svg "ph/arrow-square-out-light" %></a>
+        <a href="<%= job.apply_url %>" target="_blank" rel="noopener noreferrer" class="posting text-body-sm">View full posting <%= svg "ph/arrow-square-out-light" %></a>
       </div>
     </details>
   </div>

@@ -41,6 +41,7 @@ class Job < ApplicationRecord
   enum :status, STATUSES.index_with(&:itself), default: "pending_review", validate: true
 
   include Reviewable
+  include Tracked
 
   validates :slug, :url, presence: true
   validates :slug, uniqueness: true
