@@ -23,5 +23,9 @@ class Person < ApplicationRecord
 
   def latest_credit = Talk::SpeakerCredit.new(name:, company_name: talk_speakers.max_by(&:id)&.company&.name)
 
+  def latest_sprite
+    talk_speakers.includes(talk: [:event, :conference]).with_attached_sprite.sort_by { it.talk.held_on }.reverse.map(&:sprite).find(&:attached?)
+  end
+
   def social_links = Person::SocialLink.parse(socials)
 end

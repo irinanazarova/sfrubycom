@@ -41,6 +41,11 @@
     section: Community
     title: Videos
     description: Conference talks, meetup recordings and founder interviews, with links to each talk.
+- path: /blog
+  twin:
+    section: Community
+    title: Blog
+    description: "Notes on Ruby, Rails, AI and the community by Irina Nazarova: meetup write-ups with the talks, projects and links."
 - path: /photos
 - path: /about
   twin:

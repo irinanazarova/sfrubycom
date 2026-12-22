@@ -2,7 +2,7 @@ import { onRuntimeStart } from "turbo-herb"
 import { creditsIn, secondsOf, talksIn, timeOf } from "youtube_description"
 
 const YOUTUBE_ORIGIN = "https://www.youtube-nocookie.com"
-const YOUTUBE_ID = /(?:youtu\.be\/|youtube(?:-nocookie)?\.com\/(?:watch\?(?:\S*&)?v=|live\/|embed\/|shorts\/)|^(?=[\w-]{11}$))([\w-]{11})(?![\w-])/
+const YOUTUBE_ID = /^(?:https?:\/\/(?:youtu\.be\/|(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:\S*&)?v=|live\/)))?([\w-]{11})(?![\w-])(?=$|[?&#])/
 
 const optionsOf = (id) => [...document.getElementById(id).options].map((it) => it.value)
 const field = (row, name) => row.querySelector(`[data-field="${name}"]`)

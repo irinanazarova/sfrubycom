@@ -18,6 +18,8 @@ gem "ruby-vips", "~> 2.2"
 
 gem "avo", "~> 4.4"
 gem "avo-icons"
+gem "marksmith", "~> 1.0"
+gem "commonmarker", "~> 3.1"
 
 gem "lookbook", ">= 2.2.0", require: false
 gem "view_component-contrib"
