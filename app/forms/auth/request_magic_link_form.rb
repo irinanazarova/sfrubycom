@@ -4,11 +4,13 @@ module Auth
 
     attribute :email
 
+    normalizes :email, with: -> { User.normalize_value_for(:email, it) }
+
     validates :email, presence: true
 
     def submit!
-      user = User.find_by(email:)
-      UserMailer.with(user:).magic_link(MagicLink.generate_for(user)).deliver_later if user
+      user = User.with_confirmed_address(email)
+      UserMailer.with(user:, email:).magic_link(MagicLink.generate_for(user)).deliver_later if user
       true
     end
   end

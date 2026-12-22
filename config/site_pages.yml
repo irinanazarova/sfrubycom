@@ -60,3 +60,4 @@
     description: Free conference tickets for students learning Ruby, who can apply, and how.
 - path: /contact
 - path: /cc
+- path: /privacy

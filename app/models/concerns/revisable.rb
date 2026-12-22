@@ -12,7 +12,7 @@ module Revisable
       next false unless save
 
       changeset = saved_changes.except(*UNREVISED_ATTRIBUTES)
-      revisions.create!(api_token:, action: previously_new_record? ? "create" : "update", changeset:) if changeset.any?
+      revisions.create!(api_token:, author_name: api_token.name, action: previously_new_record? ? "create" : "update", changeset:) if changeset.any?
       true
     end
   end

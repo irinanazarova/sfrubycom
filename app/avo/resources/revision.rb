@@ -8,6 +8,7 @@ class Avo::Resources::Revision < Avo::BaseResource
     field :action, as: :text, readonly: true
     field :record_type, as: :text, readonly: true
     field :record_id, as: :number, readonly: true
+    field :author_name, as: :text, readonly: true
     field :api_token, as: :belongs_to, readonly: true
     field :changeset, as: :code, language: "javascript", readonly: true, format_using: -> { JSON.pretty_generate(value) }
   end

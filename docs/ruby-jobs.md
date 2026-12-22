@@ -16,8 +16,8 @@ The job board (docs/jobs-platform.md) lists roles. This part connects people. En
 
 | Record | Holds | Notes |
 |---|---|---|
-| `User` (exists) | name, email, admin | |
-| `User::Profile` | handle, headline, bio, links, `public`, `shows_attendance` | One per user. The handle is the GitHub login. A profile without a handle cannot be public |
+| `User` (exists) | name, email, admin, audience | The audience is `engineer` or `recruiter`, from the invitation |
+| `User::Profile` | handle, headline, location, bio, links, `published`, `shows_attendance` | One per user. The handle is the GitHub login. A profile without a handle cannot be public |
 | `User::Email` | an extra address, `confirmed_at` | A confirmed address belongs to one user, `users.email` included. An unconfirmed one reserves nothing |
 | `Invitation` | code, name, audience, person, expected GitHub login, `expires_at`, `revoked_at`, `accepted_at`, user | An organizer makes it in Avo and sends the link by hand. An invitation that names a person needs the expected login |
 | `CheckIn` | event or conference, email digest, time | Written by the import only |
@@ -48,7 +48,7 @@ New columns: `jobs.tracking_query`, `jobs.live_at`, `jobs.ruby_requirement`, `co
 
 ## Flows
 
-**Sign up.** `/join/:code` keeps the code in the session and shows the GitHub button and, for a recruiter, a registration by email. The user keeps the audience of the invitation. `Auth::OAuthForm` signs in a known account, or makes one when registration is open or the code is good. The rules live in the models: `Invitation#accept!` takes a code once, under a lock, and links the person. When the GitHub login is not the expected one, it refuses, makes no account, and leaves the code unused; `User::Profile.claim_handle!` follows the GitHub login at each sign-in. GitHub gives a released login to a new owner, so the profile that held the handle before loses it and stops being public. A known account can accept a code too. Every form that signs in or registers finds the user with `User.with_confirmed_address(email)`, so an extra address and a new account cannot share an address.
+**Sign up.** `/join/:code` keeps the code in the session and shows the GitHub button and, for a recruiter, a registration by email. The user keeps the audience of the invitation. `Auth::OAuthForm` signs in a known account, or makes one when registration is open or the code is good. The rules live in the models: `Invitation#accept!` takes a code once, under a lock, and links the person. When the GitHub login is not the expected one, it refuses, makes no account, and leaves the code unused; `User::Profile.claim_handle!` follows the GitHub login at each sign-in. GitHub gives a released login to a new owner, so the profile that held the handle before loses it and stops being public. A public profile has `noindex`, so search engines do not list people. A known account can accept a code too. Every form that signs in or registers finds the user with `User.with_confirmed_address(email)`, so an extra address and a new account cannot share an address.
 
 **Speakers.** Talks show on the profile of the user that a `Person` links to. Only an accepted invitation or an organizer makes this link. The GitHub login in a speaker's links is a hint for the organizer in Avo, because an old login can have a new owner.
 
@@ -98,7 +98,7 @@ Only an active recruiter can open the cabinet. A user has one recruiter record p
 
 **Unsubscribe.** Alerts and summaries carry the `List-Unsubscribe` and `List-Unsubscribe-Post` headers, and a link to a page with a button.
 
-**Delete an account.** The person deletes it on `/my/account`. The profile, the addresses, the marks, the alerts, the introductions with the notes of companies, and the recruiter records go. Feedback, events and revisions stay without the user, and an event loses its subject too. API tokens are deleted, and their revisions keep the name of the author; the page says so. Speakers stay on the site, since the talks are public. Each step below that adds a record of a user extends the deletion and its spec.
+**Delete an account.** The person deletes it on `/my/account`. The profile, the addresses, the invitation, the marks, the alerts, the introductions with the notes of companies, and the recruiter records go. Feedback, events and revisions stay without the user, and an event loses its subject too. API tokens are deleted, and their revisions keep the name of the author; the page says so. Speakers stay on the site, since the talks are public. Each step below that adds a record of a user extends the deletion and its spec.
 
 ## Steps
 
