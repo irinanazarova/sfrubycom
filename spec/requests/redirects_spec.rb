@@ -4,6 +4,7 @@ require "rails_helper"
   "/conference-2025" => [:moved_permanently, "/"],
   "/conference-2026" => [:moved_permanently, "/2026"],
   "/register" => [:moved_permanently, "https://lu.ma/sfruby"],
+  "/slack" => [:found, CommunityConfig.slack_url],
   "/talks" => [:moved_permanently, "/videos"],
   "/talks/rails-at-scale" => [:moved_permanently, "/videos"],
   "/startup-demos" => [:moved_permanently, "/startups"],

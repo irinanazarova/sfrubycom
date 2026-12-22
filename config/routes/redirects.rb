@@ -12,6 +12,7 @@ get "*path", constraints: requested_path_with_trailing_slash, format: false, to:
 get "conference-2025", to: redirect("/")
 get "conference-2026", to: redirect("/2026"), as: nil
 get "register", to: redirect(CommunityConfig.luma_url)
+get "slack", to: redirect(CommunityConfig.slack_url, status: 302)
 get "talks(/*rest)", to: redirect("/videos"), format: false
 get "startup-demos", to: redirect("/startups")
 get "news/:issue", to: redirect("/", status: 302), constraints: {issue: /2026-[^\/]*/}
