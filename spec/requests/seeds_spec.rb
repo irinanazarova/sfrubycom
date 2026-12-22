@@ -3,8 +3,8 @@ require "rails_helper"
 describe "db/seeds.rb" do
   before_all { Rails.application.load_seed }
 
-  YAML.load_file(Rails.root.join("config/site_pages.yml")).flatten.grep(Hash).pluck("path").each do |path|
-    it "fills #{path}" do
+  SitePage.all.map(&:path).each do |path|
+    it "opens #{path}" do
       get path
 
       expect(response).to have_http_status(:ok)

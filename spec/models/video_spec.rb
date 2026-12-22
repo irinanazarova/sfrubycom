@@ -20,6 +20,10 @@ describe Video do
     end
   end
 
+  it "keeps no blank text, so that a page falls back to the description" do
+    expect(build(:video, summary: " ", series: "")).to have_attributes(summary: nil, series: nil)
+  end
+
   describe ".newest_first" do
     it "orders the videos by the day they were recorded, then by their place on that day" do
       older = create(:video, recorded_on: Date.new(2026, 1, 22))

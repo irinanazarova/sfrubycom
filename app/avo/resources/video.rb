@@ -18,6 +18,8 @@ class Avo::Resources::Video < Avo::BaseResource
     field :interviewer_name, as: :text, hide_on: :index
     field :summary, as: :textarea, hide_on: :index
     field :description, as: :textarea, hide_on: :index
-    field :talks, as: :has_many, through: :chapters, readonly: true
+    field :position, as: :number, hide_on: :index, help: "The order among the videos of one day: lower ran first on stage"
+    field :duration_seconds, as: :number, hide_on: :index, name: "Duration (seconds)", help: "Blank when it is not known"
+    field :talks, as: :has_many, through: :chapters, visible: -> { resource.record&.conference_id }
   end
 end

@@ -8,6 +8,8 @@ class Video < ApplicationRecord
   has_many :chapters, -> { order(:position) }, class_name: "Video::Chapter", dependent: :delete_all, inverse_of: :video
   has_many :talks, through: :chapters
 
+  normalizes :series, :presenter_name, :presenter_role, :interviewer_name, :summary, :description, with: -> { it.strip.presence }
+
   validates :youtube_id, :title, :recorded_on, presence: true
   validates :youtube_id, uniqueness: true, format: {with: YOUTUBE_ID_FORMAT}
   validates :position, numericality: {only_integer: true, greater_than_or_equal_to: 0}
