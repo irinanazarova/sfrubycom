@@ -77,3 +77,7 @@ organizer approves them in Avo, and an `after_commit` on approval posts to Slack
 3. **The bots.** The job board scan and Slack posting move to jobs reading the database.
 4. **Twins.** Done for the pages that Rails has; each new page adds its own.
 5. **Cutover.** Deploy to Fly.io (the preview `sfruby-rails` runs there now: one machine in San Jose, SQLite and the uploads on a volume), DNS switch, `APP_HOST=sfruby.com` in `fly.toml`. A page that still uses a file of the Astro `public/` folder copies it into `public/`.
+   - [ ] **Before the DNS switch: set up backups.** The repository has none. Copy `storage/production.sqlite3` to
+     S3-compatible storage with Litestream. Back up the uploads too, because Litestream copies only the database: move
+     them to a bucket, or copy the volume on a schedule. Restore a backup once to make sure that it works. See
+     [production.md](production.md), sections 2 and 3.
