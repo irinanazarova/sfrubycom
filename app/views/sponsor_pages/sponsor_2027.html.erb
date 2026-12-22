@@ -7,7 +7,7 @@
 <% place = "#{@conference.venue}, San Francisco" %>
 <% provide :title, "Sponsor the San Francisco Ruby Conference #{year} - SF Ruby" %>
 <% provide :description, "Sponsor the San Francisco Ruby Conference #{year}: one day of talks at #{@conference.venue} on #{date} and community days on #{community_days}, with an attendance target of #{attendance_target} Ruby engineers from household names and the startups building on Ruby." %>
-<% provide :og_image, "/og/sponsor.png" %>
+<% provide :og_image, "/og/sponsor-2027.png" %>
 <% inquiry_id = "sponsor-#{year}" %>
 <% priced_packages, unpriced_packages = @packages.partition(&:price_usd) %>
 <% contact_labels = @packages.index_with { |package| package.contact_label || "Ask about #{package.name}" } %>
