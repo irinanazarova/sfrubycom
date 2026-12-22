@@ -84,6 +84,7 @@ export default {
 | Attribute | What it does |
 |---|---|
 | `data-autosubmit` | Submits its form after the user stops typing (the job board search) |
+| `data-city` | Draws the pixel San Francisco of the home page on its canvas, and names the building or the person under the pointer |
 | `data-copy` | Copies the value of the attribute to the clipboard and sets `data-copied` for a moment |
 | `data-header` | Makes the header solid after the page scrolls |
 | `data-sheet` | Stops a playing video and returns focus when a sheet dialog closes; keeps a sheet open through a refresh of the same page |

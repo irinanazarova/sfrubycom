@@ -84,4 +84,49 @@ describe "Home" do
       expect(page).to have_no_link("News")
     end
   end
+
+  describe "the city" do
+    let_it_be(:chime) { create(:company, name: "Chime", slug: "chime") }
+    let_it_be(:attendee) { create(:cloud_card, :with_sprite, person_name: "Ada Lovelace", team: create(:conference_team, conference: recap, company: buildkite)) }
+
+    before_all do
+      create(:job, company: chime, title: "Senior Engineer")
+      create(:job, company: chime, title: "New Grad Engineer")
+      create(:job, title: "Rails Developer", description: "Payments, like Chime.")
+    end
+
+    it "counts the open roles, and names the person and the building under the pointer" do
+      visit "/"
+
+      within("#conf") do
+        expect(page).to have_text("Every window is an open Ruby role: 3 at 2 companies")
+        expect(page).to have_text(/\d+:\d\d [AP]M in San Francisco/)
+        expect(page).to have_link("See all jobs", href: "/jobs")
+        expect(page).to have_link("Sponsor 2027", href: "/sponsor-2027")
+
+        find("a[href='#{attendee.url}']").hover
+        expect(page).to have_text("Ada Lovelace, Buildkite")
+      end
+    end
+
+    it "opens the jobs of the building that a visitor clicks" do
+      visit "/"
+      expect(page).to have_text(/\d+:\d\d [AP]M in San Francisco/)
+
+      city = find("canvas").evaluate_script("this.getBoundingClientRect().toJSON()")
+      towers_start, half_pyramid_px, pyramid_wall_above_bottom_px = 0.06, 40, 190
+      pyramid = {x: city["left"] + (city["width"] * towers_start) + half_pyramid_px, y: city["bottom"] - pyramid_wall_above_bottom_px}
+      mouse = page.driver.browser.mouse
+
+      mouse.move(**pyramid)
+      expect(page).to have_text("Chime: 2 open Ruby roles, 1 entry level")
+
+      mouse.click(**pyramid)
+      expect(page).to have_current_path("/jobs?company=chime")
+      expect(page).to have_text("Showing 2 of 3 roles")
+
+      page.go_back
+      expect(page).to have_text("Every window is an open Ruby role: 3 at 2 companies")
+    end
+  end
 end

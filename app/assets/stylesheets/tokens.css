@@ -476,6 +476,7 @@
     --shadow-pixel-button-hover: calc(var(--theme-pixel) + 2px) calc(var(--theme-pixel) + 2px) 0 0 var(--color-ink);
     --shadow-pixel: calc(var(--theme-pixel) * 2) calc(var(--theme-pixel) * 2) 0 0 var(--color-ink);
     --shadow-text-pixel: 3px 3px 0 var(--color-ink);
+    --shadow-text-outlined: -2px 0 0 var(--color-ink), 2px 0 0 var(--color-ink), 0 -2px 0 var(--color-ink), 0 2px 0 var(--color-ink), -2px -2px 0 var(--color-ink), 2px -2px 0 var(--color-ink), -2px 2px 0 var(--color-ink), 4px 4px 0 var(--color-ink);
     --shadow-text-pixel-sm: 2px 2px 0 var(--color-ink);
     --shadow-text-ruby: 3px 3px 0 var(--color-ruby-dark);
     --blur-sm: 4px;

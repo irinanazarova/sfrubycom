@@ -8,6 +8,7 @@ class Conference < ApplicationRecord
   has_many :sponsor_packages, -> { order(:position) }, dependent: :destroy, inverse_of: :conference
   has_many :photo_albums, dependent: :nullify
   has_many :teams, class_name: "Conference::Team", dependent: :destroy, inverse_of: :conference
+  has_many :cloud_cards, through: :teams
   has_many :ticket_tiers, -> { order(:position) }, dependent: :destroy, inverse_of: :conference
   has_many :videos, dependent: :nullify
   has_many :events, dependent: :nullify

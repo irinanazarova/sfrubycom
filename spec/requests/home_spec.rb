@@ -18,6 +18,8 @@ describe "/" do
         create(:talk_speaker, talk:, company: create(:company))
         create(:video_chapter, talk:, video: create(:video, :conference_talk, conference: recap, duration_seconds: 1500))
         create(:event, starts_at: 1.week.from_now)
+        create(:job)
+        create(:cloud_card, :with_sprite, team: create(:conference_team, conference: recap))
       end
 
       it { is_expected.to have_http_status(:ok) }
@@ -39,6 +41,8 @@ describe "/" do
           create(:video_chapter, talk:, video: create(:video, :conference_talk, conference:))
         end
         create_list(:event, n, starts_at: 1.week.from_now)
+        create_list(:job, n)
+        create_list(:conference_team, n, conference:).each { create(:cloud_card, :with_sprite, team: it) }
       end
 
       specify do

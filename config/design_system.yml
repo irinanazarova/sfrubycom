@@ -719,6 +719,7 @@ effects:
         "--shadow-pixel-button-hover": 'A pixel button under the pointer: it lifts'
         "--shadow-pixel": The hard shadow of a pixel card or dialog
         "--shadow-text-pixel": Extruded display text in ink
+        "--shadow-text-outlined": Display text with an ink line on every side, readable on a sky of any color (the hero of the home page)
         "--shadow-text-pixel-sm": Extruded body-size text on a sky
         "--shadow-text-ruby": Extruded display text in deep ruby, like the logo letters
     motion:

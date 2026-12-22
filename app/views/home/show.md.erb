@@ -36,7 +36,7 @@ Recordings and hosts: <%= markdown_url(meetup_path) %>.
 
 ## SF Ruby all year round
 
-- [Jobs](<%= markdown_url(jobs_path) %>): Ruby and Rails roles at SF-area startups, audited monthly.
+- [Jobs](<%= markdown_url(jobs_path) %>): Ruby and Rails roles at SF-area startups, audited monthly.<% if @skyline.any? %> Right now: <%= pluralize(@skyline.roles_count, "open role") %> at <%= pluralize(@skyline.companies_count, "company") %>.<% end %>
 - [Startups](<%= markdown_url(startups_path) %>): companies building on Ruby.
 - [Videos](<%= markdown_url(videos_path) %>): conference talks, meetup recordings and founder interviews.
 - [2025 sponsors](<%= canonical_url(sponsors_2025_path) %>)
