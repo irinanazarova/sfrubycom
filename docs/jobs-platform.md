@@ -29,7 +29,7 @@ A `JobBoard` is one board on one applicant tracking system: its kind (`greenhous
 
 ### Tracking params
 
-`Job#url` is the address of the posting: the scan and the link check read it. `Job#apply_url` is the link that the page shows. It adds `utm_source=sfruby`, or the `tracking_query` of the job (Avo, or `bin/sfruby update jobs <slug> tracking_query=...`). A param that the address already has stays as it is. Do not put tracking params in the URL.
+`Job#url` is the address of the posting: the scan and the link check read it. `Job#apply_url` is the link that the page shows. It adds `utm_source=sfruby`, or the `tracking_query` of the job (Avo, or `bin/sfruby update jobs <slug> tracking_query=...`). The default does not replace a param that the address already has; the `tracking_query` of the job does. Do not put tracking params in the URL.
 
 ### Closed postings
 

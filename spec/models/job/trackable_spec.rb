@@ -1,6 +1,6 @@
 require "rails_helper"
 
-describe Job::Tracked do
+describe Job::Trackable do
   let(:job) { build(:job, url: "https://jobs.example.com/roles/1") }
 
   describe "#apply_url" do
@@ -24,6 +24,13 @@ describe Job::Tracked do
       job.url = "https://jobs.example.com/roles/1?utm_source=partner"
 
       is_expected.to eq(job.url)
+    end
+
+    it "replaces a param of the posting with the one chosen for the job" do
+      job.url = "https://jobs.example.com/roles/1?team=a&team=b&utm_source=partner"
+      job.tracking_query = "utm_source=community"
+
+      is_expected.to eq("https://jobs.example.com/roles/1?team=a&team=b&utm_source=community")
     end
 
     it "keeps an address that it cannot parse" do
