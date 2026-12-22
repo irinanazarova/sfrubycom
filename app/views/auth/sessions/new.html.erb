@@ -1,6 +1,8 @@
 <% content_for :title, "#{t(".title")} - SF Ruby" %>
 <% provide :noindex, true %>
 
+<% turbo_page_requires_reload %>
+
 <style scoped>
   @layer components {
     .auth {

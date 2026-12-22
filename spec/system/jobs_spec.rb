@@ -66,6 +66,10 @@ describe "Jobs" do
     expect(page).to have_css("h1", text: "Your jobs")
     expect(page).to have_link("Full Stack Rails Engineer")
 
+    click_on "Remove Full Stack Rails Engineer"
+
+    expect(page).to have_no_link("Full Stack Rails Engineer")
+
     click_on "Turn off"
 
     expect(page).to have_text("The alert is off")

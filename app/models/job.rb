@@ -57,6 +57,7 @@ class Job < ApplicationRecord
 
   scope :gone_from_board, -> { where.not(gone_from_board_at: nil) }
   scope :listed, -> { live.where(gone_from_board_at: nil) }
+  scope :ever_live, -> { where.not(live_at: nil) }
   scope :turned_live_between, ->(after, up_to) { where(arel_table[:live_at].gt(after)).where(live_at: ..up_to) }
   scope :newest_first, -> { order(posted_on: :desc, id: :asc) }
 
@@ -116,7 +117,7 @@ class Job < ApplicationRecord
 
   private
 
-  def turning_live? = live? && will_save_change_to_status?
+  def turning_live? = will_save_change_to_status?(to: "live")
 
   def place = location.downcase
 

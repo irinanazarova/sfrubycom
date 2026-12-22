@@ -36,13 +36,11 @@
 <%= turbo_frame_tag dom_id(job, :marks) do %>
   <div class="marks">
     <% {"saved" => ["Save", "Saved"], "applied" => ["I applied", "Applied"]}.each do |kind, (offer, done)| %>
-      <% mark = marks.find { it.kind == kind } %>
-      <%= form_with url: mark ? my_job_mark_path(mark) : my_job_marks_path, scope: :job_mark, method: mark ? :delete : :post do |f| %>
-        <%= f.hidden_field :job_slug, value: job.slug, id: nil %>
-        <%= f.hidden_field :kind, value: kind, id: nil %>
-        <button type="submit" class="mark text-body-sm tap-hit" aria-pressed="<%= mark.present? %>">
-          <% if mark %><%= svg "ph/check-light" %><% end %>
-          <%= mark ? done : offer %><span class="sr-only">: <%= job.title %></span>
+      <% marked = marks.any? { it.kind == kind } %>
+      <%= form_with url: my_job_mark_path(job, kind), method: marked ? :delete : :put do %>
+        <button type="submit" class="mark text-body-sm tap-hit" aria-pressed="<%= marked %>">
+          <% if marked %><%= svg "ph/check-light" %><% end %>
+          <%= marked ? done : offer %><span class="sr-only">: <%= job.title %></span>
         </button>
       <% end %>
     <% end %>

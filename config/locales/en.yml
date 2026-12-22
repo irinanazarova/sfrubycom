@@ -146,6 +146,7 @@ en:
         one: "A new Ruby job for you"
         other: "%{count} new Ruby jobs for you"
       intro: "You asked for: %{filters}"
+      more: "And %{count} more on the board"
       link: "See the job board"
       why: "You get this email because you set up a job alert on SF Ruby."
       unsubscribe: "Turn this alert off"

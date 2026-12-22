@@ -21,18 +21,31 @@ describe JobAlert do
     end
   end
 
-  it "keeps the filters that the board knows, in one order" do
-    alert = create(:job_alert, board_query: "worktype=remote,hybrid&utm_source=x&level=entry&q= rails ")
+  describe "#filters" do
+    it "has the filters that the board knows" do
+      alert = build(:job_alert, board_query: "worktype=remote,hybrid&utm_source=x&level=entry&q= rails ")
 
-    expect(alert.filters).to eq("level" => "entry", "q" => "rails", "worktype" => "hybrid,remote")
-    expect(build(:job_alert, user: alert.user, board_query: "q=rails&level=entry&worktype=hybrid,remote")).to be_invalid
+      expect(alert.filters).to eq("level" => "entry", "q" => "rails", "worktype" => "hybrid,remote")
+    end
   end
 
-  it "is limited per user" do
-    alert = create(:job_alert)
-    stub_const("JobAlert::MAX_PER_USER", 1)
+  describe "#valid?" do
+    let(:alert) { create(:job_alert, board_query: "level=entry&worktype=hybrid,remote") }
 
-    expect(build(:job_alert, user: alert.user, board_query: "")).to be_invalid
-    expect(alert).to be_valid
+    it "refuses the same filters in another order" do
+      same = build(:job_alert, user: alert.user, board_query: "worktype=remote,hybrid&level=entry")
+
+      expect(same).to be_invalid
+      expect(same.errors).to be_of_kind(:board_query, :taken)
+    end
+
+    it "limits the alerts of a person, and keeps the ones they have valid" do
+      stub_const("JobAlert::MAX_PER_USER", 1)
+      extra = build(:job_alert, user: alert.user, board_query: "")
+
+      expect(extra).to be_invalid
+      expect(extra.errors).to be_of_kind(:base, :too_many)
+      expect(alert).to be_valid
+    end
   end
 end

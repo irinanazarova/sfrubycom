@@ -1,20 +1,25 @@
 class My::JobMarksController < My::BaseController
-  def create
-    mark_params = params.expect(job_mark: %i[job_slug kind])
-    job = Job.listed.find_by!(slug: mark_params[:job_slug])
-    current_user.job_marks.find_or_create_by(job:, kind: mark_params[:kind])
-    render_marks(job)
+  before_action :set_job
+
+  def update
+    current_user.job_marks.find_or_create_by!(job: @job, kind: params[:kind])
+    show_marks
   end
 
   def destroy
-    mark = current_user.job_marks.find(params[:id])
-    mark.destroy!
-    render_marks(mark.job)
+    current_user.job_marks.where(job: @job, kind: params[:kind]).destroy_all
+    show_marks
   end
 
   private
 
-  def render_marks(job)
-    render partial: "job_marks/marks", locals: {job:, marks: current_user.job_marks.where(job:)}
+  def set_job
+    @job = Job.ever_live.find_by!(slug: params[:job_slug])
+  end
+
+  def show_marks
+    return redirect_to(my_jobs_path, status: :see_other) unless turbo_frame_request?
+
+    render partial: "job_marks/marks", locals: {job: @job, marks: current_user.job_marks.where(job: @job)}
   end
 end

@@ -14,7 +14,13 @@ class UnsubscriptionsController < ApplicationController
 
   private
 
+  def allow_browser(**) = nil
+
   def set_alert
-    @alert = JobAlert.find_by_token_for(:unsubscribe, params[:job_alert_token])
+    @alert = JobAlert.find_by_token_for!(:unsubscribe, params[:job_alert_token])
+  rescue ActiveRecord::RecordNotFound
+    @alert = nil
+  rescue ActiveSupport::MessageVerifier::InvalidSignature
+    render :invalid_link, status: :not_found
   end
 end

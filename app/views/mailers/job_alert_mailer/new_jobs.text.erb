@@ -2,10 +2,14 @@
 
 <%= t(".intro", filters: job_filters_in_words(@alert.filters)) %>
 
-<% @jobs.each do |job| %>
+<% @listed_jobs.each do |job| %>
 <%= job.title %>
-<%= [job.company.name, job.location, (job.salary if job.disclosed_salary?)].compact.join(" · ") %>
+<%= job_details(job) %>
 <%= jobs_url(anchor: job.slug) %>
+
+<% end %>
+<% if @jobs.size > @listed_jobs.size %>
+<%= t(".more", count: @jobs.size - @listed_jobs.size) %>
 
 <% end %>
 <%= t(".link") %>: <%= jobs_url(@alert.filters) %>

@@ -3,11 +3,15 @@
 <% content_for :content do %>
   <p><%= t(".intro", filters: job_filters_in_words(@alert.filters)) %></p>
 
-  <% @jobs.each do |job| %>
+  <% @listed_jobs.each do |job| %>
     <p>
       <%= link_to job.title, jobs_url(anchor: job.slug) %><br>
-      <%= [job.company.name, job.location, (job.salary if job.disclosed_salary?)].compact.join(" · ") %>
+      <%= job_details(job) %>
     </p>
+  <% end %>
+
+  <% if @jobs.size > @listed_jobs.size %>
+    <p><%= t(".more", count: @jobs.size - @listed_jobs.size) %></p>
   <% end %>
 
   <p class="text-center">
