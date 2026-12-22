@@ -1,6 +1,10 @@
 require "rails_helper"
 
 describe AppConfig do
+  it "names the setting when a proxy address is mistyped" do
+    expect { described_class.new(proxy_ips: ["66.241.124"]) }.to raise_error(Anyway::Config::ValidationError, /proxy_ips/)
+  end
+
   describe "#trusted_proxies" do
     let(:visitor_ip) do
       app = ->(env) { [200, {}, [ActionDispatch::Request.new(env).remote_ip]] }
@@ -9,13 +13,17 @@ describe AppConfig do
       middleware.call(env).last.first
     end
 
-    it "finds the visitor behind the proxies of the platform, and ignores an address that the visitor made up" do
+    it "is the proxy list of the app" do
+      expect(Rails.application.config.action_dispatch.trusted_proxies).to eq(described_class.trusted_proxies)
+    end
+
+    it "finds the visitor behind the listed proxies and ignores a forged address" do
       described_class.with(proxy_ips: ["66.241.124.151", "2a09:8280:1::246:3774:0"]) do
         expect(visitor_ip).to eq("203.0.113.7")
       end
     end
 
-    it "takes a proxy that it does not know for the visitor" do
+    it "returns the proxy address when the proxy is not listed" do
       expect(visitor_ip).to eq("66.241.124.151")
     end
   end

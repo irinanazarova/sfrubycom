@@ -19,6 +19,7 @@ class AppConfig < ApplicationConfig
     raise_validation_error "time_zone must be a time zone name (for example, America/Los_Angeles)" unless ActiveSupport::TimeZone[time_zone]
     raise_validation_error "oauth_registration must be one of: #{OAUTH_REGISTRATIONS.join(", ")}" unless OAUTH_REGISTRATIONS.include?(oauth_registration)
     raise_validation_error "oauth_registration_domains must not be empty" if oauth_registration == "domains" && oauth_registration_domains.empty?
+    raise_validation_error "proxy_ips must be IP addresses" unless proxy_ips.all? { Resolv::AddressRegex.match?(it) }
   end
 
   def ssl? = port == 443

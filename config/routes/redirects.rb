@@ -10,9 +10,9 @@ get "*path", constraints: requested_path_with_trailing_slash, format: false, to:
 }
 
 get "conference-2025", to: redirect("/")
+get "conference-2026", to: redirect("/2026"), as: nil
 get "og/conference.png", to: redirect("/og/conference-2026.png"), format: false, as: nil
 get "og/sponsor.png", to: redirect("/og/sponsor-2026.png"), format: false, as: nil
-get "conference-2026", to: redirect("/2026"), as: nil
 get "register", to: redirect(CommunityConfig.luma_url)
 get "slack", to: redirect(CommunityConfig.slack_url, status: 302)
 get "talks(/*rest)", to: redirect("/videos"), format: false
