@@ -14,6 +14,12 @@ describe Recruiter do
       expect { recruiter.remove }.to change(recruiter, :active?).to(false)
     end
 
+    it "takes no list of addresses" do
+      recruiter.user.update_columns(email: "stranger@elsewhere.example,#{recruiter.user.email}")
+
+      expect(recruiter).not_to be_active
+    end
+
     it "takes no address of a subdomain or of a lookalike" do
       recruiter.user.update!(email: "me@not-#{company.domains.first.domain}")
       create(:user_email, user: recruiter.user, email: "me@mail.#{company.domains.first.domain}")
@@ -41,7 +47,7 @@ describe Recruiter do
     end
   end
 
-  describe "#take_new_candidates" do
+  describe "#take_new_candidate_ids" do
     let(:job) { create(:job, company:) }
 
     it "returns each candidate of the company once" do
@@ -50,15 +56,15 @@ describe Recruiter do
       create(:introduction, job:)
       create(:introduction, :in_cabinet)
 
-      expect(recruiter.take_new_candidates).to eq([candidate])
-      expect(recruiter.take_new_candidates).to be_empty
+      expect(recruiter.take_new_candidate_ids).to eq([candidate.id])
+      expect(recruiter.take_new_candidate_ids).to be_empty
     end
 
     it "gives nothing to a removed recruiter" do
       create(:introduction, :in_cabinet, job:)
       recruiter.remove
 
-      expect(recruiter.take_new_candidates).to be_empty
+      expect(recruiter.take_new_candidate_ids).to be_empty
     end
   end
 

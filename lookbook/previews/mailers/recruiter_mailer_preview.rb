@@ -9,7 +9,8 @@ module Mailers
       company = Company.new(name: "Gusto", domains: [Company::Domain.new(domain: "example.com")])
       recruiter = Recruiter.new(id: 1, company:, user: build_user(name: "Sam", email: "sam@example.com"))
       candidates = [["Ada Lovelace", 1], ["Grace Hopper", 2]].map { |name, id| Introduction.new(id:, user: build_profile(name:).user, job_title: "Staff Software Engineer") }
-      render_email(RecruiterMailer.with(recruiter:, candidates:).summary)
+      recruiter.define_singleton_method(:candidates_with_ids) { |_ids| candidates }
+      render_email(RecruiterMailer.with(recruiter:, candidate_ids: [1, 2]).summary)
     end
   end
 end

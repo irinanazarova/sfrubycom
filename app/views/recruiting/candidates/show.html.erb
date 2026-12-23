@@ -69,8 +69,7 @@
   <section class="section">
     <h2 class="heading text-section-title">Your side</h2>
     <p class="hint text-body-sm">The recruiters of your company and the organizers of SF Ruby see this. <%= @candidate.user.name %> does not.</p>
-    <div class="panel px-card">
-      <%= render "recruiting/candidates/form", candidate: @candidate %>
-    </div>
+    <div class="panel px-card"><%= render "recruiting/candidates/stage_form", candidate: @candidate %></div>
+    <div class="panel px-card"><%= render "recruiting/candidates/note_form", candidate: @candidate %></div>
   </section>
 </div>

@@ -23,6 +23,7 @@ class CreateRecruiters < ActiveRecord::Migration[8.2]
     end
 
     add_reference :invitations, :company, foreign_key: true
+    up_only { execute "UPDATE invitations SET revoked_at = CURRENT_TIMESTAMP WHERE audience = 'recruiter' AND accepted_at IS NULL AND revoked_at IS NULL" }
     add_column :introductions, :stage, :string, null: false, default: "to_review"
     add_column :introductions, :company_note, :text
   end

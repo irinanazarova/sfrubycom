@@ -38,7 +38,7 @@ class ProductReview
       Metric.new(name: "invited", records: Invitation.where(audience:), person_column: :id),
       Metric.new(name: "joined", records: people, person_column: :id),
       Metric.new(name: "visited", records: ProductEvent.visits.where(user: people)),
-      *((audience == "recruiter") ? recruiter_metrics(people) : engineer_metrics(people)),
+      *((audience == "recruiter") ? recruiter_metrics(members.where(id: Recruiter.select(:user_id))) : engineer_metrics(people)),
       Metric.new(name: "gave_feedback", records: Feedback.where(user: people))
     ]
   end

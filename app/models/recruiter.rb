@@ -29,13 +29,15 @@ class Recruiter < ApplicationRecord
 
   def summary_due?(date) = summary_daily? || (summary_weekly? && date.monday?)
 
-  def take_new_candidates(at: Time.current)
+  def take_new_candidate_ids(at: Time.current)
     with_lock do
       next [] unless active?
 
-      new_candidates = candidates.passed_on_between(covered_until, at).newest_first.includes(user: :profile).to_a
+      candidate_ids = candidates.passed_on_between(covered_until, at).ids
       update!(covered_until: at)
-      new_candidates
+      candidate_ids
     end
   end
+
+  def candidates_with_ids(ids) = candidates.where(id: ids).newest_first.includes(user: :profile).to_a
 end

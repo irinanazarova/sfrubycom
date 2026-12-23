@@ -4,7 +4,7 @@ class RecruiterSummaryEmailJob < ApplicationJob
   discard_on ActiveJob::DeserializationError
 
   def perform(recruiter)
-    candidates = recruiter.take_new_candidates
-    RecruiterMailer.with(recruiter:, candidates:).summary.deliver_later if candidates.any?
+    candidate_ids = recruiter.take_new_candidate_ids
+    RecruiterMailer.with(recruiter:, candidate_ids:).summary.deliver_later if candidate_ids.any?
   end
 end

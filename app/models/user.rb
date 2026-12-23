@@ -27,6 +27,7 @@ class User < ApplicationRecord
 
   validates :name, :email, presence: true
   validates :email, uniqueness: true
+  validates :email, format: {with: URI::MailTo::EMAIL_REGEXP}, if: :will_save_change_to_email?
   validate :email_not_confirmed_by_another_user, if: :will_save_change_to_email?
 
   before_destroy :anonymize_product_events

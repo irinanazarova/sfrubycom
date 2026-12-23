@@ -3,10 +3,10 @@
 <%= form_with model: recruiter, url: recruiting_settings_path, method: :patch, scope: :recruiter, class: "form" do |f| %>
   <fieldset class="form">
     <legend class="text-label">How often</legend>
-    <% {"daily" => "Every day", "weekly" => "On Mondays", "off" => "Never"}.each do |frequency, label| %>
+    <% Recruiter::SUMMARY_FREQUENCIES.each do |frequency| %>
       <label class="checkbox">
         <%= f.radio_button :summary_frequency, frequency %>
-        <span><%= label %></span>
+        <span><%= t("recruiting.settings.frequencies.#{frequency}") %></span>
       </label>
     <% end %>
   </fieldset>

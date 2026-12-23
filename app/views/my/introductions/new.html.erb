@@ -46,7 +46,11 @@
 <div class="introduction-page container">
   <%= render "my/nav" %>
   <h1 class="text-page-title">Meet <%= @job.company.name %></h1>
-  <p class="hint text-body"><% if @job.company.cabinet_open? %>The recruiters of <%= @job.company.name %> work with SF Ruby. They see your request at once<% else %>You ask, and an organizer of SF Ruby introduces you to someone at <%= @job.company.name %><% end %> about <strong><%= @job.title %></strong>.</p>
+  <% if @job.company.cabinet_open? %>
+    <p class="hint text-body">The recruiters of <%= @job.company.name %> are here. They see your request about <strong><%= @job.title %></strong> at once.</p>
+  <% else %>
+    <p class="hint text-body">You ask, and an organizer of SF Ruby introduces you to someone at <%= @job.company.name %> about <strong><%= @job.title %></strong>.</p>
+  <% end %>
 
   <% if current_user.profile&.headline? %>
     <section class="section">
@@ -57,7 +61,7 @@
 
     <section class="section">
       <h2 class="heading text-section-title">What the company gets</h2>
-      <p class="hint text-body-sm">Your name, your note, the address you choose, and from your profile: what you do, where you are, the bio, the links and your talks. If you share your events, it says how many you came to. The company gets this even when your profile is not public. Its recruiters can keep notes about you on this site, and the organizers can see the notes.</p>
+      <p class="hint text-body-sm">Your name, your note, the address you choose, and from your profile: what you do, where you are, the bio, the links and your talks. If you share your events, it says how many you came to. The company gets this even when your profile is not public. When its recruiters are on this site, they see your profile and your number of events as they are on the day they look, until you withdraw. They can keep notes about you, and the organizers can see the notes.</p>
       <%= render "profiles/profile", profile: current_user.profile, talks: current_user.profile.talks_newest_first, gatherings: [] %>
     </section>
   <% else %>

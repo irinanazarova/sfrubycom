@@ -357,6 +357,10 @@ en:
       update:
         saved: "Saved"
     settings:
+      frequencies:
+        daily: "Every day"
+        weekly: "On Mondays"
+        "off": "Never"
       update:
         saved: "Saved"
   introductions:

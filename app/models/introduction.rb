@@ -56,9 +56,9 @@ class Introduction < ApplicationRecord
     with_lock { requested? && company.cabinet_open? && update(status: "passed_on", passed_on_at: at) }
   end
 
-  def review(stage:, company_note:, by:)
+  def review(by:, **changes)
     with_lock do
-      next false unless passed_on? && update(stage:, company_note:)
+      next false unless passed_on? && update(changes)
 
       stage_changes.create!(stage:, user: by) if saved_change_to_stage?
       true

@@ -38,7 +38,8 @@ class Avo::Resources::Introduction < Avo::BaseResource
         if introduction.pass_on_to_cabinet
           succeed "Passed on: #{introduction.user.name}"
         else
-          error "Not passed on: #{introduction.user.name}. #{introduction.requested? ? "The company has no active recruiter" : "The request is #{introduction.status.humanize.downcase}"}"
+          reason = introduction.requested? ? "The company has no active recruiter" : "The request is #{introduction.status.humanize.downcase}"
+          error "Not passed on: #{introduction.user.name}. #{reason}"
         end
       end
     end

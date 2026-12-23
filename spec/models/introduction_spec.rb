@@ -77,7 +77,7 @@ describe Introduction do
 
     it "keeps each move of the stage, and no move when only the note changes" do
       introduction.review(stage: "interviewing", company_note: "Strong on Rails", by: recruiter_user)
-      introduction.review(stage: "interviewing", company_note: "Call on Monday", by: recruiter_user)
+      introduction.review(company_note: "Call on Monday", by: recruiter_user)
 
       expect(introduction.stage_changes.sole).to have_attributes(stage: "interviewing", user: recruiter_user)
       expect(introduction.reload.company_note).to eq("Call on Monday")
@@ -86,7 +86,7 @@ describe Introduction do
     it "stops when the person withdrew" do
       described_class.find(introduction.id).withdraw
 
-      expect(introduction.review(stage: "hired", company_note: nil, by: recruiter_user)).to be_falsey
+      expect(introduction.review(stage: "hired", by: recruiter_user)).to be_falsey
     end
   end
 

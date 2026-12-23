@@ -26,6 +26,15 @@ describe "/recruiting/registration" do
       is_expected.to have_http_status(:unprocessable_content)
     end
 
+    [",", ";", " ", "\n"].each do |separator|
+      it "refuses a list of addresses joined by #{separator.inspect}, since the mail would go to all of them" do
+        form_params[:email] = "stranger@elsewhere.example#{separator}#{email}"
+
+        expect { request }.not_to have_enqueued_mail
+        is_expected.to have_http_status(:unprocessable_content)
+      end
+    end
+
     context "with an invitation of an engineer" do
       let(:invitation) { create(:invitation) }
       let(:email) { "sam@example.com" }

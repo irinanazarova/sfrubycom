@@ -35,7 +35,7 @@ describe "Recruiting" do
     expect(page).to have_text("I love payroll")
 
     select "Interviewing", from: "Stage"
-    click_on "Save"
+    click_on "Move"
 
     expect(page).to have_text("Saved")
 

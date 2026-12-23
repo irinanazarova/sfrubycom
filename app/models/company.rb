@@ -28,7 +28,7 @@ class Company < ApplicationRecord
   has_many :candidates, -> { in_cabinet }, class_name: "Introduction", inverse_of: :company
   has_many :domains, class_name: "Company::Domain", dependent: :delete_all, inverse_of: :company
   has_many :recruiters, dependent: :delete_all
-  has_many :invitations, dependent: :nullify
+  has_many :invitations, dependent: :delete_all
   has_many :job_boards, dependent: :nullify
   has_many :conference_teams, class_name: "Conference::Team", dependent: :destroy
   has_many :news_items, dependent: :nullify
@@ -72,7 +72,7 @@ class Company < ApplicationRecord
     with_lock { update!(facts.compact_blank.reject { |fact, _| self[fact].present? }) }
   end
 
-  def owns_address?(email) = domains.map(&:domain).include?(email.to_s.split("@").last)
+  def owns_address?(email) = URI::MailTo::EMAIL_REGEXP.match?(email) && domains.map(&:domain).include?(email.split("@").last)
 
   def cabinet_open? = recruiters.includes(:user).any?(&:active?)
 

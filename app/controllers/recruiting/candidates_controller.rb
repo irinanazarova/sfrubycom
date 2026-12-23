@@ -11,7 +11,7 @@ class Recruiting::CandidatesController < Recruiting::BaseController
   end
 
   def update
-    if @candidate.review(**params.expect(candidate: %i[stage company_note]).to_h.symbolize_keys, by: current_user)
+    if @candidate.review(by: current_user, **params.expect(candidate: %i[stage company_note]).to_h.symbolize_keys)
       redirect_to recruiting_candidate_path(@candidate), status: :see_other, notice: t(".saved")
     else
       render :show, status: :unprocessable_content

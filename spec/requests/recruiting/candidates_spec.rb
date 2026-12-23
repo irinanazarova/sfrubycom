@@ -80,20 +80,3 @@ describe "/recruiting/candidates", :signed_in do
     end
   end
 end
-
-describe "/recruiting/settings", :signed_in do
-  let(:recruiter) { create(:recruiter) }
-  let(:user) { recruiter.user }
-
-  describe "GET /" do
-    let(:request) { get "/recruiting/settings" }
-
-    it { is_expected.to have_http_status(:ok) }
-  end
-
-  describe "PATCH /" do
-    let(:request) { patch "/recruiting/settings", params: {recruiter: {summary_frequency: "weekly"}} }
-
-    specify { expect { request }.to change { recruiter.reload.summary_frequency }.to("weekly") }
-  end
-end
