@@ -25,7 +25,7 @@ module Auth
 
     private
 
-    def magic_link_form = @magic_link_form ||= RequestMagicLinkForm.from(params.expect(auth_magic_link: [:email]))
+    def magic_link_form = @magic_link_form ||= RequestMagicLinkForm.new(params.expect(auth_magic_link: [:email]))
 
     def refuse_link
       magic_link_form.errors.add(:base, t("auth.magic_links.create.too_many"))
