@@ -1,0 +1,9 @@
+<%= t(".title", name: user.name, company: @introduction.company.name) %>
+
+<%= @introduction.job_title %>
+
+<%= [user.profile&.headline, user.profile&.location].compact.join(", ") %>
+
+<%= @introduction.note %>
+
+<%= t(".link") %>: <%= avo.resources_introduction_url(@introduction) %>

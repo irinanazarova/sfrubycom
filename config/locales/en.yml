@@ -56,6 +56,14 @@ en:
           attributes:
             base:
               too_many: "You can have %{count} alerts. Turn one off first"
+        introduction:
+          attributes:
+            base:
+              profile_without_headline: "Write in your profile what you do first"
+            job:
+              not_listed: "This job is closed"
+            job_id:
+              taken: "You asked for this introduction already"
         job:
           attributes:
             replaced_by:
@@ -93,6 +101,15 @@ en:
       invalid: "The link is not valid for this account or has expired. Add the address again"
       update:
         confirmed: "%{email} is confirmed"
+    introductions:
+      create:
+        requested: "Sent! An organizer reads it and writes to you"
+        too_many: "Ten requests a day is our limit. Try again tomorrow"
+      destroy:
+        withdrawn: "Withdrawn"
+    introduction_outcomes:
+      update:
+        thanks: "Thank you for telling us"
     feedbacks:
       create:
         thanks: "Thank you! We read every message"
@@ -158,6 +175,37 @@ en:
       link: "See the job board"
       why: "You get this email because you set up a job alert on SF Ruby."
       unsubscribe: "Turn this alert off"
+  introduction_mailer:
+    requested:
+      subject: "%{name} asks for an introduction to %{company}"
+      title: "%{name} would like to meet %{company}"
+      link: "Introduce or decline"
+    introduction:
+      subject: "%{name}, meet %{company}"
+      title: "%{name}, meet %{company}"
+      greeting: "Hi! %{name}, meet the team at %{company}. %{company}, meet %{name} from the SF Ruby community."
+      about: "%{name} saw your role on our job board and would love to talk about it: %{job}."
+      note: "In %{name}'s own words:"
+      history: "At SF Ruby:"
+      talk: "Talk: %{title}"
+      gatherings:
+        one: "Came to 1 of our events"
+        other: "Came to %{count} of our events"
+      profile: "SF Ruby profile"
+      reply: "Hit reply and it goes to both of you. I hope you two have a great conversation!"
+      signature: "%{organizer}, SF Ruby"
+    declined:
+      subject: "Your introduction to %{company}"
+      title: "No introduction to %{company} this time"
+      greeting: "Hi %{name},"
+      body: "Thank you for asking us about %{job} at %{company}. We can't make this introduction right now, and we told the company nothing about it. You can still apply on their site, and we are happy to introduce you to another team. Reply to this email if you want to talk it over."
+      link: "See other roles"
+    outcome_request:
+      subject: "How did it go with %{company}?"
+      title: "How did it go with %{company}?"
+      greeting: "Hi %{name},"
+      body: "Two weeks ago we introduced you to %{company} about %{job}. Did you two talk? One click is enough, and only the organizers see your answer."
+      link: "Tell us"
   feedback_mailer:
     request_answers:
       subject: "Two questions about SF Ruby Jobs"
@@ -267,6 +315,17 @@ en:
       talks: "Conference Talks"
       workshops: "Conference Workshops"
       demos: "Startup Demos"
+  introductions:
+    statuses:
+      requested: "An organizer reads your request"
+      passed_on: "We introduced you"
+      declined: "We could not make this introduction"
+      withdrawn: "You withdrew it"
+    outcomes:
+      no_answer: "They did not answer"
+      talked: "We talked"
+      interviewed: "We had an interview"
+      hired: "They hired me"
   feedback:
     questions:
       engineer:
@@ -291,6 +350,9 @@ en:
       saved_job: "Saved a job"
       clicked_apply: "Clicked Apply"
       applied: "Marked a job as applied"
+      asked_introduction: "Asked for an introduction"
+      introduced: "Was introduced"
+      met_company: "Met the company"
       gave_feedback: "Gave feedback"
   jobs:
     filters:

@@ -7,6 +7,8 @@ module Jobs
 
     def marked_by_the_person = render_with(job: build_job.tap { it.id = 1 }, promoted: false, marks: [JobMark.new(id: 1, kind: "applied")])
 
+    def introduction_requested = render_with(job: build_job.tap { it.id = 1 }, promoted: false, marks: [], introduction: Introduction.new(id: 1))
+
     def entry_level = render_with(job: build_job(title: "Software Engineer Internship (Summer 2027)", entry_level: true, salary: "$58.65/hr undergraduate, $64.42/hr graduate",
       chips: ["Fullstack", "GraphQL", "React", "Mentorship"]), promoted: true)
 

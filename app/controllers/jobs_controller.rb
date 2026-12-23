@@ -7,6 +7,7 @@ class JobsController < ApplicationController
     return unless current_user
 
     @marks_by_job_id = current_user.job_marks.group_by(&:job_id)
+    @introductions_by_job_id = current_user.introductions.open.index_by(&:job_id)
     @alert = current_user.job_alerts.find_by(board_query: @board.query_string)
   end
 end

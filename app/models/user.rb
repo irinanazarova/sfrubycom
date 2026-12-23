@@ -11,6 +11,7 @@ class User < ApplicationRecord
   has_many :invitations, dependent: :delete_all
   has_many :job_marks, dependent: :delete_all
   has_many :job_alerts, dependent: :delete_all
+  has_many :introductions, dependent: :delete_all
   has_many :product_events
   has_many :feedbacks, dependent: :nullify
   has_many :people, dependent: :nullify

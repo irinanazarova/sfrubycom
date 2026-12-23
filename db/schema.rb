@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_22_160000) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_22_170000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -240,6 +240,30 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_160000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["company_id"], name: "index_host_profiles_on_company_id", unique: true
+  end
+
+  create_table "introductions", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "company_id", null: false
+    t.integer "job_id"
+    t.string "job_title", null: false
+    t.text "note", null: false
+    t.string "contact_email", null: false
+    t.boolean "shares_attendance", default: false, null: false
+    t.string "status", default: "requested", null: false
+    t.string "company_contact_email"
+    t.datetime "passed_on_at"
+    t.datetime "declined_at"
+    t.datetime "withdrawn_at"
+    t.datetime "outcome_requested_at"
+    t.string "reported_outcome"
+    t.datetime "outcome_reported_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_introductions_on_company_id"
+    t.index ["job_id"], name: "index_introductions_on_job_id"
+    t.index ["status"], name: "index_introductions_on_status"
+    t.index ["user_id", "job_id"], name: "index_introductions_on_open_user_and_job", unique: true, where: "status IN ('requested', 'passed_on')"
   end
 
   create_table "invitations", force: :cascade do |t|
@@ -689,6 +713,9 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_160000) do
   add_foreign_key "feedbacks", "feedback_themes", column: "theme_id", on_delete: :nullify
   add_foreign_key "feedbacks", "users", on_delete: :nullify
   add_foreign_key "host_profiles", "companies"
+  add_foreign_key "introductions", "companies"
+  add_foreign_key "introductions", "jobs", on_delete: :nullify
+  add_foreign_key "introductions", "users", on_delete: :cascade
   add_foreign_key "invitations", "people", on_delete: :nullify
   add_foreign_key "invitations", "users", on_delete: :nullify
   add_foreign_key "job_alerts", "users", on_delete: :cascade

@@ -57,9 +57,13 @@ Rails.application.routes.draw do
     resource :account, only: %i[show destroy]
     resources :jobs, only: :index, param: :slug do
       resources :apply_clicks, only: :create
+      resources :introductions, only: %i[new create]
       resources :marks, only: %i[update destroy], param: :kind, controller: "job_marks"
     end
     resources :job_alerts, only: %i[create destroy]
+    resources :introductions, only: %i[index destroy] do
+      resource :outcome, only: %i[edit update], controller: "introduction_outcomes"
+    end
     resources :feedbacks, only: %i[new create], path: "feedback"
     resources :feedback_answers, only: %i[new create]
     resources :emails, only: %i[create destroy]

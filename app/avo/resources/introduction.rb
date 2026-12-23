@@ -1,0 +1,71 @@
+class Avo::Resources::Introduction < Avo::BaseResource
+  class StatusFilter < Avo::Filters::SelectFilter
+    self.name = "Status"
+
+    def apply(_request, query, status) = query.where(status:)
+
+    def options = ::Introduction::STATUSES.index_with(&:humanize)
+  end
+
+  class PassOnAction < Avo::BaseAction
+    self.name = "Introduce by email"
+    self.message = "Sends one email to the company contact and the person together, signed with your name."
+
+    def fields
+      field :company_contact_email, as: :text, required: true, help: "The person at the company who gets the introduction"
+    end
+
+    def handle(query:, fields:, current_user:, **)
+      return error("Enter the address of the company contact") if fields[:company_contact_email].blank?
+
+      query.each do |introduction|
+        if introduction.pass_on(company_contact_email: fields[:company_contact_email])
+          IntroductionMailer.with(introduction:, organizer: current_user).introduction.deliver_later
+          succeed "Introduced #{introduction.user.name} to #{introduction.company.name}"
+        else
+          error "Not introduced: #{introduction.user.name}. #{introduction.errors.full_messages.to_sentence.presence || "The request is #{introduction.status.humanize.downcase}"}"
+        end
+      end
+    end
+  end
+
+  class DeclineAction < Avo::BaseAction
+    self.name = "Decline"
+    self.message = "The person gets a kind email that this introduction will not happen. The company learns nothing."
+
+    def handle(query:, **)
+      query.select(&:decline).each { |introduction| IntroductionMailer.with(introduction:).declined.deliver_later }
+      succeed "Declined"
+    end
+  end
+
+  self.icon = "tabler/outline/users-plus"
+  self.title = :job_title
+  self.includes = %i[user company job]
+  self.default_sort_column = :created_at
+
+  def fields
+    field :id, as: :id, link_to_record: true
+    field :user, as: :belongs_to, readonly: true
+    field :company, as: :belongs_to, readonly: true
+    field :job_title, as: :text, readonly: true
+    field(:job_state, as: :text, readonly: true, hide_on: :forms) { record.job&.listed? ? "On the board" : "Closed" }
+    field :status, as: :text, readonly: true
+    field :note, as: :textarea, readonly: true, hide_on: :index
+    field :contact_email, as: :text, readonly: true, hide_on: :index, help: "The address the person chose for the company"
+    field :shares_attendance, as: :boolean, readonly: true, hide_on: :index
+    field :company_contact_email, as: :text, readonly: true, hide_on: :index
+    field :created_at, as: :date_time, readonly: true
+    field :passed_on_at, as: :date_time, readonly: true, hide_on: :index
+    field :reported_outcome, as: :text, readonly: true
+  end
+
+  def filters
+    filter StatusFilter
+  end
+
+  def actions
+    action PassOnAction
+    action DeclineAction
+  end
+end
