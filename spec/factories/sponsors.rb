@@ -15,6 +15,6 @@ FactoryBot.define do
     sequence(:name) { "Package #{it}" }
     price_usd { 10_000 }
     summary { "High visibility" }
-    benefits { ["Up to 5 conference tickets", "3 SF Ruby job board postings"] }
+    benefits { ["Up to 5 conference tickets", "3 featured jobs on the SF Ruby job board"] }
   end
 end
