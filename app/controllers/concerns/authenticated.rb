@@ -5,16 +5,18 @@ module Authenticated
     helper_method :current_user
   end
 
-  def current_user
-    return @current_user if instance_variable_defined?(:@current_user)
+  def current_user = signed_in_user
 
-    @current_user =
+  private
+
+  def signed_in_user
+    return @signed_in_user if instance_variable_defined?(:@signed_in_user)
+
+    @signed_in_user =
       if (auth_token = cookies.signed[:session_token])
         User.find_by(auth_token:)
       end
   end
-
-  private
 
   def authenticate!
     return if current_user
@@ -36,12 +38,12 @@ module Authenticated
     session[:redirect_on_auth] = return_path if return_path
 
     cookies.signed.permanent[:session_token] = {value: user.auth_token, httponly: true}
-    @current_user = user
+    @signed_in_user = user
   end
 
   def logout_user!
     cookies.delete(:session_token)
     reset_session
-    @current_user = nil
+    @signed_in_user = nil
   end
 end

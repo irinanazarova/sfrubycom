@@ -1,5 +1,6 @@
 class ApplicationController < ActionController::Base
   include Authenticated
+  include Impersonated
   include Canonicalized
   include MarkdownNegotiated
 

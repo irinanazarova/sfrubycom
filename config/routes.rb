@@ -46,6 +46,7 @@ Rails.application.routes.draw do
 
   resources :recordings, only: %i[index edit update], path: "admin/recordings"
   resource :product_review, only: :show, path: "admin/product"
+  resource :impersonation, only: %i[create destroy], path: "admin/impersonation"
 
   mount Marksmith::Engine => Marksmith.configuration.mount_path
   mount_avo
