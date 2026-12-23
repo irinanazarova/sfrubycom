@@ -5,9 +5,10 @@ describe PostPolicy do
 
   let(:user) { nil }
   let(:context) { {user:} }
-  let!(:published) { create(:post) }
-  let!(:draft) { create(:post, :draft) }
-  let!(:scheduled) { create(:post, published_at: 1.day.from_now) }
+
+  let_it_be(:published) { create(:post) }
+  let_it_be(:draft) { create(:post, :draft) }
+  let_it_be(:scheduled) { create(:post, published_at: 1.day.from_now) }
 
   it "gives a guest the published posts" do
     is_expected.to contain_exactly(published)

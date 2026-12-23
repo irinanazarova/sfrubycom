@@ -14,5 +14,5 @@ class Recruiting::BaseController < ApplicationController
     render "recruiting/closed", status: :forbidden unless allowed_to?(:manage?, current_recruiter)
   end
 
-  def verify_authorized = scoped_count.zero? && super
+  def verify_authorized = (super if scoped_count.zero?)
 end

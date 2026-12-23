@@ -17,6 +17,10 @@ describe "/recruiting/jobs", :signed_in do
 
     it { is_expected.to have_http_status(:ok) }
 
+    it "lists the jobs that the policy gives" do
+      expect { request }.to have_authorized_scope(:active_record_relation).with(Recruiting::JobPolicy)
+    end
+
     context "N+1", :n_plus_one do
       populate { |n| create_list(:job, n, company:) }
 
@@ -66,7 +70,7 @@ describe "/recruiting/jobs", :signed_in do
 
     before { create(:user, :admin) }
 
-    it "asks the policy before it adds the job" do
+    it "asks the policy about the new job" do
       expect { request }.to be_authorized_to(:create?, instance_of(Job)).with(Recruiting::JobPolicy)
     end
 

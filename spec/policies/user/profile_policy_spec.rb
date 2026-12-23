@@ -5,8 +5,9 @@ describe User::ProfilePolicy do
 
   let(:user) { nil }
   let(:context) { {user:} }
-  let!(:public_profile) { create(:user_profile, :published) }
-  let!(:private_profile) { create(:user_profile) }
+
+  let_it_be(:public_profile) { create(:user_profile, :published) }
+  let_it_be(:private_profile) { create(:user_profile) }
 
   it "gives a guest the public profiles" do
     is_expected.to contain_exactly(public_profile)

@@ -11,13 +11,8 @@ describe "/recruiting/candidates", :signed_in do
 
     it { is_expected.to have_http_status(:ok) }
 
-    it "lists only the candidates of the company" do
-      candidate.user.update!(name: "Ada Lovelace")
-      create(:introduction, :in_cabinet).user.update!(name: "Grace Hopper")
-
-      is_expected.to have_http_status(:ok)
-      expect(response.body).to include("Ada Lovelace")
-      expect(response.body).not_to include("Grace Hopper")
+    it "lists the candidates that the policy gives" do
+      expect { request }.to have_authorized_scope(:active_record_relation).with(Recruiting::IntroductionPolicy)
     end
 
     it "is closed for a removed recruiter" do

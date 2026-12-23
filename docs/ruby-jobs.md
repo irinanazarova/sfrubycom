@@ -42,8 +42,8 @@ New columns: `jobs.tracking_query`, `jobs.live_at`, `jobs.ruby_requirement`, `co
 | Domain | The records above, `CheckIn::LumaImport`, `Attendable` (what events and conferences share for check-ins), `Job#apply_url`, `ProductReview` (the funnel, a query object) |
 | Infrastructure | `Luma::Client#guests` |
 
-- The `My::` controllers find records through their owner (`current_user.job_alerts.find(...)`). The `Recruiting::` controllers find them through the policies in `app/policies/recruiting/`: `Recruiting::IntroductionPolicy` gives the introductions in the cabinet of the recruiter's company, `Recruiting::JobPolicy` its live jobs. A recruiter who was removed gets nothing from them. An action under `/recruiting` that asks no policy raises. The summary email is no request: it reads `Recruiter#candidates`.
-- `User::ProfilePolicy` gives the public profiles and one's own. The candidate page shows a profile that is not public on purpose, because the person sent it to the company.
+- The `My::` controllers find records through their owner (`current_user.job_alerts.find(...)`). The `Recruiting::` controllers find them through the policies in `app/policies/recruiting/`: `Recruiting::IntroductionPolicy` gives the introductions in the cabinet of the recruiter's company, `Recruiting::JobPolicy` its live jobs. A recruiter who was removed gets nothing from them. An action of a `Recruiting::BaseController` that asks no policy raises. The summary email is sent from a job, so it uses no policy: it reads `Recruiter#candidates`.
+- `User::ProfilePolicy` gives the public profiles and the user's own profile. The candidate page also shows a profile that is not public: the person sent it to the company with the request.
 - Models get plain values. They do not read the session or the current user.
 - A model sends no email. A form, an Avo action or a job does, and only when the model reports that its state changed.
 - A change of status is a method of the model that locks the row, checks the current status, and returns false when there is nothing to change. So a double click sends one email.

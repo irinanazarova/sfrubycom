@@ -1,7 +1,8 @@
 require "rails_helper"
 
 describe Recruiting::JobPolicy do
-  let(:recruiter) { create(:recruiter) }
+  let_it_be(:recruiter) { create(:recruiter) }
+
   let(:user) { recruiter.user }
   let(:company) { recruiter.company }
   let(:context) { {user:} }
@@ -32,11 +33,11 @@ describe Recruiting::JobPolicy do
   describe "relation scope" do
     subject { policy.apply_scope(Job.all, type: :active_record_relation) }
 
-    let!(:job) { create(:job, company:) }
+    let_it_be(:job) { create(:job, company: recruiter.company) }
 
-    before do
+    before_all do
       create(:job)
-      create(:job, :pending_review, company:)
+      create(:job, :pending_review, company: recruiter.company)
       build(:job, company: nil).save!(validate: false)
     end
 

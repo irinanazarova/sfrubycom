@@ -1,5 +1,5 @@
 class Recruiting::SettingsController < Recruiting::BaseController
-  before_action { authorize! @recruiter = current_recruiter }
+  before_action :set_recruiter
 
   def show
   end
@@ -10,5 +10,12 @@ class Recruiting::SettingsController < Recruiting::BaseController
     else
       render :show, status: :unprocessable_content
     end
+  end
+
+  private
+
+  def set_recruiter
+    @recruiter = current_recruiter
+    authorize! @recruiter
   end
 end

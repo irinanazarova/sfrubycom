@@ -3,13 +3,14 @@ require "rails_helper"
 describe Recruiting::IntroductionPolicy do
   subject { policy.apply_scope(Introduction.all, type: :active_record_relation) }
 
-  let(:recruiter) { create(:recruiter) }
-  let(:user) { recruiter.user }
-  let(:job) { create(:job, company: recruiter.company) }
-  let(:context) { {user:} }
-  let!(:candidate) { create(:introduction, :in_cabinet, job:) }
+  let_it_be(:recruiter) { create(:recruiter) }
+  let_it_be(:job) { create(:job, company: recruiter.company) }
+  let_it_be(:candidate) { create(:introduction, :in_cabinet, job:) }
 
-  before do
+  let(:user) { recruiter.user }
+  let(:context) { {user:} }
+
+  before_all do
     create(:introduction, :in_cabinet)
     create(:introduction, :passed_on, job:)
     create(:introduction, job:)
