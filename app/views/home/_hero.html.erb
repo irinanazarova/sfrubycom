@@ -21,6 +21,14 @@
       @media (width >= 64rem) {
         min-height: calc(100svh - 9rem);
       }
+
+      &:has(.panorama:focus-visible)::after {
+        content: "";
+        z-index: 20;
+        grid-area: 1 / 1;
+        border: var(--focus-ring-width) solid var(--color-brand);
+        pointer-events: none;
+      }
     }
 
     .panorama {
@@ -203,6 +211,12 @@
 
     .roles-link {
       color: var(--color-title-on-sky);
+
+      @media (pointer: coarse) {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--control-touch);
+      }
     }
 
     .companies-button {
@@ -219,7 +233,7 @@
 
 <section id="conf" class="hero" data-city="<%= skyline.buildings.to_json %>" data-city-jobs-path="<%= jobs_path %>">
   <div class="sky px-sky-grad-dusk">
-    <div class="panorama" role="region" aria-label="San Francisco, scrolls sideways" tabindex="0" data-city-panorama>
+    <div class="panorama" role="region" aria-label="San Francisco" data-city-panorama>
       <div class="stage">
         <canvas class="city" role="img" aria-label="A pixel San Francisco at this hour: a building for each company that hires Ruby developers, a window for each open role"></canvas>
         <%= render "home/crowd", cards: crowd %>

@@ -1,7 +1,7 @@
 const TOWER_ROLES_MIN = 2
 const WIDE_TOWER_ROLES_MIN = 5
 const TALLEST_FACADE_HEIGHT = 62
-const LOBBY_HEIGHT = 14
+export const LOBBY_HEIGHT = 14
 const STOREY = { min: 2, max: 5 }
 const PYRAMID = { width: 27, spire: 12 }
 const DOWNTOWN = 0.17

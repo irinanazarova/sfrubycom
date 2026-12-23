@@ -133,11 +133,68 @@ describe "Home" do
       expect(page).to have_text("Every window is an open Ruby role: 3 at 2 companies")
     end
 
+    it "names a building at the first tap and opens its jobs at the second" do
+      visit "/"
+      expect(page).to have_css("canvas[width]")
+
+      pyramid = find("canvas").evaluate_script("(({left, width, bottom}) => ({x: left + width * 0.06 + 40, y: bottom - 190}))(this.getBoundingClientRect())")
+      tap_pyramid = -> { page.driver.browser.page.command("Input.synthesizeTapGesture", **pyramid.transform_keys(&:to_sym), gestureSourceType: "touch") }
+
+      tap_pyramid.call
+      expect(page).to have_text("Chime: 2 open Ruby roles, 1 entry level")
+      expect(page).to have_current_path("/")
+
+      tap_pyramid.call
+      expect(page).to have_current_path("/jobs?company=chime")
+    end
+
+    it "keeps still for visitors who prefer reduced motion" do
+      visit "/"
+      expect(page).to have_css("canvas[width]")
+      page.execute_script("window.draws = 0; const draw = CanvasRenderingContext2D.prototype.putImageData; CanvasRenderingContext2D.prototype.putImageData = function (...args) { window.draws += 1; return draw.apply(this, args) }")
+      draws_in_half_a_second = -> {
+        page.execute_script("window.draws = 0")
+        sleep 0.5
+        page.evaluate_script("window.draws")
+      }
+      expect(draws_in_half_a_second.call).to be > 1
+
+      page.driver.browser.page.command("Emulation.setEmulatedMedia", features: [{name: "prefers-reduced-motion", value: "reduce"}])
+
+      draws_when_the_minute_changes = 1
+      expect(draws_in_half_a_second.call).to be <= draws_when_the_minute_changes
+    end
+
+    it "puts the houses in a second row when one is too narrow for them" do
+      visit "/"
+
+      rows = page.evaluate_async_script(<<~JS)
+        const done = arguments[0]
+        import("city/skyline").then(({ layOutSkyline }) => {
+          const houses = layOutSkyline(Array.from({ length: 50 }, () => ({ roles_count: 1 })), 360, { towerBase: 154, houseBase: 170 })
+          const bases = [...new Set(houses.map(({ base }) => base))]
+          done(bases.map((base) => houses.filter((house) => house.base === base).map(({ x, width }) => [x, x + width])))
+        })
+      JS
+
+      expect(rows.map(&:size)).to eq([25, 25])
+      expect(rows).to all(satisfy { |row| row.each_cons(2).all? { |(_, right), (left, _)| left > right } })
+    end
+
+    it "shows the city without roles" do
+      Job.find_each(&:destroy!)
+
+      visit "/"
+
+      expect(page).to have_text("San Francisco, right now")
+      expect(page).to have_no_button("Companies hiring")
+    end
+
     it "lists the companies for visitors who do not use the picture" do
       visit "/"
       click_on "Companies hiring"
 
-      within("dialog[open]") { click_on "Chime 2 roles" }
+      within("dialog[open]") { click_on "Chime 2 roles, 1 entry level" }
 
       expect(page).to have_current_path("/jobs?company=chime")
     end

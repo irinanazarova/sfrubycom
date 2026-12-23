@@ -1,5 +1,5 @@
 import { moonPhase, moonPosition, sunPosition } from "city/sky"
-import { buildingAt, layOutSkyline, seededRandom } from "city/skyline"
+import { buildingAt, layOutSkyline, LOBBY_HEIGHT, seededRandom } from "city/skyline"
 
 export const SMALLEST_PIXEL_CSS_PX = 3
 const COMPOSED_FOR = { width: 480, height: 215 }
@@ -275,7 +275,7 @@ export class Scene {
       if (half > 2) this.fill(this.colors.towerShade, middle + half - 2, y, 2, 1)
     }
     this.drawWindows(building, (window) => {
-      const y = base - 6 - (roles - 1 - window) * storey
+      const y = base - LOBBY_HEIGHT - (roles - window) * storey
       const half = halfWidthAt(y)
       return { x: middle - half + 1, y, width: Math.max(half * 2 - 3, 1) }
     })

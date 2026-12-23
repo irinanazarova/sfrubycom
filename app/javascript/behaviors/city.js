@@ -46,6 +46,7 @@ export default {
     function resize() {
       scene.resize(canvas.clientWidth, canvas.clientHeight)
       crowd.style.setProperty("--city-zoom", scene.zoom)
+      panorama.tabIndex = panorama.scrollWidth > panorama.clientWidth ? 0 : -1
       draw()
     }
 

@@ -25,6 +25,15 @@ describe "/" do
       it { is_expected.to have_http_status(:ok) }
     end
 
+    it "has the time in San Francisco before any script runs" do
+      create(:conference, year: 2027, starts_on: Date.new(2027, 9, 9))
+      travel_to Time.utc(2026, 12, 23, 4, 5)
+
+      request
+
+      expect(response.body).to include("8:05 PM")
+    end
+
     context "without a conference" do
       before { Conference.delete_all }
 
