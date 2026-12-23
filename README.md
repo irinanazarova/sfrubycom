@@ -1,6 +1,6 @@
 # SF Ruby
 
-**SF Ruby is the community of Ruby developers and founders in San Francisco.** We meet every month at a Ruby company in the city, run the San Francisco Ruby Conference every year, and keep a job board of Ruby and Rails roles at Bay Area startups. Everyone is welcome: people who write Ruby every day, people who are learning it, and people who want to know who builds with Ruby here.
+**SF Ruby is the community of Ruby developers and founders in San Francisco.** We meet every month at a Ruby company in the city, run the San Francisco Ruby Conference every year, and keep a job board of Ruby and Rails roles in California and remote in the US. Everyone is welcome: people who write Ruby every day, people who are learning it, and people who want to know who builds with Ruby here.
 
 This repository is the code of [sfruby.com](https://sfruby.com).
 
@@ -35,7 +35,7 @@ Your company can host one: [read what hosting takes](https://sfruby.com/host).
 
 ## Find a Ruby job, or hire
 
-[The job board](https://sfruby.com/jobs) lists open Ruby and Rails roles at any company, in California or remote in the US. The roles of conference sponsors and recent hosts come first, then the entry-level ones. Filter by remote or on-site, by level, by salary and by stack. Recruiters publish the roles of their own company, and an organizer reads every role that the daily scan finds. New roles go to the #jobs channel of the Slack.
+[The job board](https://sfruby.com/jobs) lists open Ruby and Rails roles at any company, in California or remote in the US. The roles of conference sponsors and recent hosts come first, then the entry-level ones. Filter by remote or on-site, by level, by salary and by stack. Recruiters publish the roles of their own company. An organizer reads every role that the daily scan finds, and the approved ones go to the #jobs channel of the Slack.
 
 To list a role at your company, open the board and choose "Post a Job" for the rules.
 
