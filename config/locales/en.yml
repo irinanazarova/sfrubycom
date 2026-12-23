@@ -21,6 +21,18 @@ en:
               registration_closed: "Sign up with this account is not available. Ask an organizer for an invitation"
               invitation_for_another_login: "This invitation is for the GitHub account %{login}. Sign in to GitHub with it and open the link again"
               another_account_connected: "Your SF Ruby account is connected to another account of this provider"
+        recruiting/registration_request:
+          attributes:
+            email:
+              of_another_company: "is not a work address at %{company}"
+        recruiting/registration:
+          attributes:
+            base:
+              invitation_closed: "This invitation was used already. Sign in, or write to us for a new one"
+        feedback_answers:
+          attributes:
+            base:
+              nothing_answered: "Write at least one answer"
         recording:
           attributes:
             youtube_id:
@@ -48,8 +60,25 @@ en:
       models:
         company:
           not_resizable: "must be a PNG, JPEG or WebP, so it can be resized"
+        job_alert:
+          attributes:
+            base:
+              too_many: "You can have %{count} alerts. Turn one off first"
+        introduction:
+          attributes:
+            base:
+              profile_without_headline: "Write in your profile what you do first"
+            company_note:
+              changed_meanwhile: "changed while you wrote. They now say: \"%{saved}\". Save again to replace them with yours"
+            job:
+              not_listed: "This job is closed"
+            job_id:
+              taken: "You asked for this introduction already"
         job:
           attributes:
+            url:
+              elsewhere: "must lead to your site or to your page at Greenhouse, Ashby or Lever. If it does, write to us, and we add the page"
+              on_board_already: "is on the board already"
             replaced_by:
               not_another_live_job: "must be another job that is live on the board"
         talk:
@@ -85,6 +114,25 @@ en:
       invalid: "The link is not valid for this account or has expired. Add the address again"
       update:
         confirmed: "%{email} is confirmed"
+    introductions:
+      create:
+        requested: "Sent! An organizer reads it and writes to you"
+        passed_on: "Sent! The recruiters of the company see it now"
+        too_many: "%{count} requests a day is our limit. Try again tomorrow"
+      destroy:
+        withdrawn: "Withdrawn"
+    introduction_outcomes:
+      update:
+        thanks: "Thank you for telling us"
+    feedbacks:
+      create:
+        thanks: "Thank you! We read every message"
+        too_many: "Too many messages for now. Try again in an hour"
+    job_alerts:
+      create:
+        created: "We will email you new jobs like these in the morning"
+      destroy:
+        removed: "The alert is off"
     accounts:
       destroy:
         deleted: "Your account is deleted"
@@ -128,6 +176,97 @@ en:
       subject: "Test email from %{app} [%{env}]"
       title: "This is a test email"
       link: "Open the site"
+  job_alert_mailer:
+    new_jobs:
+      subject:
+        one: "New Ruby job: %{title} at %{company}"
+        other: "%{count} new Ruby jobs, first %{title} at %{company}"
+      title:
+        one: "A new Ruby job for you"
+        other: "%{count} new Ruby jobs for you"
+      intro: "You asked for: %{filters}"
+      more: "And %{count} more on the board"
+      link: "See the job board"
+      why: "You get this email because you set up a job alert on SF Ruby."
+      unsubscribe: "Turn this alert off"
+  introduction_mailer:
+    requested:
+      subject: "%{name} asks for an introduction to %{company}"
+      title: "%{name} would like to meet %{company}"
+      link: "Introduce or decline"
+    introduction:
+      subject: "%{name}, meet %{company}"
+      title: "%{name}, meet %{company}"
+      greeting: "Hi! %{name}, meet the team at %{company}. %{company}, meet %{name} from the SF Ruby community."
+      about: "%{name} saw your role on our job board and would love to talk about it: %{job}."
+      note: "In %{name}'s own words:"
+      history: "At SF Ruby:"
+      talk: "Talk: %{title}"
+      gatherings:
+        one: "Came to 1 of our events"
+        other: "Came to %{count} of our events"
+      profile: "SF Ruby profile"
+      website: "Website"
+      reply: "Hit reply and it goes to both of you. I hope you two have a great conversation!"
+      signature: "%{organizer}, SF Ruby"
+    declined:
+      subject: "Your introduction to %{company}"
+      title: "No introduction to %{company} this time"
+      greeting: "Hi %{name},"
+      body: "Thank you for asking us about %{job} at %{company}. We can't make this introduction right now, and we told the company nothing about it. You can still apply on their site, and we are happy to introduce you to another team. Reply to this email if you want to talk it over."
+      link: "See other roles"
+    outcome_request:
+      subject: "How did it go with %{company}?"
+      title: "How did it go with %{company}?"
+      greeting: "Hi %{name},"
+      body: "Two weeks ago we introduced you to %{company} about %{job}. Did you two talk? It takes a few seconds, and only the organizers see your answer."
+      link: "Tell us"
+  recruiter_mailer:
+    join:
+      subject: "Your link to meet Ruby engineers for %{company}"
+      title: "Meet your candidates"
+      body: "Open the link to join SF Ruby Jobs as a recruiter of %{company}."
+      link: "Join"
+      ignore: "If you did not ask for this, ignore the email."
+    job_added:
+      subject: "%{company} added a job: %{title}"
+      body: "%{name} from %{company} added this job, and it is on the board now."
+      ruby:
+        required: "Ruby is required."
+        strongly_preferred: "Ruby is strongly preferred."
+      link: "See it on the board"
+      admin: "Change or archive it"
+    summary:
+      subject:
+        one: "%{name} would like to meet %{company}"
+        other: "%{count} Ruby engineers would like to meet %{company}"
+      title:
+        one: "1 person from SF Ruby would like to meet %{company}"
+        other: "%{count} people from SF Ruby would like to meet %{company}"
+      more:
+        one: "And 1 more."
+        other: "And %{count} more."
+      link: "See the candidates"
+      settings: "How often"
+      unsubscribe: "Turn these emails off"
+  feedback_mailer:
+    request_answers:
+      subject: "Two questions about SF Ruby Jobs"
+      title: "Is this useful to you?"
+      greeting: "Hi %{name},"
+      body: "You joined SF Ruby Jobs a few days ago. We are building it now, and your answer changes what we build next. Two questions:"
+      link: "Answer"
+      once: "We send this email once."
+  product_review_mailer:
+    weekly:
+      subject: "SF Ruby Jobs: the week in numbers"
+      title: "The last full week"
+      metric: "%{metric}: %{last_week} (the week before: %{week_before})"
+      themes: "What people ask for"
+      link:
+        zero: "Open the product review"
+        one: "Read 1 new message"
+        other: "Read %{count} new messages"
   user_mailer:
     magic_link:
       subject: "Your %{app} sign-in link"
@@ -219,8 +358,88 @@ en:
       talks: "Conference Talks"
       workshops: "Conference Workshops"
       demos: "Startup Demos"
+  recruiting:
+    registration_requests:
+      too_many: "Too many tries. Wait an hour, or write to us"
+      create:
+        sent: "We sent a link to %{email}"
+    registrations:
+      create:
+        welcome: "Welcome! We email you when someone asks to meet you"
+    candidates:
+      update:
+        saved: "Saved"
+    jobs:
+      create:
+        added: "The job is on the board"
+        too_many: "Too many jobs for now. Try again in an hour"
+      update:
+        saved: "Saved"
+      destroy:
+        removed: "The job is off the board"
+        not_removed: "The job is still on the board. Write to us, and we take it off"
+      ruby_requirements:
+        required: "Required"
+        strongly_preferred: "Strongly preferred"
+    settings:
+      frequencies:
+        daily: "Every day"
+        weekly: "On Mondays"
+        "off": "Never"
+      update:
+        saved: "Saved"
+  introductions:
+    stages:
+      to_review: "To review"
+      in_conversation: "In conversation"
+      interviewing: "Interviewing"
+      hired: "Hired"
+      not_a_match: "Not a match"
+    statuses:
+      requested: "An organizer reads your request"
+      passed_on: "We introduced you"
+      declined: "We could not make this introduction"
+      withdrawn: "You withdrew it"
+    outcomes:
+      no_answer: "They did not answer"
+      talked: "We talked"
+      interviewed: "We had an interview"
+      hired: "They hired me"
+  feedback:
+    questions:
+      engineer:
+        first_use: "What did you come to SF Ruby Jobs to do, and did it work?"
+        missing: "What would make you come back every week?"
+      recruiter:
+        candidate_quality: "Do the people you meet here fit what you look for? If nobody came yet, who would you like to meet?"
+        missing: "What would make this better for your hiring?"
+  product_review:
+    audiences:
+      engineer: "Engineers"
+      recruiter: "Recruiters"
+    totals:
+      accounts: "Accounts"
+      public_profiles: "Public profiles"
+      open_invitations: "Open invitations"
+      job_alerts: "Job alerts"
+    metrics:
+      invited: "Invited"
+      joined: "Joined"
+      visited: "Visited"
+      saved_job: "Saved a job"
+      clicked_apply: "Clicked Apply"
+      applied: "Marked a job as applied"
+      asked_introduction: "Asked for an introduction"
+      introduced: "Was introduced"
+      met_company: "Met the company"
+      opened_candidate: "Opened a candidate"
+      moved_candidate: "Moved a candidate to another stage"
+      hired_candidate: "Hired a candidate"
+      changed_job: "Added or changed a job"
+      gave_feedback: "Gave feedback"
   jobs:
     filters:
+      none: "All jobs"
       facets:
         worktype: "Work"
         geo: "Location"

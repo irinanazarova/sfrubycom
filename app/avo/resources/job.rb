@@ -89,6 +89,7 @@ class Avo::Resources::Job < Avo::BaseResource
     field :suggested_decision, as: :select, enum: ::Job.suggested_decisions, readonly: true,
       help: "From the automated review of the posting. Approve, Hold or Archive the job yourself"
     field :suggested_reason, as: :textarea, readonly: true, hide_on: :index
+    field :ruby_requirement, as: :select, enum: ::Job.ruby_requirements, include_blank: true, hide_on: :index, name: "Ruby is", help: "What the recruiter said when they added the job"
     field :location, as: :text
     field :salary, as: :text
     field :posted_on, as: :date

@@ -1,26 +1,6 @@
 <%# locals: () -%>
 
-<style scoped>
-  @layer components {
-    .sections {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--gap-nav);
-    }
-
-    .section {
-      color: var(--color-text-secondary);
-
-      &:is([aria-current="page"]) {
-        color: var(--color-text-strong);
-        text-decoration: none;
-      }
-    }
-  }
-</style>
-
-<nav class="sections" aria-label="Your account">
-  <% [["Profile", my_profile_path], ["Account", my_account_path]].each do |name, path| %>
-    <a href="<%= path %>" class="section text-label tap-hit" <%= tag.attributes(aria: {current: ("page" if current_page?(path))}) %>><%= name %></a>
-  <% end %>
-</nav>
+<%= render "shared/section_nav", label: "Your account", links: [
+      ["Profile", my_profile_path], ["Jobs", my_jobs_path], ["Introductions", my_introductions_path], ["Account", my_account_path],
+      *([["Candidates", recruiting_candidates_path]] if current_user&.recruiter)
+    ] %>

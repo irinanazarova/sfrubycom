@@ -44,4 +44,38 @@ describe "Jobs" do
       expect(page).to have_link("View full posting", href: remote_job.apply_url)
     end
   end
+
+  it "marks a job as applied and sets up an alert" do
+    user = create(:user)
+    sign_in_as(user)
+    visit "/jobs"
+
+    within("article##{remote_job.slug}") do
+      click_on "I applied"
+
+      expect(page).to have_button("Applied")
+
+      window_opened_by { click_on "Apply" }.close
+    end
+
+    within("aside") { click_on "Remote 1" }
+    click_on "Email me new jobs like these"
+
+    expect(page).to have_text("You get new jobs like these by email")
+
+    click_on "Your alerts"
+
+    expect(page).to have_css("h1", text: "Your jobs")
+    expect(page).to have_link("Full Stack Rails Engineer")
+
+    click_on "Remove Full Stack Rails Engineer"
+
+    expect(page).to have_no_link("Full Stack Rails Engineer")
+
+    click_on "Turn off"
+
+    expect(page).to have_text("The alert is off")
+    expect(user.job_alerts).to be_empty
+    expect(user.product_events.where(name: "apply_click").sole.subject).to eq(remote_job)
+  end
 end

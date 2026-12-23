@@ -8,6 +8,10 @@ class Job < ApplicationRecord
   GEOS = %w[sf-bay california remote-us].freeze
   LEVELS = %w[entry mid senior staff manager].freeze
   EMPLOYMENT_TYPES = ["Full-time", "Part-time", "Contract", "Internship"].freeze
+  GREENHOUSE_POSTING_ID = %r{(?:[?&]gh_jid=|greenhouse\.io/[^/]+/jobs/)(\d+)}i
+  UUID = /\h{8}(?:-\h{4}){3}-\h{12}/
+  TRACKING_PARAM = /\A(?:utm_\w+|ref|source|src|gh_src|lever-source)(?:=|\z)/
+  RUBY_REQUIREMENTS = %w[required strongly_preferred].freeze
   CHIP_KINDS = {
     "focus" => ["Fullstack", "Backend", "Frontend", "Platform", "Infra", "DevOps", "Data", "AI/ML", "Security", "Payments", "Product Eng", "Mobile"],
     "stack" => ["Hotwire", "ViewComponent", "Packwerk", "Sidekiq", "React", "React Native", "Vue", "Next.js", "TypeScript", "GraphQL",
@@ -38,7 +42,12 @@ class Job < ApplicationRecord
   belongs_to :replaced_by, class_name: "Job", optional: true
   has_many :replaced_jobs, class_name: "Job", foreign_key: :replaced_by_id, inverse_of: :replaced_by, dependent: :nullify
 
+  has_many :introductions, dependent: :nullify
+  has_many :marks, class_name: "JobMark", dependent: :delete_all, inverse_of: :job
+
   enum :status, STATUSES.index_with(&:itself), default: "pending_review", validate: true
+
+  enum :ruby_requirement, RUBY_REQUIREMENTS.index_with(&:itself), prefix: :ruby, validate: {allow_nil: true}
 
   include Reviewable
   include Trackable
@@ -55,17 +64,45 @@ class Job < ApplicationRecord
 
   scope :gone_from_board, -> { where.not(gone_from_board_at: nil) }
   scope :listed, -> { live.where(gone_from_board_at: nil) }
+  scope :ever_live, -> { where.not(live_at: nil) }
+  scope :turned_live_between, ->(after, up_to) { where(arel_table[:live_at].gt(after)).where(live_at: ..up_to) }
+  scope :of_posting, ->(url) { where(id: select(:id, :url, :board_posting_id).filter { it.of_posting?(url) }) }
   scope :newest_first, -> { order(posted_on: :desc, id: :asc) }
+
+  before_save(if: :turning_live?) { self.live_at = Time.current }
+
+  def self.posting_address(url)
+    page, fragment = url.to_s.downcase.split("#", 2)
+    address, query = page.to_s.split("?", 2)
+    identifying_params = query.to_s.split("&").grep_v(TRACKING_PARAM).sort
+    [address.to_s.sub(%r{\Ahttps?://(?:www\.)?}, "").chomp("/"), *identifying_params, *fragment].join("?")
+  end
+
+  def self.posting_id(url) = url.to_s[GREENHOUSE_POSTING_ID, 1] || url.to_s.downcase[UUID]
+
+  def of_posting?(other_url)
+    other_id = self.class.posting_id(other_url)
+    return true if other_id && [board_posting_id, self.class.posting_id(url)].include?(other_id)
+
+    self.class.posting_address(url) == self.class.posting_address(other_url)
+  end
 
   def self.chip_kind(chip) = CHIP_KINDS.find { |_, chips| chips.include?(chip) }&.first
 
   def to_param = slug
+
+  def listed? = live? && gone_from_board_at.nil?
 
   def approve(posted_on_if_blank: Date.current) = change_status("live", posted_on: posted_on || posted_on_if_blank)
 
   def hold(reason:) = change_status("held", hold_reason: reason)
 
   def archive(reason:, replaced_by: nil, at: Time.current) = change_status("archived", archive_reason: reason, replaced_by:, archived_at: at)
+
+  def assign_status(status, **details)
+    assign_attributes(status:, **STATUS_DETAILS_CLEARED, **details)
+    self
+  end
 
   def record_posting_presence!(found:, at:) = update_columns(gone_from_board_at: (gone_from_board_at || at unless found))
 
@@ -109,6 +146,8 @@ class Job < ApplicationRecord
 
   private
 
+  def turning_live? = will_save_change_to_status?(to: "live")
+
   def place = location.downcase
 
   def california_region
@@ -134,7 +173,7 @@ class Job < ApplicationRecord
     (number < SMALLEST_BARE_SALARY_USD) ? number * USD_PER_SALARY_UNIT.fetch("k") : number
   end
 
-  def change_status(status, **details) = update(status:, **STATUS_DETAILS_CLEARED, **details)
+  def change_status(status, **details) = assign_status(status, **details) && save
 
   def replaced_by_another_live_job
     errors.add(:replaced_by, :not_another_live_job) unless replaced_by.live? && replaced_by != self

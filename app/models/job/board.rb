@@ -18,6 +18,8 @@ class Job::Board
   Option = Data.define(:value, :name, :count, :selected)
   Facet = Data.define(:key, :options)
 
+  def self.normalize_query(query) = new([], filters: Rack::Utils.parse_query(query), sponsor_ids: []).query_string
+
   def initialize(jobs, filters: {}, sponsor_ids: Company.job_board_sponsors.ids)
     @sponsor_ids = sponsor_ids.to_set
     @jobs = jobs.to_a.sort_by.with_index { |job, index| [pin_group(job), index] }
@@ -62,6 +64,8 @@ class Job::Board
   end
 
   def params = {**FACETS.index_with { @selected[it].sort.join(VALUE_SEPARATOR) }, SALARY_FACET => @salary_floor_thousand_usd&.to_s, SEARCH_PARAM => query}.compact_blank
+
+  def query_string = params.to_query
 
   def params_toggling(facet, value)
     return params.merge(SALARY_FACET => (value unless value == @salary_floor_thousand_usd.to_s)).compact_blank if facet == SALARY_FACET

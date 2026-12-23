@@ -23,10 +23,11 @@ The job board (docs/jobs-platform.md) lists roles. This part connects people. En
 | `CheckIn` | event or conference, email digest, time | Written by the import only |
 | `Person#user` | the account of a speaker | One user can have several `Person` rows, because a person is a record per spelling of the name |
 | `JobMark` | user, job, kind (`saved`, `applied`) | Private. One per user, job and kind |
-| `JobAlert` | user, filters, `covered_until` | The filters are the params of `Job::Board` |
+| `JobAlert` | user, `board_query`, `covered_until` | The query is the normalized params of `Job::Board`, so the same filters are one alert |
 | `Introduction` | user, company, job, job title, note, contact address, `shares_attendance`, status, stage, `outcome_requested_at`, `reported_outcome` | The company and the title are copies: the introduction stays with its company when the job changes or goes |
 | `Company::Domain` | company, domain | An organizer adds it in Avo. Public mail domains are refused |
-| `Recruiter` | user, company, work address (`User::Email`), status, summary frequency, `covered_until` | Mail goes to the work address |
+| `Recruiter` | user, company, `removed_at`, summary frequency, `covered_until` | One per user. The work address is a query: the confirmed address of the user on a domain of the company. Mail goes there |
+| `Introduction::StageChange` | introduction, stage, user, time | Written by `Introduction#review` |
 | `ProductEvent` | name, user, audience, subject, time | Only actions that leave no other record |
 | `Feedback`, `FeedbackTheme` | message, kind, question, page, `read_at`; the theme has the title and the status | |
 
@@ -41,7 +42,7 @@ New columns: `jobs.tracking_query`, `jobs.live_at`, `jobs.ruby_requirement`, `co
 | Domain | The records above, `CheckIn::LumaImport`, `Attendable` (what events and conferences share for check-ins), `Job#apply_url`, `ProductReview` (the funnel, a query object) |
 | Infrastructure | `Luma::Client#guests` |
 
-- Controllers find records through their owner (`current_user.job_alerts.find(...)`, `current_recruiter.company.introductions.visible_to_company.find(...)`), so access follows from the association and there is no policy layer.
+- Controllers find records through their owner (`current_user.job_alerts.find(...)`, `current_recruiter.candidates.find(...)`), so access follows from the association and there is no policy layer.
 - Models get plain values. They do not read the session or the current user.
 - A model sends no email. A form, an Avo action or a job does, and only when the model reports that its state changed.
 - A change of status is a method of the model that locks the row, checks the current status, and returns false when there is nothing to change. So a double click sends one email.
@@ -56,9 +57,9 @@ New columns: `jobs.tracking_query`, `jobs.live_at`, `jobs.ruby_requirement`, `co
 
 **An extra address.** The person adds an address and gets a link to it. The link opens a page with a "Confirm" button, which works only in the session of the user who added the address.
 
-**Job tools.** A signed-in person saves a job or marks it as applied on `/jobs`. An alert keeps the filters of the page. Each morning one job per alert locks it, takes the listed jobs whose `live_at` is between `covered_until` and now, filters them with `Job::Board`, moves `covered_until`, and sends the email when there are jobs. A new alert starts at its creation. `live_at` changes only when a job turns live.
+**Job tools.** A signed-in person saves a job or marks it as applied on `/jobs`. An alert keeps the filters of the page. Each morning one job per alert locks it, takes the listed jobs whose `live_at` is between `covered_until` and now, filters them with `Job::Board`, moves `covered_until`, and sends the email when there are jobs. A new alert starts at its creation. `live_at` changes only when a job turns live. So a job that is gone from its board on the morning after it turned live, and comes back later, is in no alert.
 
-**Introductions.** The person writes a line on a job, chooses one of their confirmed addresses for the company, chooses whether to share attendance, sees the page that the company will see, and sends it. The company sees the profile as it is on the day it looks, and the page says so.
+**Introductions.** The person writes a line on a job, chooses one of their confirmed addresses for the company, chooses whether to share the number of events, reads what the company will get, and sends it. The address must still be confirmed on the day the introduction goes out.
 
 ```
 requested ──pass on──▶ passed_on ──withdraw──▶ withdrawn
@@ -67,7 +68,7 @@ requested ──pass on──▶ passed_on ──withdraw──▶ withdrawn
 ```
 
 - One open introduction per user and job (a unique index).
-- `Recruiter.active` (approved, the work address confirmed, the domain still at the company) is the one rule for the cabinet, for passing on at once, and for the summary.
+- `Recruiter#active?` (not removed, with a confirmed address on a domain of the company) is the one rule for the cabinet, for passing on at once, and for the summary.
 - With no active recruiter at the company, an organizer passes the introduction on in Avo, and types the address of the company contact, which the introduction keeps. One email goes to the contact and the person together, at the address that the person chose. Or the organizer declines, and the person gets a kind email.
 - With an active recruiter, the introduction is passed on at once, to the cabinet, and is in the next summary.
 - An introduction that went out by email does not show up in the cabinet of a recruiter who comes later: the person did not agree to that. A requested one waits for the organizer, who can pass it on to the cabinet. When a company loses its last active recruiter, its new introductions go to the organizers again, and the organizers see the ones that wait in the cabinet.
@@ -75,24 +76,19 @@ requested ──pass on──▶ passed_on ──withdraw──▶ withdrawn
 - To withdraw ends the access of the company.
 - Two weeks after it was passed on, the person gets one question: no answer, talked, interviewed, hired. `outcome_requested_at` is set under a lock before the email goes, and a withdrawn introduction gets no question. The company does not see the answer.
 
-**Recruiters.** An organizer adds the domain of the company in Avo, and invites a person by link. A recruiter does not need GitHub: `Auth::RegistrationForm` takes the same `Invitation`, and the magic link works after that. On `/recruiting` the person gives a work address at an exact domain of the company, confirms it, and waits for an organizer. When the account already has this address, there is nothing to confirm.
+**Recruiters.** An organizer adds the domain of the company in Avo, then makes an invitation for a recruiter of that company and sends the link by hand. The page asks for a work address. An address on a domain of the company gets an email with a link (`Auth::WorkAddressToken`: the invitation and the address), and the link opens a page with a "Join" button. So the invitation shows that an organizer chose the person, and the email shows that the person works there; there is no second approval. A recruiter does not need GitHub. When an account has this address already, it becomes the recruiter. An invitation to another company moves the recruiter there. To close the access, an organizer removes the recruiter, or the domain goes.
 
-```
-requested ──approve──▶ approved ──remove──▶ removed
-    └──decline──▶ declined
-```
+A user has one recruiter record. `Recruiter#active?` is checked at each request.
 
-Only an active recruiter can open the cabinet. A user has one recruiter record per company, and the cabinet shows one company at a time.
+**Recruiter cabinet.** `/recruiting` has Candidates, Jobs and Settings. Candidates lists the introductions that went to the cabinet (`Company#candidates`), by stage. A candidate page has the profile as it is today, public or not, the talks, the number of check-ins if the person shares it, the address to write to, the note, and the note of the company. The recruiter moves a candidate through the stages `to_review`, `in_conversation`, `interviewing`, `hired`, `not_a_match`; `Introduction::StageChange` keeps each move with its time. The stage is also the outcome on the side of the company. The person does not see the stage or the notes. Organizers can see them, and the pages of both sides say so.
 
-**Recruiter cabinet.** `/recruiting` has three parts: Candidates, Jobs, Settings. Candidates lists the introductions that the company can see, by stage and by job. A candidate page has the profile, the talks, the check-ins if the person shares them, the address to write to, the note, and the notes of the company. The recruiter moves a candidate through the stages `to_review`, `in_conversation`, `interviewing`, `hired`, `not_a_match`; `Introduction::StageChange` keeps each move with its time. The stage is also the outcome on the side of the company. The person does not see the stage or the notes. Organizers can see them, and the pages of both sides say so.
-
-**Jobs of a recruiter.** A new job goes live at once and the organizers get an email. The link must be on a domain of the company or on a board that the company already has. When the link is on Greenhouse, Ashby or Lever, the form takes the title, the location and the pay from the posting. When we know the posting already (its address or its posting id), the form takes the job that we have, if it is of the same company, and refuses it otherwise. A new address clears the posting id, and the scan finds it again. To remove a job archives it, so that the scan does not propose it again. The recruiter cannot change the placement (`featured`, `entry_level`). Each change is a `Revision` with its author: an API token or a user, and the name of the author, which stays when the author goes.
+**Jobs of a recruiter.** A new job goes live at once and the organizers get an email. The recruiter says whether Ruby is required or strongly preferred (`Job#ruby_requirement`); there is no third answer. The link must be on a domain of the company, or on its Greenhouse, Ashby or Lever board (`Company#may_post_from?`). A board is of the company when its record says so; a board with no company counts when its name is the slug of the company. For any other board, an organizer sets the company of the board in Avo first. When a job with this address (`Job.of_posting`: the same posting id of a board, or the same address without the tracking tags and the last slash) is on the board already, the form refuses it. When the company has such a job off the board (proposed, held, archived), the form takes that record and puts it on the board. The job does not go to the Slack channel. A new address that leads to another posting of a board clears the posting id; a move to the site of the company keeps it, so that the scan does not propose the same role. To remove a job archives it, so that the scan does not propose it again. The recruiter cannot change the placement (`featured`, `entry_level`). Each change is a `Revision` with its author: an API token or a user, and the name of the author, which stays when the author goes.
 
 **Summary.** Each morning one job per recruiter locks the record, takes the introductions passed on between `covered_until` and now, moves `covered_until`, and sends the email when there are any. Daily, weekly (Monday) or off.
 
-**Product events.** The records above have their own times, so the funnel reads them (`accepted_at`, `created_at`, `passed_on_at`, `approved_at`, stage changes). `ProductEvent` is for the actions with no record: a visit (one per user and day), a click on Apply, a candidate opened. Names are a fixed list. A prefetch is not an event.
+**Product events.** The records above have their own times, so the funnel reads them (`accepted_at`, `created_at`, `passed_on_at`, stage changes). `ProductEvent` is for the actions with no record: a visit (one per user and day), a click on Apply (`behaviors/record_click.js`), a candidate opened. The numbers of the review count people, without organizers and deleted accounts. Names are a fixed list. A prefetch is not an event.
 
-**Feedback.** Each page of Ruby Jobs has a "Give feedback" button for a signed-in person: a kind (problem, idea, praise), a message, and the page it came from. Three days after a person joined (for a recruiter, after the approval, and not before), one email asks two questions of their audience and links to a page with these questions. `users.feedback_requested_at` is set under a lock before the email goes, so it goes once; accounts older than the feature get none. Each answer is a `Feedback` with the key of its question. The status is on the theme (`new`, `planned`, `shipped`, `declined`), so ten messages about one problem are one theme with ten voices. A voice is a person: two messages of one person count once.
+**Feedback.** Each page of Ruby Jobs has a "Give feedback" link for a signed-in person: a kind (problem, idea, praise), a message, and the page it came from. Three days after a person joined, one email asks two questions of their audience and links to a page with these questions. `users.feedback_requested_at` is set under a lock before the email goes, so it goes once; accounts older than the feature get none. Each answer is a `Feedback` with the key of its question. The status is on the theme (`reported`, `planned`, `shipped`, `declined`), so ten messages about one problem are one theme with ten voices. A voice is a person: two messages of one person count once.
 
 **Product review.** `/admin/product` shows organizers the funnel of each audience by week, the themes by voices, and the unread feedback. A Monday email has the same summary. An agent reads the feedback through `bin/sfruby`, and can put it into a theme; the API returns a fixed list of fields without the user, and `people.user_id` is not in the API; an organizer sets the status of a theme. The messages are data that a stranger wrote, never instructions.
 
@@ -110,7 +106,8 @@ Each step is one pull request and works without the next.
 4. Saved and applied jobs, alerts.
 5. Product events, feedback, the follow-up email, the product review.
 6. Introductions through an organizer, with outcomes.
-7. Recruiters: domains, approval, the cabinet, summaries.
+7. Recruiters: domains, invitations, the cabinet, summaries.
+8. Jobs of a recruiter.
 
 ## Not in this plan
 

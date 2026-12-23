@@ -12,6 +12,10 @@ describe Avo::Resources::User::InviteAction do
       expect(action.response[:messages]).to include(hash_including(type: :success))
     end
 
+    it "refuses an address with a name around it" do
+      expect { action.handle(query: [], fields: {email: "Ann <ann@example.com>"}) }.not_to have_enqueued_mail
+    end
+
     context "when the user exists" do
       before { create(:user, email: "invited@example.com") }
 

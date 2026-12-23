@@ -2,9 +2,9 @@ class JobBoard < ApplicationRecord
   Location = Data.define(:kind, :org)
 
   BOARD_URLS = {
-    "greenhouse" => %r{\Ahttps://(?:job-boards|boards)\.greenhouse\.io/(?<org>[a-z0-9]+)}i,
-    "ashby" => %r{\Ahttps://jobs\.ashbyhq\.com/(?<org>[a-z0-9.-]+)}i,
-    "lever" => %r{\Ahttps://jobs\.lever\.co/(?<org>[a-z0-9-]+)}i
+    "greenhouse" => %r{\Ahttps://(?:job-boards|boards)\.greenhouse\.io/(?<org>[a-z0-9]+)(?=[/?#]|\z)}i,
+    "ashby" => %r{\Ahttps://jobs\.ashbyhq\.com/(?<org>[a-z0-9.-]+)(?=[/?#]|\z)}i,
+    "lever" => %r{\Ahttps://jobs\.lever\.co/(?<org>[a-z0-9-]+)(?=[/?#]|\z)}i
   }.freeze
   KINDS = BOARD_URLS.keys.freeze
   CAREERS_PAGES = {
