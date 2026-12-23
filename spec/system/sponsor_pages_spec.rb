@@ -94,7 +94,7 @@ describe "Sponsors 2025" do
 
     within("tr", text: "Emerald") do
       expect(page).to have_text("Closed")
-      expect(page).to have_text("14/18 claimed")
+      expect(page).to have_text("14/18")
     end
     within("tr", text: "Ruby") do
       expect(page).to have_text("Closed")

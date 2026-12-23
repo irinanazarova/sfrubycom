@@ -234,8 +234,8 @@
 <div class="page">
   <div class="column container">
     <section class="panel px-card" aria-labelledby="why-title">
-      <h2 id="why-title" class="heading text-section-title">Why Sponsor the San Francisco Ruby Conference?</h2>
-      <p class="intro text-body">San Francisco Ruby Conference brings together developers from Chime, Gusto, Cisco, Shopify, One Medical, Intercom and many more, and the hottest new Ruby startups like bolt.new, and Fin AI.</p>
+      <h2 id="why-title" class="heading text-section-title">Who came to SF Ruby 2025</h2>
+      <p class="intro text-body">The conference brought together developers from Chime, Gusto, Cisco, Shopify, One Medical, Intercom and many more, and the hottest new Ruby startups like bolt.new, and Fin AI.</p>
       <ul class="stats">
         <% [{value: "450", label: "Attendees"}, {value: "70%", label: "Senior Engineers"}, {value: "10%", label: "Engineering Leaders"}].each do |stat| %>
           <li class="stat px-card">
@@ -257,7 +257,7 @@
               <th scope="col" class="column-head text-label">Tier</th>
               <th scope="col" class="column-head text-label">Price</th>
               <th scope="col" class="column-head text-label">Description</th>
-              <th scope="col" class="column-head text-label">Availability</th>
+              <th scope="col" class="column-head text-label">Sponsors</th>
             </tr>
           </thead>
           <tbody>
@@ -274,7 +274,7 @@
                 </td>
                 <td class="cell nowrap text-body-sm">
                   <% if package.slots %>
-                    <%= package.slots_claimed %>/<%= package.slots %> claimed
+                    <%= package.slots_claimed %>/<%= package.slots %>
                   <% end %>
                 </td>
               </tr>
@@ -299,7 +299,7 @@
 
   <div class="column container">
     <section aria-labelledby="confirmed-title">
-      <h2 id="confirmed-title" class="heading centered text-section-title">Confirmed Sponsors</h2>
+      <h2 id="confirmed-title" class="heading centered text-section-title">2025 sponsors</h2>
       <ul class="roster">
         <% @tiers.each do |tier| %>
           <% tier.sponsorships.each do |sponsorship| %>

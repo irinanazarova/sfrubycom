@@ -11,8 +11,8 @@ class Avo::Resources::SponsorPackage < Avo::BaseResource
     field :emoji, as: :text, hide_on: :index
     field :price_usd, as: :number, name: "Price (USD)", help: "Blank for a package with no list price"
     field :price_label, as: :text, hide_on: :index, help: "Shown in place of a blank price: \"With Ruby or Pickaxe\". Blank shows \"Custom quote\""
-    field :contact_label, as: :text, hide_on: :index, help: "The button that opens the inquiry email: \"Ask about hosting\". Blank shows \"Ask about\" and the name on /sponsor-2027, \"Contact\" on /sponsor-2026"
-    field :payment_url, as: :text, hide_on: :index, name: "Payment link", help: "The Stripe payment link of this year; blank shows only Contact"
+    field :contact_label, as: :text, hide_on: :index, help: "The button that opens the inquiry email: \"Ask about hosting\". Blank shows \"Ask about\" and the name"
+    field :payment_url, as: :text, hide_on: :index, name: "Payment link", help: "The Stripe payment link of this year; blank shows only the inquiry button"
     field :summary, as: :text, hide_on: :index
     field :badge, as: :text, hide_on: :index, help: "A short label in the corner of the card: \"Most visibility\""
     field :featured, as: :boolean

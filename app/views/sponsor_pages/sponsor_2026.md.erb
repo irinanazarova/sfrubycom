@@ -2,7 +2,13 @@
 
 > The <%= @conference.year %> sponsorship is closed. Sponsor the <%= @conference.year + 1 %> conference: <%= markdown_url(sponsor_2027_path) %>.
 
-## <%= @conference.year %> sponsorship tiers
+## <%= @conference.year %> sponsorship tiers (closed)
+<% @packages.each do |package| %>
+
+<%= render "sponsor_packages/package", package: %>
+<% end %>
+
+## <%= @conference.year %> sponsorship tiers (closed)
 <% @packages.each do |package| %>
 
 <%= render "sponsor_packages/package", package: %>
