@@ -76,7 +76,7 @@ end
 | An enqueued job | `expect { request }.to have_enqueued_job(TranslationJob).with(reply, "es", user)` |
 | An email | `expect { request }.to have_enqueued_mail(UserMailer, :magic_link)` |
 | A broadcast | `expect { request }.to have_broadcasted_turbo_stream_to(question, :live, action: :update, target: ...)` |
-| Another config | `around { \|ex\| AppConfig.with(oauth_registration: "closed", &ex) }` |
+| Another config | `around { \|ex\| AppConfig.with(registration: "closed", &ex) }` |
 
 The test adapter ignores `broadcasting_to_others`: a broadcast to others still matches the sender here. System specs send `exclude_socket` to the AnyCable server (see the system-specs reference).
 

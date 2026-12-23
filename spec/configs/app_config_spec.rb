@@ -5,6 +5,17 @@ describe AppConfig do
     expect { described_class.new(proxy_ips: ["66.241.124"]) }.to raise_error(Anyway::Config::ValidationError, /proxy_ips/)
   end
 
+  describe "#registration_open_for?" do
+    it "follows the registration setting" do
+      emails = %w[ada@evilmartians.com ada@example.com]
+      open_for = ->(settings) { described_class.with(**settings) { emails.select { |email| described_class.registration_open_for?(email) } } }
+
+      expect(open_for.call(registration: "open")).to eq(emails)
+      expect(open_for.call(registration: "domains", registration_domains: ["evilmartians.com"])).to eq(["ada@evilmartians.com"])
+      expect(open_for.call(registration: "closed")).to be_empty
+    end
+  end
+
   describe "#trusted_proxies" do
     let(:visitor_ip) do
       app = ->(env) { [200, {}, [ActionDispatch::Request.new(env).remote_ip]] }

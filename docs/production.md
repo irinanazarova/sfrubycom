@@ -64,7 +64,7 @@ The app sends magic links, invitations, notifications, and digests.
 
 ## 7. Sign-in with OAuth (optional)
 
-Without OAuth, people sign in with magic links and invitations. With it, they can sign in with GitHub or Google. Use `oauth_registration` in `config/app.yml` to choose who can create an account.
+Without OAuth, people sign in with magic links and invitations. With it, they can sign in with GitHub or Google. Use `registration` in `config/app.yml` to choose who can create an account.
 
 **GitHub:**
 

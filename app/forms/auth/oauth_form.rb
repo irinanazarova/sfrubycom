@@ -58,12 +58,7 @@ module Auth
 
     def refuse_login = errors.add(:base, :invitation_for_another_login, login: invitation.github_login)
 
-    def registration_open?
-      case AppConfig.oauth_registration
-      when "open" then true
-      when "domains" then AppConfig.oauth_registration_domains.include?(email.to_s.split("@").last)
-      end
-    end
+    def registration_open? = AppConfig.registration_open_for?(email)
 
     def no_other_account_of_provider
       errors.add(:base, :another_account_connected) if existing_user && existing_user.oauth_providers.where(provider:).where.not(uid:).exists?

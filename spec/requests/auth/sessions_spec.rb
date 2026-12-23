@@ -11,6 +11,26 @@ describe "/auth" do
     end
   end
 
+  describe "GET /sign_in?return_to=" do
+    let(:sign_in_by_link) { get auth_magic_link_path(Auth::MagicLink.generate_for(user)) }
+
+    it "returns to the page of the site after sign-in" do
+      get auth_sign_in_path(return_to: "/jobs?level=entry")
+      sign_in_by_link
+
+      expect(response).to redirect_to("/jobs?level=entry")
+    end
+
+    %w[https://evil.example.com //evil.example.com].each do |return_to|
+      it "ignores #{return_to}, a page of another site" do
+        get auth_sign_in_path(return_to:)
+        sign_in_by_link
+
+        expect(response).to redirect_to("/")
+      end
+    end
+  end
+
   describe "GET /sign_in from a Turbo frame" do
     it "asks Turbo for a full page, since the frame of an expired session is not on it" do
       get "/auth/sign_in", headers: {"Turbo-Frame" => "marks"}

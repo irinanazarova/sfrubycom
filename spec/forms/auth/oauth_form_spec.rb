@@ -8,7 +8,7 @@ describe Auth::OAuthForm do
 
   describe "#save" do
     context "when user doesn't exist" do
-      around { |ex| AppConfig.with(oauth_registration: "open", &ex) }
+      around { |ex| AppConfig.with(registration: "open", &ex) }
 
       it "creates a new user, account and oauth credentials" do
         new_user_scope = User.where(email: "example@evilmartians.com", name: "Alien")
@@ -29,7 +29,7 @@ describe Auth::OAuthForm do
     end
 
     context "when registration is closed" do
-      around { |ex| AppConfig.with(oauth_registration: "closed", &ex) }
+      around { |ex| AppConfig.with(registration: "closed", &ex) }
 
       it "rejects authentication attempt" do
         is_expected.not_to be_valid
@@ -114,7 +114,7 @@ describe Auth::OAuthForm do
     end
 
     context "when registration is limited to domains" do
-      around { |ex| AppConfig.with(oauth_registration: "domains", oauth_registration_domains: %w[evilmartians.com], &ex) }
+      around { |ex| AppConfig.with(registration: "domains", registration_domains: %w[evilmartians.com], &ex) }
 
       it "creates a user with an email from the domains" do
         expect { form.save }.to change(User, :count).by(1)

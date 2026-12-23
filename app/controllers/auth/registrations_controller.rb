@@ -1,13 +1,13 @@
 module Auth
   class RegistrationsController < ApplicationController
-    before_action :require_invitation
+    before_action :require_token
 
     def new
-      @registration_form = RegistrationForm.new(token: params[:token], email: @invitation_token.email)
+      @registration_form = RegistrationForm.new(token: params[:token], email: @registration_token.email)
     end
 
     def create
-      @registration_form = RegistrationForm.new(registration_params.merge(email: @invitation_token.email))
+      @registration_form = RegistrationForm.new(registration_params.merge(email: @registration_token.email))
 
       if (user = @registration_form.save)
         login_user!(user)
@@ -23,12 +23,12 @@ module Auth
       params.expect(auth_registration: [:token, :name])
     end
 
-    def require_invitation
-      @invitation_token = InvitationToken.lookup(params[:token] || params.dig(:auth_registration, :token))
+    def require_token
+      @registration_token = RegistrationToken.lookup(params[:token] || params.dig(:auth_registration, :token))
 
-      if @invitation_token.nil?
+      if @registration_token.nil?
         redirect_to auth_sign_in_path, alert: t("auth.registrations.invalid")
-      elsif User.with_confirmed_address(@invitation_token.email)
+      elsif User.with_confirmed_address(@registration_token.email)
         redirect_to auth_sign_in_path, alert: t("auth.registrations.registered")
       end
     end

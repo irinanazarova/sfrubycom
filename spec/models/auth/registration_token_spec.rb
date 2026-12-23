@@ -1,6 +1,6 @@
 require "rails_helper"
 
-describe Auth::InvitationToken do
+describe Auth::RegistrationToken do
   describe ".generate" do
     it "generates token for email" do
       token = described_class.generate(" Alice@Example.com ")

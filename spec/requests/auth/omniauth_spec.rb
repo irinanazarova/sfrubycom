@@ -29,7 +29,7 @@ describe "/auth/:provider/callback" do
   end
 
   context "when registration is open" do
-    around { |ex| AppConfig.with(oauth_registration: "open", &ex) }
+    around { |ex| AppConfig.with(registration: "open", &ex) }
 
     specify do
       expect { request }.to change(User.where(email: auth_email), :count).by(1)

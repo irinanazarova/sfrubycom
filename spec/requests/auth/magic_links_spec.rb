@@ -20,6 +20,41 @@ describe "/auth/magic_links" do
         expect { request }.not_to have_enqueued_mail
         expect(response.body).to include("Check your inbox")
       end
+
+      context "when registration is open" do
+        around { |ex| AppConfig.with(registration: "open", &ex) }
+
+        it "sends a link to join, creates no account yet and says the same as for a member" do
+          expect { request }.to have_enqueued_mail(UserMailer, :registration).with(params: {email: "unknown@example.com"}, args: [kind_of(String)])
+            .and not_change(User, :count)
+          expect(response.body).to include("Check your inbox")
+        end
+      end
+    end
+
+    context "with a mistyped email" do
+      before { form_params[:email] = "ada@" }
+
+      it { is_expected.to have_http_status(:unprocessable_content) }
+    end
+
+    describe "limits" do
+      before do
+        counting_store = ActiveSupport::Cache::MemoryStore.new
+        allow(Auth::MagicLinksController.cache_store).to receive(:increment) { |*args, **options| counting_store.increment(*args, **options) }
+      end
+
+      it "stops after a few links to one address, however it is written, and still serves other addresses" do
+        Auth::MagicLinksController::MAX_LINKS_PER_ADDRESS_PER_HOUR.times { post auth_magic_links_path, params: }
+        form_params[:email] = " #{user.email.upcase}"
+
+        expect { request }.not_to have_enqueued_mail
+        is_expected.to have_http_status(:too_many_requests)
+        expect(response.body).to include("Too many links for now")
+
+        post auth_magic_links_path, params: {auth_magic_link: {email: create(:user).email}}
+        expect(response).to have_http_status(:ok)
+      end
     end
 
     context "without an email" do

@@ -1,5 +1,5 @@
 module Auth
-  InvitationToken = Data.define(:email) do
+  RegistrationToken = Data.define(:email) do
     class << self
       def generate(email, expires_in: AppConfig.invitation_ttl_days.days)
         MagicLink.encryptor.encrypt_and_sign({email: User.normalize_value_for(:email, email)}, expires_in:, purpose: :invitation)

@@ -3,6 +3,7 @@ module Auth
     skip_before_action :refuse_change, only: :destroy
 
     def new
+      session[:redirect_on_auth] = url_from(params[:return_to]) if params[:return_to]
       @magic_link_form = RequestMagicLinkForm.new
     end
 

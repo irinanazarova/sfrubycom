@@ -2,7 +2,7 @@ require "rails_helper"
 
 describe "/auth/registrations" do
   let(:email) { "invited@example.com" }
-  let(:token) { Auth::InvitationToken.generate(email) }
+  let(:token) { Auth::RegistrationToken.generate(email) }
 
   describe "GET /new" do
     let(:params) { {token:} }
@@ -32,7 +32,7 @@ describe "/auth/registrations" do
       params[:token] = "invalid"
 
       is_expected.to redirect_to("/auth/sign_in")
-      expect(flash[:alert]).to eq("The invitation link is not valid or has expired")
+      expect(flash[:alert]).to eq("This link is not valid or has expired. Enter your email to get a new one.")
     end
   end
 

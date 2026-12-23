@@ -9,7 +9,7 @@
   ["Startups", "/startups", "rocket-launch"],
   ["Sponsor", "/sponsor-2027", "hand-heart"],
   ["About", "/about", "info"],
-  *([[*account_page, "user"]] if account_page)
+  [*(account_page || ["Sign in", auth_sign_in_path]), "user"]
 ] %>
 <% more_active = more_items.any? { |_, href, _| active.(href) } %>
 
