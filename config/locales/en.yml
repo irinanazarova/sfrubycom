@@ -205,7 +205,7 @@ en:
       subject: "How did it go with %{company}?"
       title: "How did it go with %{company}?"
       greeting: "Hi %{name},"
-      body: "Two weeks ago we introduced you to %{company} about %{job}. Did you two talk? One click is enough, and only the organizers see your answer."
+      body: "Two weeks ago we introduced you to %{company} about %{job}. Did you two talk? It takes a few seconds, and only the organizers see your answer."
       link: "Tell us"
   feedback_mailer:
     request_answers:
