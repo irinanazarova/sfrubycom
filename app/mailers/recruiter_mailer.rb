@@ -7,6 +7,12 @@ class RecruiterMailer < ApplicationMailer
     mail(to: params.fetch(:email), subject: t(".subject", company: @invitation.company.name))
   end
 
+  def job_added
+    @recruiter = params.fetch(:recruiter)
+    @job = params.fetch(:job)
+    mail(to: User.admins.pluck(:email), subject: t(".subject", company: @recruiter.company.name, title: @job.title))
+  end
+
   def summary
     @recruiter = params.fetch(:recruiter)
     @candidates = @recruiter.candidates_with_ids(params.fetch(:candidate_ids))

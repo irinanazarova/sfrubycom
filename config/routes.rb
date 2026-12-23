@@ -57,6 +57,7 @@ Rails.application.routes.draw do
   namespace :recruiting do
     resource :registration, only: %i[new create]
     resources :candidates, only: %i[index show update]
+    resources :jobs, only: %i[index new create edit update destroy], param: :slug
     resource :settings, only: %i[show update]
     resources :recruiters, only: [], param: :token do
       resource :unsubscription, only: %i[show create], module: nil, controller: "/recruiting/unsubscriptions"

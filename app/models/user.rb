@@ -15,6 +15,7 @@ class User < ApplicationRecord
   has_many :introductions, dependent: :delete_all
   has_many :product_events
   has_many :stage_changes, class_name: "Introduction::StageChange", dependent: :nullify
+  has_many :revisions, dependent: :nullify
   has_many :feedbacks, dependent: :nullify
   has_many :people, dependent: :nullify
   has_many :talks, -> { distinct }, through: :people

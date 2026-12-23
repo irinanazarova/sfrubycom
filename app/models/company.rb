@@ -74,6 +74,18 @@ class Company < ApplicationRecord
 
   def owns_address?(email) = URI::MailTo::EMAIL_REGEXP.match?(email) && domains.map(&:domain).include?(email.split("@").last)
 
+  def owns_posting_url?(url)
+    if (board = JobBoard.locate(url))
+      owner = JobBoard.find_by(kind: board.kind, org: board.org)&.company
+      return owner.nil? || owner == self
+    end
+
+    host = URI(url.to_s).host.to_s.downcase
+    domains.any? { host == it.domain || host.end_with?(".#{it.domain}") }
+  rescue URI::InvalidURIError
+    false
+  end
+
   def cabinet_open? = recruiters.includes(:user).any?(&:active?)
 
   def hiring? = listed_jobs.any?

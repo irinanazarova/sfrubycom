@@ -8,6 +8,7 @@ class Job < ApplicationRecord
   GEOS = %w[sf-bay california remote-us].freeze
   LEVELS = %w[entry mid senior staff manager].freeze
   EMPLOYMENT_TYPES = ["Full-time", "Part-time", "Contract", "Internship"].freeze
+  RUBY_REQUIREMENTS = %w[required strongly_preferred].freeze
   CHIP_KINDS = {
     "focus" => ["Fullstack", "Backend", "Frontend", "Platform", "Infra", "DevOps", "Data", "AI/ML", "Security", "Payments", "Product Eng", "Mobile"],
     "stack" => ["Hotwire", "ViewComponent", "Packwerk", "Sidekiq", "React", "React Native", "Vue", "Next.js", "TypeScript", "GraphQL",
@@ -43,6 +44,8 @@ class Job < ApplicationRecord
 
   enum :status, STATUSES.index_with(&:itself), default: "pending_review", validate: true
 
+  enum :ruby_requirement, RUBY_REQUIREMENTS.index_with(&:itself), prefix: :ruby, validate: {allow_nil: true}
+
   include Reviewable
   include Trackable
 
@@ -60,9 +63,12 @@ class Job < ApplicationRecord
   scope :listed, -> { live.where(gone_from_board_at: nil) }
   scope :ever_live, -> { where.not(live_at: nil) }
   scope :turned_live_between, ->(after, up_to) { where(arel_table[:live_at].gt(after)).where(live_at: ..up_to) }
+  scope :of_posting, ->(url) { where(id: select(:id, :url).filter { posting_address(it.url) == posting_address(url) }) }
   scope :newest_first, -> { order(posted_on: :desc, id: :asc) }
 
   before_save(if: :turning_live?) { self.live_at = Time.current }
+
+  def self.posting_address(url) = url.to_s.downcase.sub(%r{\Ahttps?://(?:www\.)?}, "").split(/[?#]/).first.to_s.chomp("/")
 
   def self.chip_kind(chip) = CHIP_KINDS.find { |_, chips| chips.include?(chip) }&.first
 
@@ -75,6 +81,11 @@ class Job < ApplicationRecord
   def hold(reason:) = change_status("held", hold_reason: reason)
 
   def archive(reason:, replaced_by: nil, at: Time.current) = change_status("archived", archive_reason: reason, replaced_by:, archived_at: at)
+
+  def assign_status(status, **details)
+    assign_attributes(status:, **STATUS_DETAILS_CLEARED, **details)
+    self
+  end
 
   def record_posting_presence!(found:, at:) = update_columns(gone_from_board_at: (gone_from_board_at || at unless found))
 
@@ -145,7 +156,7 @@ class Job < ApplicationRecord
     (number < SMALLEST_BARE_SALARY_USD) ? number * USD_PER_SALARY_UNIT.fetch("k") : number
   end
 
-  def change_status(status, **details) = update(status:, **STATUS_DETAILS_CLEARED, **details)
+  def change_status(status, **details) = assign_status(status, **details) && save
 
   def replaced_by_another_live_job
     errors.add(:replaced_by, :not_another_live_job) unless replaced_by.live? && replaced_by != self

@@ -1,0 +1,30 @@
+<%# locals: () -%>
+
+<% provide :title, "Change the job - SF Ruby" %>
+<% provide :noindex, true %>
+<% provide :light_top, true %>
+
+<style scoped>
+  @layer components {
+    .job-page {
+      display: grid;
+      gap: var(--gap-page);
+      max-width: var(--width-content);
+      padding-top: calc(var(--height-header) + var(--padding-page-block));
+      padding-bottom: var(--padding-page-block);
+    }
+
+    .panel {
+      padding: var(--padding-modal);
+      background-color: var(--color-surface);
+    }
+  }
+</style>
+
+<div class="job-page container">
+  <%= render "recruiting/nav" %>
+  <h1 class="text-page-title">Change the job</h1>
+  <div class="panel px-card">
+    <%= render "recruiting/jobs/form", job: @job, url: recruiting_job_path(@job) %>
+  </div>
+</div>

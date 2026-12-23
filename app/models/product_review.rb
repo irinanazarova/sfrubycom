@@ -65,7 +65,8 @@ class ProductReview
     [
       Metric.new(name: "opened_candidate", records: ProductEvent.candidate_views.where(user: people)),
       Metric.new(name: "moved_candidate", records: stage_changes),
-      Metric.new(name: "hired_candidate", records: stage_changes.where(stage: "hired"))
+      Metric.new(name: "hired_candidate", records: stage_changes.where(stage: "hired")),
+      Metric.new(name: "changed_job", records: Revision.where(user: people, record_type: "Job"))
     ]
   end
 

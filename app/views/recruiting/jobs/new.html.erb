@@ -1,0 +1,36 @@
+<%# locals: () -%>
+
+<% provide :title, "Add a job - SF Ruby" %>
+<% provide :noindex, true %>
+<% provide :light_top, true %>
+
+<style scoped>
+  @layer components {
+    .job-page {
+      display: grid;
+      gap: var(--gap-page);
+      max-width: var(--width-content);
+      padding-top: calc(var(--height-header) + var(--padding-page-block));
+      padding-bottom: var(--padding-page-block);
+    }
+
+    .panel {
+      padding: var(--padding-modal);
+      background-color: var(--color-surface);
+    }
+
+    .hint {
+      margin: 0;
+      color: var(--color-text-secondary);
+    }
+  }
+</style>
+
+<div class="job-page container">
+  <%= render "recruiting/nav" %>
+  <h1 class="text-page-title">Add a job</h1>
+  <p class="hint text-body">The people here are Ruby engineers, so the job must require Ruby or strongly prefer it. It is for in-person work in California or remote work within the United States. It goes on the board at once.</p>
+  <div class="panel px-card">
+    <%= render "recruiting/jobs/form", job: @job, url: recruiting_jobs_path %>
+  </div>
+</div>
