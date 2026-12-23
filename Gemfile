@@ -16,7 +16,7 @@ gem "lightningcss"
 gem "image_processing", "~> 2.0", ">= 2.0.3"
 gem "ruby-vips", "~> 2.2"
 
-gem "avo", "~> 4.4"
+gem "avo", "~> 4.5", ">= 4.5.11"
 gem "avo-icons"
 gem "marksmith", "~> 1.0"
 gem "commonmarker", "~> 3.1"
