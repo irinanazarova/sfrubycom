@@ -74,6 +74,13 @@ describe "/recruiting/jobs", :signed_in do
       expect { request }.to be_authorized_to(:create?, instance_of(Job)).with(Recruiting::JobPolicy)
     end
 
+    it "adds nothing when the policy refuses" do
+      allow_any_instance_of(Recruiting::JobPolicy).to receive(:create?).and_return(false)
+
+      expect { request }.not_to change(Job, :count)
+      is_expected.to have_http_status(:forbidden)
+    end
+
     it "adds nothing for a removed recruiter" do
       recruiter.remove
 

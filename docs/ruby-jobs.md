@@ -4,10 +4,10 @@ The job board (docs/jobs-platform.md) lists roles. This part connects people. En
 
 ## Rules
 
-1. **Attendance is a Luma check-in.** A registration does not count, and nobody reports attendance by hand.
+1. **Attendance is confirmed.** A person attended an event when they were checked in on Luma, were one of its hosts on Luma, or gave a talk there. A registration does not count, and nobody reports attendance by hand.
 2. **Private by default.** A profile is public, and shows attendance, only after its owner turns each on. Saved jobs, applications and alerts are never public.
 3. **A person starts each share.** A recruiter sees a person only after that person asks for an introduction to a job of the recruiter's company. There is no search of people, no score and no ranking.
-4. **We keep no contact data of people who did not sign up.** A check-in has a keyed digest of the email, with no name and no email.
+4. **We keep no contact data of people who did not sign up.** A check-in or a hosting has a keyed digest of the email, with no name and no email.
 5. **An emailed link never writes on GET.** Mail scanners open links. The link renders a page, and a button on the page writes. A link that signs a person in is the exception: it gives access only to the browser that opens it.
 6. **Accounts are by invitation at first.** `AppConfig.oauth_registration` opens them later.
 7. **A recruiter's job requires Ruby, or strongly prefers it.** The form asks which.
@@ -21,6 +21,7 @@ The job board (docs/jobs-platform.md) lists roles. This part connects people. En
 | `User::Email` | an extra address, `confirmed_at` | A confirmed address belongs to one user, `users.email` included. An unconfirmed one reserves nothing |
 | `Invitation` | code, name, audience, person, expected GitHub login, `expires_at`, `revoked_at`, `accepted_at`, user | An organizer makes it in Avo and sends the link by hand. An invitation that names a person needs the expected login |
 | `CheckIn` | event or conference, email digest, time | Written by the import only |
+| `Hosting` | event or conference, email digest | A host of the event page on Luma. Written by the import only |
 | `Person#user` | the account of a speaker | One user can have several `Person` rows, because a person is a record per spelling of the name |
 | `JobMark` | user, job, kind (`saved`, `applied`) | Private. One per user, job and kind |
 | `JobAlert` | user, `board_query`, `covered_until` | The query is the normalized params of `Job::Board`, so the same filters are one alert |
@@ -39,8 +40,8 @@ New columns: `jobs.tracking_query`, `jobs.live_at`, `jobs.ruby_requirement`, `co
 |---|---|
 | Presentation | `ProfilesController` (public page), `My::` controllers (profile, emails, jobs, alerts, introductions, account), `Recruiting::` controllers (candidates, jobs, settings), `ProductReviewsController` (organizers), Avo resources and actions |
 | Application | Forms for writes that touch more than one record, policies, jobs, mailers |
-| Domain | The records above, `CheckIn::LumaImport`, `Attendable` (what events and conferences share for check-ins), `Job#apply_url`, `ProductReview` (the funnel, a query object) |
-| Infrastructure | `Luma::Client#guests` |
+| Domain | The records above, `CheckIn::LumaImport`, `Attendable` (what events and conferences share for check-ins and hostings), `EmailMatchable` (the keyed digest that both keep), `Job#apply_url`, `ProductReview` (the funnel, a query object) |
+| Infrastructure | `Luma::Client#guests`, `Luma::Client#hosts` |
 
 - The `My::` controllers find records through their owner (`current_user.job_alerts.find(...)`). The `Recruiting::` controllers find them through the policies in `app/policies/recruiting/`: `Recruiting::IntroductionPolicy` gives the introductions in the cabinet of the recruiter's company, `Recruiting::JobPolicy` its live jobs. A recruiter who was removed gets nothing from them. An action of a `Recruiting::BaseController` that asks no policy raises. The summary email is sent from a job, so it uses no policy: it reads `Recruiter#candidates`.
 - `User::ProfilePolicy` gives the public profiles and the user's own profile. The candidate page also shows a profile that is not public: the person sent it to the company with the request.
@@ -54,7 +55,7 @@ New columns: `jobs.tracking_query`, `jobs.live_at`, `jobs.ruby_requirement`, `co
 
 **Speakers.** Talks show on the profile of the user that a `Person` links to. Only an accepted invitation or an organizer makes this link. The GitHub login in a speaker's links is a hint for the organizer in Avo, because an old login can have a new owner.
 
-**Attendance.** `CheckInsImportJob` runs every hour and takes a few ended gatherings, the least recently attempted first: the ones never imported, and the ones that ended in the last week, each at most once a day. `CheckIn::LumaImport` reads all pages first, then replaces the check-ins of the gathering in one transaction. An answer with no check-ins does not replace the ones that we have. When Luma answers 429, the run stops and the next hour goes on. The attendance of a user is a query: the check-ins with a digest of one of the user's confirmed addresses. So a new address, or a late check-in, needs no other step. A guest counts when a ticket of that guest is checked in. `Event::LumaSync` writes `conferences.luma_id`, since the conferences have Luma pages of their own.
+**Attendance.** `CheckInsImportJob` runs every hour and takes a few ended gatherings, the least recently attempted first: the ones never imported, and the ones that ended in the last week, each at most once a day. `CheckIn::LumaImport` reads all pages and the hosts first, then replaces the check-ins and the hostings of the gathering in one transaction. An answer with no check-ins, or with no hosts, does not replace the ones that we have. When Luma answers 429, the run stops and the next hour goes on. The attendance of a user (`User#attended_gatherings`) is a query: the check-ins and the hostings with a digest of one of the user's confirmed addresses, and the gatherings of the user's talks that are over. So a new address, a late check-in, or a new link from a `Person` to the user needs no other step. A host counts without a check-in, also one who only helps to run the event on Luma. A guest counts when a ticket of that guest is checked in. `Event::LumaSync` writes `conferences.luma_id`, since the conferences have Luma pages of their own.
 
 **An extra address.** The person adds an address and gets a link to it. The link opens a page with a "Confirm" button, which works only in the session of the user who added the address.
 
@@ -81,7 +82,7 @@ requested ──pass on──▶ passed_on ──withdraw──▶ withdrawn
 
 A user has one recruiter record. `Recruiter#active?` is checked at each request.
 
-**Recruiter cabinet.** `/recruiting` has Candidates, Jobs and Settings. Candidates lists the introductions that went to the cabinet (`Company#candidates`), by stage. A candidate page has the profile as it is today, public or not, the talks, the number of check-ins if the person shares it, the address to write to, the note, and the note of the company. The recruiter moves a candidate through the stages `to_review`, `in_conversation`, `interviewing`, `hired`, `not_a_match`; `Introduction::StageChange` keeps each move with its time. The stage is also the outcome on the side of the company. The person does not see the stage or the notes. Organizers can see them, and the pages of both sides say so.
+**Recruiter cabinet.** `/recruiting` has Candidates, Jobs and Settings. Candidates lists the introductions that went to the cabinet (`Company#candidates`), by stage. A candidate page has the profile as it is today, public or not, the talks, the number of attended events if the person shares it, the address to write to, the note, and the note of the company. The recruiter moves a candidate through the stages `to_review`, `in_conversation`, `interviewing`, `hired`, `not_a_match`; `Introduction::StageChange` keeps each move with its time. The stage is also the outcome on the side of the company. The person does not see the stage or the notes. Organizers can see them, and the pages of both sides say so.
 
 **Jobs of a recruiter.** A new job goes live at once and the organizers get an email. The recruiter says whether Ruby is required or strongly preferred (`Job#ruby_requirement`); there is no third answer. The link must be on a domain of the company, or on its Greenhouse, Ashby or Lever board (`Company#may_post_from?`). A board is of the company when its record says so; a board with no company counts when its name is the slug of the company. For any other board, an organizer sets the company of the board in Avo first. When a job with this address (`Job.of_posting`: the same posting id of a board, or the same address without the tracking tags and the last slash) is on the board already, the form refuses it. When the company has such a job off the board (proposed, held, archived), the form takes that record and puts it on the board. The job does not go to the Slack channel. A new address that leads to another posting of a board clears the posting id; a move to the site of the company keeps it, so that the scan does not propose the same role. To remove a job archives it, so that the scan does not propose it again. The recruiter cannot change the placement (`featured`, `entry_level`). Each change is a `Revision` with its author: an API token or a user, and the name of the author, which stays when the author goes.
 

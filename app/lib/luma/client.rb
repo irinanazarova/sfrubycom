@@ -5,6 +5,7 @@ class Luma::Client
   RateLimited = Class.new(Error)
 
   LIST_EVENTS_PATH = "/public/v1/calendar/list-events"
+  GET_EVENT_PATH = "/v1/events/get"
   LIST_GUESTS_PATH = "/v1/events/guests/list"
   GUESTS_PER_PAGE = 100
 
@@ -19,6 +20,8 @@ class Luma::Client
   def guests(event_id)
     entries(LIST_GUESTS_PATH, event_id:, approval_status: "approved", pagination_limit: GUESTS_PER_PAGE) { it["guest"] || it }
   end
+
+  def hosts(event_id) = get(GET_EVENT_PATH, event_id:).fetch("hosts")
 
   private
 

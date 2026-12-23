@@ -15,8 +15,9 @@ class Avo::Resources::Event < Avo::BaseResource
     field :host_company, as: :belongs_to, help: "The company that hosted it. A host gets the jobs board, and its profile shows on /meetup"
     field :conference, as: :belongs_to
     field :featured, as: :boolean
-    field :check_ins_imported_at, as: :date_time, readonly: true, hide_on: :index, help: "When the check-ins last came from Luma"
+    field :check_ins_imported_at, as: :date_time, readonly: true, hide_on: :index, help: "When the check-ins and the hosts last came from Luma"
     field(:check_ins_count, as: :number, name: "Check-ins", only_on: :show) { record.check_ins.size }
+    field(:hostings_count, as: :number, name: "Hosts on Luma", only_on: :show) { record.hostings.size }
     field :talks, as: :has_many
   end
 end

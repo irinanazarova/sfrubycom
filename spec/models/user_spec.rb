@@ -36,6 +36,40 @@ describe User do
     it "lists where the person checked in with a confirmed address, the newest first" do
       expect(user.attended_gatherings).to eq([meetup, conference])
     end
+
+    it "adds the events that the person hosted, each event once" do
+      hosted = create(:event, starts_at: Time.utc(2026, 8, 26, 2))
+      create(:hosting, gathering: hosted, email: "ada@work.example.com")
+      create(:hosting, gathering: meetup, email: "ada@example.com")
+      create(:hosting, email: "ada@old.example.com")
+      create(:hosting, email: "grace@example.com")
+
+      expect(user.attended_gatherings).to eq([meetup, conference, hosted])
+    end
+
+    context "with talks" do
+      let(:person) { create(:person, user:) }
+      let(:earlier_conference) { create(:conference, year: 2025, starts_on: Date.new(2025, 11, 19)) }
+      let(:earlier_meetup) { create(:event, starts_at: Time.utc(2025, 6, 19, 2)) }
+
+      before do
+        travel_to Time.utc(2026, 12, 22, 12)
+        create(:talk_speaker, person:, talk: create(:talk, event: earlier_meetup))
+        create(:talk_speaker, person:, talk: create(:talk, conference: earlier_conference, event: nil))
+        create(:talk_speaker, talk: create(:talk, event: create(:event, starts_at: Time.utc(2025, 7, 19, 2))))
+      end
+
+      it "adds the events and the conferences where the person spoke" do
+        expect(user.attended_gatherings).to eq([meetup, conference, earlier_conference, earlier_meetup])
+      end
+
+      it "leaves out a talk that has not happened yet" do
+        create(:talk_speaker, person:, talk: create(:talk, event: create(:event, starts_at: Time.utc(2027, 1, 20, 2))))
+        create(:talk_speaker, person:, talk: create(:talk, conference: create(:conference, year: 2027, starts_on: Date.new(2027, 9, 9)), event: nil))
+
+        expect(user.attended_gatherings).to eq([meetup, conference, earlier_conference, earlier_meetup])
+      end
+    end
   end
 
   describe "#destroy" do

@@ -149,7 +149,7 @@
               <% else %>
                 <span class="text-label"><%= talk.display_title %></span>
               <% end %>
-              <span class="where text-meta"><%= (talk.event || talk.conference).name %></span>
+              <span class="where text-meta"><%= talk.gathering.name %></span>
             </span>
           </li>
         <% end %>
@@ -159,7 +159,7 @@
 
   <% if gatherings.any? %>
     <section class="history">
-      <h3 class="heading text-section-title">Checked in at <%= pluralize(gatherings.size, "SF Ruby event") %></h3>
+      <h3 class="heading text-section-title">Attended <%= pluralize(gatherings.size, "SF Ruby event") %></h3>
       <ol class="rows">
         <% gatherings.each do |gathering| %>
           <li class="row">

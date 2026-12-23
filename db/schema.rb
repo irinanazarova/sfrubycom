@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_22_190000) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_22_200000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -249,6 +249,16 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_190000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["company_id"], name: "index_host_profiles_on_company_id", unique: true
+  end
+
+  create_table "hostings", force: :cascade do |t|
+    t.string "gathering_type", null: false
+    t.integer "gathering_id", null: false
+    t.string "email_digest", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email_digest"], name: "index_hostings_on_email_digest"
+    t.index ["gathering_type", "gathering_id", "email_digest"], name: "index_hostings_on_gathering_and_email_digest", unique: true
   end
 
   create_table "introduction_stage_changes", force: :cascade do |t|
