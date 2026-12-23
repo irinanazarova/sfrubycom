@@ -9,6 +9,7 @@
         <span><%= t("introductions.outcomes.#{outcome}") %></span>
       </label>
     <% end %>
+    <%= render "my/field_errors", errors: introduction.errors.where(:reported_outcome) %>
   </fieldset>
   <%= f.submit "Send", class: "button" %>
 <% end %>

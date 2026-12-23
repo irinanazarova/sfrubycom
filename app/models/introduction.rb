@@ -2,6 +2,7 @@ class Introduction < ApplicationRecord
   STATUSES = %w[requested passed_on declined withdrawn].freeze
   OPEN_STATUSES = %w[requested passed_on].freeze
   OUTCOMES = %w[no_answer talked interviewed hired].freeze
+  MEETING_OUTCOMES = (OUTCOMES - %w[no_answer]).freeze
   OUTCOME_REQUEST_DELAY = 2.weeks
   NOTE_MAX_LENGTH = 1_000
 
@@ -19,8 +20,10 @@ class Introduction < ApplicationRecord
 
   validates :job_title, presence: true
   validates :note, presence: true, length: {maximum: NOTE_MAX_LENGTH}
-  validates :contact_email, inclusion: {in: ->(introduction) { introduction.user.confirmed_addresses }}, on: :create, if: :user
+  validates :contact_email, inclusion: {in: ->(introduction) { introduction.user.confirmed_addresses }}, if: -> { user && contact_email_about_to_be_used? }
+  validates :company_contact_email, presence: true, if: :passed_on?
   validates :company_contact_email, format: {with: URI::MailTo::EMAIL_REGEXP}, allow_nil: true
+  validates :reported_outcome, presence: true, if: :outcome_reported_at?
   validates :job_id, uniqueness: {scope: :user_id, conditions: -> { open }}, on: :create
   validate :job_listed, :profile_has_headline, on: :create
 
@@ -32,25 +35,33 @@ class Introduction < ApplicationRecord
 
   def open? = OPEN_STATUSES.include?(status)
 
-  def pass_on(company_contact_email:, at: Time.current) = change_status(from: :requested?, to: "passed_on", company_contact_email:, passed_on_at: at)
+  def pass_on(company_contact_email:, at: Time.current)
+    with_lock { requested? && update(status: "passed_on", company_contact_email:, passed_on_at: at) }
+  end
 
-  def decline(at: Time.current) = change_status(from: :requested?, to: "declined", declined_at: at)
+  def decline(at: Time.current)
+    with_lock { requested? && update(status: "declined", declined_at: at) }
+  end
 
-  def withdraw(at: Time.current) = change_status(from: :open?, to: "withdrawn", withdrawn_at: at)
+  def withdraw(at: Time.current)
+    with_lock { open? && update(status: "withdrawn", withdrawn_at: at) }
+  end
 
   def record_outcome_request(at: Time.current)
     with_lock { passed_on? && outcome_requested_at.nil? && update(outcome_requested_at: at) }
   end
 
   def report_outcome(outcome, at: Time.current)
-    with_lock { passed_on? && update(reported_outcome: outcome, outcome_reported_at: at) }
+    with_lock { passed_on? && update(reported_outcome: outcome, outcome_reported_at: met_company? ? outcome_reported_at : at) }
   end
+
+  def met_company? = MEETING_OUTCOMES.include?(reported_outcome)
 
   def shared_gatherings = shares_attendance? ? user.attended_gatherings : []
 
   private
 
-  def change_status(from:, to:, **details) = with_lock { public_send(from) && update(status: to, **details) }
+  def contact_email_about_to_be_used? = new_record? || will_save_change_to_status?(to: "passed_on")
 
   def job_listed
     errors.add(:job, :not_listed) unless job&.listed?

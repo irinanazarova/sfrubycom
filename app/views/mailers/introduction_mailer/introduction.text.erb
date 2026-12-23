@@ -2,8 +2,12 @@
 
 <%= t(".about", name: user.name, job: @introduction.job_title) %>
 
-<%= [user.profile.headline, user.profile.location].compact.join(", ") %>
+<%= @headline_and_location %>
 
+<% if user.profile.bio %>
+<%= user.profile.bio %>
+
+<% end %>
 <%= t(".note", name: user.name) %>
 
 <%= @introduction.note %>
@@ -26,6 +30,9 @@ GitHub: <%= user.profile.github_url %>
 <% end %>
 <% if user.profile.linkedin_url? %>
 LinkedIn: <%= user.profile.linkedin_url %>
+<% end %>
+<% if user.profile.website_url? %>
+<%= t(".website") %>: <%= user.profile.website_url %>
 <% end %>
 
 <%= t(".reply") %>

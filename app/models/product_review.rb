@@ -43,7 +43,7 @@ class ProductReview
       Metric.new(name: "applied", records: JobMark.applied.where(user: people)),
       Metric.new(name: "asked_introduction", records: Introduction.where(user: people)),
       Metric.new(name: "introduced", records: Introduction.where(user: people), time_column: :passed_on_at),
-      Metric.new(name: "met_company", records: Introduction.where(user: people).where.not(reported_outcome: [nil, "no_answer"]), time_column: :outcome_reported_at),
+      Metric.new(name: "met_company", records: Introduction.where(user: people, reported_outcome: Introduction::MEETING_OUTCOMES), time_column: :outcome_reported_at),
       Metric.new(name: "gave_feedback", records: Feedback.where(user: people))
     ]
   end

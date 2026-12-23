@@ -9,6 +9,7 @@ describe Avo::Resources::Introduction::DeclineAction do
       passed_on = create(:introduction, :passed_on)
 
       expect { action.handle(query: [requested, passed_on]) }.to have_enqueued_mail(IntroductionMailer, :declined).with(params: {introduction: requested}, args: []).once
+      expect(action.response[:messages]).to include(hash_including(type: :error, body: include("passed on")))
     end
   end
 end

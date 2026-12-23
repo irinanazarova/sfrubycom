@@ -104,7 +104,7 @@ en:
     introductions:
       create:
         requested: "Sent! An organizer reads it and writes to you"
-        too_many: "Ten requests a day is our limit. Try again tomorrow"
+        too_many: "%{count} requests a day is our limit. Try again tomorrow"
       destroy:
         withdrawn: "Withdrawn"
     introduction_outcomes:
@@ -192,6 +192,7 @@ en:
         one: "Came to 1 of our events"
         other: "Came to %{count} of our events"
       profile: "SF Ruby profile"
+      website: "Website"
       reply: "Hit reply and it goes to both of you. I hope you two have a great conversation!"
       signature: "%{organizer}, SF Ruby"
     declined:

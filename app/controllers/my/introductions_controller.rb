@@ -1,5 +1,7 @@
 class My::IntroductionsController < My::BaseController
-  rate_limit to: 10, within: 1.day, only: :create, by: -> { current_user&.id }, with: -> { redirect_to my_introductions_path, alert: t("my.introductions.create.too_many") }
+  MAX_REQUESTS_PER_DAY = 10
+
+  rate_limit to: MAX_REQUESTS_PER_DAY, within: 1.day, only: :create, by: -> { current_user&.id }, with: -> { redirect_to my_introductions_path, alert: t("my.introductions.create.too_many", count: MAX_REQUESTS_PER_DAY) }
 
   before_action :set_job, only: %i[new create]
 

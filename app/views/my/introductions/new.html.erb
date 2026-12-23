@@ -56,9 +56,9 @@
     </section>
 
     <section class="section">
-      <h2 class="heading text-section-title">What the company sees</h2>
-      <p class="hint text-body-sm">Your profile as it is on the day they look, your note and the address you choose. The list of events is there only if you share it.</p>
-      <%= render "profiles/profile", profile: current_user.profile, talks: current_user.profile.talks_newest_first, gatherings: current_user.attended_gatherings %>
+      <h2 class="heading text-section-title">What the company gets</h2>
+      <p class="hint text-body-sm">An organizer reads your request first. The email of the organizer has your name, your note, the address you choose, and from your profile: what you do, where you are, the bio, the links and your <%= IntroductionMailer::TALKS_SHOWN %> newest talks. If you share your events, it says how many you came to. This goes to the company even when your profile is not public.</p>
+      <%= render "profiles/profile", profile: current_user.profile, talks: current_user.profile.talks_newest_first, gatherings: [] %>
     </section>
   <% else %>
     <section class="section">

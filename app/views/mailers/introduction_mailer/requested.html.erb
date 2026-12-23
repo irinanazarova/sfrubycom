@@ -2,7 +2,7 @@
 
 <% content_for :content do %>
   <p><%= @introduction.job_title %></p>
-  <p><%= [user.profile&.headline, user.profile&.location].compact.join(", ") %></p>
+  <p><%= @headline_and_location %></p>
   <%= simple_format(h(@introduction.note)) %>
   <p class="text-center">
     <%= link_to t(".link"), avo.resources_introduction_url(@introduction), class: "button" %>

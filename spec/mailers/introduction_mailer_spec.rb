@@ -21,6 +21,13 @@ describe IntroductionMailer do
       expect(described_class.with(introduction: introduction.reload, organizer: build(:user)).introduction.text_part.body.decoded).to include("/p/")
     end
 
+    it "counts the events that the person shares" do
+      create(:check_in, email: user.email)
+      introduction.update!(shares_attendance: true)
+
+      expect(mail.text_part.body.decoded).to include("Came to 1 of our events")
+    end
+
     it "says nothing about events that the person does not share" do
       create(:check_in, email: user.email)
 

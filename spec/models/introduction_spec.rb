@@ -43,6 +43,15 @@ describe Introduction do
       expect(introduction.reload).to be_withdrawn
     end
 
+    it "does not use an address that the person removed" do
+      address = create(:user_email, user: introduction.user)
+      introduction.update!(contact_email: address.email)
+      address.destroy!
+
+      expect(introduction.pass_on(company_contact_email: "sam@example.com")).to be_falsey
+      expect(introduction.errors).to be_of_kind(:contact_email, :inclusion)
+    end
+
     it "refuses a broken address" do
       expect(introduction.pass_on(company_contact_email: "sam at example")).to be_falsey
       expect(introduction.reload).to be_requested
@@ -54,6 +63,18 @@ describe Introduction do
       introduction.pass_on(company_contact_email: "sam@example.com")
 
       expect(introduction.decline).to be_falsey
+    end
+  end
+
+  describe "#report_outcome" do
+    subject(:introduction) { create(:introduction, :passed_on) }
+
+    it "keeps the time of the first meeting" do
+      introduction.report_outcome("no_answer", at: Time.utc(2026, 12, 10))
+      introduction.report_outcome("talked", at: Time.utc(2026, 12, 15))
+      introduction.report_outcome("hired", at: Time.utc(2027, 1, 5))
+
+      expect(introduction).to have_attributes(reported_outcome: "hired", outcome_reported_at: Time.utc(2026, 12, 15))
     end
   end
 

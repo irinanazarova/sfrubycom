@@ -3,6 +3,7 @@ class IntroductionMailer < ApplicationMailer
 
   before_action { @introduction = params.fetch(:introduction) }
   before_action { @user = @introduction.user }
+  before_action { @headline_and_location = [user.profile&.headline, user.profile&.location].compact.join(", ") }
 
   def requested
     mail(to: User.admins.pluck(:email), subject: t(".subject", name: user.name, company: @introduction.company.name))

@@ -3,7 +3,8 @@
 <% content_for :content do %>
   <p><%= t(".greeting", name: user.name, company: @introduction.company.name) %></p>
   <p><%= t(".about", name: user.name, job: @introduction.job_title) %></p>
-  <p><%= [user.profile.headline, user.profile.location].compact.join(", ") %></p>
+  <p><%= @headline_and_location %></p>
+  <% if user.profile.bio %><%= simple_format(h(user.profile.bio)) %><% end %>
   <p><%= t(".note", name: user.name) %></p>
   <%= simple_format(h(@introduction.note)) %>
 
@@ -22,7 +23,8 @@
   <p>
     <% if user.profile.published? %><%= link_to t(".profile"), profile_url(user.profile.handle) %><br><% end %>
     <% if user.profile.handle? %><%= link_to "GitHub", user.profile.github_url %><br><% end %>
-    <% if user.profile.linkedin_url? %><%= link_to "LinkedIn", user.profile.linkedin_url %><% end %>
+    <% if user.profile.linkedin_url? %><%= link_to "LinkedIn", user.profile.linkedin_url %><br><% end %>
+    <% if user.profile.website_url? %><%= link_to t(".website"), user.profile.website_url %><% end %>
   </p>
 
   <p><%= t(".reply") %></p>

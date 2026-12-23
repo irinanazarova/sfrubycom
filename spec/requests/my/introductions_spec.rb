@@ -49,6 +49,14 @@ describe "/my/introductions", :signed_in do
       is_expected.to have_http_status(:unprocessable_content)
     end
 
+    it "keeps the answer when a blank one arrives" do
+      introduction.report_outcome("hired")
+      form_params[:reported_outcome] = ""
+
+      is_expected.to have_http_status(:unprocessable_content)
+      expect(introduction.reload).to be_reported_hired
+    end
+
     context "with a request that waits" do
       let(:introduction) { create(:introduction, user:) }
 

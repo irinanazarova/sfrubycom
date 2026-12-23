@@ -2,7 +2,7 @@
 
 <%= @introduction.job_title %>
 
-<%= [user.profile&.headline, user.profile&.location].compact.join(", ") %>
+<%= @headline_and_location %>
 
 <%= @introduction.note %>
 

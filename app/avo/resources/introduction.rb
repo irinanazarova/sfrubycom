@@ -16,7 +16,7 @@ class Avo::Resources::Introduction < Avo::BaseResource
     end
 
     def handle(query:, fields:, current_user:, **)
-      return error("Enter the address of the company contact") if fields[:company_contact_email].blank?
+      return error("Select the requests of one company: they all go to the same contact") if query.map(&:company_id).uniq.many?
 
       query.each do |introduction|
         if introduction.pass_on(company_contact_email: fields[:company_contact_email])
@@ -34,8 +34,14 @@ class Avo::Resources::Introduction < Avo::BaseResource
     self.message = "The person gets a kind email that this introduction will not happen. The company learns nothing."
 
     def handle(query:, **)
-      query.select(&:decline).each { |introduction| IntroductionMailer.with(introduction:).declined.deliver_later }
-      succeed "Declined"
+      query.each do |introduction|
+        if introduction.decline
+          IntroductionMailer.with(introduction:).declined.deliver_later
+          succeed "Declined: #{introduction.user.name}"
+        else
+          error "Not declined: #{introduction.user.name}. The request is #{introduction.status.humanize.downcase}"
+        end
+      end
     end
   end
 
