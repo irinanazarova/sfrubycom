@@ -76,6 +76,9 @@ en:
               taken: "You asked for this introduction already"
         job:
           attributes:
+            url:
+              elsewhere: "must lead to your site or to your page at Greenhouse, Ashby or Lever. If it does, write to us, and we add the page"
+              on_board_already: "is on the board already"
             replaced_by:
               not_another_live_job: "must be another job that is live on the board"
         talk:
@@ -225,6 +228,14 @@ en:
       body: "Open the link to join SF Ruby Jobs as a recruiter of %{company}."
       link: "Join"
       ignore: "If you did not ask for this, ignore the email."
+    job_added:
+      subject: "%{company} added a job: %{title}"
+      body: "%{name} from %{company} added this job, and it is on the board now."
+      ruby:
+        required: "Ruby is required."
+        strongly_preferred: "Ruby is strongly preferred."
+      link: "See it on the board"
+      admin: "Change or archive it"
     summary:
       subject:
         one: "%{name} would like to meet %{company}"
@@ -358,6 +369,18 @@ en:
     candidates:
       update:
         saved: "Saved"
+    jobs:
+      create:
+        added: "The job is on the board"
+        too_many: "Too many jobs for now. Try again in an hour"
+      update:
+        saved: "Saved"
+      destroy:
+        removed: "The job is off the board"
+        not_removed: "The job is still on the board. Write to us, and we take it off"
+      ruby_requirements:
+        required: "Required"
+        strongly_preferred: "Strongly preferred"
     settings:
       frequencies:
         daily: "Every day"
@@ -412,6 +435,7 @@ en:
       opened_candidate: "Opened a candidate"
       moved_candidate: "Moved a candidate to another stage"
       hired_candidate: "Hired a candidate"
+      changed_job: "Added or changed a job"
       gave_feedback: "Gave feedback"
   jobs:
     filters:

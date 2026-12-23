@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_22_180000) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_22_190000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -365,6 +365,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_180000) do
     t.datetime "review_attempted_at"
     t.string "tracking_query"
     t.datetime "live_at"
+    t.string "ruby_requirement"
     t.index ["board_posting_id"], name: "index_jobs_on_board_posting_id"
     t.index ["company_id"], name: "index_jobs_on_company_id"
     t.index ["live_at"], name: "index_jobs_on_live_at"
@@ -503,8 +504,10 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_180000) do
     t.json "changeset", default: {}, null: false
     t.datetime "created_at", null: false
     t.string "author_name", null: false
+    t.integer "user_id"
     t.index ["api_token_id"], name: "index_revisions_on_api_token_id"
     t.index ["record_type", "record_id"], name: "index_revisions_on_record"
+    t.index ["user_id"], name: "index_revisions_on_user_id"
   end
 
   create_table "schedule_block_slots", force: :cascade do |t|
@@ -774,6 +777,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_180000) do
   add_foreign_key "recruiters", "companies"
   add_foreign_key "recruiters", "users", on_delete: :cascade
   add_foreign_key "revisions", "api_tokens"
+  add_foreign_key "revisions", "users", on_delete: :nullify
   add_foreign_key "schedule_block_slots", "schedule_blocks"
   add_foreign_key "schedule_block_slots", "talks"
   add_foreign_key "schedule_blocks", "conferences"

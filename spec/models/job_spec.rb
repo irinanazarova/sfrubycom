@@ -53,6 +53,26 @@ describe Job do
     end
   end
 
+  describe ".of_posting" do
+    let_it_be(:job) { create(:job, url: "https://www.example.com/careers/?gh_jid=1&utm_source=x") }
+
+    it "reads past the tracking and keeps the id of the posting" do
+      expect(described_class.of_posting("http://example.com/careers?ref=a&gh_jid=1")).to contain_exactly(job)
+      expect(described_class.of_posting("https://example.com/careers?gh_jid=2")).to be_empty
+    end
+
+    it "knows a posting of a board under each of its addresses" do
+      scanned = create(:job, url: "https://example.com/roles/rails", board_posting_id: "4012345")
+      expect(described_class.of_posting("https://boards.greenhouse.io/acme/jobs/4012345")).to contain_exactly(scanned)
+      expect(described_class.of_posting("https://job-boards.greenhouse.io/acme/jobs/1")).to contain_exactly(job)
+    end
+
+    it "keeps two postings of one page apart by the fragment" do
+      create(:job, url: "https://example.org/careers?utm_source=x#job-1")
+      expect(described_class.of_posting("https://example.org/careers?utm_source=x#job-2")).to be_empty
+    end
+  end
+
   describe "#valid?" do
     it "asks a live job for the details its card shows, a job under review for a company and a title, and an archived job only for its posting" do
       expect(build(:job, description: nil)).not_to be_valid

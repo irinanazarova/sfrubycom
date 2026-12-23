@@ -2,6 +2,7 @@ class Company < ApplicationRecord
   include Revisable
   include Sluggable
 
+  DOT_SEGMENT = %r{(?:\A|/)(?:\.|%2e){1,2}(?:/|\z)}i
   UNICORN_VALUATION_USD = 1_000_000_000
   FUNDING_STAGES = %w[pre_seed seed series_a series_b series_c_plus bootstrapped public acquired pe_owned].freeze
   GROWTH_STAGES = %w[seed early growth large].freeze
@@ -74,6 +75,15 @@ class Company < ApplicationRecord
 
   def owns_address?(email) = URI::MailTo::EMAIL_REGEXP.match?(email) && domains.map(&:domain).include?(email.split("@").last)
 
+  def may_post_from?(url)
+    address = URI(url.to_s)
+    return false if address.path.to_s.match?(DOT_SEGMENT)
+
+    owns_host?(address.host.to_s.downcase) || owns_board?(JobBoard.locate(url))
+  rescue URI::Error
+    false
+  end
+
   def cabinet_open? = recruiters.includes(:user).any?(&:active?)
 
   def hiring? = listed_jobs.any?
@@ -87,6 +97,15 @@ class Company < ApplicationRecord
   def funding_raised? = funding.to_s.start_with?("$")
 
   private
+
+  def owns_host?(host) = domains.any? { host == it.domain || host.end_with?(".#{it.domain}") }
+
+  def owns_board?(location)
+    return false unless location
+
+    owner = JobBoard.find_by(kind: location.kind, org: location.org)&.company
+    owner ? owner == self : slug.delete("-") == location.org.delete("-.")
+  end
 
   def logos_resizable
     {logo:, logo_on_dark:}.each { |name, file| errors.add(name, :not_resizable) if file.attached? && !file.variable? }
