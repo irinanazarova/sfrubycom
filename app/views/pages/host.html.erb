@@ -1,7 +1,7 @@
 <%# locals: () -%>
 
 <% provide :title, "Host the SF Ruby Meetup" %>
-<% provide :description, "How to host an SF Ruby meetup or Saturday hack day: venue requirements, format, what hosts get (speaker slot + 1-year jobs board access), and how to apply. Reach #{CommunityConfig.slack_members_count} Bay Area Ruby and Rails builders." %>
+<% provide :description, "How to host an SF Ruby meetup or Saturday hack day: venue requirements, format, what hosts get (a speaker slot and a year of featured jobs), and how to apply. Reach #{CommunityConfig.slack_members_count} Bay Area Ruby and Rails builders." %>
 <% apply_id = "host-apply" %>
 <% jobs_link = {link: "sfruby.com/jobs", href: jobs_path} %>
 
@@ -364,7 +364,7 @@
     <ul class="reasons">
       <% [
         {icon: "users", title: "Recruiting reach that converts", text: "70–100 senior Ruby/Rails engineers in your room for the evening. Past hosts have closed hires within weeks."},
-        {icon: "briefcase", title: "1 year on the job board", text: ["A full year of free job postings on ", jobs_link, ": your roles in front of the same audience that filled your meetup."]},
+        {icon: "briefcase", title: "1 year of featured jobs", text: ["Your Ruby roles are featured on ", jobs_link, " for a year after your meetup, in front of the same audience that filled it."]},
         {icon: "microphone", title: "A speaker slot for your team", text: "5 to 20 minutes on the agenda. A 5-minute welcome from a founder, a deep technical talk from a staff engineer, or anywhere between."},
         {icon: "speakerphone", title: "Brand on the SF Ruby map", text: "Your logo and story across our Slack (#{CommunityConfig.slack_members_count} members), Luma, newsletter, X/LinkedIn, and Hacker News. Long-term goodwill, not a one-night burst."}
       ].each do |reason| %>
@@ -436,7 +436,7 @@
           ["Organization & facilitation", " · MCs run the welcome, intros, and interest circles. We handle the timing."],
           ["Editing & publication", " · we edit your recording and publish to the SF Ruby YouTube channel within ~2 weeks."],
           ["Post-event coverage", " · next month's newsletter, a Slack recap, a permanent host card on sfruby.com."],
-          ["1 year of free job postings", [" · your open Ruby/Rails roles on ", jobs_link, "."]]
+          ["1 year of featured jobs", [" · your open Ruby/Rails roles, featured on ", jobs_link, "."]]
         ]}
       ].each do |side| %>
         <div>

@@ -18,10 +18,10 @@ class Job::Board
   Option = Data.define(:value, :name, :count, :selected)
   Facet = Data.define(:key, :options)
 
-  def self.normalize_query(query) = new([], filters: Rack::Utils.parse_query(query), sponsor_ids: []).query_string
+  def self.normalize_query(query) = new([], filters: Rack::Utils.parse_query(query), featured_company_ids: []).query_string
 
-  def initialize(jobs, filters: {}, sponsor_ids: Company.job_board_sponsors.ids)
-    @sponsor_ids = sponsor_ids.to_set
+  def initialize(jobs, filters: {}, featured_company_ids: Company.featured_on_job_board.ids)
+    @featured_company_ids = featured_company_ids.to_set
     @jobs = jobs.to_a.sort_by.with_index { |job, index| [pin_group(job), index] }
     @selected = FACETS.index_with { filters[it].to_s.split(VALUE_SEPARATOR).compact_blank.to_set }
     @salary_floor_thousand_usd = Integer(filters[SALARY_FACET].to_s, exception: false)
@@ -42,7 +42,7 @@ class Job::Board
 
   def filtered? = selected_count.positive? || terms.any?
 
-  def promoted?(job) = @sponsor_ids.include?(job.company_id) || job.featured?
+  def promoted?(job) = @featured_company_ids.include?(job.company_id) || job.featured?
 
   def facets
     @facets ||= FACETS.filter_map do |facet|
@@ -77,7 +77,7 @@ class Job::Board
   private
 
   def pin_group(job)
-    pinned = [@sponsor_ids.include?(job.company_id), job.entry_level?, job.featured?]
+    pinned = [@featured_company_ids.include?(job.company_id), job.entry_level?, job.featured?]
     pinned.index(true) || pinned.size
   end
 

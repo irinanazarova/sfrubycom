@@ -8,6 +8,7 @@ class Company < ApplicationRecord
   GROWTH_STAGES = %w[seed early growth large].freeze
   LOGO_SHAPES = %w[wide tall].freeze
   LOGO_CARD_MAX_SIZE_PX = [480, 224].freeze
+  HOST_FEATURING_PERIOD = 1.year
 
   has_one_attached :logo do |logo|
     logo.variant :card, resize_to_limit: LOGO_CARD_MAX_SIZE_PX, format: :webp, process: :later
@@ -52,6 +53,8 @@ class Company < ApplicationRecord
   scope :listed_startups, -> { ruby_products.and(spoke.or(where(startups_on_rails_interview: true))) }
   scope :demos_first, -> { order(Talk.joins(:video_chapter).where(Talk.arel_table[:company_id].eq(arel_table[:id])).arel.exists.desc, :id) }
   scope :job_board_sponsors, -> { where(id: Sponsorship.joins(:sponsor_tier).merge(SponsorTier.job_board).select(:company_id)) }
+  scope :recent_hosts, -> { where(id: Event.hosted.over.ended_since(HOST_FEATURING_PERIOD.ago).select(:host_company_id)) }
+  scope :featured_on_job_board, -> { job_board_sponsors.or(recent_hosts) }
 
   def self.industries = where.not(industry: nil).distinct.order(:industry).pluck(:industry)
 

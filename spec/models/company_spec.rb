@@ -105,6 +105,24 @@ describe Company do
     end
   end
 
+  describe ".featured_on_job_board" do
+    let(:now) { Time.zone.local(2026, 12, 22, 12) }
+
+    before { travel_to(now) }
+
+    it "has the job board sponsors, and the hosts for a year after their meetup" do
+      sponsor = create(:sponsorship).company
+      recent_host, past_host, upcoming_host, party_host = create_list(:company, 4)
+      create(:event, host_company: recent_host, starts_at: 11.months.ago(now))
+      create(:event, host_company: past_host, starts_at: 13.months.ago(now))
+      create(:event, host_company: upcoming_host, starts_at: 1.month.since(now))
+      create(:event, host_company: party_host, kind: "social", starts_at: 1.month.ago(now))
+      create(:sponsorship, sponsor_tier: create(:sponsor_tier, job_board: false))
+
+      expect(described_class.featured_on_job_board).to contain_exactly(sponsor, recent_host)
+    end
+  end
+
   describe "#may_post_from?" do
     let(:company) { create(:company, slug: "good-co") }
 
