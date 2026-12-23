@@ -34,7 +34,7 @@
   <section class="section">
     <h2 class="heading text-section-title">Sign out</h2>
     <p class="text text-body">You are signed in as <%= current_user.email %>.</p>
-    <%= button_to "Sign out", auth_sign_out_path, method: :delete, class: "button button-secondary" %>
+    <%= button_to "Sign out", auth_sign_out_path, method: :delete, class: "button button-secondary", form: {data: {allowed_in_view: true}} %>
   </section>
 
   <section class="section">

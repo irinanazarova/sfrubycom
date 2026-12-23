@@ -33,5 +33,5 @@
 
 <div class="banner" role="status" data-view-only="<%= t(".refused") %>">
   <p class="text text-body-sm">You see the site as <strong><%= user.name %></strong>, view only. <span data-view-only-refusal></span></p>
-  <%= button_to "Stop", impersonation_path, method: :delete, class: "button button-secondary", data: {turbo: false} %>
+  <%= button_to "Stop", impersonation_path, method: :delete, class: "button button-secondary", data: {turbo: false}, form: {data: {allowed_in_view: true}} %>
 </div>

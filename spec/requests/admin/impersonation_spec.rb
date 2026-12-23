@@ -87,9 +87,31 @@ describe "/admin/impersonation", :signed_in do
       end
     end
 
+    it "refreshes the page after a refused form in a frame" do
+      put "/my/jobs/#{candidate.job.slug}/marks/saved", headers: {"Turbo-Frame" => "marks", "Accept" => "text/vnd.turbo-stream.html"}
+
+      expect(response.media_type).to eq("text/vnd.turbo-stream.html")
+      expect(flash[:alert]).to be_present
+    end
+
     it "keeps its record in Avo" do
-      expect { delete "/admin/resources/impersonations/#{Impersonation.last.id}" }.not_to change(Impersonation, :count)
-      expect(response).to have_http_status(:forbidden)
+      impersonation = Impersonation.last
+      requests = [
+        -> { post "/admin/resources/impersonations", params: {impersonation: {organizer_name: "Somebody Else"}} },
+        -> { patch "/admin/resources/impersonations/#{impersonation.id}", params: {impersonation: {organizer_name: "Somebody Else"}} },
+        -> { delete "/admin/resources/impersonations/#{impersonation.id}" }
+      ]
+
+      requests.each do |request|
+        expect { request.call }.not_to change { Impersonation.pluck(:id, :organizer_name) }
+        expect(response).to have_http_status(:forbidden)
+      end
+    end
+
+    it "shows the not found page for a change to an unknown address" do
+      post "/nobody-here"
+
+      expect(response).to have_http_status(:not_found)
     end
 
     it "keeps the admin panel for the admin" do

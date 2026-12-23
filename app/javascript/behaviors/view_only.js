@@ -2,7 +2,7 @@ export default {
   connect(element) {
     const refuse = (event) => {
       const method = event.submitter?.getAttribute("formmethod") ?? event.target.getAttribute("method") ?? "get"
-      if (method.toLowerCase() === "get" || element.contains(event.target)) return
+      if (method.toLowerCase() === "get" || event.target.matches("[data-allowed-in-view]")) return
 
       event.preventDefault()
       event.stopImmediatePropagation()

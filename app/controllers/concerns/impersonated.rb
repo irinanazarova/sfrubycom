@@ -23,9 +23,13 @@ module Impersonated
   def may_impersonate?(person) = UserPolicy.new(person, user: signed_in_user).apply(:impersonate?)
 
   def refuse_change
-    alert = impersonation ? t("impersonations.view_only", name: impersonation.user.name) : t("impersonations.ended")
+    flash[:alert] = impersonation ? t("impersonations.view_only", name: impersonation.user.name) : t("impersonations.ended")
     session.delete(:impersonation_id) unless impersonation
 
-    redirect_back_or_to root_path, allow_other_host: false, status: :see_other, alert:
+    if turbo_frame_request?
+      render turbo_stream: turbo_stream.refresh(request_id: nil)
+    else
+      redirect_back_or_to root_path, allow_other_host: false, status: :see_other
+    end
   end
 end
