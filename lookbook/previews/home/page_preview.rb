@@ -20,7 +20,8 @@ module Home
           build_sponsor_tier("Organizers", organizers: true, sponsors: [["Evil Martians", "tall"]]),
           build_sponsor_tier("Ruby Sponsors", sponsors: [["Buildkite"], ["Typesense"], ["WorkOS"]])
         ],
-        skyline: build_skyline, crowd: [],
+        skyline: build_skyline, crowd: [], lowest_sponsorship_usd: 4000,
+        shortlist: build_shortlist, latest_post: build_post, latest_recording: build_recording(talks: [["Autoloading in Rails", ["Ben Sheldon"], "GitHub", 275]]),
         recap_conference: recap, recap_videos: [
           build_talk_video("Why start a new company on Rails (and AI) today", speaker: "Irina Nazarova", company: "Evil Martians", kind: "keynote"),
           build_talk_video("Ruby for AI and AI for Ruby", speaker: "Vladimir Dementyev", company: "Evil Martians", youtube_id: "vZxMkzulpXg", duration_seconds: 2369)

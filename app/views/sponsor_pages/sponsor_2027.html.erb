@@ -390,8 +390,8 @@
     <% end %>
   </ul>
   <div class="actions">
-    <% if (lowest_price_usd = priced_packages.map(&:price_usd).min) %>
-      <a href="#tiers" class="action px-btn px-btn--gold px-font text-pixel-9 tap-press">See packages from <%= number_to_currency(lowest_price_usd, precision: 0) %></a>
+    <% if (lowest_sponsorship_usd = @conference.lowest_sponsorship_usd) %>
+      <a href="#tiers" class="action px-btn px-btn--gold px-font text-pixel-9 tap-press">See packages from <%= number_to_currency(lowest_sponsorship_usd, precision: 0) %></a>
     <% end %>
     <button type="button" class="action px-btn px-btn--white px-font text-pixel-9 tap-press" commandfor="<%= inquiry_id %>" command="show-modal">Discuss your hiring goals</button>
   </div>

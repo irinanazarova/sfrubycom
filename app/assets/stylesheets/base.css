@@ -69,10 +69,6 @@
     color: var(--color-text);
     font-family: var(--font-sans);
     font-weight: var(--font-body-weight);
-
-    @media (width < 64rem) {
-      padding-bottom: var(--height-tabbar-clearance);
-    }
   }
 
   .shell-main {

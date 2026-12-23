@@ -62,6 +62,35 @@ describe Video::Playlist do
     end
   end
 
+  describe "#playing?" do
+    it "marks only the row that a visitor chose, also when rows start at the same second" do
+      recording = create(:video, recorded_on: Date.new(2026, 12, 15))
+      create(:video_chapter, video: recording, position: 0, start_second: 0)
+      create(:video_chapter, video: recording, position: 1, start_second: nil)
+
+      expect(playlist.rows).to all(satisfy do |row|
+        choice = described_class.new(Video.includes(chapters: :talk), filters: playlist.params_to_play(row).transform_values(&:to_s))
+        choice.rows.select { choice.playing?(it) } == [row]
+      end)
+    end
+
+    it "plays the first row at that second for a link without a part" do
+      first_talk = create(:video_chapter, video: create(:video, youtube_id: "december001"), position: 0, start_second: 0)
+      filters["v"] = "december001"
+
+      expect(playlist.playing.chapter).to eq(first_talk)
+    end
+
+    ["-1", "7", "9" * 30].each do |part|
+      it "plays the first row at that second for the unknown part #{part}" do
+        first_talk = create(:video_chapter, video: create(:video, youtube_id: "december001"), position: 0, start_second: 0)
+        filters.merge!("v" => "december001", "part" => part)
+
+        expect(playlist.playing.chapter).to eq(first_talk)
+      end
+    end
+  end
+
   describe "#categories" do
     it "counts the rows of each category that has any, in a fixed order" do
       expect(playlist.categories.map { [it.key, it.count] }).to eq([["studio", 1], ["meetups", 2], ["openmic", 1], ["keynotes", 1]])

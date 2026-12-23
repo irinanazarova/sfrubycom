@@ -6,7 +6,12 @@ class HomeController < ApplicationController
     @ticket_tier = @conference&.current_ticket_tier
     @sponsored_conference = Conference.sponsored.latest
     @ticker_tiers = @sponsored_conference ? ticker_tiers(@sponsored_conference) : SponsorTier.none
-    @skyline = Job::Skyline.new(Job.listed.select(:id, :company_id, :title, :entry_level).includes(:company))
+    listed_jobs = Job.listed.newest_first.select(:id, :company_id, :title, :entry_level, :slug, :location).includes(:company).to_a
+    @skyline = Job::Skyline.new(listed_jobs)
+    @shortlist = Job::Shortlist.new(listed_jobs)
+    @latest_post = Post.published.newest_first.first
+    @latest_recording = Video.meetup_recordings.newest_first.includes(chapters: {talk: {speakers: [:person, :company]}}).first
+    @lowest_sponsorship_usd = @conference&.lowest_sponsorship_usd
     @recap_conference = Conference.find_by(year: RECAP_YEAR)
     @recap_videos = @recap_conference ? recap_videos(@recap_conference) : Video.none
     @next_meetup = Event.next_meetup

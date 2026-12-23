@@ -209,4 +209,31 @@ describe "Home" do
       expect(page).to have_current_path("/jobs?company=chime")
     end
   end
+
+  it "previews the sponsorship, the new jobs, the latest post and the latest recording above the recap" do
+    create(:sponsor_package, conference:, price_usd: 4_000)
+    create(:job, title: "Staff Engineer", slug: "staff-engineer")
+    create(:job, title: "New Grad Engineer", slug: "new-grad-engineer")
+    create(:post, title: "December at Sentry", slug: "december-at-sentry", published_at: 1.day.ago)
+    chapter = create(:video_chapter, video: create(:video), start_second: 90, talk: create(:talk, title: "Autoloading in Rails"))
+
+    visit "/"
+
+    expect(page.all("section[id]").pluck(:id) & %w[sponsor newest-jobs latest-post latest-recording recap]).to eq(%w[sponsor newest-jobs latest-post latest-recording recap])
+    within("#sponsor") { expect(page).to have_link("See packages from $4,000", href: "/sponsors") }
+    within("#newest-jobs") do
+      expect(page).to have_link("Staff Engineer", href: "/jobs#staff-engineer")
+      expect(page).to have_link("New Grad Engineer", href: "/jobs#new-grad-engineer")
+      expect(page).to have_link("All entry-level jobs", href: "/jobs?level=entry")
+    end
+    within("#latest-post") { expect(page).to have_link("December at Sentry", href: "/blog/december-at-sentry") }
+    within("#latest-recording") { expect(page).to have_link("Autoloading in Rails", href: chapter.watch_url) }
+  end
+
+  it "leaves out the bands without records" do
+    visit "/"
+
+    expect(page).to have_css("#sponsor", text: /Become a sponsor/i)
+    expect(page).to have_no_css("#newest-jobs, #latest-post, #latest-recording")
+  end
 end

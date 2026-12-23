@@ -55,6 +55,10 @@
       user-select: none;
       -webkit-touch-callout: none;
 
+      @media (width < 24rem) {
+        flex-basis: auto;
+      }
+
       &:focus-visible {
         outline-offset: calc(-1 * var(--focus-ring-width));
       }
@@ -68,6 +72,10 @@
       padding: var(--padding-tab-block) var(--padding-tab-inline);
       line-height: 1;
       transition: background-color 150ms, color 150ms;
+
+      @media (width < 24rem) {
+        padding-inline: 0;
+      }
 
       &:is([aria-current="page"] *, [data-active="true"]) {
         background-color: oklch(from var(--color-brand) l c h / 0.14);

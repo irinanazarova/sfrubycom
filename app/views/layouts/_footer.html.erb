@@ -11,6 +11,10 @@
       margin-inline: auto;
       padding: var(--padding-footer-block) var(--padding-header-inline);
 
+      @media (width < 64rem) {
+        padding-bottom: calc(var(--padding-footer-block) + var(--height-tabbar-clearance));
+      }
+
       @media (width >= 40rem) {
         padding-inline: var(--padding-header-inline-sm);
       }

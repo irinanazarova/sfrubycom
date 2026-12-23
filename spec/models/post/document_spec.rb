@@ -90,4 +90,14 @@ describe Post::Document do
       expect(document.to_html(base_url: "https://sfruby.com/")).to include('href="https://sfruby.com/jobs"', 'src="https://sfruby.com/us.jpg"', 'href="https://example.com"')
     end
   end
+
+  describe "#video_cover?" do
+    it "is true only when the cover comes from a video" do
+      video = "[Talk](https://youtu.be/8YZKBtf2a_w)"
+
+      expect(described_class.new(video)).to be_video_cover
+      expect(described_class.new("#{video}\n\n![Us](/us.jpg)")).not_to be_video_cover
+      expect(described_class.new("Hello")).not_to be_video_cover
+    end
+  end
 end

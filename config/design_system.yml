@@ -254,7 +254,7 @@ spacing:
         "--width-island": The floating island of an island button, on phones
         "--width-island-wide": The floating island of an island button, from 48rem
         "--height-sprite-icon": A pixel sprite beside a line of text (the heart, the ticket, the briefcase of /about and /scholarship)
-        "--width-sprite-column": The column of the sprites in a list, so the texts beside sprites of different widths line up (/scholarship)
+        "--width-sprite-column": The column of the sprites in a list, so the texts beside sprites of different widths line up (/scholarship, /about)
         "--size-timeline-step": The numbered circle of a step in a timeline (/host)
         "--width-evening-time": The column of the start times in an evening schedule (/host)
         "--height-organizer-logo": The organizer's logo on /about
@@ -690,7 +690,7 @@ layout:
         "--height-dropdown": The tallest a dropdown panel gets before it scrolls
         "--height-lightbox-image": The tallest an image gets in the lightbox
         "--height-filters": The tallest the sticky filter sidebar of the job board gets, so it scrolls on its own under the header
-        "--height-tabbar-clearance": The space that a page keeps under its content
+        "--height-tabbar-clearance": The space that the footer keeps under its content
           for the floating mobile tab bar
         "--height-sheet": The tallest a bottom sheet gets before it scrolls
 effects:

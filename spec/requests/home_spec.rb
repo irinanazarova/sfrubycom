@@ -19,6 +19,9 @@ describe "/" do
         create(:video_chapter, talk:, video: create(:video, :conference_talk, conference: recap, duration_seconds: 1500))
         create(:event, starts_at: 1.week.from_now)
         create(:job)
+        create(:job, title: "New Grad Engineer")
+        create(:post)
+        create(:video, :with_chapters)
         create(:cloud_card, :with_sprite, team: create(:conference_team, conference: recap))
       end
 
@@ -32,6 +35,20 @@ describe "/" do
       request
 
       expect(response.body).to include("8:05 PM")
+    end
+
+    context "when the last conference is over and the next has no record" do
+      before { create(:conference, year: 2027, starts_on: Date.new(2027, 9, 9), ends_on: Date.new(2027, 9, 9)) }
+
+      it "sells its sponsorship until its last day" do
+        travel_to Time.utc(2027, 9, 9, 20)
+        get "/index.md"
+        expect(response.body).to include("## Sponsor 2027")
+
+        travel_to Time.utc(2027, 9, 11)
+        get "/index.md"
+        expect(response.body).not_to include("## Sponsor 2027")
+      end
     end
 
     context "without a conference" do
@@ -51,12 +68,31 @@ describe "/" do
         end
         create_list(:event, n, starts_at: 1.week.from_now)
         create_list(:job, n)
+        create_list(:post, n)
+        recording = create(:video, recorded_on: Date.new(2026, 12, 1) + n)
+        create_list(:video_chapter, n, video: recording).each { create(:talk_speaker, talk: it.talk, company: create(:company)) }
         create_list(:conference_team, n, conference:).each { create(:cloud_card, :with_sprite, team: it) }
       end
 
       specify do
         expect { get "/" }.to perform_constant_number_of_queries
       end
+    end
+  end
+end
+
+describe "/index.md" do
+  describe "GET /" do
+    let(:request) { get "/index.md" }
+
+    it "gives agents the new jobs, the latest post and the latest recording" do
+      job = create(:job, title: "Staff Engineer")
+      post = create(:post, published_at: 1.day.ago)
+      chapter = create(:video_chapter, video: create(:video), start_second: 90)
+
+      request
+
+      expect(response.body).to include("[Staff Engineer]", "/jobs##{job.slug}", "/blog/#{post.slug}.md", chapter.watch_url)
     end
   end
 end
