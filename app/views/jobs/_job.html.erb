@@ -1,4 +1,4 @@
-<%# locals: (job:, promoted:, marks: nil) -%>
+<%# locals: (job:, promoted:, marks: nil, introduction: nil) -%>
 
 <style scoped>
   @layer components {
@@ -292,6 +292,22 @@
       margin: 0;
     }
 
+    .own-marks {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 var(--gap-card-compact);
+    }
+
+    .introduce {
+      color: var(--color-brand);
+      font-weight: var(--font-weight-semibold);
+
+      &:hover {
+        color: var(--color-brand-hover);
+      }
+    }
+
     .posting {
       display: inline-flex;
       align-items: center;
@@ -378,7 +394,14 @@
     </details>
 
     <% if marks %>
-      <div class="own-marks"><%= render "job_marks/marks", job:, marks: %></div>
+      <div class="own-marks">
+        <%= render "job_marks/marks", job:, marks: %>
+        <% if introduction %>
+          <a href="<%= my_introductions_path %>" class="introduce text-body-sm">You asked us to introduce you</a>
+        <% else %>
+          <a href="<%= new_my_job_introduction_path(job) %>" class="introduce text-body-sm">Introduce me to <%= company.name %></a>
+        <% end %>
+      </div>
     <% end %>
   </div>
 </article>

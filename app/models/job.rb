@@ -38,6 +38,7 @@ class Job < ApplicationRecord
   belongs_to :replaced_by, class_name: "Job", optional: true
   has_many :replaced_jobs, class_name: "Job", foreign_key: :replaced_by_id, inverse_of: :replaced_by, dependent: :nullify
 
+  has_many :introductions, dependent: :nullify
   has_many :marks, class_name: "JobMark", dependent: :delete_all, inverse_of: :job
 
   enum :status, STATUSES.index_with(&:itself), default: "pending_review", validate: true

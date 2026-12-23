@@ -24,6 +24,7 @@ class Company < ApplicationRecord
   has_many :open_source_projects, -> { order(:position) }, dependent: :delete_all, inverse_of: :company
   has_many :sponsorships, dependent: :delete_all
   has_many :jobs, dependent: :destroy
+  has_many :introductions, dependent: :destroy
   has_many :job_boards, dependent: :nullify
   has_many :conference_teams, class_name: "Conference::Team", dependent: :destroy
   has_many :news_items, dependent: :nullify

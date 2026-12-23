@@ -306,7 +306,7 @@
         <% if results.any? %>
           <ol class="list">
             <% results.each do |job| %>
-              <li><%= render "jobs/job", job:, promoted: @board.promoted?(job), marks: (@marks_by_job_id.fetch(job.id, []) if @marks_by_job_id) %></li>
+              <li><%= render "jobs/job", job:, promoted: @board.promoted?(job), marks: (@marks_by_job_id.fetch(job.id, []) if @marks_by_job_id), introduction: @introductions_by_job_id&.fetch(job.id, nil) %></li>
             <% end %>
           </ol>
         <% else %>

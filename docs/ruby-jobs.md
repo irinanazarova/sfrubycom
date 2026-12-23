@@ -58,7 +58,7 @@ New columns: `jobs.tracking_query`, `jobs.live_at`, `jobs.ruby_requirement`, `co
 
 **Job tools.** A signed-in person saves a job or marks it as applied on `/jobs`. An alert keeps the filters of the page. Each morning one job per alert locks it, takes the listed jobs whose `live_at` is between `covered_until` and now, filters them with `Job::Board`, moves `covered_until`, and sends the email when there are jobs. A new alert starts at its creation. `live_at` changes only when a job turns live. So a job that is gone from its board on the morning after it turned live, and comes back later, is in no alert.
 
-**Introductions.** The person writes a line on a job, chooses one of their confirmed addresses for the company, chooses whether to share attendance, sees the page that the company will see, and sends it. The company sees the profile as it is on the day it looks, and the page says so.
+**Introductions.** The person writes a line on a job, chooses one of their confirmed addresses for the company, chooses whether to share the number of events, reads what the company will get, and sends it. The address must still be confirmed on the day the introduction goes out.
 
 ```
 requested ──pass on──▶ passed_on ──withdraw──▶ withdrawn
