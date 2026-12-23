@@ -34,7 +34,7 @@
   <h1 class="sr-only"><%= @profile.user.name %></h1>
   <% if @profile.user == current_user %>
     <p class="owner text-body-sm">
-      <%= @profile.published? ? "This page is public." : "Only you can see this page." %>
+      <%= @profile.published? ? "This page is public." : "This page is not public." %>
       <a href="<%= my_profile_path %>" class="link">Edit your profile</a>
     </p>
   <% end %>

@@ -53,7 +53,7 @@
       <% if (marks = @marks_by_kind[kind]) %>
         <%= render "my/jobs/job_rows", marks: %>
       <% else %>
-        <p class="hint text-body-sm">Nothing here yet. Mark a role on the <a href="<%= jobs_path %>" class="link">job board</a>. Only you see your marks.</p>
+        <p class="hint text-body-sm">Nothing here yet. Mark a role on the <a href="<%= jobs_path %>" class="link">job board</a>. No company sees your marks.</p>
       <% end %>
     </section>
   <% end %>

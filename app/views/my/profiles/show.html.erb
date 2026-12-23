@@ -53,7 +53,7 @@
       <% if @profile.published_in_database %>
         Your profile is public: <a href="<%= profile_path(@profile.handle_in_database) %>" class="link"><%= AppConfig.canonical_host %><%= profile_path(@profile.handle_in_database) %></a>.
       <% else %>
-        Only you see this now. Publish it below when it looks right.
+        Your profile is not public yet. Publish it below when it looks right.
       <% end %>
       <% unless @profile.shows_attendance_in_database %>The events are hidden from others until you turn them on.<% end %>
     </p>
