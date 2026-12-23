@@ -35,8 +35,6 @@ class Conference < ApplicationRecord
 
   def self.latest = order(:starts_on).last
 
-  def over? = ends_on < local_today
-
   def held_on = starts_on
 
   def over?(now = Time.current) = ends_on < now.in_time_zone(time_zone).to_date
