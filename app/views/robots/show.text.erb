@@ -1,12 +1,14 @@
 User-agent: *
 <% if on_canonical_host? %>
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
-Allow: /
+Allow: /jobs?level=entry$
+Allow: /jobs?level=entry&utm_
+Allow: /jobs?utm_
+Disallow: /jobs?
 Disallow: /admin
 Disallow: /api
 Disallow: /dev
-Disallow: /jobs?
-Allow: /jobs?level=entry$
+Allow: /
 
 Sitemap: <%= canonical_url(sitemap_path) %>
 <% else %>
