@@ -45,6 +45,15 @@ describe "Jobs" do
     end
   end
 
+  it "features the entry-level role of a sponsor" do
+    create(:job, company: hudu, title: "Software Engineer, New Grad")
+    create(:sponsorship, company: hudu)
+
+    visit "/jobs"
+
+    within("article", text: "Software Engineer, New Grad") { expect(page).to have_text("ENTRY LEVEL").and have_text("FEATURED") }
+  end
+
   it "marks a job as applied and sets up an alert" do
     user = create(:user)
     sign_in_as(user)
