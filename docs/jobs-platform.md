@@ -27,6 +27,10 @@ A `JobBoard` is one board on one applicant tracking system: its kind (`greenhous
 
 `scanned_at` is the time of the last answer from the board, and `failed_at` the time of the last failure. A board that keeps failing usually means that the company moved to another tracking system or closed.
 
+### Tracking params
+
+`Job#url` is the address of the posting: the scan and the link check read it. `Job#apply_url` is the link that the page shows. It adds `utm_source=sfruby`, or the `tracking_query` of the job (Avo, or `bin/sfruby update jobs <slug> tracking_query=...`). The default does not replace a param that the address already has; the `tracking_query` of the job does. Do not put tracking params in the URL.
+
 ### Closed postings
 
 A live job whose posting is gone leaves `/jobs`, the "Hiring" badges and the job counts at once (`Job.listed`), and returns when the posting does. The scan marks the jobs on the boards that it reads. `Job::LinkCheck` marks the others: a link that answers 404 or 410 is gone. A board whose API answers 404 or 410 is gone with all its postings. No other failure hides a job. Some sites do not tell that a role closed: they answer 200 (SerpApi, Notion), redirect to another page (GitHub, Omnissa) or refuse the request. Check these by hand. In Avo, the "Posting gone, hidden from /jobs" filter lists the marked jobs, to archive them.

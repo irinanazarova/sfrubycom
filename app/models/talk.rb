@@ -25,7 +25,9 @@ class Talk < ApplicationRecord
 
   def display_abstract = published(cfp_abstract) || description
 
-  def held_on = event&.local_date || conference.starts_on
+  def gathering = event || conference
+
+  delegate :held_on, to: :gathering
 
   def speaker_names = speakers.map { it.person.name }
 

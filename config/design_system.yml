@@ -400,8 +400,6 @@ colors:
         "--color-tier-community": The heading of the community sponsor tier
         "--color-tier-emerald": The heading of the Emerald tier
         "--color-tier-muted": The heading of the travel and media tiers
-        "--color-package-available": The "Available" badge of a sponsor package on sale with a slot left
-        "--color-package-available-surface": The background of that badge
         "--color-salary": The salary of a job
         "--color-funding": The amount a startup raised, on its card
         "--color-glow": A soft white light (the spotlight behind a sprite)

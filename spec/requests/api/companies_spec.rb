@@ -93,7 +93,7 @@ describe "/api/companies" do
 
     specify do
       is_expected.to have_http_status(:ok)
-      expect(response.parsed_body.sole).to include("action" => "update", "api_token_name" => api_token.name)
+      expect(response.parsed_body.sole).to include("action" => "update", "author_name" => api_token.name)
     end
   end
 end

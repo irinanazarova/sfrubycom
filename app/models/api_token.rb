@@ -4,7 +4,7 @@ class ApiToken < ApplicationRecord
   LAST_USED_RESOLUTION = 1.minute
 
   belongs_to :user
-  has_many :revisions, dependent: :restrict_with_error
+  has_many :revisions, dependent: :nullify
 
   validates :name, :token_digest, presence: true
 
