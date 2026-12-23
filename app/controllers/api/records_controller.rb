@@ -9,16 +9,19 @@ class Api::RecordsController < Api::BaseController
   class_attribute :model
   class_attribute :key_attribute, default: :id
   class_attribute :writable_attributes, default: []
+  class_attribute :hidden_attributes, default: []
+
+  def self.visible_attributes = model.column_names - hidden_attributes.map(&:to_s)
 
   before_action :set_record, only: %i[show update revisions]
   before_action :reject_unknown_attributes, :reject_malformed_values, only: %i[create update]
 
   def index
-    render json: model.where(request.query_parameters.slice(*model.column_names)).order(:id).limit(limit).offset(offset)
+    render json: model.where(request.query_parameters.slice(*self.class.visible_attributes)).order(:id).limit(limit).offset(offset), only: self.class.visible_attributes
   end
 
   def show
-    render json: @record
+    render json: @record, only: self.class.visible_attributes
   end
 
   def create
@@ -31,7 +34,7 @@ class Api::RecordsController < Api::BaseController
   end
 
   def revisions
-    render json: @record.revisions.newest_first.includes(:api_token).as_json(only: %i[id action changeset created_at], methods: :api_token_name)
+    render json: @record.revisions.newest_first.as_json(only: %i[id action changeset created_at author_name])
   end
 
   private
@@ -82,7 +85,7 @@ class Api::RecordsController < Api::BaseController
 
   def save_and_render(record, status:)
     if record.save_with_revision(api_token:)
-      render json: record, status:
+      render json: record, only: self.class.visible_attributes, status:
     else
       render json: {errors: record.errors.group_by_attribute.transform_values { it.map(&:full_message) }}, status: :unprocessable_content
     end

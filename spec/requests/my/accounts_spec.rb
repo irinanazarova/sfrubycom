@@ -1,0 +1,30 @@
+require "rails_helper"
+
+describe "/my/account", :signed_in do
+  describe "GET /" do
+    let(:request) { get "/my/account" }
+
+    it { is_expected.to have_http_status(:ok) }
+  end
+
+  describe "DELETE /" do
+    let(:params) { {user_id: user.id} }
+    let(:request) { delete "/my/account", params: }
+
+    specify do
+      user
+      expect { request }.to change(User, :count).by(-1)
+      is_expected.to redirect_to("/")
+
+      get "/my/account"
+      expect(response).to redirect_to("/auth/sign_in")
+    end
+
+    it "keeps the account when the page was open for another one" do
+      params[:user_id] = create(:user).id
+
+      expect { request }.not_to change(User, :count)
+      expect(flash[:alert]).to be_present
+    end
+  end
+end

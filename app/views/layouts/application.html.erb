@@ -45,14 +45,14 @@
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
     <%= yield :page_modules %>
-    <% if AppConfig.plausible_domain && on_canonical_host? %>
+    <% if AppConfig.plausible_domain && on_canonical_host? && !impersonation %>
       <script defer data-domain="<%= AppConfig.plausible_domain %>" src="https://plausible.io/js/script.file-downloads.hash.outbound-links.pageview-props.tagged-events.js"></script>
     <% end %>
   </head>
 
   <body class="shell">
     <a href="#main" class="skip-link">Skip to content</a>
-    <%= render "layouts/header", conference: Conference.upcoming, dark_hero: !content_for?(:light_top) %>
+    <%= render "layouts/header", conference: Conference.upcoming, dark_hero: !content_for?(:light_top), account_page: account_page(current_user) %>
     <div id="flash"><%= render "layouts/flash" %></div>
 
     <main id="main" class="shell-main" tabindex="-1">
@@ -60,6 +60,7 @@
     </main>
 
     <%= render "layouts/footer" %>
-    <%= render "layouts/tab_bar" %>
+    <%= render "layouts/impersonation", user: current_user if impersonation && current_user == impersonation.user %>
+    <%= render "layouts/tab_bar", account_page: account_page(current_user) %>
   </body>
 </html>

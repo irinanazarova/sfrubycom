@@ -1,4 +1,4 @@
-<%# locals: () -%>
+<%# locals: (account_page: nil) -%>
 
 <% here = request.path.delete_suffix("/").presence || "/" %>
 <% active = ->(href) { (href == "/") ? here == "/" : here.start_with?(href) } %>
@@ -8,7 +8,8 @@
   ["Blog", "/blog", "pencil-simple"],
   ["Startups", "/startups", "rocket-launch"],
   ["Sponsor", "/sponsor-2027", "hand-heart"],
-  ["About", "/about", "info"]
+  ["About", "/about", "info"],
+  *([[*account_page, "user"]] if account_page)
 ] %>
 <% more_active = more_items.any? { |_, href, _| active.(href) } %>
 

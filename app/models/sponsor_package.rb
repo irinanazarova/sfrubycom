@@ -18,7 +18,7 @@ class SponsorPackage < ApplicationRecord
 
   def sold_out? = slots.present? && slots_claimed >= slots
 
-  def available? = on_sale? && !sold_out?
+  def available? = on_sale? && !sold_out? && !conference.over?
 
   def payable_online? = payment_url.present? && available?
 

@@ -17,6 +17,14 @@ describe "/blog" do
       expect(response.body).not_to include("Not yet")
     end
 
+    it "lists no draft to an organizer either" do
+      create(:post, :draft, title: "Not yet")
+      sign_in(create(:user, :admin))
+
+      is_expected.to have_http_status(:ok)
+      expect(response.body).not_to include("Not yet")
+    end
+
     context "N+1", :n_plus_one do
       populate { |n| create_list(:post, n) }
 

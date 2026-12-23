@@ -2,12 +2,30 @@ production:
   luma_sync:
     class: LumaSyncJob
     schedule: every hour at minute 5
+  check_ins_import:
+    class: CheckInsImportJob
+    schedule: every hour at minute 45
   repositories_sync:
     class: RepositoriesSyncJob
     schedule: every hour at minute 25
   job_board_scan:
     class: JobBoardScanJob
     schedule: every day at 6:23am America/Los_Angeles
+  job_alerts:
+    class: JobAlertsJob
+    schedule: every day at 8:07am America/Los_Angeles
+  feedback_requests:
+    class: FeedbackRequestsJob
+    schedule: every day at 10:07am America/Los_Angeles
+  recruiter_summaries:
+    class: RecruiterSummariesJob
+    schedule: every day at 8:22am America/Los_Angeles
+  introduction_outcome_requests:
+    class: IntroductionOutcomeRequestsJob
+    schedule: every day at 10:37am America/Los_Angeles
+  product_review_email:
+    class: ProductReviewEmailJob
+    schedule: every monday at 8:37am America/Los_Angeles
   uploads_backup:
     class: UploadsBackupJob
     schedule: every day at 3:41am America/Los_Angeles

@@ -1,22 +1,17 @@
 <%# locals: () -%>
 
 <% provide :title, "Scholarship Program - San Francisco Ruby Conference 2026" %>
-<% provide :description, "Free tickets to the San Francisco Ruby Conference 2026 for students learning Ruby. Recent grads and career changers are welcome to apply too." %>
+<% provide :description, scholarship_closed? ? "Applications for the 2026 scholarship are closed. How the free student ticket program of the San Francisco Ruby Conference works." :
+  "Free tickets to the San Francisco Ruby Conference 2026 for students learning Ruby. Recent grads and career changers are welcome too." %>
 <% application_url = CommunityConfig.scholarship_application_url %>
 <% email = CommunityConfig.conference_email %>
 <% days_left = ((scholarship_deadline - Time.current) / 1.day).floor %>
-<% deadline_status = if scholarship_closed?
-  "applications are now closed"
-elsif days_left.positive?
-  "#{pluralize(days_left, "day")} left"
-else
-  "closing today"
-end %>
+<% deadline_status = days_left.positive? ? "#{pluralize(days_left, "day")} left" : "closing today" %>
 <% faq_items = [
-  {question: "Who can apply?", answer: "The program is for students first: high school, college, or bootcamp. Recent grads, career changers, and self-taught developers are welcome to apply too."},
+  {question: "Who can apply?", answer: "#{"Applications for 2026 are closed. " if scholarship_closed?}The program is for students first: high school, college, or bootcamp. Recent grads, career changers, and self-taught developers are welcome too."},
   {question: "Do I need Ruby experience?", answer: "No. Many scholars have never written a line of Ruby. Curiosity is enough."},
   {question: "What does the scholarship cover?", answer: "A free ticket to all three days of the conference, November 10–12, 2026 at SFJAZZ. Travel, lodging, and meals are not included."},
-  {question: "When will I hear back?", answer: "We review applications as they come in and reply to everyone within a few days of the deadline, #{scholarship_deadline_text}."},
+  {question: "When will I hear back?", answer: scholarship_closed? ? "Applications for 2026 closed on #{scholarship_deadline_text}." : "We review applications as they come in and reply to everyone within a few days of the deadline, #{scholarship_deadline_text}."},
   {question: "Do I need to live in the U.S.?", answer: "No. You can apply from anywhere, as long as you can be in San Francisco for the conference."},
   {question: "I'll need a U.S. visa to attend. Can you help?", answer: "Unfortunately, we're unable to support the visa process this year, including invitation letters. You're welcome to apply from outside the U.S. if you can already travel here, for example with a valid U.S. visa or through the Visa Waiver Program (ESTA)."},
   {question: "I have accessibility needs. Can you accommodate them?", answer: "Yes. Tell us in your application and we'll do our best."},
@@ -202,7 +197,7 @@ end %>
   <section aria-labelledby="program-title">
     <h2 id="program-title" class="heading px-font text-pixel-title">The Program</h2>
     <div class="panel px-card">
-      <p class="text text-body">The scholarship gives students a free ticket to the San Francisco Ruby Conference 2026. Recent grads, career changers, and self-taught developers are welcome to apply too. No Ruby experience needed. Ruby is a programming language, similar in spirit to Python or JavaScript, and a lot of well-known startups are built on it.</p>
+      <p class="text text-body">The scholarship gives students a free ticket to the San Francisco Ruby Conference 2026. Recent grads, career changers, and self-taught developers are welcome too. No Ruby experience needed. Ruby is a programming language, similar in spirit to Python or JavaScript, and a lot of well-known startups are built on it.</p>
       <p class="text text-body">Come hear the talks, meet the engineers and founders building with Ruby, and find your people.</p>
     </div>
   </section>
@@ -242,18 +237,24 @@ end %>
     <div class="panel px-card">
       <ul class="criteria text-body">
         <li>Students come first: high school, college, or bootcamp.</li>
-        <li>Recent grads, career changers, and self-taught developers are welcome to apply too.</li>
+        <li>Recent grads, career changers, and self-taught developers are welcome too.</li>
         <li>No Ruby experience needed, from day one to already writing code.</li>
         <li>People from groups underrepresented in tech are especially welcome.</li>
       </ul>
-      <p class="text text-body">You can apply from anywhere, as long as you can be in San Francisco on November 10–12.</p>
+      <% unless scholarship_closed? %>
+        <p class="text text-body">You can apply from anywhere, as long as you can be in San Francisco on November 10–12.</p>
+      <% end %>
     </div>
   </section>
 
   <section aria-labelledby="timeline-title">
     <h2 id="timeline-title" class="heading px-font text-pixel-title">Timeline</h2>
     <div class="panel px-card">
-      <p class="text text-body"><strong class="strong">Apply by <%= scholarship_deadline_text %></strong> <span class="status">(<%= deadline_status %>)</span>. We review applications as they come in and reply to everyone within a few days of the deadline.</p>
+      <% if scholarship_closed? %>
+        <p class="text text-body"><strong class="strong">Applications closed on <%= scholarship_deadline_text %>.</strong></p>
+      <% else %>
+        <p class="text text-body"><strong class="strong">Apply by <%= scholarship_deadline_text %></strong> <span class="status">(<%= deadline_status %>)</span>. We review applications as they come in and reply to everyone within a few days of the deadline.</p>
+      <% end %>
     </div>
   </section>
 

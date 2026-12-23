@@ -14,9 +14,15 @@ class Event::LumaSync
   end
 
   def call
-    conference_urls = Conference.pluck(:luma_url)
+    conferences = Conference.all.index_by(&:luma_url)
     client.events.filter_map do |luma|
-      Rails.error.handle(context: {luma_event: luma.inspect.truncate(LOGGED_EVENT_LENGTH)}) { sync(luma) unless conference_urls.include?(luma["url"]) }
+      Rails.error.handle(context: {luma_event: luma.inspect.truncate(LOGGED_EVENT_LENGTH)}) do
+        conference = conferences[luma["url"]]
+        next sync(luma) unless conference
+
+        conference.update!(luma_id: luma.fetch("api_id"))
+        nil
+      end
     end
   end
 

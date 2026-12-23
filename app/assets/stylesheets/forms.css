@@ -6,7 +6,7 @@
     color: var(--color-text-secondary);
   }
 
-  input:is([type="text"], [type="email"]),
+  input:is([type="text"], [type="email"], [type="url"]),
   select,
   textarea {
     width: 100%;

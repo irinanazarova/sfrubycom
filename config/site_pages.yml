@@ -11,8 +11,8 @@
 - path: /sponsor-2026
   twin:
     section: Conference
-    title: Sponsor the 2026 conference
-    description: 2026 sponsorship tiers with prices and benefits, and the 2026 sponsors.
+    title: Sponsors of the 2026 conference
+    description: The 2026 sponsors, and the 2026 sponsorship tiers (closed).
 - path: /2026
   twin:
     section: Conference
@@ -57,6 +57,7 @@
   twin:
     section: Conference
     title: Scholarship Program
-    description: Free conference tickets for students learning Ruby, who can apply, and how.
+    description: "The free conference ticket program for students learning Ruby: what it covers and who it is for."
 - path: /contact
 - path: /cc
+- path: /privacy

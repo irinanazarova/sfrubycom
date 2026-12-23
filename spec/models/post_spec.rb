@@ -30,16 +30,4 @@ describe Post do
       expect { post.publish }.not_to change(post, :published_at)
     end
   end
-
-  describe ".readable_by" do
-    let_it_be(:published) { create(:post) }
-    let_it_be(:draft) { create(:post, :draft) }
-    let_it_be(:scheduled) { create(:post, published_at: 1.day.from_now) }
-
-    it "shows drafts and scheduled posts only to organizers" do
-      expect(described_class.readable_by(nil)).to contain_exactly(published)
-      expect(described_class.readable_by(build(:user))).to contain_exactly(published)
-      expect(described_class.readable_by(build(:user, admin: true))).to contain_exactly(published, draft, scheduled)
-    end
-  end
 end

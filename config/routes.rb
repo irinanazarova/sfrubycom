@@ -22,9 +22,9 @@ Rails.application.routes.draw do
 
     resources :companies, :company_aliases, :host_profiles, :open_source_projects, :conferences, :people, :talks, :news_items, :news_item_reactions,
       :sponsor_tiers, :sponsorships, :sponsor_packages, :photo_albums, :conference_teams, :cloud_cards, :ticket_tiers, :jobs,
-      :conference_days, :schedule_blocks, :schedule_block_slots, :conversation_groups, :conference_crew_members, :posts,
+      :conference_days, :schedule_blocks, :schedule_block_slots, :conversation_groups, :conference_crew_members, :posts, :feedback_themes,
       only: %i[index show create update], concerns: :revisable
-    resources :events, only: %i[index show update], concerns: :revisable
+    resources :events, :feedbacks, only: %i[index show update], concerns: :revisable
   end
 
   namespace :auth do
@@ -45,9 +45,47 @@ Rails.application.routes.draw do
   draw :dev
 
   resources :recordings, only: %i[index edit update], path: "admin/recordings"
+  resource :product_review, only: :show, path: "admin/product"
+  resource :impersonation, only: %i[create destroy], path: "admin/impersonation"
 
   mount Marksmith::Engine => Marksmith.configuration.mount_path
   mount_avo
+
+  resources :invitations, only: :show, path: "join", param: :code do
+    resource :registration_request, only: :create, module: :recruiting
+  end
+  get "recruiting", to: redirect("/recruiting/candidates")
+  namespace :recruiting do
+    resource :registration, only: %i[new create]
+    resources :candidates, only: %i[index show update]
+    resources :jobs, only: %i[index new create edit update destroy], param: :slug
+    resource :settings, only: %i[show update]
+    resources :recruiters, only: [], param: :token do
+      resource :unsubscription, only: %i[show create], module: nil, controller: "/recruiting/unsubscriptions"
+    end
+  end
+  resources :profiles, only: :show, path: "p", param: :handle, constraints: {handle: /[A-Za-z0-9_-]+/}, format: false
+  namespace :my do
+    resource :profile, only: %i[show update]
+    resource :account, only: %i[show destroy]
+    resources :jobs, only: :index, param: :slug do
+      resources :apply_clicks, only: :create
+      resources :introductions, only: %i[new create]
+      resources :marks, only: %i[update destroy], param: :kind, controller: "job_marks"
+    end
+    resources :job_alerts, only: %i[create destroy]
+    resources :introductions, only: %i[index destroy] do
+      resource :outcome, only: %i[edit update], controller: "introduction_outcomes"
+    end
+    resources :feedbacks, only: %i[new create], path: "feedback"
+    resources :feedback_answers, only: %i[new create]
+    resources :emails, only: %i[create destroy]
+    resources :email_confirmations, only: %i[show update], param: :token
+  end
+
+  resources :job_alerts, only: [], param: :token do
+    resource :unsubscription, only: %i[show create]
+  end
 
   resource :meetup, only: :show
   resources :jobs, only: :index
@@ -72,6 +110,7 @@ Rails.application.routes.draw do
   get "contact", to: "pages#contact"
   get "host", to: "pages#host"
   get "scholarship", to: "pages#scholarship"
+  get "privacy", to: "pages#privacy"
   get "cc", to: "pages#code_of_conduct", as: :code_of_conduct
 
   root "home#show"

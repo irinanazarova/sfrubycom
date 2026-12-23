@@ -3,6 +3,7 @@ import { Scene } from "city/scene"
 
 const FRAME_MS = 100
 const sanFranciscoTime = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit" })
+const clockTime = () => sanFranciscoTime.format(Date.now())
 const count = (number, singular, plural) => `${number} ${number === 1 ? singular : plural}`
 
 function describe({ company_name: name, roles_count: roles, entry_level_roles_count: entryLevel }) {
@@ -31,13 +32,13 @@ export default {
     let onScreen = true
 
     function draw() {
-      const now = Date.now()
-      write(clock, sanFranciscoTime.format(now))
-      scene.draw(now, named?.building)
+      write(clock, clockTime())
+      scene.draw(Date.now(), named?.building)
     }
 
     function tick() {
       if (!onScreen || document.hidden) return
+      if (reducedMotion.matches && clock.textContent === clockTime()) return
       if (!reducedMotion.matches) scene.frame += 1
       draw()
     }
@@ -45,6 +46,7 @@ export default {
     function resize() {
       scene.resize(canvas.clientWidth, canvas.clientHeight)
       crowd.style.setProperty("--city-zoom", scene.zoom)
+      panorama.tabIndex = panorama.scrollWidth > panorama.clientWidth ? 0 : -1
       draw()
     }
 

@@ -21,6 +21,14 @@
       @media (width >= 64rem) {
         min-height: calc(100svh - 9rem);
       }
+
+      &:has(.panorama:focus-visible)::after {
+        content: "";
+        z-index: 20;
+        grid-area: 1 / 1;
+        border: var(--focus-ring-width) solid var(--color-brand);
+        pointer-events: none;
+      }
     }
 
     .panorama {
@@ -204,8 +212,28 @@
       margin: 0;
     }
 
+    .roles-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--gap-actions-wide);
+    }
+
     .roles-link {
       color: var(--color-title-on-sky);
+
+      @media (pointer: coarse) {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--control-touch);
+      }
+    }
+
+    .companies-button {
+      padding: 0;
+      border: 0;
+      background: none;
+      font: inherit;
+      cursor: pointer;
     }
   }
 </style>
@@ -214,7 +242,7 @@
 
 <section id="conf" class="hero" data-city="<%= skyline.buildings.to_json %>" data-city-jobs-path="<%= jobs_path %>">
   <div class="sky px-sky-grad-dusk">
-    <div class="panorama" role="region" aria-label="San Francisco, scrolls sideways" data-city-panorama>
+    <div class="panorama" role="region" aria-label="San Francisco" data-city-panorama>
       <div class="stage">
         <canvas class="city" role="img" aria-label="A pixel San Francisco at this hour: a building for each company that hires Ruby developers, a window for each open role"></canvas>
         <%= render "home/crowd", cards: crowd %>
@@ -255,10 +283,19 @@
 
   <div class="legend text-body-sm">
     <p class="caption" data-city-caption="<%= caption %>"><%= caption %></p>
-    <a href="<%= jobs_path %>" class="roles-link">See all jobs</a>
-    <span><span data-city-clock></span> in San Francisco</span>
+    <span class="roles-links">
+      <a href="<%= jobs_path %>" class="roles-link">See all jobs</a>
+      <% if skyline.any? %>
+        <button type="button" class="roles-link companies-button" commandfor="companies-hiring" command="show-modal">Companies hiring</button>
+      <% end %>
+    </span>
+    <span><span data-city-clock><%= l(Time.current.in_time_zone(AppConfig.time_zone), format: :clock) %></span> in San Francisco</span>
   </div>
   <% if sponsored_conference %>
     <%= render "sponsor_tiers/ticker", tiers: ticker_tiers, year: sponsored_conference.year %>
   <% end %>
 </section>
+
+<% if skyline.any? %>
+  <%= render "home/companies_hiring", skyline: %>
+<% end %>

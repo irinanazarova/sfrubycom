@@ -13,6 +13,7 @@ architecture :layered, layers: {
     app/jobs/**/*.rb
     app/mailers/**/*.rb
     app/notifiers/**/*.rb
+    app/policies/**/*.rb
   ],
   domain: %w[
     app/models/**/*.rb

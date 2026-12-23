@@ -34,6 +34,8 @@ class Avo::Resources::Company < Avo::BaseResource
       help: "Blank for most logos. Wide: a mark and two words on one line, kept narrower on the sponsor wall. Tall: characters above a wordmark, drawn taller"
     field :host_profile, as: :has_one
     field :aliases, as: :has_many, use_resource: Avo::Resources::CompanyAlias
+    field :domains, as: :has_many, use_resource: Avo::Resources::CompanyDomain
+    field :recruiters, as: :has_many
     field :jobs, as: :has_many
     field :sponsorships, as: :has_many
   end

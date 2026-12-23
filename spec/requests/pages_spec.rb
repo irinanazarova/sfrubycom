@@ -71,11 +71,25 @@ describe "/scholarship" do
       is_expected.to have_http_status(:ok)
     end
 
-    specify ".md" do
-      get "/scholarship.md"
+    describe ".md" do
+      let(:request) { get "/scholarship.md" }
 
-      expect(response).to have_http_status(:ok)
-      expect(response.media_type).to eq("text/markdown")
+      it "gives agents the application form until the deadline" do
+        travel_to Time.zone.local(2026, 10, 1)
+
+        is_expected.to have_http_status(:ok)
+        expect(response.media_type).to eq("text/markdown")
+        expect(response.body).to include(CommunityConfig.scholarship_application_url)
+      end
+
+      it "says that applications are closed after the deadline" do
+        travel_to Time.zone.local(2026, 11, 1)
+
+        is_expected.to have_http_status(:ok)
+        expect(response.body).to include("Applications closed on")
+        expect(response.body).not_to include(CommunityConfig.scholarship_application_url)
+        expect(response.body).not_to match(/we review applications|you can apply from anywhere, as long as you can be in san francisco on/i)
+      end
     end
   end
 end

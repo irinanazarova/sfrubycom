@@ -41,6 +41,7 @@ describe Job::Board do
       expect(board.results).to eq([sponsored])
       expect(board).to be_filtered
       expect(board.params_toggling("level", "senior")).to eq("level" => "senior", "company" => sponsor.slug)
+      expect(board.selected_count).to eq(1)
     end
 
     it "keeps a job that has every search term" do

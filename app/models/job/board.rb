@@ -19,6 +19,8 @@ class Job::Board
   Option = Data.define(:value, :name, :count, :selected)
   Facet = Data.define(:key, :options)
 
+  def self.normalize_query(query) = new([], filters: Rack::Utils.parse_query(query), sponsor_ids: []).query_string
+
   def initialize(jobs, filters: {}, sponsor_ids: Company.job_board_sponsors.ids)
     @sponsor_ids = sponsor_ids.to_set
     @jobs = jobs.to_a.sort_by.with_index { |job, index| [pin_group(job), index] }
@@ -28,7 +30,7 @@ class Job::Board
     @company_slug = filters[COMPANY_PARAM].presence
   end
 
-  attr_reader :jobs, :query
+  attr_reader :jobs, :query, :company_slug
 
   def results = @results ||= jobs.select { matches?(it) }
 
@@ -38,9 +40,9 @@ class Job::Board
 
   def entry_level_count = jobs.count(&:entry_level?)
 
-  def selected_count = @selected.values.sum(&:size) + (@salary_floor_thousand_usd ? 1 : 0)
+  def selected_count = @selected.values.sum(&:size) + [@salary_floor_thousand_usd, company_slug].compact.size
 
-  def filtered? = selected_count.positive? || terms.any? || @company_slug.present?
+  def filtered? = selected_count.positive? || terms.any?
 
   def promoted?(job) = @sponsor_ids.include?(job.company_id) || job.featured?
 
@@ -63,7 +65,9 @@ class Job::Board
     Facet.new(key: SALARY_FACET, options:)
   end
 
-  def params = {**FACETS.index_with { @selected[it].sort.join(VALUE_SEPARATOR) }, SALARY_FACET => @salary_floor_thousand_usd&.to_s, SEARCH_PARAM => query, COMPANY_PARAM => @company_slug}.compact_blank
+  def params = {**FACETS.index_with { @selected[it].sort.join(VALUE_SEPARATOR) }, SALARY_FACET => @salary_floor_thousand_usd&.to_s, SEARCH_PARAM => query, COMPANY_PARAM => company_slug}.compact_blank
+
+  def query_string = params.to_query
 
   def params_toggling(facet, value)
     return params.merge(SALARY_FACET => (value unless value == @salary_floor_thousand_usd.to_s)).compact_blank if facet == SALARY_FACET
@@ -111,7 +115,7 @@ class Job::Board
     selected.all? { |facet, values| values.empty? || values.intersect?(facet_values(job, facet).to_set) } &&
       (salary_floor_thousand_usd.nil? || pays_at_least?(job, salary_floor_thousand_usd)) &&
       terms.all? { search_text(job).include?(it) } &&
-      (@company_slug.nil? || job.company.slug == @company_slug)
+      (company_slug.nil? || job.company.slug == company_slug)
   end
 
   def pays_at_least?(job, floor_thousand_usd) = job.salary_ceiling_usd.to_f >= floor_thousand_usd * Job::USD_PER_SALARY_UNIT.fetch("k")

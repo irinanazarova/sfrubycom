@@ -36,6 +36,13 @@ describe SponsorPackage do
       expect(build(:sponsor_package, slots: 5, slots_claimed: 5)).not_to be_available
       expect(build(:sponsor_package, on_sale: false)).not_to be_available
     end
+
+    it "is available until the last day of the conference in its time zone" do
+      package = build(:sponsor_package, conference: build(:conference, starts_on: Date.new(2026, 11, 10), ends_on: Date.new(2026, 11, 12), time_zone: "America/Los_Angeles"))
+
+      travel_to(Time.utc(2026, 11, 13, 7)) { expect(package).to be_available }
+      travel_to(Time.utc(2026, 11, 13, 9)) { expect(package).not_to be_available }
+    end
   end
 
   describe "#offers_bank_transfer?" do
