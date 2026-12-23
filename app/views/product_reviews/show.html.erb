@@ -32,7 +32,7 @@
 
 <div class="review container">
   <h1 class="text-page-title">Product review</h1>
-  <p class="hint text-body"><%= @review.totals.map { |name, count| "#{t("product_review.totals.#{name}")}: #{count}" }.join(" · ") %></p>
+  <p class="hint text-body"><%= product_totals_in_words(@review.totals, separator: " · ") %></p>
 
   <% User::AUDIENCES.each do |audience| %>
     <section class="section">

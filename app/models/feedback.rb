@@ -1,4 +1,5 @@
 class Feedback < ApplicationRecord
+  include AudienceRecordable
   include Revisable
 
   KINDS = %w[problem idea praise answer].freeze
@@ -9,16 +10,12 @@ class Feedback < ApplicationRecord
   MESSAGE_MAX_LENGTH = 5_000
   PAGE_MAX_LENGTH = 200
 
-  belongs_to :user, optional: true
   belongs_to :theme, class_name: "FeedbackTheme", optional: true, inverse_of: :feedbacks
 
   enum :kind, KINDS.index_with(&:itself), validate: true
-  enum :audience, User::AUDIENCES.index_with(&:itself), validate: true
 
-  normalizes :message, with: -> { it.strip }
+  normalizes :message, with: -> { it.gsub("\r\n", "\n").strip }
   normalizes :page, with: -> { it.first(PAGE_MAX_LENGTH).presence }
-
-  before_validation(on: :create) { self.audience = user.audience if user }
 
   validates :message, presence: true, length: {maximum: MESSAGE_MAX_LENGTH}
   validates :question, inclusion: {in: ->(feedback) { QUESTIONS.fetch(feedback.audience, []) }}, if: :answer?

@@ -21,6 +21,14 @@ describe "/jobs" do
         2.times { get "/jobs" }
         expect(user.product_events.sole.name).to eq("visit")
       end
+
+      it "shows the board when the visit cannot be saved" do
+        allow(ProductEvent).to receive(:record_visit).and_raise(ActiveRecord::StatementTimeout)
+
+        get "/jobs"
+
+        expect(response).to have_http_status(:ok)
+      end
     end
 
     context "with jobs" do

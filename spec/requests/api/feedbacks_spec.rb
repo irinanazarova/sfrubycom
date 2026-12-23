@@ -6,9 +6,10 @@ describe "/api/feedbacks" do
   let!(:feedback) { create(:feedback) }
 
   describe "GET /" do
-    it "does not say who wrote the feedback" do
-      get "/api/feedbacks", headers: headers
+    let(:request) { get "/api/feedbacks", headers: }
 
+    it "does not say who wrote the feedback" do
+      is_expected.to have_http_status(:ok)
       expect(response.parsed_body.sole).to include("message" => feedback.message)
       expect(response.parsed_body.sole).not_to include("user_id")
     end
@@ -35,12 +36,11 @@ describe "/api/feedback_themes" do
   let(:headers) { {"Authorization" => "Bearer #{create(:api_token).plain_token}"} }
 
   describe "PATCH /:id" do
+    let(:theme) { create(:feedback_theme) }
+    let(:request) { patch "/api/feedback_themes/#{theme.id}", params: {attributes: {status: "shipped"}}, headers:, as: :json }
+
     it "leaves the status to an organizer" do
-      theme = create(:feedback_theme)
-
-      patch "/api/feedback_themes/#{theme.id}", params: {attributes: {status: "shipped"}}, headers:, as: :json
-
-      expect(response).to have_http_status(:unprocessable_content)
+      is_expected.to have_http_status(:unprocessable_content)
       expect(theme.reload).to be_reported
     end
   end

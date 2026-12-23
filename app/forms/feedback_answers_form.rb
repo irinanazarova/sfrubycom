@@ -2,19 +2,23 @@ class FeedbackAnswersForm < ApplicationForm
   attribute :user
   attribute :answers, default: -> { {} }
 
-  validate :something_answered
+  validate :something_answered, :answers_acceptable
 
   def questions = Feedback::QUESTIONS.fetch(user.audience)
 
   private
 
-  def submit!
-    given_answers.each { |question, message| user.feedbacks.create!(kind: "answer", question:, message:) }
+  def submit! = feedbacks.each(&:save!)
+
+  def feedbacks
+    @feedbacks ||= answers.slice(*questions).compact_blank.map { |question, message| Feedback.new(user:, kind: "answer", question:, message:) }
   end
 
-  def given_answers = answers.slice(*questions).compact_blank
-
   def something_answered
-    errors.add(:base, :nothing_answered) if given_answers.empty?
+    errors.add(:base, :nothing_answered) if feedbacks.empty?
+  end
+
+  def answers_acceptable
+    feedbacks.reject(&:valid?).each { errors.merge!(it.errors) }
   end
 end

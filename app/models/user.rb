@@ -26,7 +26,7 @@ class User < ApplicationRecord
   validates :email, uniqueness: true
   validate :email_not_confirmed_by_another_user, if: :will_save_change_to_email?
 
-  before_destroy { product_events.update_all(user_id: nil, subject_type: nil, subject_id: nil) }
+  before_destroy :anonymize_product_events
 
   scope :feedback_request_due, ->(now = Time.current) { engineer.where(admin: false, feedback_requested_at: nil, created_at: ..now - FEEDBACK_REQUEST_DELAY) }
   scope :admins, -> { where(admin: true) }
@@ -46,6 +46,8 @@ class User < ApplicationRecord
   def github_uid = oauth_providers.find { it.provider == "github" }&.uid
 
   private
+
+  def anonymize_product_events = product_events.update_all(user_id: nil, subject_type: nil, subject_id: nil)
 
   def email_not_confirmed_by_another_user
     errors.add(:email, :taken) if User::Email.confirmed.where.not(user_id: id).exists?(email:)

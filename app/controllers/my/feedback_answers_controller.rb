@@ -1,4 +1,6 @@
 class My::FeedbackAnswersController < My::BaseController
+  rate_limit to: 20, within: 1.hour, only: :create, by: -> { current_user&.id }, with: -> { redirect_to new_my_feedback_answer_path, alert: t("my.feedbacks.create.too_many") }
+
   def new
     @form = FeedbackAnswersForm.new(user: current_user)
   end

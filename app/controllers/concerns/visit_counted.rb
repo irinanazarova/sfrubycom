@@ -9,7 +9,7 @@ module VisitCounted
 
   private
 
-  def record_visit = ProductEvent.record_visit(current_user)
+  def record_visit = Rails.error.handle(ActiveRecord::ActiveRecordError) { ProductEvent.record_visit(current_user) }
 
   def prefetch? = PURPOSE_HEADERS.any? { request.headers[it].to_s.include?("prefetch") }
 end

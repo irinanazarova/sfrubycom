@@ -17,7 +17,7 @@
       text-align: end;
       font-variant-numeric: tabular-nums;
 
-      &:is([scope="row"]) {
+      &:is([scope="row"], [data-row-heading]) {
         text-align: start;
         font-weight: var(--font-weight-medium);
       }
@@ -34,7 +34,7 @@
     <caption class="sr-only">People by week, the newest week first</caption>
     <thead>
       <tr>
-        <th class="cell" scope="row">People, week of</th>
+        <th class="cell" scope="col" data-row-heading>People, week of</th>
         <% weeks.each do |week| %>
           <th class="cell" scope="col"><%= l(week, format: :month_day_year) %></th>
         <% end %>

@@ -1,11 +1,11 @@
 <%= t(".title") %>
 
-<%= @review.totals.map { |name, count| "#{t("product_review.totals.#{name}")}: #{count}" }.join(", ") %>
+<%= product_totals_in_words(@review.totals) %>
 
 <% User::AUDIENCES.each do |audience| %>
 <%= t("product_review.audiences.#{audience}") %>
 <% @review.funnel(audience).each do |row| %>
-- <%= t(".metric", metric: t("product_review.metrics.#{row.metric}"), last_week: row.people_counts.second, week_before: row.people_counts.third) %>
+- <%= t(".metric", metric: t("product_review.metrics.#{row.metric}"), last_week: row.last_week_count, week_before: row.week_before_count) %>
 <% end %>
 
 <% end %>

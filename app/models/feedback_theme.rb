@@ -11,9 +11,11 @@ class FeedbackTheme < ApplicationRecord
 
   validates :title, presence: true, uniqueness: {case_sensitive: false}
 
+  scope :unresolved, -> { where(status: %w[reported planned]) }
+
   def self.most_voices_first
-    left_joins(:feedbacks).group(:id)
-      .select(arel_table[Arel.star], "COUNT(DISTINCT COALESCE(feedbacks.user_id, -feedbacks.id)) AS voices_count")
+    left_joins(feedbacks: :user).group(:id)
+      .select(arel_table[Arel.star], "COUNT(DISTINCT CASE WHEN users.admin THEN NULL ELSE COALESCE(feedbacks.user_id, -feedbacks.id) END) AS voices_count")
       .order(voices_count: :desc, id: :asc)
   end
 end

@@ -1,13 +1,13 @@
 <% content_for :title, t(".title") %>
 
 <% content_for :content do %>
-  <p><%= @review.totals.map { |name, count| "#{t("product_review.totals.#{name}")}: #{count}" }.join(", ") %></p>
+  <p><%= product_totals_in_words(@review.totals) %></p>
 
   <% User::AUDIENCES.each do |audience| %>
     <p>
       <strong><%= t("product_review.audiences.#{audience}") %></strong><br>
       <% @review.funnel(audience).each do |row| %>
-        <%= t(".metric", metric: t("product_review.metrics.#{row.metric}"), last_week: row.people_counts.second, week_before: row.people_counts.third) %><br>
+        <%= t(".metric", metric: t("product_review.metrics.#{row.metric}"), last_week: row.last_week_count, week_before: row.week_before_count) %><br>
       <% end %>
     </p>
   <% end %>

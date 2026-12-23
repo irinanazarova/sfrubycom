@@ -1,9 +1,11 @@
 class ProductReviewMailer < ApplicationMailer
   THEMES_SHOWN = 5
 
+  helper :product_reviews
+
   def weekly
     @review = ProductReview.new
-    @themes = FeedbackTheme.most_voices_first.where(status: %w[reported planned]).first(THEMES_SHOWN)
+    @themes = FeedbackTheme.unresolved.most_voices_first.first(THEMES_SHOWN)
     @unread_count = Feedback.unread.count
     mail(to: user.email, subject: t(".subject"))
   end

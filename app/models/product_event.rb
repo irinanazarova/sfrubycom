@@ -1,17 +1,17 @@
 class ProductEvent < ApplicationRecord
+  include AudienceRecordable
+
   NAMES = %w[visit apply_click].freeze
 
-  belongs_to :user, optional: true
   belongs_to :subject, polymorphic: true, optional: true
 
   attribute :occurred_on, default: -> { today }
 
-  enum :audience, User::AUDIENCES.index_with(&:itself), validate: true
-
-  before_validation(on: :create) { self.audience = user.audience if user }
-
   validates :name, inclusion: {in: NAMES}
   validates :occurred_on, presence: true
+
+  scope :visits, -> { where(name: "visit") }
+  scope :apply_clicks, -> { where(name: "apply_click") }
 
   def self.today = Time.current.in_time_zone(AppConfig.time_zone).to_date
 
