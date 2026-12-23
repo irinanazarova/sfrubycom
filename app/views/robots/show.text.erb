@@ -3,8 +3,9 @@ User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /jobs?level=entry$
 Allow: /jobs?level=entry&utm_
-Allow: /jobs?utm_
-Disallow: /jobs?
+<% Job::Board::PARAMS.each do |param| %>
+Disallow: /jobs?<%= param %>=
+<% end %>
 Disallow: /admin
 Disallow: /api
 Disallow: /dev

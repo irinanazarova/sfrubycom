@@ -21,8 +21,14 @@ describe "/robots.txt" do
         Content-Signal: search=yes, ai-input=yes, ai-train=yes
         Allow: /jobs?level=entry$
         Allow: /jobs?level=entry&utm_
-        Allow: /jobs?utm_
-        Disallow: /jobs?
+        Disallow: /jobs?worktype=
+        Disallow: /jobs?geo=
+        Disallow: /jobs?level=
+        Disallow: /jobs?industry=
+        Disallow: /jobs?stage=
+        Disallow: /jobs?salary=
+        Disallow: /jobs?q=
+        Disallow: /jobs?company=
         Disallow: /admin
         Disallow: /api
         Disallow: /dev
