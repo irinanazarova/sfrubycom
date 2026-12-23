@@ -138,8 +138,11 @@ describe "Home" do
       expect(page).to have_css("canvas[width]")
 
       tap_pyramid = -> {
-        pyramid = find("canvas").evaluate_script("(({left, width, bottom}) => ({x: left + width * 0.06 + 40, y: bottom - 190}))(this.getBoundingClientRect())")
-        page.driver.browser.page.command("Input.synthesizeTapGesture", **pyramid.transform_keys(&:to_sym), gestureSourceType: "touch")
+        find("canvas").execute_script(<<~JS)
+          const { left, width, bottom } = this.getBoundingClientRect()
+          const touch = { pointerType: "touch", bubbles: true, cancelable: true, clientX: left + width * 0.06 + 40, clientY: bottom - 190 }
+          for (const type of ["pointerdown", "pointerup", "click"]) this.dispatchEvent(new PointerEvent(type, touch))
+        JS
       }
       canvas_height = -> { find("canvas").evaluate_script("this.height") }
 
