@@ -30,15 +30,6 @@ describe Conference do
     end
   end
 
-  describe "#over?" do
-    it "is over once the last day has passed in the time zone of the conference" do
-      conference = build(:conference, starts_on: Date.new(2026, 11, 10), ends_on: Date.new(2026, 11, 12), time_zone: "America/Los_Angeles")
-
-      travel_to(Time.utc(2026, 11, 13, 7)) { expect(conference).not_to be_over }
-      travel_to(Time.utc(2026, 11, 13, 9)) { expect(conference).to be_over }
-    end
-  end
-
   describe "#current_ticket_tier" do
     let_it_be(:conference) { create(:conference, year: 2027, time_zone: "America/Los_Angeles") }
     let_it_be(:sold_out) { create(:ticket_tier, conference:, name: "Super early bird", on_sale: false, position: 0) }
@@ -130,6 +121,15 @@ describe Conference do
 
       expect(conference).not_to be_valid
       expect(conference.errors[:ends_on]).to be_empty
+    end
+  end
+
+  describe "#over?" do
+    let(:conference) { build(:conference, starts_on: Date.new(2026, 11, 10), ends_on: Date.new(2026, 11, 12)) }
+
+    it "is over from the day after its last day, in its own time zone" do
+      expect(conference).not_to be_over(Time.find_zone!("America/Los_Angeles").local(2026, 11, 12, 23).in_time_zone("Asia/Tokyo"))
+      expect(conference).to be_over(Time.find_zone!("America/Los_Angeles").local(2026, 11, 13))
     end
   end
 end

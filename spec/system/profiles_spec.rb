@@ -22,11 +22,11 @@ describe "Profiles" do
 
     expect(page).to have_current_path("/my/profile")
     expect(page).to have_text("Fast Rails")
-    expect(page).to have_text("Checked in at 1 SF Ruby event")
+    expect(page).to have_text("Attended 2 SF Ruby events")
 
     fill_in "What you do", with: "Rails engineer"
     check "Make my profile public"
-    check "Show the events where I checked in"
+    check "Show the events I attended, hosted or spoke at"
     click_on "Save"
 
     expect(page).to have_text("Your profile is public")

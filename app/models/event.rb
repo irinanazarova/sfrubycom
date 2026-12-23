@@ -38,6 +38,8 @@ class Event < ApplicationRecord
 
   def held_on = local_date
 
+  def over?(now = Time.current) = ends_at < now
+
   def local_date = local_starts_at.to_date
 
   def fully_booked? = spots_remaining == 0

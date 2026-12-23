@@ -30,6 +30,8 @@ gem "omniauth"
 gem "omniauth-github"
 gem "omniauth-rails_csrf_protection"
 
+gem "action_policy", "~> 0.7.9"
+
 gem "anyway_config"
 
 gem "ruby_llm", "~> 2.2"

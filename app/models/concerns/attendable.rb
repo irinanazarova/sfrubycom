@@ -6,6 +6,7 @@ module Attendable
 
   included do
     has_many :check_ins, as: :gathering, dependent: :delete_all
+    has_many :hostings, as: :gathering, dependent: :delete_all
 
     scope :check_ins_due, ->(now = Time.current) do
       over(now).where.not(luma_id: nil)
@@ -14,15 +15,22 @@ module Attendable
     end
   end
 
-  def replace_check_ins!(checked_in_at_by_digest, at:)
+  def replace_attendance!(checked_in_at_by_digest:, host_digests:, at:)
     transaction do
       update_columns(check_ins_attempted_at: at, check_ins_imported_at: at)
-      next if checked_in_at_by_digest.empty?
-
-      check_ins.delete_all
-      checked_in_at_by_digest.each { |email_digest, checked_in_at| check_ins.create!(email_digest:, checked_in_at:) }
+      replace_if_any!(check_ins, with: checked_in_at_by_digest.map { |email_digest, checked_in_at| {email_digest:, checked_in_at:} })
+      replace_if_any!(hostings, with: host_digests.map { {email_digest: it} })
     end
   end
 
   def record_failed_check_ins_import!(at: Time.current) = update_columns(check_ins_attempted_at: at)
+
+  private
+
+  def replace_if_any!(records, with:)
+    return if with.empty?
+
+    records.delete_all
+    records.create!(with)
+  end
 end

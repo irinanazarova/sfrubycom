@@ -7,16 +7,18 @@ class Recruiting::JobsController < Recruiting::BaseController
 
   def index
     @company = current_recruiter.company
-    @jobs = @company.jobs.live.newest_first
+    @jobs = authorized_scope(Job.newest_first)
   end
 
   def new
     @job = current_recruiter.company.jobs.new(employment_type: Job::EMPLOYMENT_TYPES.first)
+    authorize! @job
   end
 
   def create
     form = Recruiting::AddJobForm.new(recruiter: current_recruiter, listing: listing_params)
     @job = form.job
+    authorize! @job
 
     if form.save
       redirect_to recruiting_jobs_path, status: :see_other, notice: t(".added")
@@ -44,7 +46,7 @@ class Recruiting::JobsController < Recruiting::BaseController
   private
 
   def set_job
-    @job = current_recruiter.company.jobs.live.find_by!(slug: params[:slug])
+    @job = authorized_scope(Job.all).find_by!(slug: params[:slug])
   end
 
   def listing_params = params.expect(job: Recruiting::JobForm::LISTING_FIELDS).to_h.symbolize_keys.transform_values(&:presence)

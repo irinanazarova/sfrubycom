@@ -24,6 +24,12 @@ describe "/blog/:slug/star" do
       is_expected.to have_http_status(:not_found)
     end
 
+    context "with a draft" do
+      let(:blog_post) { create(:post, :draft, body: "https://github.com/matz/spinel") }
+
+      it { is_expected.to have_http_status(:not_found) }
+    end
+
     context "with the GitHub app" do
       around { |ex| GithubConfig.with(stars_client_id: "id", stars_client_secret: "hidden", &ex) }
 
@@ -87,6 +93,16 @@ describe "/blog/:slug/star" do
       post("/blog/#{blog_post.slug}/star", params:)
 
       is_expected.to redirect_to("/blog")
+      expect(client).not_to have_received(:star)
+    end
+
+    it "stars nothing when the post is a draft again" do
+      allow(SecureRandom).to receive(:urlsafe_base64).and_return("known-state")
+      post("/blog/#{blog_post.slug}/star", params:)
+      blog_post.unpublish
+      get "/stars/callback", params: {code: "abc", state: "known-state"}
+
+      expect(response).to have_http_status(:not_found)
       expect(client).not_to have_received(:star)
     end
 

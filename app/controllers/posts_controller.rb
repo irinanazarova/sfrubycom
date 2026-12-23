@@ -6,7 +6,7 @@ class PostsController < ApplicationController
   end
 
   def show
-    @post = Post.readable_by(current_user).includes(:author).find_by!(slug: params[:slug])
+    @post = authorized_scope(Post.includes(:author)).find_by!(slug: params[:slug])
     @document = @post.document
     @author_sprite = @post.author.latest_sprite
     @repositories = Repository.where(full_name: @document.repository_names).index_by { it.full_name.downcase }
