@@ -54,6 +54,8 @@ describe "Jobs" do
       click_on "I applied"
 
       expect(page).to have_button("Applied")
+
+      window_opened_by { click_on "Apply" }.close
     end
 
     within("aside") { click_on "Remote 1" }
@@ -74,5 +76,6 @@ describe "Jobs" do
 
     expect(page).to have_text("The alert is off")
     expect(user.job_alerts).to be_empty
+    expect(user.product_events.where(name: "apply_click").sole.subject).to eq(remote_job)
   end
 end

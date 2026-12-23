@@ -13,6 +13,16 @@ describe "/jobs" do
 
     it { is_expected.to have_http_status(:ok) }
 
+    context "with a signed-in person", :signed_in do
+      it "counts one visit a day, and no prefetch" do
+        get "/jobs", headers: {"X-Sec-Purpose" => "prefetch"}
+        expect(ProductEvent.count).to eq(0)
+
+        2.times { get "/jobs" }
+        expect(user.product_events.sole.name).to eq("visit")
+      end
+    end
+
     context "with jobs" do
       before do
         create(:job, company: create(:company, :with_logo, industry: "Fintech", growth_stage: "growth"))

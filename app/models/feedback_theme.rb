@@ -1,0 +1,19 @@
+class FeedbackTheme < ApplicationRecord
+  include Revisable
+
+  STATUSES = %w[reported planned shipped declined].freeze
+
+  has_many :feedbacks, foreign_key: :theme_id, inverse_of: :theme, dependent: :nullify
+
+  enum :status, STATUSES.index_with(&:itself), default: "reported", validate: true
+
+  normalizes :title, with: -> { it.squish }
+
+  validates :title, presence: true, uniqueness: {case_sensitive: false}
+
+  def self.most_voices_first
+    left_joins(:feedbacks).group(:id)
+      .select(arel_table[Arel.star], "COUNT(DISTINCT COALESCE(feedbacks.user_id, -feedbacks.id)) AS voices_count")
+      .order(voices_count: :desc, id: :asc)
+  end
+end

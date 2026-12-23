@@ -1,0 +1,19 @@
+<%= t(".title") %>
+
+<%= @review.totals.map { |name, count| "#{t("product_review.totals.#{name}")}: #{count}" }.join(", ") %>
+
+<% User::AUDIENCES.each do |audience| %>
+<%= t("product_review.audiences.#{audience}") %>
+<% @review.funnel(audience).each do |row| %>
+- <%= t(".metric", metric: t("product_review.metrics.#{row.metric}"), last_week: row.people_counts.second, week_before: row.people_counts.third) %>
+<% end %>
+
+<% end %>
+<% if @themes.any? %>
+<%= t(".themes") %>
+<% @themes.each do |theme| %>
+- <%= theme.title %> (<%= theme.voices_count %>)
+<% end %>
+
+<% end %>
+<%= t(".link", count: @unread_count) %>: <%= product_review_url %>

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_22_150000) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_22_160000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -202,6 +202,29 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_150000) do
     t.check_constraint "kind IN ('meetup', 'workshop', 'hackathon', 'social', 'community')", name: "events_kind"
   end
 
+  create_table "feedback_themes", force: :cascade do |t|
+    t.string "title", null: false
+    t.string "status", default: "reported", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["title"], name: "index_feedback_themes_on_title", unique: true
+  end
+
+  create_table "feedbacks", force: :cascade do |t|
+    t.integer "user_id"
+    t.integer "theme_id"
+    t.string "audience", null: false
+    t.string "kind", null: false
+    t.string "question"
+    t.text "message", null: false
+    t.string "page"
+    t.datetime "read_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["theme_id"], name: "index_feedbacks_on_theme_id"
+    t.index ["user_id"], name: "index_feedbacks_on_user_id"
+  end
+
   create_table "host_profiles", force: :cascade do |t|
     t.integer "company_id", null: false
     t.string "summary", null: false
@@ -388,6 +411,19 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_150000) do
     t.index ["event_id"], name: "index_posts_on_event_id"
     t.index ["published_at"], name: "index_posts_on_published_at"
     t.index ["slug"], name: "index_posts_on_slug", unique: true
+  end
+
+  create_table "product_events", force: :cascade do |t|
+    t.string "name", null: false
+    t.string "audience", null: false
+    t.integer "user_id"
+    t.string "subject_type"
+    t.integer "subject_id"
+    t.date "occurred_on", null: false
+    t.datetime "created_at", null: false
+    t.index ["name", "occurred_on"], name: "index_product_events_on_name_and_occurred_on"
+    t.index ["subject_type", "subject_id"], name: "index_product_events_on_subject"
+    t.index ["user_id", "occurred_on"], name: "index_product_events_on_daily_visit", unique: true, where: "name = 'visit'"
   end
 
   create_table "repositories", force: :cascade do |t|
@@ -594,6 +630,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_150000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "audience", default: "engineer", null: false
+    t.datetime "feedback_requested_at"
     t.index ["auth_token"], name: "index_users_on_auth_token", unique: true
     t.index ["email"], name: "index_users_on_email", unique: true
   end
@@ -649,6 +686,8 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_150000) do
   add_foreign_key "conversation_groups", "schedule_blocks"
   add_foreign_key "events", "companies", column: "host_company_id"
   add_foreign_key "events", "conferences"
+  add_foreign_key "feedbacks", "feedback_themes", column: "theme_id", on_delete: :nullify
+  add_foreign_key "feedbacks", "users", on_delete: :nullify
   add_foreign_key "host_profiles", "companies"
   add_foreign_key "invitations", "people", on_delete: :nullify
   add_foreign_key "invitations", "users", on_delete: :nullify
@@ -666,6 +705,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_150000) do
   add_foreign_key "photo_albums", "events"
   add_foreign_key "posts", "events"
   add_foreign_key "posts", "people", column: "author_id"
+  add_foreign_key "product_events", "users", on_delete: :nullify
   add_foreign_key "revisions", "api_tokens"
   add_foreign_key "schedule_block_slots", "schedule_blocks"
   add_foreign_key "schedule_block_slots", "talks"
