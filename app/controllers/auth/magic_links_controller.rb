@@ -1,10 +1,8 @@
 module Auth
   class MagicLinksController < ApplicationController
-    MAX_LINKS_PER_HOUR = 60
-    MAX_LINKS_PER_ADDRESS_PER_HOUR = 5
+    include EmailLimited
 
-    rate_limit to: MAX_LINKS_PER_HOUR, within: 1.hour, only: :create, name: "visitor", with: -> { refuse_link }
-    rate_limit to: MAX_LINKS_PER_ADDRESS_PER_HOUR, within: 1.hour, only: :create, name: "address", by: -> { magic_link_form.email }, with: -> { refuse_link }
+    limit_emails to: -> { magic_link_form.email }, with: -> { refuse_link }, only: :create, if: -> { magic_link_form.valid? }
 
     def create
       if magic_link_form.save

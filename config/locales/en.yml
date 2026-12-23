@@ -21,6 +21,11 @@ en:
               registration_closed: "Sign up with this account is not available. Ask an organizer for an invitation"
               invitation_for_another_login: "This invitation is for the GitHub account %{login}. Sign in to GitHub with it and open the link again"
               another_account_connected: "Your SF Ruby account is connected to another account of this provider"
+        auth/connection:
+          attributes:
+            base:
+              account_of_another_user: "This GitHub account belongs to another SF Ruby account. Sign out, and sign in with GitHub to use it"
+              another_account_connected: "Your SF Ruby account is connected to another GitHub account"
         recruiting/registration_request:
           attributes:
             email:
@@ -105,7 +110,7 @@ en:
         saved: "Saved"
     emails:
       create:
-        sent: "We sent a link to %{email}. Open it in this browser to confirm the address"
+        sent: "We sent a link to %{email}. Open it in this browser to confirm the address. No email? The address may belong to another SF Ruby account."
         already_confirmed: "%{email} is confirmed already"
         too_many: "Too many addresses for now. Try again in an hour"
       destroy:
@@ -147,7 +152,7 @@ en:
     sessions:
       new:
         title: "Sign in or join"
-        subtitle: "One free SF Ruby account. New here? Use GitHub or your email, and we will create it."
+        subtitle: "New here? Use GitHub or your email, and we will create your free account. A member already? Use the ones you joined with."
         or: "or"
     magic_links:
       form:
@@ -158,7 +163,7 @@ en:
         too_many: "Too many links for now. Wait an hour, or use GitHub."
       sent:
         title: "Check your inbox"
-        body: "A link is on its way. Open it in this browser to sign in or to finish joining."
+        body: "If we can write to that address, a link is on its way. Open it in this browser to sign in or to finish joining."
       show:
         invalid: "The sign-in link is not valid or has expired"
     registrations:
@@ -170,10 +175,12 @@ en:
         name: "Name"
         submit: "Join"
       create:
-        welcome: "Welcome! You can connect a GitHub account to sign in later."
+        welcome: "Welcome!"
+        welcome_with_invitation: "Welcome! Connect GitHub on your profile to use your invitation."
     omniauth:
       create:
         failed: "Authentication failed: %{errors}"
+        connected: "GitHub is connected"
   application_mailer:
     check:
       subject: "Test email from %{app} [%{env}]"
@@ -287,6 +294,7 @@ en:
       title: "Welcome to %{app}!"
       body: "Click the link below and tell us your name to create your account. The link is valid for %{minutes} minutes."
       link: "Create my account"
+      member: "A member already? Then you joined with GitHub or another address: sign in with that one instead, so you do not get a second account."
       ignore: "If you did not ask for this, ignore this email, and no account is created."
     invitation:
       subject: "You are invited to edit %{app}"

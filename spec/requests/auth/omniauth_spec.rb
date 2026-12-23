@@ -28,6 +28,33 @@ describe "/auth/:provider/callback" do
     end
   end
 
+  describe "?connect" do
+    let(:auth_email) { "elsewhere@example.com" }
+
+    let(:request) do
+      post "/auth/developer?connect=true"
+      post "/auth/developer/callback"
+    end
+
+    context "with a signed-in person", :signed_in do
+      it "connects the account to theirs, whatever its address" do
+        expect { request }.to change(user.oauth_providers, :count).by(1).and not_change(User, :count)
+        is_expected.to redirect_to("/my/profile")
+      end
+
+      it "leaves an account that another person uses" do
+        create(:user).oauth_providers.create!(provider: "developer", uid: "octocat")
+
+        expect { request }.not_to change(User::OAuthProvider, :count)
+        expect(flash[:alert]).to include("belongs to another SF Ruby account")
+      end
+    end
+
+    it "does not sign up a guest while registration is closed" do
+      expect { request }.not_to change(User, :count)
+    end
+  end
+
   context "when registration is open" do
     around { |ex| AppConfig.with(registration: "open", &ex) }
 

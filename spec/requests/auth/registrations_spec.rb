@@ -2,7 +2,7 @@ require "rails_helper"
 
 describe "/auth/registrations" do
   let(:email) { "invited@example.com" }
-  let(:token) { Auth::RegistrationToken.generate(email) }
+  let(:token) { Auth::RegistrationToken.generate(email, expires_in: 1.hour) }
 
   describe "GET /new" do
     let(:params) { {token:} }
@@ -51,6 +51,21 @@ describe "/auth/registrations" do
 
       expect { request }.not_to change(User, :count)
       is_expected.to have_http_status(:unprocessable_content)
+    end
+
+    specify "with a name too long for an email" do
+      form_params[:name] = "a" * (User::NAME_MAX_LENGTH + 1)
+
+      expect { request }.not_to change(User, :count)
+      is_expected.to have_http_status(:unprocessable_content)
+    end
+
+    it "keeps an invitation that the person opened before" do
+      get "/join/#{create(:invitation).code}"
+
+      is_expected.to redirect_to("/my/profile")
+      expect(flash[:notice]).to include("Connect GitHub")
+      expect(session[:invitation_code]).to be_present
     end
 
     specify "with invalid token" do

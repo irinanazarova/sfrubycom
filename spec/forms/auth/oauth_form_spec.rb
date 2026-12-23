@@ -18,6 +18,18 @@ describe Auth::OAuthForm do
       end
     end
 
+    context "with an invitation while registration is open" do
+      around { |ex| AppConfig.with(registration: "open", &ex) }
+
+      it "makes no account for another GitHub login, so the invited person does not end up with two" do
+        invitation = create(:invitation, github_login: "ada")
+        params.merge!(provider: "github", github_login: "mallory", invitation_code: invitation.code)
+
+        expect { form.save }.not_to change(User, :count)
+        expect(invitation.reload).to be_open
+      end
+    end
+
     context "when user exists" do
       let_it_be(:user) { create(:user, email: "example@evilmartians.com", name: "Vasya") }
 

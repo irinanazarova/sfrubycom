@@ -26,7 +26,7 @@ module Auth
     end
 
     def create_user
-      User.new(name:, email:).tap do |user|
+      User.new(name: name.to_s.truncate(User::NAME_MAX_LENGTH), email:).tap do |user|
         user.audience = invitation.audience if invitation
         user.save!
       end
@@ -50,10 +50,10 @@ module Auth
     def invitation = @invitation ||= invitation_code && Invitation.open.find_by(code: invitation_code)
 
     def registration_allowed
-      return if existing_user || registration_open?
-      return errors.add(:base, :registration_closed) unless invitation
+      return if existing_user
+      return refuse_login if invitation && !invitation.for_login?(github_login)
 
-      refuse_login unless invitation.for_login?(github_login)
+      errors.add(:base, :registration_closed) unless invitation || registration_open?
     end
 
     def refuse_login = errors.add(:base, :invitation_for_another_login, login: invitation.github_login)

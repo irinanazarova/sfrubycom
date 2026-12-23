@@ -10,11 +10,14 @@ describe "/my/emails", :signed_in do
       is_expected.to redirect_to("/my/profile")
     end
 
-    it "refuses the address of another account" do
+    it "refuses the address of another account, and does not tell that it has one" do
+      post "/my/emails", params: {user_email: {email: "free@example.com"}}
+      free_address_notice = flash[:notice]
       create(:user, email: "ada@work.example.com")
 
       expect { request }.not_to have_enqueued_mail
-      expect(user.emails).to be_empty
+      expect(user.emails.pluck(:email)).to eq(["free@example.com"])
+      expect(flash[:notice]).to eq(free_address_notice.sub("free@example.com", "ada@work.example.com"))
     end
   end
 

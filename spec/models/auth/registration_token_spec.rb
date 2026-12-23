@@ -3,15 +3,15 @@ require "rails_helper"
 describe Auth::RegistrationToken do
   describe ".generate" do
     it "generates token for email" do
-      token = described_class.generate(" Alice@Example.com ")
+      token = described_class.generate(" Alice@Example.com ", expires_in: 1.hour)
 
       expect(described_class.lookup(token).email).to eq("alice@example.com")
     end
 
-    it "expires after the invitation TTL" do
-      token = described_class.generate("alice@example.com")
+    it "expires" do
+      token = described_class.generate("alice@example.com", expires_in: 7.days)
 
-      travel (AppConfig.invitation_ttl_days - 1).days
+      travel 6.days
       expect(described_class.lookup(token).email).to eq("alice@example.com")
 
       travel 2.days

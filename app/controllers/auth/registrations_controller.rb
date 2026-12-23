@@ -11,7 +11,7 @@ module Auth
 
       if (user = @registration_form.save)
         login_user!(user)
-        redirect_to after_authentication_path, notice: t(".welcome")
+        redirect_to after_authentication_path, notice: t(session[:invitation_code] ? ".welcome_with_invitation" : ".welcome")
       else
         render :new, status: :unprocessable_content
       end

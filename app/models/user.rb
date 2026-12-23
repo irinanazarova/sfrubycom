@@ -1,5 +1,6 @@
 class User < ApplicationRecord
   AUDIENCES = %w[engineer recruiter].freeze
+  NAME_MAX_LENGTH = 120
   FEEDBACK_REQUEST_DELAY = 3.days
 
   has_secure_token :auth_token
@@ -29,6 +30,7 @@ class User < ApplicationRecord
   normalizes :email, with: -> { it.strip.downcase }
 
   validates :name, :email, presence: true
+  validates :name, length: {maximum: NAME_MAX_LENGTH}, if: :will_save_change_to_name?
   validates :email, uniqueness: true
   validates :email, format: {with: URI::MailTo::EMAIL_REGEXP}, if: :will_save_change_to_email?
   validate :email_not_confirmed_by_another_user, if: :will_save_change_to_email?

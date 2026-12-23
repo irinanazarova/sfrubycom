@@ -21,6 +21,14 @@ describe "/auth" do
       expect(response).to redirect_to("/jobs?level=entry")
     end
 
+    it "ignores a path too long for the session cookie" do
+      get auth_sign_in_path(return_to: "/jobs?q=#{"a" * 4_000}")
+      expect(response).to have_http_status(:ok)
+
+      sign_in_by_link
+      expect(response).to redirect_to("/")
+    end
+
     %w[https://evil.example.com //evil.example.com].each do |return_to|
       it "ignores #{return_to}, a page of another site" do
         get auth_sign_in_path(return_to:)

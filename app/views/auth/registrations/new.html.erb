@@ -24,7 +24,7 @@
       <%= f.hidden_field :token %>
       <div class="field">
         <%= f.label :name, t(".name") %>
-        <%= f.text_field :name, required: true, autofocus: true, autocomplete: "name", "aria-invalid": @registration_form.errors.include?(:name) %>
+        <%= f.text_field :name, required: true, maxlength: User::NAME_MAX_LENGTH, autofocus: true, autocomplete: "name", "aria-invalid": @registration_form.errors.include?(:name) %>
         <% @registration_form.errors.full_messages_for(:name).each do |message| %>
           <p class="field-error"><%= message %></p>
         <% end %>

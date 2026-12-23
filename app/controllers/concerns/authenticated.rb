@@ -1,6 +1,9 @@
 module Authenticated
   extend ActiveSupport::Concern
 
+  MAX_RETURN_PATH_BYTES = 1_500
+  KEPT_ON_SIGN_IN = %w[redirect_on_auth invitation_code].freeze
+
   included do
     helper_method :current_user
   end
@@ -21,8 +24,12 @@ module Authenticated
   def authenticate!
     return if current_user
 
-    session[:redirect_on_auth] = request.fullpath if request.get?
+    return_after_auth_to(request.fullpath) if request.get?
     redirect_to main_app.auth_sign_in_path
+  end
+
+  def return_after_auth_to(path)
+    session[:redirect_on_auth] = (path if path && path.bytesize <= MAX_RETURN_PATH_BYTES)
   end
 
   def after_authentication_path
@@ -32,10 +39,9 @@ module Authenticated
   def login_user!(user)
     raise ArgumentError, "User must have auth token" unless user&.auth_token
 
-    return_path = session.delete(:redirect_on_auth)
+    kept_session = session.to_hash.slice(*KEPT_ON_SIGN_IN)
     reset_session
-
-    session[:redirect_on_auth] = return_path if return_path
+    session.update(kept_session)
 
     cookies.signed.permanent[:session_token] = {value: user.auth_token, httponly: true}
     @signed_in_user = user
