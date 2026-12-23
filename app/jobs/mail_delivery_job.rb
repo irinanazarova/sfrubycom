@@ -5,6 +5,6 @@ class MailDeliveryJob < ActionMailer::MailDeliveryJob
 
   self.log_arguments = false
 
-  discard_on ActiveJob::DeserializationError
+  discard_on ActiveJob::DeserializationError::RecordNotFound
   retry_on(*NOTHING_SENT_ERRORS, wait: :polynomially_longer, attempts: 5)
 end

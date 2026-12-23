@@ -1,6 +1,9 @@
 require "rails_helper"
+require "active_job/continuation/test_helper"
 
 describe PostEmailJob do
+  include ActiveJob::Continuation::TestHelper
+
   describe "#perform" do
     it "writes to each subscriber, with a link to stop" do
       post = create(:post, title: "Out now")
@@ -27,6 +30,14 @@ describe PostEmailJob do
       create(:blog_subscription)
 
       expect { described_class.perform_now(create(:post)) }.to have_enqueued_job(MailDeliveryJob).at_priority(described_class::PRIORITY_AFTER_SIGN_IN_LINKS)
+    end
+
+    it "goes on after a deploy stopped it halfway" do
+      create_list(:blog_subscription, 2)
+      described_class.perform_later(create(:post))
+
+      interrupt_job_after_step(described_class, :record_email) { perform_enqueued_jobs(only: described_class) }
+      expect { perform_enqueued_jobs(only: described_class) }.to have_enqueued_job(MailDeliveryJob).twice
     end
 
     it "writes to nobody once the post is a draft again" do

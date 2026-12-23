@@ -28,6 +28,7 @@
     <meta name="twitter:description" content="<%= description %>">
     <meta name="twitter:image" content="<%= og_image_url %>">
     <%= csrf_meta_tags %>
+    <%= tag.meta(name: "referrer", content: "strict-origin") if content_for?(:untracked) %>
     <%= csp_meta_tag %>
     <%= tag.meta(name: "view-transition", content: "same-origin") unless Rails.env.test? %>
 

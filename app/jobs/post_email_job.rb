@@ -5,7 +5,7 @@ class PostEmailJob < ApplicationJob
 
   queue_as :default
 
-  discard_on ActiveJob::DeserializationError
+  discard_on ActiveJob::DeserializationError::RecordNotFound
 
   def perform(post)
     step(:record_email) { return unless post.record_email }

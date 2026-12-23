@@ -32,13 +32,13 @@ class Avo::Resources::Post < Avo::BaseResource
 
   class EmailSubscribersAction < Avo::BaseAction
     self.name = "Email subscribers"
-    self.message = -> { "Emails \"#{Array(query).map(&:title).to_sentence}\" to everyone who asked for new posts (#{BlogSubscription.count} now): the title, the summary and a link. This works once for each post. \"Back to draft\" stops only the emails that did not leave yet." }
+    self.message = -> { "Emails \"#{Array(query).map(&:title).to_sentence}\" to everyone who asked for new posts (#{BlogSubscription.count} now): the title, the summary and a link. This works once for each post. \"Back to draft\" stops the emails that did not leave yet, and they cannot be sent later." }
 
     def handle(query:, **)
       return error("Choose one post") unless query.one?
 
       post = query.first
-      return error("Not sent: its email went out before") if post.emailed_at
+      return error("Not sent: its email was already started") if post.emailed_at
       return error("Not sent: the post is not public yet") unless post.published?
 
       PostEmailJob.perform_later(post)

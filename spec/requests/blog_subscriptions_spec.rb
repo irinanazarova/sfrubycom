@@ -91,6 +91,18 @@ describe "/blog_subscriptions/:token/unsubscription" do
     expect(response).to have_http_status(:ok)
   end
 
+  it "keeps the personal link from Plausible, here and as the referrer of the next page" do
+    AppConfig.with(plausible_domain: "sfruby.com") do
+      host! AppConfig.canonical_host
+      get "/blog"
+      expect(response.body).to include("plausible.io")
+
+      get path
+      expect(response.body).not_to include("plausible.io")
+      expect(response.body).to include('name="referrer" content="strict-origin"')
+    end
+  end
+
   it "also works from an email of an earlier subscription" do
     old_path = path
     subscription.destroy!
