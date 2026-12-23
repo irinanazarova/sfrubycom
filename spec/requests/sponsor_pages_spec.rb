@@ -65,7 +65,7 @@ describe "/sponsor-2026" do
       let_it_be(:conference) { create(:conference, year: 2026) }
 
       populate do |n|
-        create_list(:sponsor_package, n, conference:)
+        create_list(:sponsor_package, n, conference:, payment_url: "https://buy.stripe.com/ruby")
         create_list(:sponsor_tier, n, conference:).each do |sponsor_tier|
           create(:sponsorship, sponsor_tier:, company: create(:company, :with_logo))
           create(:sponsorship, sponsor_tier:)
@@ -117,7 +117,7 @@ describe "/sponsor-2027" do
       let_it_be(:previous_conference) { create(:conference, year: 2026) }
 
       populate do |n|
-        create_list(:sponsor_package, n, conference:)
+        create_list(:sponsor_package, n, conference:, payment_url: "https://buy.stripe.com/ruby")
         create_list(:sponsor_tier, n, conference: previous_conference).each do |sponsor_tier|
           create(:sponsorship, sponsor_tier:, company: create(:company, :with_logo))
           create(:sponsorship, sponsor_tier:)
@@ -131,6 +131,34 @@ describe "/sponsor-2027" do
 
       specify "/sponsor-2027.md" do
         expect { get "/sponsor-2027.md" }.to perform_constant_number_of_queries
+      end
+    end
+  end
+end
+
+describe "/sponsor-2026.md" do
+  describe "GET /" do
+    let(:request) { get "/sponsor-2026.md" }
+
+    before { create(:sponsor_package, conference:, payment_url: "https://buy.stripe.com/ruby") }
+
+    context "when the conference is over" do
+      let(:conference) { create(:conference, year: 2026, starts_on: 1.month.ago.to_date) }
+
+      it "gives agents no payment link" do
+        request
+
+        expect(response.body).not_to include("buy.stripe.com")
+      end
+    end
+
+    context "when the conference is ahead" do
+      let(:conference) { create(:conference, year: 2026, starts_on: 1.month.from_now.to_date) }
+
+      it "gives agents the payment link" do
+        request
+
+        expect(response.body).to include("https://buy.stripe.com/ruby")
       end
     end
   end

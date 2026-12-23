@@ -13,6 +13,9 @@ module SponsorPackages
 
     def with_contact_label = render_with(package: build_sponsor_package(name: "Emerald tier", price_usd: 4_000), contact_label: "Ask about Emerald")
 
+    def of_a_past_conference = render_with(package: build_sponsor_package(name: "Emerald tier", price_usd: 4_000,
+      payment_url: "https://buy.stripe.com/emerald", conference: build_conference_2026), contact_id: nil)
+
     def with_price_label = render_with(package: build_sponsor_package(name: "Host a community event", price_usd: nil, price_label: "With Ruby or Pickaxe"))
 
     def pixel_look = render_with(package: build_sponsor_package(name: "Pickaxe", price_usd: 20_000, badge: "Year-round hiring", featured: true),

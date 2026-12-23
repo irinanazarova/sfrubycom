@@ -70,7 +70,7 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
   end
 
   def build_sponsor_package(name: "Ruby tier", **attributes)
-    SponsorPackage.new(name:, price_usd: 10_000, summary: "High visibility",
+    SponsorPackage.new(conference: build_conference, name:, price_usd: 10_000, summary: "High visibility",
       benefits: ["Dedicated exhibition space", "Up to 5 conference tickets", "3 featured jobs on the SF Ruby job board"], **attributes)
   end
 

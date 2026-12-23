@@ -1,8 +1,14 @@
-# Sponsor the <%= @conference.name %>
+# Sponsors of the <%= @conference.name %>
 
-> Meet an expected 400 Ruby engineers and founders at <%= @conference.venue %>, <%= l(@conference.starts_on, format: :long_month_day_year) %>.
+> The <%= @conference.year %> sponsorship is closed. Sponsor the <%= @conference.year + 1 %> conference: <%= markdown_url(sponsor_2027_path) %>.
 
-## <%= @conference.year %> sponsorship tiers
+## <%= @conference.year %> sponsorship tiers (closed)
+<% @packages.each do |package| %>
+
+<%= render "sponsor_packages/package", package: %>
+<% end %>
+
+## <%= @conference.year %> sponsorship tiers (closed)
 <% @packages.each do |package| %>
 
 <%= render "sponsor_packages/package", package: %>
@@ -24,4 +30,4 @@ SF Ruby 2025 was sold out. <%= pluralize(@sponsors_count_2025, "sponsor") %> mad
 
 ## Contact
 
-Questions, or a custom package: <%= CommunityConfig.sponsorship_email %>. The <%= @conference.year + 1 %> conference: <%= markdown_url(sponsor_2027_path) %>.
+Questions: <%= CommunityConfig.sponsorship_email %>.
