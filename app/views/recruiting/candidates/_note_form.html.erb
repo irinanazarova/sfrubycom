@@ -1,6 +1,7 @@
 <%# locals: (candidate:) -%>
 
 <%= form_with model: candidate, url: recruiting_candidate_path(candidate), method: :patch, scope: :candidate, class: "form" do |f| %>
+  <%= f.hidden_field :note_version, value: candidate.company_note_version %>
   <div class="field">
     <%= f.label :company_note, "Notes" %>
     <%= f.text_area :company_note, rows: 4, maxlength: Introduction::COMPANY_NOTE_MAX_LENGTH %>

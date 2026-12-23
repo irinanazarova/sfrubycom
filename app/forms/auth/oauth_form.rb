@@ -9,7 +9,8 @@ module Auth
 
     normalizes :email, with: -> { User.normalize_value_for(:email, it) }
 
-    validates :provider, :uid, :email, presence: true
+    validates :provider, :uid, presence: true
+    validates :email, format: {with: URI::MailTo::EMAIL_REGEXP}
     validate :registration_allowed
     validate :no_other_account_of_provider
 

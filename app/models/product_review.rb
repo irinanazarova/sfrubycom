@@ -33,14 +33,20 @@ class ProductReview
   def members = User.where(admin: false)
 
   def metrics(audience)
-    people = members.where(audience:)
+    people = people_of(audience)
     [
       Metric.new(name: "invited", records: Invitation.where(audience:), person_column: :id),
       Metric.new(name: "joined", records: people, person_column: :id),
       Metric.new(name: "visited", records: ProductEvent.visits.where(user: people)),
-      *((audience == "recruiter") ? recruiter_metrics(members.where(id: Recruiter.select(:user_id))) : engineer_metrics(people)),
+      *((audience == "recruiter") ? recruiter_metrics(people) : engineer_metrics(people)),
       Metric.new(name: "gave_feedback", records: Feedback.where(user: people))
     ]
+  end
+
+  def people_of(audience)
+    return members.where(audience:) unless audience == "recruiter"
+
+    members.where(audience:).or(members.where(id: Recruiter.select(:user_id)))
   end
 
   def engineer_metrics(people)

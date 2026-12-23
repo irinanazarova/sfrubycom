@@ -73,6 +73,22 @@ describe "/recruiting/candidates", :signed_in do
       is_expected.to redirect_to("/recruiting/candidates/#{candidate.id}")
     end
 
+    it "moves the stage and leaves the note alone" do
+      candidate.update!(company_note: "Call on Monday")
+      form_params.delete(:company_note)
+
+      expect { request }.to change { candidate.reload.stage }.to("interviewing")
+      expect(candidate.company_note).to eq("Call on Monday")
+    end
+
+    it "keeps the note that a colleague saved after the page opened" do
+      form_params.replace(company_note: "Mine", note_version: candidate.company_note_version)
+      candidate.update!(company_note: "Theirs")
+
+      expect { request }.not_to change { candidate.reload.company_note }
+      is_expected.to have_http_status(:unprocessable_content)
+    end
+
     it "refuses a stage that does not exist" do
       form_params[:stage] = "ghosted"
 

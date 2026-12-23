@@ -56,14 +56,18 @@ class Introduction < ApplicationRecord
     with_lock { requested? && company.cabinet_open? && update(status: "passed_on", passed_on_at: at) }
   end
 
-  def review(by:, **changes)
+  def review(by:, note_version: company_note_version, **changes)
     with_lock do
-      next false unless passed_on? && update(changes)
+      next false unless passed_on?
+      next refuse_note(changes) if changes.key?(:company_note) && note_version != company_note_version
+      next false unless update(changes)
 
       stage_changes.create!(stage:, user: by) if saved_change_to_stage?
       true
     end
   end
+
+  def company_note_version = Digest::SHA256.hexdigest(company_note_in_database.to_s)
 
   def decline(at: Time.current)
     with_lock { requested? && update(status: "declined", declined_at: at) }
@@ -86,6 +90,12 @@ class Introduction < ApplicationRecord
   def shared_gatherings = shares_attendance? ? user.attended_gatherings : []
 
   private
+
+  def refuse_note(changes)
+    assign_attributes(changes)
+    errors.add(:company_note, :changed_meanwhile, saved: company_note_in_database)
+    false
+  end
 
   def contact_email_about_to_be_used? = new_record? || will_save_change_to_status?(to: "passed_on")
 

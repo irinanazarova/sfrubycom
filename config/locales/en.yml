@@ -68,6 +68,8 @@ en:
           attributes:
             base:
               profile_without_headline: "Write in your profile what you do first"
+            company_note:
+              changed_meanwhile: "changed while you wrote. They now say: \"%{saved}\". Save again to replace them with yours"
             job:
               not_listed: "This job is closed"
             job_id:
