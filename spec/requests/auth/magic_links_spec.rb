@@ -56,6 +56,17 @@ describe "/auth/magic_links" do
         expect(response).to have_http_status(:ok)
       end
 
+      it "stops at the cap of the whole site and reports it once" do
+        limit = EmailLimited::MAX_PER_HOUR
+        allow(Auth::MagicLinksController.cache_store).to receive(:increment) { |key, *| key.end_with?("site") ? limit + 1 : 1 }
+        allow(Rails.cache).to receive(:write).and_return(true, false)
+        allow(Rails.error).to receive(:report)
+        2.times { post auth_magic_links_path, params: }
+
+        expect(Rails.error).to have_received(:report).once
+        expect(response).to have_http_status(:too_many_requests)
+      end
+
       it "counts the variants of one mailbox together" do
         EmailLimited::MAX_PER_ADDRESS_PER_HOUR.times { |n| post auth_magic_links_path, params: {auth_magic_link: {email: "ada+#{n}@example.com"}} }
         form_params[:email] = "ada@example.com"

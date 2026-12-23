@@ -42,6 +42,19 @@ describe "/auth/:provider/callback" do
         is_expected.to redirect_to("/my/profile")
       end
 
+      it "changes nothing while an organizer looks at the site as someone else" do
+        user.update!(admin: true)
+        post "/admin/impersonation", params: {user_id: create(:user).id}
+
+        expect { request }.not_to change(User::OAuthProvider, :count)
+      end
+
+      it "returns to the profile when the person cancels on GitHub" do
+        get "/auth/failure", params: {message: "access_denied"}
+
+        expect(response).to redirect_to("/my/profile")
+      end
+
       it "leaves an account that another person uses" do
         create(:user).oauth_providers.create!(provider: "developer", uid: "octocat")
 

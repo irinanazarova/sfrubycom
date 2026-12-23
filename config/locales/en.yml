@@ -26,6 +26,7 @@ en:
             base:
               account_of_another_user: "This GitHub account belongs to another SF Ruby account. Sign out, and sign in with GitHub to use it"
               another_account_connected: "Your SF Ruby account is connected to another GitHub account"
+              invitation_for_another_login: "Your invitation is for the GitHub account %{login}. Sign in to GitHub with it and connect again"
         recruiting/registration_request:
           attributes:
             email:
@@ -110,7 +111,7 @@ en:
         saved: "Saved"
     emails:
       create:
-        sent: "We sent a link to %{email}. Open it in this browser to confirm the address. No email? The address may belong to another SF Ruby account."
+        sent: "We sent a link to %{email}. Open it in this browser to confirm the address."
         already_confirmed: "%{email} is confirmed already"
         too_many: "Too many addresses for now. Try again in an hour"
       destroy:
@@ -181,6 +182,9 @@ en:
       create:
         failed: "Authentication failed: %{errors}"
         connected: "GitHub is connected"
+      failure:
+        not_connected: "GitHub is not connected. Try again when you like"
+        not_signed_in: "GitHub did not sign you in. Try again, or use your email"
   application_mailer:
     check:
       subject: "Test email from %{app} [%{env}]"

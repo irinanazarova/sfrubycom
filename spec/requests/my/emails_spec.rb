@@ -10,14 +10,34 @@ describe "/my/emails", :signed_in do
       is_expected.to redirect_to("/my/profile")
     end
 
-    it "refuses the address of another account, and does not tell that it has one" do
-      post "/my/emails", params: {user_email: {email: "free@example.com"}}
-      free_address_notice = flash[:notice]
+    it "does the same for an address of another account, so it does not tell who has one" do
       create(:user, email: "ada@work.example.com")
 
+      expect { request }.to change(user.emails.where(confirmed_at: nil), :count).by(1).and have_enqueued_mail(UserMailer, :email_confirmation)
+      expect(flash[:notice]).to include("We sent a link")
+    end
+
+    it "sends nothing to the address the person signs in with" do
+      form_params[:email] = user.email.upcase
+
       expect { request }.not_to have_enqueued_mail
-      expect(user.emails.pluck(:email)).to eq(["free@example.com"])
-      expect(flash[:notice]).to eq(free_address_notice.sub("free@example.com", "ada@work.example.com"))
+      expect(flash[:notice]).to include("confirmed already")
+    end
+
+    specify "with a null email" do
+      post "/my/emails", params: {user_email: {email: nil}}, as: :json
+
+      expect(user.emails).to be_empty
+      expect(response).to redirect_to("/my/profile")
+    end
+
+    it "shares its limit with the sign-in form" do
+      counting_store = ActiveSupport::Cache::MemoryStore.new
+      allow(ActionController::Base.cache_store).to receive(:increment) { |*args, **options| counting_store.increment(*args, **options) }
+      EmailLimited::MAX_PER_ADDRESS_PER_HOUR.times { post "/auth/magic_links", params: {auth_magic_link: form_params} }
+
+      expect { request }.not_to have_enqueued_mail
+      expect(flash[:alert]).to include("Too many addresses")
     end
   end
 

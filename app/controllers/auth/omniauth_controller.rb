@@ -19,13 +19,15 @@ module Auth
     end
 
     def failure
-      redirect_to auth_sign_in_path, alert: params[:message]
+      return redirect_to(my_profile_path, alert: t(".not_connected")) if signed_in_user
+
+      redirect_to auth_sign_in_path, alert: t(".not_signed_in")
     end
 
     private
 
     def connect
-      return refuse_change if impersonation
+      return refuse_change if session.key?(:impersonation_id)
 
       form = ConnectionForm.new(user: signed_in_user, **omniauth_params, invitation_code: session[:invitation_code])
       outcome = form.save ? {notice: t(".connected")} : {alert: form.errors.full_messages.to_sentence}

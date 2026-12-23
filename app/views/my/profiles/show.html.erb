@@ -67,7 +67,7 @@
     </div>
   </section>
 
-  <% unless current_user.github_uid %>
+  <% if OmniAuth.providers.include?("github") && !current_user.github_uid %>
     <section class="section">
       <h2 class="heading text-section-title">GitHub</h2>
       <div class="panel px-card">

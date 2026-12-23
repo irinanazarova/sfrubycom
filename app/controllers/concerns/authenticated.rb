@@ -1,7 +1,7 @@
 module Authenticated
   extend ActiveSupport::Concern
 
-  MAX_RETURN_PATH_BYTES = 1_500
+  MAX_RETURN_PATH_BYTES = 1_000
   KEPT_ON_SIGN_IN = %w[redirect_on_auth invitation_code].freeze
 
   included do

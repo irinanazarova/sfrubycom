@@ -11,13 +11,15 @@ module Auth
 
       if (user = @registration_form.save)
         login_user!(user)
-        redirect_to after_authentication_path, notice: t(session[:invitation_code] ? ".welcome_with_invitation" : ".welcome")
+        redirect_to after_authentication_path, notice: t(invitation_waiting? ? ".welcome_with_invitation" : ".welcome")
       else
         render :new, status: :unprocessable_content
       end
     end
 
     private
+
+    def invitation_waiting? = Invitation.open.exists?(code: session[:invitation_code])
 
     def registration_params
       params.expect(auth_registration: [:token, :name])

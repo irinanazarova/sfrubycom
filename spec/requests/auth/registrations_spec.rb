@@ -60,6 +60,15 @@ describe "/auth/registrations" do
       is_expected.to have_http_status(:unprocessable_content)
     end
 
+    it "does not mention an invitation that was revoked meanwhile" do
+      invitation = create(:invitation)
+      get "/join/#{invitation.code}"
+      invitation.revoke
+      request
+
+      expect(flash[:notice]).to eq("Welcome!")
+    end
+
     it "keeps an invitation that the person opened before" do
       get "/join/#{create(:invitation).code}"
 
