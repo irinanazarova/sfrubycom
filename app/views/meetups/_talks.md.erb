@@ -1,5 +1,4 @@
 <%# locals: (video:) -%>
 <% video.chapters.each do |chapter| %>
-<% companies = chapter.talk.speaker_company_names %>
-- [<%= chapter.talk.display_title %>](<%= chapter.watch_url %>), by <%= chapter.talk.speaker_names.to_sentence %><%= ", #{companies.join(", ")}" if companies.any? %>
+- [<%= chapter.talk.display_title %>](<%= chapter.watch_url %>), by <%= talk_credits(chapter.talk) %>
 <% end %>

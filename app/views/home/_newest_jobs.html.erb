@@ -27,7 +27,7 @@
 
 <% entry_level = shortlist.entry_level %>
 
-<%= render layout: "home/band", locals: {id: "newest-jobs", title: "New Ruby jobs", lede: entry_level.any? ? "Hand-picked roles, from new grad to staff." : "Hand-picked Ruby and Rails roles."} do %>
+<%= render layout: "home/band", locals: {id: "newest-jobs", title: "New Ruby jobs", lede: entry_level.any? ? "Ruby and Rails roles, from new grad to staff." : "Open Ruby and Rails roles."} do %>
   <div class="columns">
     <% {"Just posted" => shortlist.experienced, "Entry level" => entry_level}.each do |heading, jobs| %>
       <% next if jobs.empty? %>

@@ -80,6 +80,15 @@ describe Video::Playlist do
 
       expect(playlist.playing.chapter).to eq(first_talk)
     end
+
+    ["-1", "7", "9" * 30].each do |part|
+      it "plays the first row at that second for the unknown part #{part}" do
+        first_talk = create(:video_chapter, video: create(:video, youtube_id: "december001"), position: 0, start_second: 0)
+        filters.merge!("v" => "december001", "part" => part)
+
+        expect(playlist.playing.chapter).to eq(first_talk)
+      end
+    end
   end
 
   describe "#categories" do

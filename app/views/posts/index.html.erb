@@ -49,7 +49,7 @@
     <% if @posts.any? %>
       <ol class="posts">
         <% @posts.each do |post| %>
-          <li><%= render "posts/card", post:, cover_url: post.document.cover_url %></li>
+          <li><%= render "posts/card", post: %></li>
         <% end %>
       </ol>
     <% else %>

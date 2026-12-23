@@ -47,8 +47,7 @@ class Video::Playlist
   def chosen? = @youtube_id.present?
 
   def playing
-    rows_at_start = rows_by_key.fetch([@youtube_id, @start_second], [])
-    @playing ||= rows_at_start[@part] || rows_at_start.first || rows.find { it.video.youtube_id == @youtube_id } || results.first || rows.first
+    @playing ||= linked_row || rows.find { it.video.youtube_id == @youtube_id } || results.first || rows.first
   end
 
   def playing?(row) = row == playing
@@ -63,6 +62,11 @@ class Video::Playlist
   def params_to_filter(category_key) = {CATEGORY_PARAM => category_key, VIDEO_PARAM => @youtube_id, START_PARAM => @start_second.nonzero?, PART_PARAM => @part.nonzero?}.compact
 
   private
+
+  def linked_row
+    rows_at_start = rows_by_key.fetch([@youtube_id, @start_second], [])
+    rows_at_start.find.with_index { |_row, index| index == @part } || rows_at_start.first
+  end
 
   def rows_by_key = @rows_by_key ||= rows.group_by(&:key)
 

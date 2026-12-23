@@ -1,4 +1,4 @@
-<%# locals: (post:, cover_url:) -%>
+<%# locals: (post:) -%>
 
 <style scoped>
   @layer components {
@@ -62,9 +62,12 @@
   }
 </style>
 
+<% document = post.document %>
+<% cover_url = document.cover_url %>
+
 <article class="card px-card">
   <% if cover_url %>
-    <img data-cover="<%= post.document.video_cover? ? "video" : "photo" %>" src="<%= cover_url %>" alt="" loading="lazy" class="cover">
+    <img data-cover="<%= document.video_cover? ? "video" : "photo" %>" src="<%= cover_url %>" alt="" loading="lazy" class="cover">
   <% else %>
     <div class="cover px-sky-grad-day"></div>
   <% end %>
