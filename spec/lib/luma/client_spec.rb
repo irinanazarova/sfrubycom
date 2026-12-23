@@ -38,6 +38,15 @@ describe Luma::Client do
     end
   end
 
+  it "reads the hosts of an event" do
+    answer = Net::HTTPOK.new("1.1", "200", "OK")
+    allow(answer).to receive(:body).and_return({hosts: [{email: "linus@example.com"}]}.to_json)
+    allow(Net::HTTP).to receive(:get_response).and_return(answer)
+
+    expect(client.hosts("evt-1").pluck("email")).to eq(%w[linus@example.com])
+    expect(Net::HTTP).to have_received(:get_response).with(have_attributes(path: "/v1/events/get", query: "event_id=evt-1"), anything)
+  end
+
   it "tells a rate limit from another error" do
     allow(Net::HTTP).to receive(:get_response).and_return(Net::HTTPTooManyRequests.new("1.1", "429", "Too Many Requests"))
 

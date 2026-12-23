@@ -5,7 +5,7 @@ FactoryBot.define do
     end
 
     gathering factory: :event
-    email_digest { CheckIn.digest(email) }
+    email_digest { EmailDigested.digest(email) }
     checked_in_at { Time.zone.local(2026, 2, 26, 18, 30) }
   end
 end

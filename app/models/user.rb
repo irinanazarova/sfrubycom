@@ -41,7 +41,7 @@ class User < ApplicationRecord
   def confirmed_addresses = [email, *emails.confirmed.pluck(:email)]
 
   def attended_gatherings
-    CheckIn.of_emails(confirmed_addresses).includes(:gathering).map(&:gathering).uniq.sort_by(&:held_on).reverse
+    [*gatherings_of(CheckIn), *gatherings_of(Hosting), *spoken_at_gatherings].uniq.sort_by(&:held_on).reverse
   end
 
   def record_feedback_request(at: Time.current)
@@ -51,6 +51,10 @@ class User < ApplicationRecord
   def github_uid = oauth_providers.find { it.provider == "github" }&.uid
 
   private
+
+  def gatherings_of(attendance_records) = attendance_records.of_emails(confirmed_addresses).includes(:gathering).map(&:gathering)
+
+  def spoken_at_gatherings = talks.includes(:event, :conference).map(&:gathering).select(&:over?)
 
   def anonymize_product_events = product_events.update_all(user_id: nil, subject_type: nil, subject_id: nil)
 

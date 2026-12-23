@@ -27,6 +27,7 @@ describe "/p" do
         person = create(:person, user: owner)
         create_list(:event, n).each do |event|
           create(:check_in, gathering: event, email: owner.email)
+          create(:hosting, gathering: create(:event), email: owner.email)
           talk = create(:talk, event:)
           create(:talk_speaker, talk:, person:)
           create(:video_chapter, talk:)

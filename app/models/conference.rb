@@ -37,6 +37,8 @@ class Conference < ApplicationRecord
 
   def held_on = starts_on
 
+  def over?(now = Time.current) = ends_on < now.to_date
+
   def edition = year - FIRST_YEAR + 1
 
   def previous = Conference.find_by(year: year - 1)
