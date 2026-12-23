@@ -80,6 +80,13 @@ jobs:
           bin/rails db:test:prepare
           bin/rails assets:precompile
 
+      - name: Boot the app as production does
+        env:
+          BUNDLE_WITHOUT: development:test
+          RAILS_ENV: production
+          SECRET_KEY_BASE_DUMMY: 1
+        run: bin/rails runner 'puts Rails.env'
+
       - name: Run tests
         env:
           RAILS_ENV: test

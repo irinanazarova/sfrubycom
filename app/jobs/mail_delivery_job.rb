@@ -1,3 +1,5 @@
+require "net/smtp"
+
 class MailDeliveryJob < ActionMailer::MailDeliveryJob
   NOTHING_SENT_ERRORS = [Net::OpenTimeout, Net::SMTPServerBusy, Errno::ECONNREFUSED, SocketError].freeze
 
