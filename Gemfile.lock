@@ -124,7 +124,7 @@ GEM
     ast (2.4.3)
     auth-sanitizer (0.2.5)
       version_gem (~> 1.1, >= 1.1.16)
-    avo (4.4.5)
+    avo (4.5.11)
       actionview (>= 6.1)
       active_link_to
       activerecord (>= 6.1)
@@ -751,7 +751,7 @@ DEPENDENCIES
   action_policy (~> 0.7.9)
   anyway_config
   archspec
-  avo (~> 4.4)
+  avo (~> 4.5, >= 4.5.11)
   avo-icons
   aws-sdk-s3
   benchmark
@@ -838,7 +838,7 @@ CHECKSUMS
   archspec (1.3.0) sha256=143a9aca14a43d73f991415fe4ec8016df37d83884326d1d95c7ca0ad7f15630
   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
   auth-sanitizer (0.2.5) sha256=eec0f5ee354931a1431be6f7025bc38d03db1731a2185726cbe6248e49bee177
-  avo (4.4.5) sha256=3d5e4097aa4716ca494f3882cf6fbcacb5a8dfcfea1e61cfa46dfd46fad17226
+  avo (4.5.11) sha256=12e217980e00d6b4d598ba943a33002b8b7f050c56dc94c3780178bca7587f2d
   avo-icons (1.1.0) sha256=9ef06f0e6f27840a8bce6972c4edd78c75b9ea4ec73d91fabb194c887114ec18
   aws-eventstream (1.4.1) sha256=ceb6a99c61df4bb00344e54aed0351574beca24f87a0d1487d1d2ed80929ce96
   aws-partitions (1.1325.0) sha256=ba6162ac9c95514030c51e822cf42a7efd185e4e82b8e11b824193ca72e61095
