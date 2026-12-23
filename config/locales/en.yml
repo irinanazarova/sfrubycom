@@ -21,6 +21,14 @@ en:
               registration_closed: "Sign up with this account is not available. Ask an organizer for an invitation"
               invitation_for_another_login: "This invitation is for the GitHub account %{login}. Sign in to GitHub with it and open the link again"
               another_account_connected: "Your SF Ruby account is connected to another account of this provider"
+        recruiting/registration_request:
+          attributes:
+            email:
+              of_another_company: "is not a work address at %{company}"
+        recruiting/registration:
+          attributes:
+            base:
+              invitation_closed: "This invitation was used already. Sign in, or write to us for a new one"
         feedback_answers:
           attributes:
             base:
@@ -104,6 +112,7 @@ en:
     introductions:
       create:
         requested: "Sent! An organizer reads it and writes to you"
+        passed_on: "Sent! The recruiters of the company see it now"
         too_many: "%{count} requests a day is our limit. Try again tomorrow"
       destroy:
         withdrawn: "Withdrawn"
@@ -207,6 +216,26 @@ en:
       greeting: "Hi %{name},"
       body: "Two weeks ago we introduced you to %{company} about %{job}. Did you two talk? It takes a few seconds, and only the organizers see your answer."
       link: "Tell us"
+  recruiter_mailer:
+    join:
+      subject: "Your link to meet Ruby engineers for %{company}"
+      title: "Meet your candidates"
+      body: "Open the link to join SF Ruby Jobs as a recruiter of %{company}."
+      link: "Join"
+      ignore: "If you did not ask for this, ignore the email."
+    summary:
+      subject:
+        one: "%{name} would like to meet %{company}"
+        other: "%{count} Ruby engineers would like to meet %{company}"
+      title:
+        one: "1 person from SF Ruby would like to meet %{company}"
+        other: "%{count} people from SF Ruby would like to meet %{company}"
+      more:
+        one: "And 1 more."
+        other: "And %{count} more."
+      link: "See the candidates"
+      settings: "How often"
+      unsubscribe: "Turn these emails off"
   feedback_mailer:
     request_answers:
       subject: "Two questions about SF Ruby Jobs"
@@ -316,7 +345,27 @@ en:
       talks: "Conference Talks"
       workshops: "Conference Workshops"
       demos: "Startup Demos"
+  recruiting:
+    registration_requests:
+      too_many: "Too many tries. Wait an hour, or write to us"
+      create:
+        sent: "We sent a link to %{email}"
+    registrations:
+      create:
+        welcome: "Welcome! We email you when someone asks to meet you"
+    candidates:
+      update:
+        saved: "Saved"
+    settings:
+      update:
+        saved: "Saved"
   introductions:
+    stages:
+      to_review: "To review"
+      in_conversation: "In conversation"
+      interviewing: "Interviewing"
+      hired: "Hired"
+      not_a_match: "Not a match"
     statuses:
       requested: "An organizer reads your request"
       passed_on: "We introduced you"
@@ -333,7 +382,7 @@ en:
         first_use: "What did you come to SF Ruby Jobs to do, and did it work?"
         missing: "What would make you come back every week?"
       recruiter:
-        candidate_quality: "Were the people we introduced worth your time? Why?"
+        candidate_quality: "Do the people you meet here fit what you look for? If nobody came yet, who would you like to meet?"
         missing: "What would make this better for your hiring?"
   product_review:
     audiences:
@@ -354,6 +403,9 @@ en:
       asked_introduction: "Asked for an introduction"
       introduced: "Was introduced"
       met_company: "Met the company"
+      opened_candidate: "Opened a candidate"
+      moved_candidate: "Moved a candidate to another stage"
+      hired_candidate: "Hired a candidate"
       gave_feedback: "Gave feedback"
   jobs:
     filters:

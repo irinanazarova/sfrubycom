@@ -17,8 +17,8 @@ class My::IntroductionsController < My::BaseController
     @introduction = current_user.introductions.new(job: @job, **introduction_params)
 
     if @introduction.save
-      IntroductionMailer.with(introduction: @introduction).requested.deliver_later
-      redirect_to my_introductions_path, status: :see_other, notice: t(".requested")
+      IntroductionMailer.with(introduction: @introduction).requested.deliver_later unless @introduction.pass_on_to_cabinet
+      redirect_to my_introductions_path, status: :see_other, notice: t(".#{@introduction.status}")
     else
       render :new, status: :unprocessable_content
     end

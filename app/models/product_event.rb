@@ -1,7 +1,7 @@
 class ProductEvent < ApplicationRecord
   include AudienceRecordable
 
-  NAMES = %w[visit apply_click].freeze
+  NAMES = %w[visit apply_click candidate_view].freeze
 
   belongs_to :subject, polymorphic: true, optional: true
 
@@ -11,6 +11,7 @@ class ProductEvent < ApplicationRecord
   validates :occurred_on, presence: true
 
   scope :visits, -> { where(name: "visit") }
+  scope :candidate_views, -> { where(name: "candidate_view") }
   scope :apply_clicks, -> { where(name: "apply_click") }
 
   def self.today = Time.current.in_time_zone(AppConfig.time_zone).to_date

@@ -27,19 +27,19 @@ describe Introduction do
     end
   end
 
-  describe "#pass_on" do
+  describe "#pass_on_by_email" do
     it "keeps the contact, once" do
-      expect(introduction.pass_on(company_contact_email: " Sam@Example.com ")).to be_truthy
+      expect(introduction.pass_on_by_email(company_contact_email: " Sam@Example.com ")).to be_truthy
       expect(introduction).to have_attributes(status: "passed_on", company_contact_email: "sam@example.com")
 
-      expect(introduction.pass_on(company_contact_email: "other@example.com")).to be_falsey
+      expect(introduction.pass_on_by_email(company_contact_email: "other@example.com")).to be_falsey
       expect(introduction.reload.company_contact_email).to eq("sam@example.com")
     end
 
     it "does not pass on what the person withdrew in the meantime" do
       described_class.find(introduction.id).withdraw
 
-      expect(introduction.pass_on(company_contact_email: "sam@example.com")).to be_falsey
+      expect(introduction.pass_on_by_email(company_contact_email: "sam@example.com")).to be_falsey
       expect(introduction.reload).to be_withdrawn
     end
 
@@ -48,19 +48,51 @@ describe Introduction do
       introduction.update!(contact_email: address.email)
       address.destroy!
 
-      expect(introduction.pass_on(company_contact_email: "sam@example.com")).to be_falsey
+      expect(introduction.pass_on_by_email(company_contact_email: "sam@example.com")).to be_falsey
       expect(introduction.errors).to be_of_kind(:contact_email, :inclusion)
     end
 
     it "refuses a broken address" do
-      expect(introduction.pass_on(company_contact_email: "sam at example")).to be_falsey
+      expect(introduction.pass_on_by_email(company_contact_email: "sam at example")).to be_falsey
       expect(introduction.reload).to be_requested
+    end
+  end
+
+  describe "#pass_on_to_cabinet" do
+    it "needs an active recruiter of the company" do
+      expect(introduction.pass_on_to_cabinet).to be_falsey
+
+      company = create(:company_domain, company: introduction.company).company
+      create(:recruiter, company:)
+
+      expect(introduction.pass_on_to_cabinet).to be_truthy
+      expect(introduction.company.candidates).to eq([introduction])
+    end
+  end
+
+  describe "#review" do
+    subject(:introduction) { create(:introduction, :in_cabinet) }
+
+    let(:recruiter_user) { create(:user) }
+
+    it "keeps each move of the stage, and no move when only the note changes" do
+      introduction.review(stage: "interviewing", company_note: "Strong on Rails", by: recruiter_user)
+      introduction.review(stage: "interviewing", company_note: "Call on Monday", by: recruiter_user)
+
+      expect(introduction.stage_changes.sole).to have_attributes(stage: "interviewing", user: recruiter_user)
+      expect(introduction.reload.company_note).to eq("Call on Monday")
+    end
+
+    it "stops when the person withdrew" do
+      described_class.find(introduction.id).withdraw
+
+      expect(introduction.review(stage: "hired", company_note: nil, by: recruiter_user)).to be_falsey
     end
   end
 
   describe "#decline" do
     it "leaves an introduction that went out" do
-      introduction.pass_on(company_contact_email: "sam@example.com")
+      introduction.pass_on_by_email(company_contact_email: "sam@example.com")
 
       expect(introduction.decline).to be_falsey
     end

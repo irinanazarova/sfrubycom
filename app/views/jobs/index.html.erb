@@ -299,7 +299,7 @@
             label: "Search jobs by role, company, or stack" %>
         </div>
 
-        <% if current_user %><%= render "job_alerts/offer", filters: @board.params, alert: @alert %><% end %>
+        <% if current_user&.engineer? %><%= render "job_alerts/offer", filters: @board.params, alert: @alert %><% end %>
 
         <p class="showing text-body-sm">Showing <span class="total-value"><%= results.size %></span> of <%= @board.total_count %> roles</p>
 

@@ -38,13 +38,28 @@ class ProductReview
       Metric.new(name: "invited", records: Invitation.where(audience:), person_column: :id),
       Metric.new(name: "joined", records: people, person_column: :id),
       Metric.new(name: "visited", records: ProductEvent.visits.where(user: people)),
+      *((audience == "recruiter") ? recruiter_metrics(people) : engineer_metrics(people)),
+      Metric.new(name: "gave_feedback", records: Feedback.where(user: people))
+    ]
+  end
+
+  def engineer_metrics(people)
+    [
       Metric.new(name: "saved_job", records: JobMark.saved.where(user: people)),
       Metric.new(name: "clicked_apply", records: ProductEvent.apply_clicks.where(user: people)),
       Metric.new(name: "applied", records: JobMark.applied.where(user: people)),
       Metric.new(name: "asked_introduction", records: Introduction.where(user: people)),
       Metric.new(name: "introduced", records: Introduction.where(user: people), time_column: :passed_on_at),
-      Metric.new(name: "met_company", records: Introduction.where(user: people, reported_outcome: Introduction::MEETING_OUTCOMES), time_column: :outcome_reported_at),
-      Metric.new(name: "gave_feedback", records: Feedback.where(user: people))
+      Metric.new(name: "met_company", records: Introduction.where(user: people, reported_outcome: Introduction::MEETING_OUTCOMES), time_column: :outcome_reported_at)
+    ]
+  end
+
+  def recruiter_metrics(people)
+    stage_changes = Introduction::StageChange.where(user: people)
+    [
+      Metric.new(name: "opened_candidate", records: ProductEvent.candidate_views.where(user: people)),
+      Metric.new(name: "moved_candidate", records: stage_changes),
+      Metric.new(name: "hired_candidate", records: stage_changes.where(stage: "hired"))
     ]
   end
 

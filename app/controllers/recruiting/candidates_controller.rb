@@ -1,0 +1,26 @@
+class Recruiting::CandidatesController < Recruiting::BaseController
+  before_action :set_candidate, only: %i[show update]
+
+  def index
+    @company = current_recruiter.company
+    @candidates_by_stage = current_recruiter.candidates.newest_first.includes(user: :profile).group_by(&:stage)
+  end
+
+  def show
+    current_user.product_events.candidate_views.create!(subject: @candidate) unless prefetch?
+  end
+
+  def update
+    if @candidate.review(**params.expect(candidate: %i[stage company_note]).to_h.symbolize_keys, by: current_user)
+      redirect_to recruiting_candidate_path(@candidate), status: :see_other, notice: t(".saved")
+    else
+      render :show, status: :unprocessable_content
+    end
+  end
+
+  private
+
+  def set_candidate
+    @candidate = current_recruiter.candidates.find(params[:id])
+  end
+end

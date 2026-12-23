@@ -9,7 +9,7 @@ class My::FeedbackAnswersController < My::BaseController
     @form = FeedbackAnswersForm.new(user: current_user, answers: answers_params.to_h)
 
     if @form.save
-      redirect_to my_jobs_path, status: :see_other, notice: t("my.feedbacks.create.thanks")
+      redirect_to account_home_path, status: :see_other, notice: t("my.feedbacks.create.thanks")
     else
       render :new, status: :unprocessable_content
     end

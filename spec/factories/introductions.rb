@@ -7,6 +7,11 @@ FactoryBot.define do
 
     before(:create) { it.user.profile.update!(headline: "Senior Rails engineer") }
 
+    trait :in_cabinet do
+      status { "passed_on" }
+      passed_on_at { Time.zone.local(2026, 12, 2) }
+    end
+
     trait :passed_on do
       status { "passed_on" }
       company_contact_email { "recruiter@example.com" }
