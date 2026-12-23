@@ -3,7 +3,7 @@ class Recruiting::CandidatesController < Recruiting::BaseController
 
   def index
     @company = current_recruiter.company
-    @candidates_by_stage = current_recruiter.candidates.newest_first.includes(user: :profile).group_by(&:stage)
+    @candidates_by_stage = authorized_scope(Introduction.newest_first).includes(user: :profile).group_by(&:stage)
   end
 
   def show
@@ -21,6 +21,6 @@ class Recruiting::CandidatesController < Recruiting::BaseController
   private
 
   def set_candidate
-    @candidate = current_recruiter.candidates.find(params[:id])
+    @candidate = authorized_scope(Introduction.all).find(params[:id])
   end
 end

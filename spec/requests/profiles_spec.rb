@@ -20,6 +20,15 @@ describe "/p" do
       end
     end
 
+    context "when the profile is not public and another person looks" do
+      before do
+        profile.update!(published: false)
+        sign_in(create(:user))
+      end
+
+      it { is_expected.to have_http_status(:not_found) }
+    end
+
     context "N+1", :n_plus_one do
       before { profile.update!(shows_attendance: true) }
 

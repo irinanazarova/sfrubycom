@@ -47,6 +47,8 @@ module SFRuby
 
     config.action_view.escape_ignore_list = [Mime[:text].to_s, Mime[:md].to_s]
 
+    config.action_dispatch.rescue_responses["ActionPolicy::Unauthorized"] = :forbidden
+
     config.exceptions_app = ->(env) do
       if env["PATH_INFO"] == "/#{Rack::Utils.status_code(:not_found)}"
         ErrorsController.action(:not_found).call(env)

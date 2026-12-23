@@ -2,6 +2,7 @@ class Recruiting::BaseController < ApplicationController
   include VisitCounted
 
   before_action :authenticate!, :require_recruiter
+  verify_authorized
 
   private
 
@@ -10,6 +11,8 @@ class Recruiting::BaseController < ApplicationController
   def require_recruiter
     raise ActionController::RoutingError, "Not Found" unless current_recruiter
 
-    render "recruiting/closed", status: :forbidden unless current_recruiter.active?
+    render "recruiting/closed", status: :forbidden unless allowed_to?(:manage?, current_recruiter)
   end
+
+  def verify_authorized = scoped_count.zero? && super
 end

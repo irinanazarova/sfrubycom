@@ -8,6 +8,18 @@ describe "/recruiting/settings", :signed_in do
     let(:request) { get "/recruiting/settings" }
 
     it { is_expected.to have_http_status(:ok) }
+
+    it "is closed for a removed recruiter" do
+      recruiter.remove
+
+      is_expected.to have_http_status(:forbidden)
+    end
+
+    context "as an engineer" do
+      let(:user) { create(:user) }
+
+      it { is_expected.to have_http_status(:not_found) }
+    end
   end
 
   describe "PATCH /" do

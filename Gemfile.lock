@@ -104,6 +104,8 @@ GIT
 GEM
   remote: https://rubygems.org/
   specs:
+    action_policy (0.7.9)
+      ruby-next-core (>= 1.0)
     action_text-trix (2.1.21)
       railties
     active_link_to (1.1.1)
@@ -746,6 +748,7 @@ PLATFORMS
   x86_64-linux-musl
 
 DEPENDENCIES
+  action_policy (~> 0.7.9)
   anyway_config
   archspec
   avo (~> 4.4)
@@ -815,6 +818,7 @@ CONTENT ADDRESSES
   rubydex (0.4.4-x86_64-linux) 2628331c abi=4.0 sha256=2628331c928743cb8d29e597aa33c16018dfd4bad861254e4fd7c9d1b048ca6e
 
 CHECKSUMS
+  action_policy (0.7.9) sha256=eb1e1b9af966dc6bb59e62aed2f1dff1b7b3652da5c3d2564fb06cdcc2358013
   action_text-trix (2.1.21) sha256=819376b7972a2f6a94263b66aa9199efd16a1349999aefb83ca691cb33dca982
   actioncable (8.2.0.alpha)
   actionmailbox (8.2.0.alpha)

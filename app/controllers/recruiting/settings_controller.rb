@@ -1,5 +1,5 @@
 class Recruiting::SettingsController < Recruiting::BaseController
-  before_action { @recruiter = current_recruiter }
+  before_action { authorize! @recruiter = current_recruiter }
 
   def show
   end

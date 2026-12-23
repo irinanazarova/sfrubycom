@@ -11,6 +11,15 @@ describe "/recruiting/candidates", :signed_in do
 
     it { is_expected.to have_http_status(:ok) }
 
+    it "lists only the candidates of the company" do
+      candidate.user.update!(name: "Ada Lovelace")
+      create(:introduction, :in_cabinet).user.update!(name: "Grace Hopper")
+
+      is_expected.to have_http_status(:ok)
+      expect(response.body).to include("Ada Lovelace")
+      expect(response.body).not_to include("Grace Hopper")
+    end
+
     it "is closed for a removed recruiter" do
       recruiter.remove
 
@@ -87,6 +96,15 @@ describe "/recruiting/candidates", :signed_in do
 
       expect { request }.not_to change { candidate.reload.company_note }
       is_expected.to have_http_status(:unprocessable_content)
+    end
+
+    context "with a candidate of another company" do
+      let(:candidate) { create(:introduction, :in_cabinet) }
+
+      it "keeps the stage" do
+        expect { request }.not_to change { candidate.reload.stage }
+        is_expected.to have_http_status(:not_found)
+      end
     end
 
     it "refuses a stage that does not exist" do
