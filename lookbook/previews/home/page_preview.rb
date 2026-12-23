@@ -20,6 +20,7 @@ module Home
           build_sponsor_tier("Organizers", organizers: true, sponsors: [["Evil Martians", "tall"]]),
           build_sponsor_tier("Ruby Sponsors", sponsors: [["Buildkite"], ["Typesense"], ["WorkOS"]])
         ],
+        skyline: build_skyline, crowd: [],
         recap_conference: recap, recap_videos: [
           build_talk_video("Why start a new company on Rails (and AI) today", speaker: "Irina Nazarova", company: "Evil Martians", kind: "keynote"),
           build_talk_video("Ruby for AI and AI for Ruby", speaker: "Vladimir Dementyev", company: "Evil Martians", youtube_id: "vZxMkzulpXg", duration_seconds: 2369)

@@ -49,6 +49,13 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
       chips: ["Backend", "Payments", "Sidekiq", "Mentorship"], url: "https://jobs.example.com/gusto", posted_on: Date.new(2026, 11, 1), **attributes)
   end
 
+  def build_skyline(roles_by_company: {"Chime" => 11, "Gusto" => 7, "Fleetio" => 6, "Binti" => 5, "AppFolio" => 4, "Persona" => 2, "Buildkite" => 2, "TRMNL" => 1, "Tern" => 1})
+    Job::Skyline.new(roles_by_company.flat_map { |name, roles_count|
+      company = Company.new(name:)
+      Array.new(roles_count) { |index| build_job(title: index.zero? ? "New Grad Engineer" : "Software Engineer", company:) }
+    })
+  end
+
   def build_news_item(headline: "Gusto raises $200M Series F at a $10B valuation", **attributes)
     NewsItem.new(slug: headline.parameterize, headline:, published_on: Date.new(2026, 11, 3), category: "funding", source: "TechCrunch",
       summary: "Gusto raised $200M led by Fidelity, at a $10B valuation. The round funds its payroll platform and 300 hires.",

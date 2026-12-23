@@ -1,5 +1,6 @@
 import { onRuntimeStart } from "turbo-herb"
 import autosubmit from "behaviors/autosubmit"
+import city from "behaviors/city"
 import copy from "behaviors/copy"
 import deepLink from "behaviors/deep_link"
 import header from "behaviors/header"
@@ -14,6 +15,7 @@ import viewOnly from "behaviors/view_only"
 
 onRuntimeStart((runtime) => {
   runtime.behaviors.define("data-autosubmit", autosubmit)
+  runtime.behaviors.define("data-city", city)
   runtime.behaviors.define("data-copy", copy)
   runtime.behaviors.define("data-deep-link", deepLink)
   runtime.behaviors.define("data-header", header)

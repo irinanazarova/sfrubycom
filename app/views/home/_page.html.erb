@@ -1,4 +1,4 @@
-<%# locals: (conference:, ticket_tier:, sponsored_conference:, ticker_tiers:, recap_conference:, recap_videos:, next_meetup:, more_upcoming:, soonest_conference:) -%>
+<%# locals: (conference:, ticket_tier:, sponsored_conference:, ticker_tiers:, skyline:, crowd:, recap_conference:, recap_videos:, next_meetup:, more_upcoming:, soonest_conference:) -%>
 
 <style scoped>
   @layer components {
@@ -159,7 +159,7 @@
 </style>
 
 <% if conference %>
-  <%= render "home/hero", conference:, ticket_tier:, ticker_tiers:, sponsored_conference: %>
+  <%= render "home/hero", conference:, ticket_tier:, ticker_tiers:, sponsored_conference:, skyline:, crowd: %>
 <% else %>
   <%= render "shared/page_hero", title: "SF Ruby", lede: "Monthly meetups, talks, jobs, and the San Francisco Ruby Conference." %>
 <% end %>

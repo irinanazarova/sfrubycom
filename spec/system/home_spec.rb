@@ -84,4 +84,129 @@ describe "Home" do
       expect(page).to have_no_link("News")
     end
   end
+
+  describe "the city" do
+    let_it_be(:chime) { create(:company, name: "Chime", slug: "chime") }
+    let_it_be(:attendee) { create(:cloud_card, :with_sprite, person_name: "Ada Lovelace", team: create(:conference_team, conference: recap, company: buildkite)) }
+
+    before_all do
+      create(:job, company: chime, title: "Senior Engineer")
+      create(:job, company: chime, title: "New Grad Engineer")
+      create(:job, title: "Rails Developer", description: "Payments, like Chime.")
+    end
+
+    it "counts the open roles, and names the person and the building under the pointer" do
+      visit "/"
+
+      within("#conf") do
+        expect(page).to have_text("Every window is an open Ruby role: 3 at 2 companies")
+        expect(page).to have_text(/\d+:\d\d [AP]M in San Francisco/)
+        expect(page).to have_link("See all jobs", href: "/jobs")
+        expect(page).to have_link("Sponsor 2027", href: "/sponsors")
+
+        find("a[href='#{attendee.url}']").hover
+        expect(page).to have_text("Ada Lovelace, Buildkite")
+      end
+    end
+
+    it "opens the jobs of the building that a visitor clicks" do
+      visit "/"
+      expect(page).to have_css("canvas[width]")
+
+      city = find("canvas").evaluate_script("this.getBoundingClientRect().toJSON()")
+      towers_start, half_pyramid_px, pyramid_wall_above_bottom_px = 0.06, 40, 190
+      pyramid = {x: city["left"] + (city["width"] * towers_start) + half_pyramid_px, y: city["bottom"] - pyramid_wall_above_bottom_px}
+      mouse = page.driver.browser.mouse
+
+      mouse.move(**pyramid)
+      expect(page).to have_text("Chime: 2 open Ruby roles, 1 entry level")
+
+      mouse.click(**pyramid)
+      expect(page).to have_current_path("/jobs?company=chime")
+      expect(page).to have_text("Showing 2 of 3 roles")
+
+      click_on "Chime ×"
+      expect(page).to have_text("Showing 3 of 3 roles")
+      expect(page).to have_no_text("Only roles at")
+
+      visit "/"
+      expect(page).to have_text("Every window is an open Ruby role: 3 at 2 companies")
+    end
+
+    it "names a building at the first tap and opens its jobs at the second" do
+      visit "/"
+      expect(page).to have_css("canvas[width]")
+
+      tap_pyramid = -> {
+        find("canvas").execute_script(<<~JS)
+          const { left, width, bottom } = this.getBoundingClientRect()
+          const touch = { pointerType: "touch", bubbles: true, cancelable: true, clientX: left + width * 0.06 + 40, clientY: bottom - 190 }
+          for (const type of ["pointerdown", "pointerup", "click"]) this.dispatchEvent(new PointerEvent(type, touch))
+        JS
+      }
+      canvas_height = -> { find("canvas").evaluate_script("this.height") }
+
+      tap_pyramid.call
+      expect(page).to have_text("Chime: 2 open Ruby roles, 1 entry level")
+      expect(page).to have_current_path("/")
+
+      height_before = canvas_height.call
+      find("[data-city-panorama]").execute_script("this.style.height = `${this.clientHeight + 60}px`")
+      expect(page).to have_no_css("canvas[height='#{height_before}']")
+
+      tap_pyramid.call
+      expect(page).to have_current_path("/jobs?company=chime")
+    end
+
+    it "keeps still for visitors who prefer reduced motion" do
+      visit "/"
+      expect(page).to have_css("canvas[width]")
+      page.execute_script("window.draws = 0; const draw = CanvasRenderingContext2D.prototype.putImageData; CanvasRenderingContext2D.prototype.putImageData = function (...args) { window.draws += 1; return draw.apply(this, args) }")
+      draws_in_half_a_second = -> {
+        page.execute_script("window.draws = 0")
+        sleep 0.5
+        page.evaluate_script("window.draws")
+      }
+      expect(draws_in_half_a_second.call).to be > 1
+
+      page.driver.browser.page.command("Emulation.setEmulatedMedia", features: [{name: "prefers-reduced-motion", value: "reduce"}])
+
+      draws_when_the_minute_changes = 1
+      expect(draws_in_half_a_second.call).to be <= draws_when_the_minute_changes
+    end
+
+    it "puts the houses in a second row when one is too narrow for them" do
+      visit "/"
+
+      rows = page.evaluate_async_script(<<~JS)
+        const done = arguments[0]
+        import("city/skyline").then(({ layOutSkyline }) => {
+          const houses = layOutSkyline(Array.from({ length: 50 }, () => ({ roles_count: 1 })), 360, { towerBase: 154, houseBase: 170 })
+          const bases = [...new Set(houses.map(({ base }) => base))]
+          done(bases.map((base) => houses.filter((house) => house.base === base).map(({ x, width }) => [x, x + width])))
+        })
+      JS
+
+      expect(rows.map(&:size)).to eq([25, 25])
+      expect(rows).to all(satisfy { |row| row.each_cons(2).all? { |(_, right), (left, _)| left > right } })
+    end
+
+    it "shows the city without roles" do
+      Job.find_each(&:destroy!)
+
+      visit "/"
+
+      expect(page).to have_text("San Francisco, right now")
+      expect(page).to have_no_button("Companies hiring")
+    end
+
+    it "lists the companies for visitors who do not use the picture" do
+      visit "/"
+      click_on "Companies hiring"
+
+      within("dialog[open]") { click_on "Chime 2 roles, 1 entry level" }
+
+      expect(page).to have_current_path("/jobs?company=chime")
+    end
+  end
 end

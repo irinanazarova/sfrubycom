@@ -158,13 +158,6 @@
     animation-delay: var(--px-twinkle-delay, 0s);
   }
 
-  .px-ground {
-    background-image: url("/px-ground.png");
-    background-repeat: repeat-x;
-    background-size: auto 100%;
-    image-rendering: pixelated;
-  }
-
   .px-plate {
     display: inline-block;
     border: var(--border-pixel-sm) solid var(--color-ink);

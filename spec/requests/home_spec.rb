@@ -18,9 +18,20 @@ describe "/" do
         create(:talk_speaker, talk:, company: create(:company))
         create(:video_chapter, talk:, video: create(:video, :conference_talk, conference: recap, duration_seconds: 1500))
         create(:event, starts_at: 1.week.from_now)
+        create(:job)
+        create(:cloud_card, :with_sprite, team: create(:conference_team, conference: recap))
       end
 
       it { is_expected.to have_http_status(:ok) }
+    end
+
+    it "has the time in San Francisco before any script runs" do
+      create(:conference, year: 2027, starts_on: Date.new(2027, 9, 9))
+      travel_to Time.utc(2026, 12, 23, 4, 5)
+
+      request
+
+      expect(response.body).to include("8:05 PM")
     end
 
     context "without a conference" do
@@ -39,6 +50,8 @@ describe "/" do
           create(:video_chapter, talk:, video: create(:video, :conference_talk, conference:))
         end
         create_list(:event, n, starts_at: 1.week.from_now)
+        create_list(:job, n)
+        create_list(:conference_team, n, conference:).each { create(:cloud_card, :with_sprite, team: it) }
       end
 
       specify do

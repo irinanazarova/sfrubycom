@@ -666,7 +666,6 @@ layout:
         "--width-lede": A lede under a title
         "--width-band": The content of the home page hero and of its 2026 recap
         "--width-tagline": The statement of the conference hero, so it breaks into two lines
-        "--width-tagline-wide": The same, on wide screens
         "--height-venue": The height of the venue photo band of the home page
         "--height-venue-wide": The same, on wide screens
     widths:
@@ -717,6 +716,7 @@ effects:
         "--shadow-pixel-button-hover": 'A pixel button under the pointer: it lifts'
         "--shadow-pixel": The hard shadow of a pixel card or dialog
         "--shadow-text-pixel": Extruded display text in ink
+        "--shadow-text-outlined": Display text with an ink line on every side, readable on a sky of any color (the hero of the home page)
         "--shadow-text-pixel-sm": Extruded body-size text on a sky
         "--shadow-text-ruby": Extruded display text in deep ruby, like the logo letters
     motion:

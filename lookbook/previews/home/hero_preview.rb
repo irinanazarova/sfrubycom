@@ -8,6 +8,8 @@ module Home
     def tier_without_a_deadline = render_with(ticket_tier: TicketTier.new(name: "Company-sponsored", price_usd: 650))
 
     def nothing_on_sale = render_with(ticket_tier: nil)
+
+    def no_open_roles = render_with(ticket_tier: nil, skyline: Job::Skyline.new([]))
     # @!endgroup
 
     private
@@ -16,7 +18,7 @@ module Home
       super(conference: build_conference, sponsored_conference: build_conference(year: 2026), ticker_tiers: [
         build_sponsor_tier("Organizers", organizers: true, sponsors: [["Evil Martians", "tall"]]),
         build_sponsor_tier("Ruby Sponsors", sponsors: [["Buildkite"], ["Typesense"], ["WorkOS"]])
-      ], **locals)
+      ], skyline: build_skyline, crowd: [], **locals)
     end
   end
 end
