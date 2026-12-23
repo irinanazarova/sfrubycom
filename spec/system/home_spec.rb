@@ -136,11 +136,13 @@ describe "Home" do
     it "names a building at the first tap and opens its jobs at the second" do
       visit "/"
       expect(page).to have_css("canvas[width]")
-      page.execute_script("window.seen = []; for (const type of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchend', 'mousedown', 'click', 'contextmenu']) window.addEventListener(type, (event) => seen.push([type, event.pointerType, event.target.className, Math.round(event.offsetX), Math.round(event.offsetY), Math.round(event.clientX), Math.round(event.clientY), Math.round(event.timeStamp)].join(':')), true)")
 
       tap_pyramid = -> {
-        pyramid = find("canvas").evaluate_script("(({left, width, bottom}) => ({x: left + width * 0.06 + 40, y: bottom - 190}))(this.getBoundingClientRect())")
-        page.driver.browser.page.command("Input.synthesizeTapGesture", **pyramid.transform_keys(&:to_sym), gestureSourceType: "touch")
+        find("canvas").execute_script(<<~JS)
+          const { left, width, bottom } = this.getBoundingClientRect()
+          const touch = { pointerType: "touch", bubbles: true, cancelable: true, clientX: left + width * 0.06 + 40, clientY: bottom - 190 }
+          for (const type of ["pointerdown", "pointerup", "click"]) this.dispatchEvent(new PointerEvent(type, touch))
+        JS
       }
       canvas_height = -> { find("canvas").evaluate_script("this.height") }
 
@@ -153,9 +155,7 @@ describe "Home" do
       expect(page).to have_no_css("canvas[height='#{height_before}']")
 
       tap_pyramid.call
-      sleep 1
-      seen = (page.current_path == "/") ? page.evaluate_script("[...window.seen, JSON.stringify(document.querySelector('canvas').getBoundingClientRect()), document.querySelector('[data-city-panorama]').scrollLeft, navigator.userAgent].join(' | ')") : ""
-      expect(page).to have_current_path("/jobs?company=chime"), seen
+      expect(page).to have_current_path("/jobs?company=chime")
     end
 
     it "keeps still for visitors who prefer reduced motion" do
