@@ -262,7 +262,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_210000) do
   end
 
   create_table "impersonations", force: :cascade do |t|
-    t.integer "user_id", null: false
+    t.integer "user_id"
     t.integer "organizer_id"
     t.string "organizer_name", null: false
     t.datetime "ended_at"

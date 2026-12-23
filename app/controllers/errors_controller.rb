@@ -1,6 +1,4 @@
 class ErrorsController < ApplicationController
-  skip_before_action :refuse_change
-
   def not_found
     render status: :not_found, formats: markdown_requested? ? :md : :html
   end

@@ -46,6 +46,22 @@ describe "Impersonation" do
     expect(User.pluck(:name)).not_to include("Somebody Else")
   end
 
+  it "changes nothing from a page that was open before the view started" do
+    visit "/my/profile"
+    fill_in "Name", with: "Somebody Else"
+    own_tab = current_window
+    within_window(open_new_window) do
+      visit "/admin/resources/users"
+      click_on "See as this person"
+      expect(page).to have_text("You see the site as Ada Lovelace")
+    end
+    switch_to_window(own_tab)
+    click_on "Save"
+
+    expect(page).to have_text("You see the site as Ada Lovelace, so nothing was changed")
+    expect(User.pluck(:name)).not_to include("Somebody Else")
+  end
+
   it "lets the admin sign out" do
     visit "/admin/resources/users"
     click_on "See as this person"

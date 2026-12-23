@@ -17,7 +17,7 @@ class User < ApplicationRecord
   has_many :stage_changes, class_name: "Introduction::StageChange", dependent: :nullify
   has_many :revisions, dependent: :nullify
   has_many :feedbacks, dependent: :nullify
-  has_many :impersonations, dependent: :delete_all, inverse_of: :user
+  has_many :impersonations, dependent: :nullify, inverse_of: :user
   has_many :impersonations_as_organizer, class_name: "Impersonation", foreign_key: :organizer_id, dependent: :nullify, inverse_of: :organizer
   has_many :people, dependent: :nullify
   has_many :talks, -> { distinct }, through: :people

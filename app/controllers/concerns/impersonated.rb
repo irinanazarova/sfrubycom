@@ -22,6 +22,21 @@ module Impersonated
 
   def may_impersonate?(person) = UserPolicy.new(person, user: signed_in_user).apply(:impersonate?)
 
+  def login_user!(user)
+    stop_impersonation
+    super
+  end
+
+  def logout_user!
+    stop_impersonation
+    super
+  end
+
+  def stop_impersonation
+    impersonation&.stop
+    @impersonation = nil
+  end
+
   def refuse_change
     flash[:alert] = impersonation ? t("impersonations.view_only", name: impersonation.user.name) : t("impersonations.ended")
     session.delete(:impersonation_id) unless impersonation

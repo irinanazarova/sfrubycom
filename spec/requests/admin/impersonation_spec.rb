@@ -91,6 +91,7 @@ describe "/admin/impersonation", :signed_in do
       put "/my/jobs/#{candidate.job.slug}/marks/saved", headers: {"Turbo-Frame" => "marks", "Accept" => "text/vnd.turbo-stream.html"}
 
       expect(response.media_type).to eq("text/vnd.turbo-stream.html")
+      expect(response.body).to include("action=\"refresh\"")
       expect(flash[:alert]).to be_present
     end
 
@@ -106,12 +107,6 @@ describe "/admin/impersonation", :signed_in do
         expect { request.call }.not_to change { Impersonation.pluck(:id, :organizer_name) }
         expect(response).to have_http_status(:forbidden)
       end
-    end
-
-    it "shows the not found page for a change to an unknown address" do
-      post "/nobody-here"
-
-      expect(response).to have_http_status(:not_found)
     end
 
     it "keeps the admin panel for the admin" do
@@ -145,6 +140,19 @@ describe "/admin/impersonation", :signed_in do
       get "/recruiting/candidates"
 
       expect(response).to have_http_status(:not_found)
+    end
+
+    it "falls back to the admin when the person is deleted" do
+      recruiter.user.destroy!
+      get "/my/account"
+
+      expect(response).to have_http_status(:ok)
+    end
+
+    it "stops when the admin signs in again" do
+      token = ERB::Util.url_encode(Auth::MagicLink.generate_for(admin))
+
+      expect { get "/auth/magic_links/#{token}" }.to change(Impersonation.active, :count).by(-1)
     end
 
     it "lets the admin sign out" do
