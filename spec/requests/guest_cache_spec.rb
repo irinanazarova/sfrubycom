@@ -15,7 +15,6 @@ describe "Guest cache" do
         expect(response).to have_http_status(:ok)
         expect(response.headers["cache-control"]).to eq(cached_for_a_minute)
         expect(response.headers["vary"]).to include("Cookie")
-        expect(response.headers["set-cookie"]).to be_blank
       end
     end
   end
@@ -46,11 +45,37 @@ describe "Guest cache" do
       expect(response.headers["cache-control"]).to include("private")
     end
 
+    it "does not keep the page without a layout that a Turbo Frame gets" do
+      get "/jobs", headers: {"Turbo-Frame" => "jobs"}
+
+      expect(response).to have_http_status(:ok)
+      expect(response.headers["cache-control"]).to include("private")
+    end
+
     it "does not keep the noindex page of another host" do
       host! "preview.example.com"
 
       is_expected.to have_http_status(:ok)
       expect(response.headers["cache-control"]).to include("private")
+    end
+  end
+
+  describe "GET /contact" do
+    let(:request) { get "/contact" }
+
+    before { allow_any_instance_of(PagesController).to receive(:contact) { |controller| controller.session[:visited] = true } }
+
+    it "sends no session cookie with a page that the proxy keeps" do
+      is_expected.to have_http_status(:ok)
+      expect(response.headers["cache-control"]).to eq(cached_for_a_minute)
+      expect(response.headers["set-cookie"]).to be_blank
+    end
+
+    it "sends the session cookie with a page of a visitor's own" do
+      cookies[:visited] = "yes"
+
+      is_expected.to have_http_status(:ok)
+      expect(response.headers["set-cookie"]).to be_present
     end
   end
 

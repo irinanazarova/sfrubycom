@@ -10,7 +10,9 @@ module GuestCached
 
   private
 
-  def cacheable_request? = request.get? && request.cookies.empty? && request.query_string.empty? && on_canonical_host?
+  def cacheable_request?
+    request.get? && request.cookies.empty? && request.query_string.empty? && on_canonical_host? && !turbo_frame_request?
+  end
 
   def send_no_session_cookie
     request.session_options[:skip] = true
