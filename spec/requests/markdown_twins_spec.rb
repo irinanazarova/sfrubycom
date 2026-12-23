@@ -78,21 +78,6 @@ describe "/sponsors-2025.md" do
   end
 end
 
-describe "/sponsor-2026.md" do
-  describe "GET /" do
-    let(:request) { get "/sponsor-2026.md" }
-
-    let_it_be(:conference) { create(:conference, year: 2026) }
-    let_it_be(:package) { create(:sponsor_package, conference:, name: "Pickaxe") }
-
-    it "lists each closed package once, and gives no reasons to sponsor" do
-      is_expected.to have_http_status(:ok)
-      expect(response.body.scan("Pickaxe").size).to eq(1)
-      expect(response.body).not_to include("Why sponsor")
-    end
-  end
-end
-
 describe "/no-such-page.md" do
   describe "GET /", :error_pages do
     let(:request) { get "/no-such-page.md" }

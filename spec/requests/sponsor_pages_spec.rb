@@ -150,6 +150,14 @@ describe "/sponsor-2026.md" do
 
         expect(response.body).not_to include("buy.stripe.com")
       end
+
+      it "lists each package once, and gives no reasons to sponsor and no contact" do
+        request
+
+        expect(response.body.scan(/^### /).size).to eq(1)
+        expect(response.body).not_to include("Why sponsor")
+        expect(response.body).not_to include(CommunityConfig.sponsorship_email)
+      end
     end
 
     context "when the conference is ahead" do

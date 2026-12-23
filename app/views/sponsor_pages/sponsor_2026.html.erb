@@ -97,9 +97,11 @@
 
 <div class="offer">
   <div class="column container">
-    <h2 id="tiers-title" class="tiers-title text-section-title">2026 packages (closed)</h2>
-    <section id="tiers" class="packages" aria-labelledby="tiers-title">
-      <%= render partial: "sponsor_packages/package", collection: @packages %>
+    <section id="tiers" aria-labelledby="tiers-title">
+      <h2 id="tiers-title" class="tiers-title text-section-title">2026 packages (closed)</h2>
+      <div class="packages">
+        <%= render partial: "sponsor_packages/package", collection: @packages %>
+      </div>
     </section>
   </div>
 

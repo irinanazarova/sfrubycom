@@ -257,7 +257,7 @@
               <th scope="col" class="column-head text-label">Tier</th>
               <th scope="col" class="column-head text-label">Price</th>
               <th scope="col" class="column-head text-label">Description</th>
-              <th scope="col" class="column-head text-label">Sponsors</th>
+              <th scope="col" class="column-head text-label">Slots</th>
             </tr>
           </thead>
           <tbody>
@@ -274,7 +274,7 @@
                 </td>
                 <td class="cell nowrap text-body-sm">
                   <% if package.slots %>
-                    <%= package.slots_claimed %>/<%= package.slots %>
+                    <%= package.slots_claimed %>/<%= package.slots %> claimed
                   <% end %>
                 </td>
               </tr>
