@@ -32,8 +32,8 @@ swap_size_mb = 512
 
 [[vm]]
   memory = "2gb"
-  cpu_kind = "shared"
-  cpus = 2
+  cpu_kind = "performance"
+  cpus = 1
 
 [[restart]]
   policy = "always"
