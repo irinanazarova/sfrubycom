@@ -169,7 +169,7 @@
   <%= render "shared/page_hero", title: "SF Ruby", lede: "Monthly meetups, talks, jobs, and the San Francisco Ruby Conference." %>
 <% end %>
 
-<% if conference %>
+<% if conference && !conference.over? %>
   <%= render "home/sponsor_pitch", conference:, lowest_sponsorship_usd: %>
 <% end %>
 

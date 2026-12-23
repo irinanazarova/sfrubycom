@@ -6,6 +6,7 @@
 ## Tickets
 
 Buy on Luma: <%= @conference.ticket_url("index-md") %>
+<% unless @conference.over? %>
 
 ## Sponsor <%= @conference.year %>
 
@@ -24,6 +25,7 @@ Packages:
 
 <% end %>
 Every package with its benefits: <%= markdown_url(sponsor_2027_path) %>. Questions: <%= CommunityConfig.sponsorship_email %>.
+<% end %>
 <% else %>
 > The community for Ruby developers and founders in San Francisco: monthly meetups, talks, jobs, and the San Francisco Ruby Conference.
 <% end %>

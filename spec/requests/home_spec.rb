@@ -37,6 +37,20 @@ describe "/" do
       expect(response.body).to include("8:05 PM")
     end
 
+    context "when the last conference is over and the next has no record" do
+      before { create(:conference, year: 2027, starts_on: Date.new(2027, 9, 9), ends_on: Date.new(2027, 9, 9)) }
+
+      it "sells its sponsorship until its last day" do
+        travel_to Time.utc(2027, 9, 9, 20)
+        get "/index.md"
+        expect(response.body).to include("## Sponsor 2027")
+
+        travel_to Time.utc(2027, 9, 11)
+        get "/index.md"
+        expect(response.body).not_to include("## Sponsor 2027")
+      end
+    end
+
     context "without a conference" do
       before { Conference.delete_all }
 

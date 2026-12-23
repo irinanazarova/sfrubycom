@@ -29,5 +29,7 @@
 
 <a href="<%= href %>" class="row" <%= tag.attributes(target: ("_blank" if external), rel: ("noopener noreferrer" if external)) %>>
   <span class="title text-label"><%= title %></span>
-  <span class="meta text-body-sm"><%= meta %></span>
+  <% if meta %>
+    <span class="meta text-body-sm"><%= meta %></span>
+  <% end %>
 </a>

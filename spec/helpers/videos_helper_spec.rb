@@ -30,6 +30,10 @@ describe VideosHelper do
 
       expect(helper.talk_credits(talk.reload)).to eq("Ada Lovelace (Analytical) & Alan Turing")
     end
+
+    it "has nothing for a talk without speakers" do
+      expect(helper.talk_credits(create(:talk))).to be_nil
+    end
   end
 
   describe "#video_row_source" do
