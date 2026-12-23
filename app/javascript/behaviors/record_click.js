@@ -1,6 +1,8 @@
 export default {
   connect(element) {
     const record = () => {
+      if (document.querySelector("[data-view-only]")) return
+
       fetch(element.dataset.recordClick, { method: "POST", keepalive: true }).catch(() => {})
     }
 
