@@ -1,4 +1,6 @@
 class MeetupsController < ApplicationController
+  include GuestCached
+
   LATEST_RECORDINGS_COUNT = 2
 
   def show
