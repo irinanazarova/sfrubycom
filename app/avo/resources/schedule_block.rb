@@ -18,7 +18,7 @@ class Avo::Resources::ScheduleBlock < Avo::BaseResource
     field :host_name, as: :text, hide_on: :index, help: "Who leads a pause block, such as the welcome words"
     field :location, as: :text, hide_on: :index
     field :description, as: :textarea, hide_on: :index
-    field :url, as: :text, hide_on: :index, help: "An https:// or mailto: link; a luma.com link shows as RSVP on Luma"
+    field :url, as: :text, hide_on: :index, help: "An https:// or mailto: link; a luma.com link shows as RSVP on Luma, and as See on Luma once the block is over"
     field :slots, as: :has_many
     field :conversation_group, as: :has_one
   end

@@ -8,7 +8,8 @@ class Video::Playlist
   CATEGORY_PARAM = "category"
   VIDEO_PARAM = "v"
   START_PARAM = "t"
-  PARAMS = [CATEGORY_PARAM, VIDEO_PARAM, START_PARAM].freeze
+  PART_PARAM = "part"
+  PARAMS = [CATEGORY_PARAM, VIDEO_PARAM, START_PARAM, PART_PARAM].freeze
 
   Row = Data.define(:video, :chapter, :category) do
     def talk = chapter&.talk
@@ -34,6 +35,7 @@ class Video::Playlist
     @category = filters[CATEGORY_PARAM].presence_in(CATEGORIES)
     @youtube_id = filters[VIDEO_PARAM].presence
     @start_second = filters[START_PARAM].to_i
+    @part = filters[PART_PARAM].to_i
   end
 
   attr_reader :category
@@ -45,7 +47,8 @@ class Video::Playlist
   def chosen? = @youtube_id.present?
 
   def playing
-    @playing ||= rows.find { it.key == [@youtube_id, @start_second] } || rows.find { it.video.youtube_id == @youtube_id } || results.first || rows.first
+    rows_at_start = rows_by_key.fetch([@youtube_id, @start_second], [])
+    @playing ||= rows_at_start[@part] || rows_at_start.first || rows.find { it.video.youtube_id == @youtube_id } || results.first || rows.first
   end
 
   def playing?(row) = row == playing
@@ -55,11 +58,13 @@ class Video::Playlist
     CATEGORIES.filter_map { Category.new(key: it, count: counts[it], selected: it == category) if counts[it] }
   end
 
-  def params_to_play(row) = {CATEGORY_PARAM => category, VIDEO_PARAM => row.video.youtube_id, START_PARAM => row.start_second.nonzero?}.compact
+  def params_to_play(row) = {CATEGORY_PARAM => category, VIDEO_PARAM => row.video.youtube_id, START_PARAM => row.start_second.nonzero?, PART_PARAM => rows_by_key[row.key].index(row).nonzero?}.compact
 
-  def params_to_filter(category_key) = {CATEGORY_PARAM => category_key, VIDEO_PARAM => @youtube_id, START_PARAM => @start_second.nonzero?}.compact
+  def params_to_filter(category_key) = {CATEGORY_PARAM => category_key, VIDEO_PARAM => @youtube_id, START_PARAM => @start_second.nonzero?, PART_PARAM => @part.nonzero?}.compact
 
   private
+
+  def rows_by_key = @rows_by_key ||= rows.group_by(&:key)
 
   def rows_of(video)
     return meetup_rows(video) if video.meetup_recording?

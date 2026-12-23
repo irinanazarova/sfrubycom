@@ -22,6 +22,16 @@ describe VideosHelper do
     end
   end
 
+  describe "#talk_credits" do
+    it "names each speaker with their own company" do
+      talk = create(:talk)
+      talk.speakers.create!(person: create(:person, name: "Ada Lovelace"), company: create(:company, name: "Analytical"), position: 0)
+      talk.speakers.create!(person: create(:person, name: "Alan Turing"), position: 1)
+
+      expect(helper.talk_credits(talk.reload)).to eq("Ada Lovelace (Analytical) & Alan Turing")
+    end
+  end
+
   describe "#video_row_source" do
     it "names the meetup, the conference, the series, or the channel" do
       expect(helper.video_row_source(row.call(build(:video, event: build(:event, name: "SF Ruby Meetup, July @ Sentry"))))).to eq("SF Ruby Meetup, July @ Sentry")

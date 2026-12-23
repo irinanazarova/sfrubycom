@@ -1,4 +1,10 @@
 module ScheduleHelper
+  def schedule_event_link_label(block)
+    return "Details" unless block.luma_url?
+
+    block.ends_at.past? ? "See on Luma" : "RSVP on Luma"
+  end
+
   def conference_time(time, conference) = l(time.in_time_zone(conference.time_zone), format: :clock_lowercase)
 
   def conference_time_range(starts_at, ends_at, conference)

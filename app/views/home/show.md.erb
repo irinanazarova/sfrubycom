@@ -6,22 +6,24 @@
 ## Tickets
 
 Buy on Luma: <%= @conference.ticket_url("index-md") %>
-<% if @conference.sponsor_packages.any? %>
 
 ## Sponsor <%= @conference.year %>
 
-Hire great Ruby developers all year. The engineers you want already read our job board and come to our events.
+Hire great Ruby developers all year. Ruby engineers read our job board and come to our events.
 
 <% sponsorship_reasons(@conference).each do |reason| %>
 - **<%= reason[:title] %>.** <%= reason[:text] %>
 <% end %>
 
+<% if @conference.sponsor_packages.any? %>
+Packages:
+
 <% @conference.sponsor_packages.each do |package| %>
 - **<%= package.name %>**: <%= sponsor_package_price(package) %>. <%= package.summary %>
 <% end %>
 
-Every package with its benefits: <%= markdown_url(sponsor_2027_path) %>. Questions: <%= CommunityConfig.sponsorship_email %>.
 <% end %>
+Every package with its benefits: <%= markdown_url(sponsor_2027_path) %>. Questions: <%= CommunityConfig.sponsorship_email %>.
 <% else %>
 > The community for Ruby developers and founders in San Francisco: monthly meetups, talks, jobs, and the San Francisco Ruby Conference.
 <% end %>

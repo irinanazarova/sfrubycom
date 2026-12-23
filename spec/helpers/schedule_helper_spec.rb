@@ -4,6 +4,20 @@ describe ScheduleHelper do
   let(:conference) { build(:conference) }
   let(:pacific) { ActiveSupport::TimeZone[conference.time_zone] }
 
+  describe "#schedule_event_link_label" do
+    it "invites to an event on Luma until the event is over" do
+      party = build(:schedule_block, url: "https://luma.com/party", ends_at: 1.hour.from_now)
+
+      expect(helper.schedule_event_link_label(party)).to eq("RSVP on Luma")
+
+      travel_to(2.hours.from_now) { expect(helper.schedule_event_link_label(party)).to eq("See on Luma") }
+    end
+
+    it "names the details of an event elsewhere" do
+      expect(helper.schedule_event_link_label(build(:schedule_block, url: "https://example.com"))).to eq("Details")
+    end
+  end
+
   describe "#conference_time" do
     it "shows the time in the conference time zone" do
       expect(helper.conference_time(Time.utc(2026, 11, 10, 18, 5), conference)).to eq("10:05 am")

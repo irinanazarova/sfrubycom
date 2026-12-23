@@ -40,6 +40,12 @@ describe Conference do
 
       expect(conference.lowest_sponsorship_usd).to eq(10_000)
     end
+
+    it "is blank when no package is on sale" do
+      create(:sponsor_package, conference:, price_usd: 4_000, on_sale: false)
+
+      expect(conference.lowest_sponsorship_usd).to be_nil
+    end
   end
 
   describe "#current_ticket_tier" do

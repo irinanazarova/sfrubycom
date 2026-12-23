@@ -18,10 +18,7 @@ module VideosHelper
 
   def video_row_meta(row) = [video_row_byline(row), video_row_source(row), l(row.video.recorded_on, format: :month_year)].compact_blank.join(" · ")
 
-  def talk_credits(talk)
-    companies = talk.speaker_company_names
-    talk.speaker_names.join(" & ") + (companies.any? ? " (#{companies.join(", ")})" : "")
-  end
+  def talk_credits(talk) = talk.speakers.map { names_with_company(it.person.name, it.company) }.join(" & ")
 
   private
 
