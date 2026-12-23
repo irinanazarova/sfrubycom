@@ -1,5 +1,6 @@
 class User < ApplicationRecord
   AUDIENCES = %w[engineer recruiter].freeze
+  FEEDBACK_REQUEST_DELAY = 3.days
 
   has_secure_token :auth_token
 
@@ -10,6 +11,8 @@ class User < ApplicationRecord
   has_many :invitations, dependent: :delete_all
   has_many :job_marks, dependent: :delete_all
   has_many :job_alerts, dependent: :delete_all
+  has_many :product_events
+  has_many :feedbacks, dependent: :nullify
   has_many :people, dependent: :nullify
   has_many :talks, -> { distinct }, through: :people
 
@@ -23,6 +26,9 @@ class User < ApplicationRecord
   validates :email, uniqueness: true
   validate :email_not_confirmed_by_another_user, if: :will_save_change_to_email?
 
+  before_destroy :anonymize_product_events
+
+  scope :feedback_request_due, ->(now = Time.current) { engineer.where(admin: false, feedback_requested_at: nil, created_at: ..now - FEEDBACK_REQUEST_DELAY) }
   scope :admins, -> { where(admin: true) }
 
   def self.with_confirmed_address(email) = find_by(email:) || User::Email.confirmed.find_by(email:)&.user
@@ -33,9 +39,15 @@ class User < ApplicationRecord
     CheckIn.of_emails(confirmed_addresses).includes(:gathering).map(&:gathering).uniq.sort_by(&:held_on).reverse
   end
 
+  def record_feedback_request(at: Time.current)
+    with_lock { feedback_requested_at.nil? && update!(feedback_requested_at: at) }
+  end
+
   def github_uid = oauth_providers.find { it.provider == "github" }&.uid
 
   private
+
+  def anonymize_product_events = product_events.update_all(user_id: nil, subject_type: nil, subject_id: nil)
 
   def email_not_confirmed_by_another_user
     errors.add(:email, :taken) if User::Email.confirmed.where.not(user_id: id).exists?(email:)

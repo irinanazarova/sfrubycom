@@ -1,4 +1,6 @@
 class ApplicationMailer < ActionMailer::Base
+  self.delivery_job = MailDeliveryJob
+
   layout "mailer"
 
   append_view_path Rails.root.join("app/views/mailers")

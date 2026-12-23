@@ -21,6 +21,10 @@ en:
               registration_closed: "Sign up with this account is not available. Ask an organizer for an invitation"
               invitation_for_another_login: "This invitation is for the GitHub account %{login}. Sign in to GitHub with it and open the link again"
               another_account_connected: "Your SF Ruby account is connected to another account of this provider"
+        feedback_answers:
+          attributes:
+            base:
+              nothing_answered: "Write at least one answer"
         recording:
           attributes:
             youtube_id:
@@ -89,6 +93,10 @@ en:
       invalid: "The link is not valid for this account or has expired. Add the address again"
       update:
         confirmed: "%{email} is confirmed"
+    feedbacks:
+      create:
+        thanks: "Thank you! We read every message"
+        too_many: "Too many messages for now. Try again in an hour"
     job_alerts:
       create:
         created: "We will email you new jobs like these in the morning"
@@ -150,6 +158,24 @@ en:
       link: "See the job board"
       why: "You get this email because you set up a job alert on SF Ruby."
       unsubscribe: "Turn this alert off"
+  feedback_mailer:
+    request_answers:
+      subject: "Two questions about SF Ruby Jobs"
+      title: "Is this useful to you?"
+      greeting: "Hi %{name},"
+      body: "You joined SF Ruby Jobs a few days ago. We are building it now, and your answer changes what we build next. Two questions:"
+      link: "Answer"
+      once: "We send this email once."
+  product_review_mailer:
+    weekly:
+      subject: "SF Ruby Jobs: the week in numbers"
+      title: "The last full week"
+      metric: "%{metric}: %{last_week} (the week before: %{week_before})"
+      themes: "What people ask for"
+      link:
+        zero: "Open the product review"
+        one: "Read 1 new message"
+        other: "Read %{count} new messages"
   user_mailer:
     magic_link:
       subject: "Your %{app} sign-in link"
@@ -241,6 +267,31 @@ en:
       talks: "Conference Talks"
       workshops: "Conference Workshops"
       demos: "Startup Demos"
+  feedback:
+    questions:
+      engineer:
+        first_use: "What did you come to SF Ruby Jobs to do, and did it work?"
+        missing: "What would make you come back every week?"
+      recruiter:
+        candidate_quality: "Were the people we introduced worth your time? Why?"
+        missing: "What would make this better for your hiring?"
+  product_review:
+    audiences:
+      engineer: "Engineers"
+      recruiter: "Recruiters"
+    totals:
+      accounts: "Accounts"
+      public_profiles: "Public profiles"
+      open_invitations: "Open invitations"
+      job_alerts: "Job alerts"
+    metrics:
+      invited: "Invited"
+      joined: "Joined"
+      visited: "Visited"
+      saved_job: "Saved a job"
+      clicked_apply: "Clicked Apply"
+      applied: "Marked a job as applied"
+      gave_feedback: "Gave feedback"
   jobs:
     filters:
       none: "All jobs"

@@ -13,6 +13,24 @@ describe "/jobs" do
 
     it { is_expected.to have_http_status(:ok) }
 
+    context "with a signed-in person", :signed_in do
+      it "counts one visit a day, and no prefetch" do
+        get "/jobs", headers: {"X-Sec-Purpose" => "prefetch"}
+        expect(ProductEvent.count).to eq(0)
+
+        2.times { get "/jobs" }
+        expect(user.product_events.sole.name).to eq("visit")
+      end
+
+      it "shows the board when the visit cannot be saved" do
+        allow(ProductEvent).to receive(:record_visit).and_raise(ActiveRecord::StatementTimeout)
+
+        get "/jobs"
+
+        expect(response).to have_http_status(:ok)
+      end
+    end
+
     context "with jobs" do
       before do
         create(:job, company: create(:company, :with_logo, industry: "Fintech", growth_stage: "growth"))

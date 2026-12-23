@@ -22,9 +22,9 @@ Rails.application.routes.draw do
 
     resources :companies, :company_aliases, :host_profiles, :open_source_projects, :conferences, :people, :talks, :news_items, :news_item_reactions,
       :sponsor_tiers, :sponsorships, :sponsor_packages, :photo_albums, :conference_teams, :cloud_cards, :ticket_tiers, :jobs,
-      :conference_days, :schedule_blocks, :schedule_block_slots, :conversation_groups, :conference_crew_members, :posts,
+      :conference_days, :schedule_blocks, :schedule_block_slots, :conversation_groups, :conference_crew_members, :posts, :feedback_themes,
       only: %i[index show create update], concerns: :revisable
-    resources :events, only: %i[index show update], concerns: :revisable
+    resources :events, :feedbacks, only: %i[index show update], concerns: :revisable
   end
 
   namespace :auth do
@@ -45,6 +45,7 @@ Rails.application.routes.draw do
   draw :dev
 
   resources :recordings, only: %i[index edit update], path: "admin/recordings"
+  resource :product_review, only: :show, path: "admin/product"
 
   mount Marksmith::Engine => Marksmith.configuration.mount_path
   mount_avo
@@ -55,9 +56,12 @@ Rails.application.routes.draw do
     resource :profile, only: %i[show update]
     resource :account, only: %i[show destroy]
     resources :jobs, only: :index, param: :slug do
+      resources :apply_clicks, only: :create
       resources :marks, only: %i[update destroy], param: :kind, controller: "job_marks"
     end
     resources :job_alerts, only: %i[create destroy]
+    resources :feedbacks, only: %i[new create], path: "feedback"
+    resources :feedback_answers, only: %i[new create]
     resources :emails, only: %i[create destroy]
     resources :email_confirmations, only: %i[show update], param: :token
   end

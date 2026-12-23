@@ -304,6 +304,7 @@
 </style>
 
 <% company = job.company %>
+<% apply_click_path = my_job_apply_clicks_path(job) if marks %>
 
 <article id="<%= job.slug %>" class="job">
   <div class="body">
@@ -351,9 +352,9 @@
           <span class="salary"><span class="level">· </span><%= job.salary %></span>
         <% end %>
       </p>
-      <a href="<%= job.apply_url %>" target="_blank" rel="noopener noreferrer" class="apply px-btn px-btn--gold px-font text-pixel-9 tap-press">
+      <%= link_to job.apply_url, target: "_blank", rel: "noopener noreferrer", data: {record_click: apply_click_path}, class: "apply px-btn px-btn--gold px-font text-pixel-9 tap-press" do %>
         Apply <%= svg "ph/arrow-right-light" %><span class="sr-only">: <%= job.title %>, <%= company.name %></span>
-      </a>
+      <% end %>
     </div>
 
     <details class="more">
@@ -372,7 +373,7 @@
 
       <div class="description">
         <p class="description-text text-body-sm"><%= job.description %></p>
-        <a href="<%= job.apply_url %>" target="_blank" rel="noopener noreferrer" class="posting text-body-sm">View full posting <%= svg "ph/arrow-square-out-light" %></a>
+        <%= link_to job.apply_url, target: "_blank", rel: "noopener noreferrer", data: {record_click: apply_click_path}, class: "posting text-body-sm" do %>View full posting <%= svg "ph/arrow-square-out-light" %><% end %>
       </div>
     </details>
 

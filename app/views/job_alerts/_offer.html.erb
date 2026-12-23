@@ -32,4 +32,5 @@
     <%= button_to "Email me new jobs like these", my_job_alerts_path, params: filters, class: "button button-secondary" %>
     <p class="text"><%= job_filters_in_words(filters) %></p>
   <% end %>
+  <a href="<%= new_my_feedback_path(page: request.path) %>" class="link">Give feedback</a>
 </div>
