@@ -136,6 +136,7 @@ describe "Home" do
     it "names a building at the first tap and opens its jobs at the second" do
       visit "/"
       expect(page).to have_css("canvas[width]")
+      page.execute_script("window.seen = []; for (const type of ['pointerdown', 'pointermove', 'pointerup', 'pointercancel', 'touchstart', 'touchend', 'mousedown', 'click', 'contextmenu']) window.addEventListener(type, (event) => seen.push([type, event.pointerType, event.target.className, Math.round(event.offsetX), Math.round(event.offsetY), Math.round(event.clientX), Math.round(event.clientY), Math.round(event.timeStamp)].join(':')), true)")
 
       tap_pyramid = -> {
         pyramid = find("canvas").evaluate_script("(({left, width, bottom}) => ({x: left + width * 0.06 + 40, y: bottom - 190}))(this.getBoundingClientRect())")
@@ -152,7 +153,9 @@ describe "Home" do
       expect(page).to have_no_css("canvas[height='#{height_before}']")
 
       tap_pyramid.call
-      expect(page).to have_current_path("/jobs?company=chime")
+      sleep 1
+      seen = (page.current_path == "/") ? page.evaluate_script("[...window.seen, JSON.stringify(document.querySelector('canvas').getBoundingClientRect()), document.querySelector('[data-city-panorama]').scrollLeft, navigator.userAgent].join(' | ')") : ""
+      expect(page).to have_current_path("/jobs?company=chime"), seen
     end
 
     it "keeps still for visitors who prefer reduced motion" do
