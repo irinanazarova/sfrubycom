@@ -7,7 +7,7 @@ const PYRAMID = { width: 27, spire: 12 }
 const DOWNTOWN = 0.17
 const UPTOWN_EVERY = 5
 const TOWERS = { from: 0.06, to: 0.68 }
-const HOUSES = { from: 0.01, to: 0.7, width: 5, height: 13 }
+const HOUSES = { from: 0.01, to: 0.7, width: 5, height: 13, gapMin: 1, rowRise: 12 }
 const unevenTowerTop = (index) => (index * 11) % 13
 const unevenHouseTop = (index) => (index * 5) % 4
 
@@ -29,6 +29,16 @@ function spread(buildings, widthOf, { from, to }, sceneWidth) {
     x += width + gap
     return placed
   })
+}
+
+function buildHouses(houses, sceneWidth, base) {
+  const housesPerRow = Math.max(Math.floor(((HOUSES.to - HOUSES.from) * sceneWidth) / (HOUSES.width + HOUSES.gapMin)), 1)
+  const rows = Math.ceil(houses.length / housesPerRow)
+  const numbered = houses.map((house, number) => ({
+    ...house, house: true, number, storey: STOREY.max, height: HOUSES.height + unevenHouseTop(number), base: base - (number % rows) * HOUSES.rowRise
+  }))
+  const rowsFromBack = Array.from({ length: rows }, (_, row) => rows - 1 - row)
+  return rowsFromBack.flatMap((row) => spread(numbered.filter(({ number }) => number % rows === row), () => HOUSES.width, HOUSES, sceneWidth))
 }
 
 function aroundDowntown(towers) {
@@ -61,9 +71,7 @@ export function layOutSkyline(companies, sceneWidth, { towerBase, houseBase }) {
 
   return [
     ...spread(aroundDowntown(towers), towerWidth, TOWERS, sceneWidth).map((tower, index) => ({ ...raiseTower(tower, index), base: towerBase })),
-    ...spread(houses, () => HOUSES.width, HOUSES, sceneWidth).map((house, index) => ({
-      ...house, house: true, storey: STOREY.max, height: HOUSES.height + unevenHouseTop(index), number: index, base: houseBase
-    }))
+    ...buildHouses(houses, sceneWidth, houseBase)
   ]
 }
 

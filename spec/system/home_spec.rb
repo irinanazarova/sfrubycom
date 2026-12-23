@@ -102,7 +102,7 @@ describe "Home" do
         expect(page).to have_text("Every window is an open Ruby role: 3 at 2 companies")
         expect(page).to have_text(/\d+:\d\d [AP]M in San Francisco/)
         expect(page).to have_link("See all jobs", href: "/jobs")
-        expect(page).to have_link("Sponsor 2027", href: "/sponsor-2027")
+        expect(page).to have_link("Sponsor 2027", href: "/sponsors")
 
         find("a[href='#{attendee.url}']").hover
         expect(page).to have_text("Ada Lovelace, Buildkite")
@@ -111,7 +111,7 @@ describe "Home" do
 
     it "opens the jobs of the building that a visitor clicks" do
       visit "/"
-      expect(page).to have_text(/\d+:\d\d [AP]M in San Francisco/)
+      expect(page).to have_css("canvas[width]")
 
       city = find("canvas").evaluate_script("this.getBoundingClientRect().toJSON()")
       towers_start, half_pyramid_px, pyramid_wall_above_bottom_px = 0.06, 40, 190
@@ -125,8 +125,21 @@ describe "Home" do
       expect(page).to have_current_path("/jobs?company=chime")
       expect(page).to have_text("Showing 2 of 3 roles")
 
-      page.go_back
+      click_on "Chime ×"
+      expect(page).to have_text("Showing 3 of 3 roles")
+      expect(page).to have_no_text("Only roles at")
+
+      visit "/"
       expect(page).to have_text("Every window is an open Ruby role: 3 at 2 companies")
+    end
+
+    it "lists the companies for visitors who do not use the picture" do
+      visit "/"
+      click_on "Companies hiring"
+
+      within("dialog[open]") { click_on "Chime 2 roles" }
+
+      expect(page).to have_current_path("/jobs?company=chime")
     end
   end
 end

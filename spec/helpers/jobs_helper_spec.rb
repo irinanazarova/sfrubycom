@@ -9,6 +9,12 @@ describe JobsHelper do
         .to eq("AI / Dev Tools, $150k+, Hybrid, Remote, “c++, rails”")
     end
 
+    it "names a company as the company writes its name" do
+      create(:company, name: "TRMNL", slug: "trmnl")
+
+      expect(helper.job_filters_in_words("company" => "trmnl")).to eq("TRMNL")
+    end
+
     it "has words for no filters" do
       expect(helper.job_filters_in_words({})).to eq("All jobs")
     end

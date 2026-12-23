@@ -27,6 +27,10 @@ describe JobAlert do
 
       expect(alert.filters).to eq("level" => "entry", "q" => "rails", "worktype" => "hybrid,remote")
     end
+
+    it "keeps the company of the building that led to the alert" do
+      expect(build(:job_alert, board_query: "company=trmnl").filters).to eq("company" => "trmnl")
+    end
   end
 
   describe "#valid?" do

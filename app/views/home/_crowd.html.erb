@@ -20,8 +20,6 @@
     .person {
       display: block;
       pointer-events: auto;
-      transition: translate 150ms ease;
-
       &:nth-child(odd) {
         translate: -0.9rem 0;
       }
@@ -30,12 +28,16 @@
         translate: 0.9rem 0;
       }
 
-      &:nth-child(odd):hover {
-        translate: -0.9rem -0.75rem;
-      }
+      @media (prefers-reduced-motion: no-preference) {
+        transition: translate 150ms ease;
 
-      &:nth-child(even):hover {
-        translate: 0.9rem -0.75rem;
+        &:nth-child(odd):hover {
+          translate: -0.9rem -0.75rem;
+        }
+
+        &:nth-child(even):hover {
+          translate: 0.9rem -0.75rem;
+        }
       }
     }
 

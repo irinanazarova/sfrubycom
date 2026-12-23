@@ -666,7 +666,6 @@ layout:
         "--width-lede": A lede under a title
         "--width-band": The content of the home page hero and of its 2026 recap
         "--width-tagline": The statement of the conference hero, so it breaks into two lines
-        "--width-tagline-wide": The same, on wide screens
         "--height-venue": The height of the venue photo band of the home page
         "--height-venue-wide": The same, on wide screens
     widths:
