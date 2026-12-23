@@ -20,7 +20,7 @@
 </style>
 
 <nav class="sections" aria-label="Your account">
-  <% [["Profile", my_profile_path], ["Account", my_account_path]].each do |name, path| %>
+  <% [["Profile", my_profile_path], ["Jobs", my_jobs_path], ["Account", my_account_path]].each do |name, path| %>
     <a href="<%= path %>" class="section text-label tap-hit" <%= tag.attributes(aria: {current: ("page" if current_page?(path))}) %>><%= name %></a>
   <% end %>
 </nav>

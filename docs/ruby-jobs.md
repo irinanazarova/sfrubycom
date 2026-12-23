@@ -23,7 +23,7 @@ The job board (docs/jobs-platform.md) lists roles. This part connects people. En
 | `CheckIn` | event or conference, email digest, time | Written by the import only |
 | `Person#user` | the account of a speaker | One user can have several `Person` rows, because a person is a record per spelling of the name |
 | `JobMark` | user, job, kind (`saved`, `applied`) | Private. One per user, job and kind |
-| `JobAlert` | user, filters, `covered_until` | The filters are the params of `Job::Board` |
+| `JobAlert` | user, `board_query`, `covered_until` | The query is the normalized params of `Job::Board`, so the same filters are one alert |
 | `Introduction` | user, company, job, job title, note, contact address, `shares_attendance`, status, stage, `outcome_requested_at`, `reported_outcome` | The company and the title are copies: the introduction stays with its company when the job changes or goes |
 | `Company::Domain` | company, domain | An organizer adds it in Avo. Public mail domains are refused |
 | `Recruiter` | user, company, work address (`User::Email`), status, summary frequency, `covered_until` | Mail goes to the work address |
@@ -56,7 +56,7 @@ New columns: `jobs.tracking_query`, `jobs.live_at`, `jobs.ruby_requirement`, `co
 
 **An extra address.** The person adds an address and gets a link to it. The link opens a page with a "Confirm" button, which works only in the session of the user who added the address.
 
-**Job tools.** A signed-in person saves a job or marks it as applied on `/jobs`. An alert keeps the filters of the page. Each morning one job per alert locks it, takes the listed jobs whose `live_at` is between `covered_until` and now, filters them with `Job::Board`, moves `covered_until`, and sends the email when there are jobs. A new alert starts at its creation. `live_at` changes only when a job turns live.
+**Job tools.** A signed-in person saves a job or marks it as applied on `/jobs`. An alert keeps the filters of the page. Each morning one job per alert locks it, takes the listed jobs whose `live_at` is between `covered_until` and now, filters them with `Job::Board`, moves `covered_until`, and sends the email when there are jobs. A new alert starts at its creation. `live_at` changes only when a job turns live. So a job that is gone from its board on the morning after it turned live, and comes back later, is in no alert.
 
 **Introductions.** The person writes a line on a job, chooses one of their confirmed addresses for the company, chooses whether to share attendance, sees the page that the company will see, and sends it. The company sees the profile as it is on the day it looks, and the page says so.
 

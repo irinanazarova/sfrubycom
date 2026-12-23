@@ -39,7 +39,7 @@
 
   <section class="section">
     <h2 class="heading text-section-title">Delete your account</h2>
-    <p class="text text-body">This removes your profile and your addresses at once, and you cannot undo it. The talks you gave stay on the site. If you edited the site through the API, the history keeps the name of your API token.</p>
+    <p class="text text-body">This removes your profile, your addresses, your invitation, your job marks and your alerts at once, and you cannot undo it. The talks you gave stay on the site. If you edited the site through the API, the history keeps the name of your API token.</p>
     <%= form_with url: my_account_path, method: :delete, class: "form" do |f| %>
       <label class="checkbox">
         <%= f.check_box :understood, required: true, include_hidden: false %>

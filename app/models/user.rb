@@ -8,6 +8,8 @@ class User < ApplicationRecord
   has_many :oauth_providers, dependent: :delete_all
   has_many :api_tokens, dependent: :destroy
   has_many :invitations, dependent: :delete_all
+  has_many :job_marks, dependent: :delete_all
+  has_many :job_alerts, dependent: :delete_all
   has_many :people, dependent: :nullify
   has_many :talks, -> { distinct }, through: :people
 
