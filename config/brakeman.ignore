@@ -120,7 +120,7 @@
       "check_name": "LinkToHref",
       "message": "Potentially unsafe model attribute in `link_to` href",
       "file": "app/views/sponsor_packages/_package.html.erb",
-      "line": 144,
+      "line": 142,
       "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
       "code": "link_to(\"Pay (Stripe)\", Conference.new.payment_url, :class => \"action pay px-btn px-font text-pixel-9\", :target => \"_blank\", :rel => \"noopener noreferrer\")",
       "render_path": [
@@ -138,7 +138,7 @@
         {
           "type": "template",
           "name": "sponsor_pages/sponsor_2026",
-          "line": 137,
+          "line": 103,
           "file": "app/views/sponsor_pages/sponsor_2026.html.erb",
           "rendered": {
             "name": "sponsor_packages/_package",

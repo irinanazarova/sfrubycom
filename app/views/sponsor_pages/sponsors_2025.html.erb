@@ -20,12 +20,6 @@
       margin-inline: auto;
     }
 
-    .panel {
-      padding: var(--padding-modal);
-      background-color: var(--color-surface-muted);
-      text-align: center;
-    }
-
     .heading {
       margin: 0 0 var(--gap-feed);
       color: var(--color-text-strong);
@@ -33,36 +27,6 @@
 
     .centered {
       text-align: center;
-    }
-
-    .intro {
-      max-width: var(--width-lede);
-      margin: 0 auto var(--gap-feed);
-      color: var(--color-text-secondary);
-    }
-
-    .stats {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: var(--gap-list);
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .stat {
-      padding: var(--padding-plate-block) var(--padding-plate-inline);
-      background-color: var(--color-surface);
-    }
-
-    .stat-value {
-      display: block;
-      color: var(--color-sponsor-accent);
-    }
-
-    .stat-label {
-      color: var(--color-text-secondary);
     }
 
     .table-scroll {
@@ -233,21 +197,6 @@
 
 <div class="page">
   <div class="column container">
-    <section class="panel px-card" aria-labelledby="why-title">
-      <h2 id="why-title" class="heading text-section-title">Who came to SF Ruby 2025</h2>
-      <p class="intro text-body">The conference brought together developers from Chime, Gusto, Cisco, Shopify, One Medical, Intercom and many more, and the hottest new Ruby startups like bolt.new, and Fin AI.</p>
-      <ul class="stats">
-        <% [{value: "450", label: "Attendees"}, {value: "70%", label: "Senior Engineers"}, {value: "10%", label: "Engineering Leaders"}].each do |stat| %>
-          <li class="stat px-card">
-            <span class="stat-value px-font text-pixel-title"><%= stat[:value] %></span>
-            <span class="stat-label text-meta"><%= stat[:label] %></span>
-          </li>
-        <% end %>
-      </ul>
-    </section>
-  </div>
-
-  <div class="column container">
     <section aria-labelledby="tiers-title">
       <h2 id="tiers-title" class="heading text-section-title">Sponsorship Tiers</h2>
       <div class="table-scroll">
@@ -257,7 +206,7 @@
               <th scope="col" class="column-head text-label">Tier</th>
               <th scope="col" class="column-head text-label">Price</th>
               <th scope="col" class="column-head text-label">Description</th>
-              <th scope="col" class="column-head text-label">Sponsors</th>
+              <th scope="col" class="column-head text-label">Slots</th>
             </tr>
           </thead>
           <tbody>
@@ -274,7 +223,7 @@
                 </td>
                 <td class="cell nowrap text-body-sm">
                   <% if package.slots %>
-                    <%= package.slots_claimed %>/<%= package.slots %>
+                    <%= package.slots_claimed %>/<%= package.slots %> claimed
                   <% end %>
                 </td>
               </tr>

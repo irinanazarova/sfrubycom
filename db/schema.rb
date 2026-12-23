@@ -261,6 +261,17 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_220000) do
     t.index ["gathering_type", "gathering_id", "email_digest"], name: "index_hostings_on_gathering_and_email_digest", unique: true
   end
 
+  create_table "impersonations", force: :cascade do |t|
+    t.integer "user_id"
+    t.integer "organizer_id"
+    t.string "organizer_name", null: false
+    t.datetime "ended_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["organizer_id"], name: "index_impersonations_on_organizer_id"
+    t.index ["user_id"], name: "index_impersonations_on_user_id"
+  end
+
   create_table "introduction_stage_changes", force: :cascade do |t|
     t.integer "introduction_id", null: false
     t.integer "user_id"
@@ -761,6 +772,8 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_220000) do
   add_foreign_key "feedbacks", "feedback_themes", column: "theme_id", on_delete: :nullify
   add_foreign_key "feedbacks", "users", on_delete: :nullify
   add_foreign_key "host_profiles", "companies"
+  add_foreign_key "impersonations", "users"
+  add_foreign_key "impersonations", "users", column: "organizer_id"
   add_foreign_key "introduction_stage_changes", "introductions", on_delete: :cascade
   add_foreign_key "introduction_stage_changes", "users", on_delete: :nullify
   add_foreign_key "introductions", "companies"

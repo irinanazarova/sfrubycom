@@ -14,7 +14,9 @@ describe "Sponsor 2026" do
     expect(page).to have_css("article", count: 2)
     expect(page).to have_css("section[aria-label='Ruby Sponsors']", text: "Typesense")
     expect(page).to have_no_link(href: /stripe/)
+    expect(page).to have_no_link(href: /mailto:/, visible: :all)
     expect(page).to have_no_button("Contact")
+    expect(page).to have_no_button("Get in touch")
     expect(page).to have_link("See 2027 packages", href: "/sponsor-2027#tiers")
   end
 end
@@ -86,6 +88,7 @@ describe "Sponsors 2025" do
     conference = create(:conference, year: 2025, starts_on: 1.year.ago.to_date)
     create(:sponsor_package, conference:, name: "Emerald", slots: 18, slots_claimed: 14, payment_url: "https://buy.stripe.com/emerald")
     create(:sponsor_package, conference:, name: "Ruby", slots: 10, slots_claimed: 8, on_sale: false, benefits: ["Lightning talk opportunity"])
+    create(:sponsor_package, conference:, name: "Travel", slots: 1, slots_claimed: 1)
     create(:sponsorship, sponsor_tier: create(:sponsor_tier, conference:, name: "Pickaxe"), company: create(:company, name: "Chime"))
   end
 
@@ -94,7 +97,7 @@ describe "Sponsors 2025" do
 
     within("tr", text: "Emerald") do
       expect(page).to have_text("Closed")
-      expect(page).to have_text("14/18")
+      expect(page).to have_text("14/18 claimed")
     end
     within("tr", text: "Ruby") do
       expect(page).to have_text("Closed")
@@ -106,8 +109,10 @@ describe "Sponsors 2025" do
       expect(page).to have_text("Lightning talk opportunity")
     end
 
+    within("tr", text: "Travel") { expect(page).to have_text("Sold Out") }
     expect(page).to have_text("Pickaxe Sponsor")
-    expect(page).to have_no_link(href: /stripe/)
+    expect(page).to have_no_link(href: /stripe|mailto:/, visible: :all)
+    expect(page).to have_no_button("Contact")
     expect(page).to have_link("See 2027 packages", href: "/sponsor-2027#tiers")
   end
 end

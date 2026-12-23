@@ -17,7 +17,7 @@ describe CheckIn do
     end
 
     it "keeps no address" do
-      expect(check_in.attributes.values.join(" ")).not_to include("ada")
+      expect(check_in.attributes.values.join(" ")).not_to include("@")
     end
   end
 

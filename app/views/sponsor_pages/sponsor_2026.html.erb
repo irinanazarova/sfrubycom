@@ -35,7 +35,6 @@
     .packages {
       display: grid;
       gap: var(--gap-feed);
-      scroll-margin-top: var(--offset-anchor);
 
       @media (width >= 40rem) {
         grid-template-columns: repeat(2, 1fr);
@@ -71,7 +70,8 @@
     }
 
     .tiers-title {
-      margin: 0 0 var(--gap-card);
+      margin: 0 0 var(--gap-feed);
+      color: var(--color-text-strong);
       text-align: center;
     }
 
@@ -97,9 +97,11 @@
 
 <div class="offer">
   <div class="column container">
-    <h2 id="tiers-title" class="tiers-title text-section-title">2026 packages (closed)</h2>
-    <section id="tiers" class="packages" aria-labelledby="tiers-title">
-      <%= render partial: "sponsor_packages/package", collection: @packages %>
+    <section id="tiers" aria-labelledby="tiers-title">
+      <h2 id="tiers-title" class="tiers-title text-section-title">2026 packages (closed)</h2>
+      <div class="packages">
+        <%= render partial: "sponsor_packages/package", collection: @packages %>
+      </div>
     </section>
   </div>
 
