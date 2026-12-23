@@ -7,6 +7,7 @@ module Auth
     end
 
     def destroy
+      impersonation&.stop
       logout_user!
 
       redirect_to auth_sign_in_path, status: :see_other

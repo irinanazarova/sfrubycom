@@ -12,7 +12,7 @@ describe UserPolicy, type: :policy do
       let(:record) { build_stubbed(:user, :admin) }
     end
 
-    failed "for a person who is no admin" do
+    failed "for a user who is not an admin" do
       let(:user) { build_stubbed(:user) }
     end
   end

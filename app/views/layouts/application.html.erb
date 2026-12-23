@@ -45,7 +45,7 @@
     <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
     <%= javascript_importmap_tags %>
     <%= yield :page_modules %>
-    <% if AppConfig.plausible_domain && on_canonical_host? %>
+    <% if AppConfig.plausible_domain && on_canonical_host? && !impersonation %>
       <script defer data-domain="<%= AppConfig.plausible_domain %>" src="https://plausible.io/js/script.file-downloads.hash.outbound-links.pageview-props.tagged-events.js"></script>
     <% end %>
   </head>

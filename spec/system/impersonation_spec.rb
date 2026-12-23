@@ -15,11 +15,28 @@ describe "Impersonation" do
     expect(page).to have_current_path("/my/profile")
     expect(page).to have_text("You see the site as Ada Lovelace")
 
+    fill_in "What you do", with: "Changed by an organizer"
+    click_on "Save"
+    expect(page).to have_text("Nothing was changed")
+
     visit "/jobs"
     click_on "Stop"
 
     expect(page).to have_current_path("/admin/resources/users")
     visit "/jobs"
     expect(page).to have_no_text("You see the site as")
+  end
+
+  it "changes nothing from a page that is still open after the view ended" do
+    visit "/admin/resources/users"
+    click_on "See as this person"
+    expect(page).to have_text("You see the site as Ada Lovelace")
+    Impersonation.last.stop
+
+    fill_in "Name", with: "Somebody Else"
+    click_on "Save"
+
+    expect(page).to have_text("Nothing was changed")
+    expect(User.pluck(:name)).not_to include("Somebody Else")
   end
 end

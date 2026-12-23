@@ -20,7 +20,7 @@ describe "/admin/impersonation", :signed_in do
       is_expected.to redirect_to("/recruiting/candidates")
     end
 
-    it "ends the one before it" do
+    it "stops the impersonation that was running" do
       request
       post("/admin/impersonation", params: {user_id: create(:user).id})
 
@@ -37,7 +37,7 @@ describe "/admin/impersonation", :signed_in do
     context "as an engineer" do
       let(:user) { create(:user) }
 
-      it "is not there" do
+      it "responds as if the page did not exist" do
         expect { request }.not_to change(Impersonation, :count)
         is_expected.to have_http_status(:not_found)
       end
@@ -49,7 +49,7 @@ describe "/admin/impersonation", :signed_in do
 
     before { post "/admin/impersonation", params: {user_id: engineer.id} }
 
-    it "ends it" do
+    it "stops the impersonation and returns to the users in Avo" do
       expect { request }.to change(Impersonation.active, :count).by(-1)
       is_expected.to redirect_to("/admin/resources/users")
       expect(session[:impersonation_id]).to be_nil
@@ -67,14 +67,29 @@ describe "/admin/impersonation", :signed_in do
       expect(response).to have_http_status(:ok)
     end
 
-    it "changes nothing" do
+    it "refuses a change and says why" do
       expect { patch "/recruiting/candidates/#{candidate.id}", params: {candidate: {stage: "hired"}} }.not_to change { candidate.reload.attributes }
       expect(response).to redirect_to("/")
       expect(flash[:alert]).to be_present
     end
 
     it "cannot delete the account" do
-      expect { delete "/my/account" }.not_to change(User, :count)
+      expect { delete "/my/account", params: {user_id: recruiter.user_id} }.not_to change(User, :count)
+    end
+
+    it "refuses the first change after its time, so that it does not land on the admin" do
+      travel_to((Impersonation::TTL + 1.minute).from_now) do
+        expect { patch "/my/profile", params: {user: {name: "Ada Lovelace"}} }.not_to change { admin.reload.name }
+        expect(flash[:alert]).to be_present
+
+        patch "/my/profile", params: {user: {name: "Olga"}}
+        expect(admin.reload.name).to eq("Olga")
+      end
+    end
+
+    it "keeps its record in Avo" do
+      expect { delete "/admin/resources/impersonations/#{Impersonation.last.id}" }.not_to change(Impersonation, :count)
+      expect(response).to have_http_status(:forbidden)
     end
 
     it "keeps the admin panel for the admin" do
@@ -111,7 +126,7 @@ describe "/admin/impersonation", :signed_in do
     end
 
     it "lets the admin sign out" do
-      delete "/auth/sign_out"
+      expect { delete "/auth/sign_out" }.to change(Impersonation.active, :count).by(-1)
 
       expect(response).to redirect_to("/auth/sign_in")
       expect(session[:impersonation_id]).to be_nil

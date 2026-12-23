@@ -31,7 +31,7 @@
   }
 </style>
 
-<div class="banner" role="status">
-  <p class="text text-body-sm">You see the site as <strong><%= user.name %></strong>, view only</p>
+<div class="banner" role="status" data-view-only="<%= t(".refused") %>">
+  <p class="text text-body-sm">You see the site as <strong><%= user.name %></strong>, view only. <span data-view-only-refusal></span></p>
   <%= button_to "Stop", impersonation_path, method: :delete, class: "button button-secondary", data: {turbo: false} %>
 </div>

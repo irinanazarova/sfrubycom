@@ -136,6 +136,7 @@ en:
     accounts:
       destroy:
         deleted: "Your account is deleted"
+        opened_for_another_account: "This page was open for another account, so nothing was deleted"
   auth:
     signed_in: "Signed in successfully"
     providers:
@@ -285,6 +286,8 @@ en:
       body: "You are invited to help run sfruby.com. Click the link below to create your account. The link is valid for %{days} days."
       link: "Accept the invitation"
   layouts:
+    impersonation:
+      refused: "Nothing was changed"
     flash:
       close: "Close"
   recordings:
@@ -469,3 +472,4 @@ en:
         large: "Public / Large"
   impersonations:
     view_only: "You see the site as %{name}, so nothing was changed. Press Stop to act as yourself"
+    ended: "You no longer see the site as another person, so nothing was changed. This is your own account now"

@@ -7,7 +7,7 @@ class Recruiting::CandidatesController < Recruiting::BaseController
   end
 
   def show
-    current_user.product_events.candidate_views.create!(subject: @candidate) if counted?
+    current_user.product_events.candidate_views.create!(subject: @candidate) if counts_activity?
   end
 
   def update
