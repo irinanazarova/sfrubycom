@@ -119,6 +119,13 @@ describe "/recruiting/jobs", :signed_in do
       expect(job.board_posting_id).to eq("7")
     end
 
+    it "learns the posting of a job that the recruiter added, when its link moves" do
+      job.update!(board_posting_id: nil)
+      form_params[:url] = "#{careers_page}/jobs/rails-engineer"
+
+      expect { request }.to change { job.reload.board_posting_id }.to("7")
+    end
+
     it "refuses the link of another job on the board" do
       form_params[:url] = create(:job, company:, url: "#{careers_page}/jobs/43").url
 

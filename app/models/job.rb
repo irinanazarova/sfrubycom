@@ -8,6 +8,8 @@ class Job < ApplicationRecord
   GEOS = %w[sf-bay california remote-us].freeze
   LEVELS = %w[entry mid senior staff manager].freeze
   EMPLOYMENT_TYPES = ["Full-time", "Part-time", "Contract", "Internship"].freeze
+  GREENHOUSE_POSTING_ID = %r{(?:[?&]gh_jid=|greenhouse\.io/[^/]+/jobs/)(\d+)}i
+  UUID = /\h{8}(?:-\h{4}){3}-\h{12}/
   TRACKING_PARAM = /\A(?:utm_\w+|ref|source|src|gh_src|lever-source)(?:=|\z)/
   RUBY_REQUIREMENTS = %w[required strongly_preferred].freeze
   CHIP_KINDS = {
@@ -64,15 +66,25 @@ class Job < ApplicationRecord
   scope :listed, -> { live.where(gone_from_board_at: nil) }
   scope :ever_live, -> { where.not(live_at: nil) }
   scope :turned_live_between, ->(after, up_to) { where(arel_table[:live_at].gt(after)).where(live_at: ..up_to) }
-  scope :of_posting, ->(url) { where(id: select(:id, :url).filter { posting_address(it.url) == posting_address(url) }) }
+  scope :of_posting, ->(url) { where(id: select(:id, :url, :board_posting_id).filter { it.of_posting?(url) }) }
   scope :newest_first, -> { order(posted_on: :desc, id: :asc) }
 
   before_save(if: :turning_live?) { self.live_at = Time.current }
 
   def self.posting_address(url)
-    address, query = url.to_s.downcase.split("?", 2)
+    page, fragment = url.to_s.downcase.split("#", 2)
+    address, query = page.to_s.split("?", 2)
     identifying_params = query.to_s.split("&").grep_v(TRACKING_PARAM).sort
-    [address.to_s.sub(%r{\Ahttps?://(?:www\.)?}, "").chomp("/"), *identifying_params].join("?")
+    [address.to_s.sub(%r{\Ahttps?://(?:www\.)?}, "").chomp("/"), *identifying_params, *fragment].join("?")
+  end
+
+  def self.posting_id(url) = url.to_s[GREENHOUSE_POSTING_ID, 1] || url.to_s.downcase[UUID]
+
+  def of_posting?(other_url)
+    other_id = self.class.posting_id(other_url)
+    return true if other_id && [board_posting_id, self.class.posting_id(url)].include?(other_id)
+
+    self.class.posting_address(url) == self.class.posting_address(other_url)
   end
 
   def self.chip_kind(chip) = CHIP_KINDS.find { |_, chips| chips.include?(chip) }&.first

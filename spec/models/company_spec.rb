@@ -123,6 +123,7 @@ describe Company do
       "https://job-boards.greenhouse.io/theirs/jobs/1" => false,
       "https://job-boards.greenhouse.io/ours/../theirs/jobs/1" => false,
       "https://job-boards.greenhouse.io/ours/%2e%2e/theirs/jobs/1" => false,
+      "https://job-boards.greenhouse.io/ours-too/jobs/1" => false,
       "https://boards.greenhouse.io/embed/job_app?for=theirs" => false,
       "https://jobs.lever.co/goodco/1" => true,
       "https://jobs.lever.co/unclaimed/1" => false,

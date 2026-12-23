@@ -12,6 +12,7 @@ module Recruiting
 
     def forget_old_posting
       job.gone_from_board_at = nil
+      job.board_posting_id ||= Job.posting_id(job.url_was)
       job.board_posting_id = nil if leads_to_another_posting?
     end
 
