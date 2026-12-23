@@ -11,8 +11,8 @@
 - path: /sponsor-2026
   twin:
     section: Conference
-    title: Sponsor the 2026 conference
-    description: 2026 sponsorship tiers with prices and benefits, and the 2026 sponsors.
+    title: Sponsors of the 2026 conference
+    description: The 2026 sponsors, and the 2026 sponsorship tiers (closed).
 - path: /2026
   twin:
     section: Conference

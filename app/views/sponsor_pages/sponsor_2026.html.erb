@@ -1,9 +1,8 @@
 <%# locals: () -%>
 
-<% provide :title, "Sponsor the San Francisco Ruby Conference 2026 - SF Ruby" %>
-<% provide :description, "Sponsor the San Francisco Ruby Conference 2026: two days of talks and a community day with an expected 400 Ruby engineers from small teams and big companies, Nov 10-12 at SFJAZZ." %>
+<% provide :title, "Sponsors of the San Francisco Ruby Conference 2026 - SF Ruby" %>
+<% provide :description, "The sponsors and the sponsorship packages of the San Francisco Ruby Conference 2026. Sponsorship of the 2027 conference is open." %>
 <% provide :og_image, "/og/sponsor-2026.png" %>
-<% contact_id = "sponsor-contact" %>
 
 <style scoped>
   @layer components {
@@ -126,19 +125,16 @@
   }
 </style>
 
-<%= render layout: "shared/page_hero", locals: {title: "Sponsor SF Ruby 2026", lede: "Meet an expected 400 Ruby engineers and founders at SFJAZZ on Nov 10-11"} do %>
+<%= render layout: "shared/page_hero", locals: {title: "SF Ruby 2026 sponsors", lede: "The 2026 sponsorship is closed. You can sponsor the 2027 conference."} do %>
   <div class="actions">
-    <a href="#tiers" class="action px-btn px-btn--gold px-font text-pixel-9 tap-press">Become a sponsor</a>
-    <button type="button" class="action px-btn px-btn--white px-font text-pixel-9 tap-press" commandfor="<%= contact_id %>" command="show-modal">Get in touch</button>
+    <a href="<%= sponsor_2027_path(anchor: "tiers") %>" class="action px-btn px-btn--gold px-font text-pixel-9 tap-press">See 2027 packages</a>
   </div>
 <% end %>
 
 <div class="offer">
   <div class="column container">
     <section id="tiers" class="packages" aria-label="Sponsorship tiers">
-      <% @packages.each do |package| %>
-        <%= render "sponsor_packages/package", package:, contact_id: %>
-      <% end %>
+      <%= render partial: "sponsor_packages/package", collection: @packages %>
     </section>
   </div>
 
@@ -172,11 +168,8 @@
   </div>
 
   <div class="closing container">
-    <button type="button" class="closing-button px-btn px-btn--gold px-font text-pixel-9 tap-press" commandfor="<%= contact_id %>" command="show-modal">Have a sponsorship idea? Get in touch</button>
+    <%= link_to "Sponsor SF Ruby 2027", sponsor_2027_path, class: "closing-button px-btn px-btn--gold px-font text-pixel-9 tap-press" %>
   </div>
 </div>
 
 <%= render "conference_teams/room", room: @room, title: "Ruby companies you'll meet" %>
-
-<%= render "shared/email_sheet", id: contact_id, title: "Email us about sponsoring", lede: nil,
-  email: CommunityConfig.sponsorship_email, subject: "SF Ruby #{@conference.year} Sponsorship", shows_subject: false %>
