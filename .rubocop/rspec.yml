@@ -3,6 +3,14 @@ plugins:
 
 RSpec:
   Enabled: false
+  Language:
+    ExampleGroups:
+      Regular:
+        - describe_rule
+    Includes:
+      Examples:
+        - succeed
+        - failed
 
 RSpec/Focus:
   Enabled: true

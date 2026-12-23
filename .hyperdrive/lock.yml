@@ -226,6 +226,11 @@ files:
   source: layered-rails-skills@3.1.0
   source_sha: 535e733d009435079fcca5ce15757ea97ff91ac3081425f5da75fe012baee8a9
   installed_at: '2026-11-18T09:24:20Z'
+- path: ".claude/skills/layered-rails/references/gems/action-policy.md"
+  artifact: skill_support
+  source: layered-rails-skills@3.1.0
+  source_sha: f56a9354d3d9596cbc62d5ab6de1a554e0137b597c4ea21f33bb07ec21c02d9c
+  installed_at: '2026-12-23T02:23:47Z'
 - path: ".claude/skills/layered-rails/references/gems/anyway-config.md"
   artifact: skill_support
   source: layered-rails-skills@3.1.0
