@@ -217,6 +217,10 @@
       list-style: none;
       scrollbar-width: none;
 
+      @media (width < 40rem) {
+        flex-wrap: wrap;
+      }
+
       @media (width >= 40rem) {
         flex-wrap: wrap;
         overflow-x: visible;

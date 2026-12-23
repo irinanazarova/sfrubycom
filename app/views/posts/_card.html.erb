@@ -26,14 +26,8 @@
       object-fit: cover;
       object-position: top;
 
-      &:is([src^="https://img.youtube.com/"]) {
+      &:is([data-cover="video"]) {
         object-position: center;
-        object-view-box: inset(12.5% 0);
-      }
-
-      @media (width >= 48rem) {
-        align-self: stretch;
-        height: 100%;
       }
     }
 
@@ -70,7 +64,7 @@
 
 <article class="card px-card">
   <% if cover_url %>
-    <img src="<%= cover_url %>" alt="" loading="lazy" class="cover">
+    <img data-cover="<%= post.document.video_cover? ? "video" : "photo" %>" src="<%= cover_url %>" alt="" loading="lazy" class="cover">
   <% else %>
     <div class="cover px-sky-grad-day"></div>
   <% end %>

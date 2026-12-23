@@ -30,6 +30,18 @@ describe Conference do
     end
   end
 
+  describe "#lowest_sponsorship_usd" do
+    let(:conference) { create(:conference) }
+
+    it "is the lowest price of the packages that are still available" do
+      create(:sponsor_package, conference:, price_usd: 4_000, slots: 1, slots_claimed: 1)
+      create(:sponsor_package, conference:, price_usd: 10_000)
+      create(:sponsor_package, conference:, price_usd: nil)
+
+      expect(conference.lowest_sponsorship_usd).to eq(10_000)
+    end
+  end
+
   describe "#current_ticket_tier" do
     let_it_be(:conference) { create(:conference, year: 2027, time_zone: "America/Los_Angeles") }
     let_it_be(:sold_out) { create(:ticket_tier, conference:, name: "Super early bird", on_sale: false, position: 0) }

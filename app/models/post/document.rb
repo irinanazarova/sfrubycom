@@ -40,7 +40,9 @@ class Post::Document
 
   def first_clip_of_video?(clip) = clips.find { it.youtube_id == clip.youtube_id }.equal?(clip)
 
-  def cover_url = blocks.grep(Post::Block::Photos).first&.photos&.first&.url || clips.first&.thumbnail_url
+  def cover_url = cover_photo&.url || clips.first&.thumbnail_url
+
+  def video_cover? = cover_photo.nil? && clips.any?
 
   def to_html(base_url:)
     copy = parse
@@ -51,6 +53,8 @@ class Post::Document
   private
 
   attr_reader :markdown
+
+  def cover_photo = blocks.grep(Post::Block::Photos).first&.photos&.first
 
   def root = @root ||= parse
 

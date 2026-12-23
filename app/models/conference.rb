@@ -40,6 +40,8 @@ class Conference < ApplicationRecord
 
   def sponsors_count = sponsorships.merge(SponsorTier.sponsoring).distinct.count(:company_id)
 
+  def lowest_sponsorship_usd = sponsor_packages.select(&:available?).filter_map(&:price_usd).min
+
   def local_today = Time.find_zone!(time_zone).today
 
   def current_ticket_tier(today = local_today) = ticket_tiers.available(today).first

@@ -9,6 +9,11 @@
       &:is([data-tone="paper"]) {
         background-color: var(--color-paper);
       }
+
+      &:is([data-tone="royal"]) {
+        background-color: var(--color-royal);
+        color: var(--color-text-on-sky);
+      }
     }
 
     .inner {
@@ -30,12 +35,21 @@
       margin: 0;
       color: var(--color-text-strong);
       text-wrap: balance;
+
+      &:is([data-tone="royal"] *) {
+        color: var(--color-title-on-sky);
+      }
     }
 
     .lede {
       max-width: var(--width-lede);
       margin: var(--gap-band-lede) auto 0;
       color: var(--color-text-secondary);
+      text-wrap: balance;
+
+      &:is([data-tone="royal"] *) {
+        color: inherit;
+      }
     }
   }
 </style>

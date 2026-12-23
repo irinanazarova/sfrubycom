@@ -54,6 +54,10 @@
       user-select: none;
       -webkit-touch-callout: none;
 
+      @media (width < 24rem) {
+        flex-basis: auto;
+      }
+
       &:focus-visible {
         outline-offset: calc(-1 * var(--focus-ring-width));
       }

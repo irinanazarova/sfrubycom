@@ -52,7 +52,7 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
   end
 
   def build_shortlist
-    Job::Shortlist.new([build_job, build_job(title: "New Grad Engineer")].each.with_index(1) { |job, id| job.assign_attributes(id:, company_id: id) })
+    Job::Shortlist.new([build_job, build_job(title: "New Grad Engineer")])
   end
 
   def build_news_item(headline: "Gusto raises $200M Series F at a $10B valuation", **attributes)

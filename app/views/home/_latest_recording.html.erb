@@ -4,12 +4,17 @@
   @layer components {
     .recording {
       display: grid;
-      gap: var(--gap-actions-wide);
+      gap: var(--gap-section);
       align-items: start;
 
       @media (width >= 48rem) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: var(--gap-band-content);
+      }
+
+      &:is([data-talks="false"]) {
+        grid-template-columns: minmax(0, var(--width-lede));
+        justify-content: center;
       }
     }
 
@@ -31,14 +36,19 @@
     .play {
       position: absolute;
       inset: 0;
+      margin: auto;
       display: grid;
       place-items: center;
-      color: var(--color-cloud);
+      width: var(--control-tabbar);
+      height: var(--control-tabbar);
+      border: var(--border-pixel) solid var(--color-ink);
+      background-color: var(--color-coin);
+      color: var(--color-ink);
       font-size: var(--icon-lg);
     }
 
     .heading {
-      margin: 0 0 var(--gap-heading);
+      margin: var(--gap-section) 0 0;
       color: var(--color-text-strong);
     }
 
@@ -47,51 +57,25 @@
       padding: 0;
       list-style: none;
     }
-
-    .talk {
-      display: block;
-      padding-block: var(--padding-card-compact);
-      border-top: var(--border-thin) solid var(--color-border);
-      color: var(--color-text-strong);
-      text-decoration: none;
-
-      &:hover .talk-title {
-        text-decoration: underline;
-        text-underline-offset: var(--offset-underline);
-      }
-    }
-
-    .talk-title {
-      display: block;
-      font-family: var(--font-display);
-    }
-
-    .talk-speakers {
-      display: block;
-      color: var(--color-text-secondary);
-    }
   }
 </style>
 
-<%= render layout: "home/band", locals: {id: "latest-recording", title: "The last meetup, on video", lede: "Missed it? Watch every talk."} do %>
-  <div class="recording">
-    <a href="<%= video.watch_url %>" target="_blank" rel="noopener noreferrer" class="thumbnail px-card" aria-label="Watch <%= video.title %>">
-      <img src="<%= video.thumbnail_url %>" alt="" loading="lazy" class="thumbnail-image">
-      <span class="play"><%= svg "ph/play-fill" %></span>
-    </a>
+<%= render layout: "home/band", locals: {id: "latest-recording", title: "Latest meetup recording", lede: "Missed the meetup? Watch the talks."} do %>
+  <div class="recording" data-talks="<%= video.chapters.any? %>">
     <div>
-      <h3 class="heading text-section-title"><%= video.title %></h3>
+      <a href="<%= video.watch_url %>" target="_blank" rel="noopener noreferrer" class="thumbnail px-card" aria-label="Watch <%= video.title %>">
+        <img src="<%= video.thumbnail_url %>" alt="" width="480" height="360" loading="lazy" class="thumbnail-image">
+        <span class="play"><%= svg "ph/play-fill" %></span>
+      </a>
+      <h3 class="heading text-card-title"><%= video.title %></h3>
+    </div>
+    <% if video.chapters.any? %>
       <ol class="talks">
         <% video.chapters.each do |chapter| %>
-          <li>
-            <a href="<%= chapter.watch_url %>" target="_blank" rel="noopener noreferrer" class="talk">
-              <span class="talk-title text-label"><%= chapter.talk.display_title %></span>
-              <span class="talk-speakers text-body-sm"><%= [chapter.talk.speaker_names.join(" & "), *chapter.talk.speaker_company_names].join(", ") %></span>
-            </a>
-          </li>
+          <li><%= render "home/band_row", href: chapter.watch_url, title: chapter.talk.display_title, meta: talk_credits(chapter.talk), external: true %></li>
         <% end %>
       </ol>
-    </div>
+    <% end %>
   </div>
-  <%= render "home/more_link", href: videos_path, label: "All videos" %>
+  <%= render "home/band_actions", actions: [{href: videos_path, label: "All videos"}] %>
 <% end %>

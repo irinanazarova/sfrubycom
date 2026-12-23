@@ -46,13 +46,30 @@ describe "/" do
         create_list(:event, n, starts_at: 1.week.from_now)
         create_list(:job, n)
         create_list(:post, n)
-        create_list(:video, n, :with_chapters)
+        recording = create(:video, recorded_on: Date.new(2026, 12, 1) + n)
+        create_list(:video_chapter, n, video: recording).each { create(:talk_speaker, talk: it.talk, company: create(:company)) }
         create_list(:conference_team, n, conference:).each { create(:cloud_card, :with_sprite, team: it) }
       end
 
       specify do
         expect { get "/" }.to perform_constant_number_of_queries
       end
+    end
+  end
+end
+
+describe "/index.md" do
+  describe "GET /" do
+    let(:request) { get "/index.md" }
+
+    it "gives agents the new jobs, the latest post and the latest recording" do
+      job = create(:job, title: "Staff Engineer")
+      post = create(:post, published_at: 1.day.ago)
+      chapter = create(:video_chapter, video: create(:video), start_second: 90)
+
+      request
+
+      expect(response.body).to include("[Staff Engineer]", "/jobs##{job.slug}", "/blog/#{post.slug}.md", chapter.watch_url)
     end
   end
 end

@@ -3,7 +3,9 @@ module Home
     self.default_preview_template = "home/latest_post_preview/default"
 
     # @!group States
-    def default = render_with(post: build_post)
+    def with_video_cover = render_with(post: build_post(body: "https://youtu.be/8YZKBtf2a_w"))
+
+    def without_cover = render_with(post: build_post)
     # @!endgroup
   end
 end

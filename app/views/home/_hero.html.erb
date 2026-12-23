@@ -187,7 +187,16 @@
       text-align: center;
 
       @media (width >= 64rem) {
-        justify-content: space-between;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+
+        :first-child {
+          text-align: start;
+        }
+
+        :last-child {
+          text-align: end;
+        }
       }
     }
 
@@ -235,7 +244,7 @@
             <% end %>
           </span>
         </a>
-        <a href="<%= sponsor_2027_path %>" class="sponsor px-btn px-btn--white px-font text-pixel-10 tap-press">Sponsor <%= conference.year %></a>
+        <a href="<%= sponsors_path %>" class="sponsor px-btn px-btn--white px-font text-pixel-10 tap-press">Sponsor <%= conference.year %></a>
       </div>
 
       <a href="<%= conference.ticket_url("hero-dragon") %>" target="_blank" rel="noopener noreferrer" class="dragon-link tap-press <%= ticket_event_class("hero-dragon") %>" aria-label="See you in <%= conference.year %>. Get a <%= conference.year %> ticket">

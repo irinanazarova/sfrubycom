@@ -3,9 +3,9 @@ module Home
     self.default_preview_template = "home/sponsor_pitch_preview/default"
 
     # @!group States
-    def with_a_price = render_with(lowest_price_usd: 4000)
+    def with_a_price = render_with(lowest_sponsorship_usd: 4000)
 
-    def without_a_price = render_with(lowest_price_usd: nil)
+    def without_a_price = render_with(lowest_sponsorship_usd: nil)
     # @!endgroup
 
     private

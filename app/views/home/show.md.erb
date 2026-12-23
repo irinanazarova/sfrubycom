@@ -10,6 +10,12 @@ Buy on Luma: <%= @conference.ticket_url("index-md") %>
 
 ## Sponsor <%= @conference.year %>
 
+Hire great Ruby developers all year. The engineers you want already read our job board and come to our events.
+
+<% sponsorship_reasons(@conference).each do |reason| %>
+- **<%= reason[:title] %>.** <%= reason[:text] %>
+<% end %>
+
 <% @conference.sponsor_packages.each do |package| %>
 - **<%= package.name %>**: <%= sponsor_package_price(package) %>. <%= package.summary %>
 <% end %>
@@ -23,7 +29,7 @@ Every package with its benefits: <%= markdown_url(sponsor_2027_path) %>. Questio
 <% if @shortlist.any? %>
 ## New Ruby jobs
 
-<% {"Just posted" => @shortlist.newest, "Entry level" => @shortlist.entry_level}.each do |heading, jobs| %>
+<% {"Just posted" => @shortlist.experienced, "Entry level" => @shortlist.entry_level}.each do |heading, jobs| %>
 <% next if jobs.empty? %>
 <%= heading %>:
 
@@ -42,9 +48,11 @@ All jobs: <%= markdown_url(jobs_path) %>.
 
 <% end %>
 <% if @latest_recording %>
-## The last meetup, on video
+## Latest meetup recording
 
 [<%= @latest_recording.title %>](<%= @latest_recording.watch_url %>)
+
+<%= render "meetups/talks", video: @latest_recording %>
 
 <% end %>
 ## The monthly meetup

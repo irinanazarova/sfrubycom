@@ -5,7 +5,7 @@ module Home
     # @!group States
     def newest_and_entry_level = render_with(shortlist: build_shortlist)
 
-    def no_entry_level = render_with(shortlist: Job::Shortlist.new([build_job.tap { it.id = 1 }]))
+    def no_entry_level = render_with(shortlist: Job::Shortlist.new([build_job]))
     # @!endgroup
 
     private

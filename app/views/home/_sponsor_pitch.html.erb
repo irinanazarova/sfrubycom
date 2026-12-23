@@ -1,41 +1,11 @@
-<%# locals: (conference:, lowest_price_usd:) -%>
+<%# locals: (conference:, lowest_sponsorship_usd:) -%>
 
 <style scoped>
   @layer components {
-    .pitch {
-      padding-block: var(--padding-band-block-compact);
-      background-color: var(--color-royal);
-      color: var(--color-text-on-sky);
-    }
-
-    .inner {
-      max-width: var(--width-content);
-      margin-inline: auto;
-      padding-inline: var(--padding-header-inline);
-      text-align: center;
-
-      @media (width >= 40rem) {
-        padding-inline: var(--padding-header-inline-sm);
-      }
-    }
-
-    .title {
-      margin: 0;
-      color: var(--color-title-on-sky);
-      text-wrap: balance;
-    }
-
-    .lede {
-      max-width: var(--width-lede);
-      margin: var(--gap-band-lede) auto 0;
-      text-wrap: balance;
-    }
-
     .reasons {
       display: grid;
       gap: var(--gap-section);
-      margin: var(--gap-band-content) 0;
-      text-align: start;
+      margin: 0;
 
       @media (width >= 48rem) {
         grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -49,29 +19,20 @@
     .reason-text {
       margin: var(--gap-heading) 0 0;
     }
-
-    .action {
-      padding: var(--padding-button-pixel-block) var(--padding-button-pixel-inline);
-    }
   }
 </style>
 
-<section id="sponsor" class="pitch" aria-labelledby="sponsor-title">
-  <div class="inner">
-    <h2 id="sponsor-title" class="title px-font text-hero-title">Hire great Ruby developers all year</h2>
-    <p class="lede text-lead">Sponsor SF Ruby <%= conference.year %> and skip the hunt. The engineers you want already read our job board and come to our events.</p>
-    <dl class="reasons">
-      <% [
-        {title: "First on the job board", text: "Sponsors' roles are listed above all others."},
-        {title: "In the room at #{conference.venue}", text: "Your engineers meet candidates in person at the conference on #{l(conference.starts_on, format: :long_month_day_year)}."},
-        {title: "Known to Ruby developers", text: "Your logo is on our website and printed materials, and we name you on stage."}
-      ].each do |reason| %>
-        <div>
-          <dt class="reason-title text-card-title"><%= reason[:title] %></dt>
-          <dd class="reason-text text-body-sm"><%= reason[:text] %></dd>
-        </div>
-      <% end %>
-    </dl>
-    <a href="<%= sponsor_2027_path %>" class="action px-btn px-btn--gold px-font text-pixel-10 tap-press"><%= lowest_price_usd ? "See packages from #{number_to_currency(lowest_price_usd, precision: 0)}" : "Become a sponsor" %></a>
-  </div>
-</section>
+<%= render layout: "home/band", locals: {id: "sponsor", tone: "royal", title: "Hire great Ruby developers all year",
+  lede: "Sponsor SF Ruby #{conference.year} and skip the hunt. The engineers you want already read our job board and come to our events."} do %>
+  <dl class="reasons">
+    <% sponsorship_reasons(conference).each do |reason| %>
+      <div>
+        <dt class="reason-title text-card-title"><%= reason[:title] %></dt>
+        <dd class="reason-text text-body-sm"><%= reason[:text] %></dd>
+      </div>
+    <% end %>
+  </dl>
+  <%= render "home/band_actions", actions: [
+    {href: sponsors_path, color: "gold", label: lowest_sponsorship_usd ? "See packages from #{number_to_currency(lowest_sponsorship_usd, precision: 0)}" : "Become a sponsor"}
+  ] %>
+<% end %>
