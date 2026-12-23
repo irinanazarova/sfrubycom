@@ -3,6 +3,7 @@
 <% content_for :content do %>
   <p><%= t(".body", name: @recruiter.user.name, company: @recruiter.company.name) %></p>
   <p><%= t(".ruby.#{@job.ruby_requirement}") %></p>
+  <p><%= link_to @job.url, @job.url %></p>
   <p><%= [@job.location, @job.salary].compact.join(", ") %></p>
   <%= simple_format(h(@job.description)) %>
   <p class="text-center">

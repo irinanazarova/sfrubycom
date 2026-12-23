@@ -4,6 +4,8 @@
 
 <%= t(".ruby.#{@job.ruby_requirement}") %>
 
+<%= @job.url %>
+
 <%= [@job.location, @job.salary].compact.join(", ") %>
 
 <%= @job.description %>

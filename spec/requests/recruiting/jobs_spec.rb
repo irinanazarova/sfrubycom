@@ -53,6 +53,7 @@ describe "/recruiting/jobs", :signed_in do
       "without a description" => {description: ""},
       "with a link to another site" => {url: "https://elsewhere.example/jobs/42"},
       "with a link that only looks like the company" => {url: "https://elsewhere.example/?careers.company.example"},
+      "with an address in place of a link" => {url: "mailto:bad"},
       "with a script in the link" => {url: "javascript:alert(1)"}
     }.each do |context_name, changes|
       it "refuses a job #{context_name}" do
@@ -84,11 +85,12 @@ describe "/recruiting/jobs", :signed_in do
       expect(proposed.reload).to have_attributes(status: "live", title: "Rails Engineer")
     end
 
-    it "leaves the board of another company alone" do
+    it "refuses a link to the board of another company" do
       create(:job_board, kind: "greenhouse", org: "other", company: create(:company))
       form_params[:url] = "https://job-boards.greenhouse.io/other/jobs/1"
 
       expect { request }.not_to change(Job, :count)
+      is_expected.to have_http_status(:unprocessable_content)
     end
   end
 
@@ -103,10 +105,25 @@ describe "/recruiting/jobs", :signed_in do
       expect(job.revisions.sole.user).to eq(user)
     end
 
-    it "forgets the posting when the link changes" do
-      form_params[:url] = "#{careers_page}/jobs/43"
+    it "forgets the posting when the link leads to another one" do
+      create(:job_board, kind: "greenhouse", org: "known", company:)
+      form_params[:url] = "https://job-boards.greenhouse.io/known/jobs/8"
 
       expect { request }.to change { job.reload.board_posting_id }.to(nil)
+    end
+
+    it "remembers the posting when the link moves to the site of the company, so the scan does not propose it again" do
+      form_params[:url] = "#{careers_page}/jobs/rails-engineer"
+
+      expect { request }.to change { job.reload.url }
+      expect(job.board_posting_id).to eq("7")
+    end
+
+    it "refuses the link of another job on the board" do
+      form_params[:url] = create(:job, company:, url: "#{careers_page}/jobs/43").url
+
+      expect { request }.not_to change { job.reload.url }
+      is_expected.to have_http_status(:unprocessable_content)
     end
 
     it "refuses a tag that is not a tag" do

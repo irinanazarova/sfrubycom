@@ -77,7 +77,7 @@ en:
         job:
           attributes:
             url:
-              elsewhere: "must lead to your site or to your page at Greenhouse, Ashby or Lever. If you post elsewhere, write to us"
+              elsewhere: "must lead to your site or to your page at Greenhouse, Ashby or Lever. If it does, write to us, and we add the page"
               on_board_already: "is on the board already"
             replaced_by:
               not_another_live_job: "must be another job that is live on the board"
@@ -377,6 +377,10 @@ en:
         saved: "Saved"
       destroy:
         removed: "The job is off the board"
+        not_removed: "The job is still on the board. Write to us, and we take it off"
+      ruby_requirements:
+        required: "Required"
+        strongly_preferred: "Strongly preferred"
     settings:
       frequencies:
         daily: "Every day"

@@ -53,6 +53,15 @@ describe Job do
     end
   end
 
+  describe ".of_posting" do
+    let_it_be(:job) { create(:job, url: "https://www.example.com/careers/?gh_jid=1&utm_source=x") }
+
+    it "reads past the tracking and keeps the id of the posting" do
+      expect(described_class.of_posting("http://example.com/careers?ref=a&gh_jid=1")).to contain_exactly(job)
+      expect(described_class.of_posting("https://example.com/careers?gh_jid=2")).to be_empty
+    end
+  end
+
   describe "#valid?" do
     it "asks a live job for the details its card shows, a job under review for a company and a title, and an archived job only for its posting" do
       expect(build(:job, description: nil)).not_to be_valid

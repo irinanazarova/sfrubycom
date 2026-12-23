@@ -37,8 +37,8 @@ class Recruiting::JobsController < Recruiting::BaseController
   end
 
   def destroy
-    @job.assign_status("archived", archive_reason: REMOVED_BY_COMPANY, archived_at: Time.current).save_with_revision(user: current_user)
-    redirect_to recruiting_jobs_path, status: :see_other, notice: t(".removed")
+    removed = @job.assign_status("archived", archive_reason: REMOVED_BY_COMPANY, archived_at: Time.current).save_with_revision(user: current_user)
+    redirect_to recruiting_jobs_path, status: :see_other, **(removed ? {notice: t(".removed")} : {alert: t(".not_removed")})
   end
 
   private

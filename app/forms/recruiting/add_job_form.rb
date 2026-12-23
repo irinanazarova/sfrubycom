@@ -16,13 +16,12 @@ module Recruiting
       job
     end
 
-    def known_jobs = @known_jobs ||= Job.of_posting(listing[:url]).to_a
-
-    def job_off_the_board = known_jobs.find { it.company == company && !it.listed? }
+    def job_off_the_board
+      company.jobs.of_posting(listing[:url]).find { !it.listed? } if listing[:url].present?
+    end
 
     def add_job_errors
       super
-      job.errors.add(:url, :on_board_already) if known_jobs.any? { it != job && it.listed? }
       job.errors.add(:ruby_requirement, :blank) if job.ruby_requirement.blank?
     end
   end

@@ -105,6 +105,34 @@ describe Company do
     end
   end
 
+  describe "#may_post_from?" do
+    let(:company) { create(:company, slug: "good-co") }
+
+    before do
+      create(:company_domain, company:, domain: "good.example")
+      create(:job_board, kind: "greenhouse", org: "ours", company:)
+      create(:job_board, kind: "greenhouse", org: "theirs", company: create(:company))
+    end
+
+    {
+      "https://good.example/jobs/1" => true,
+      "https://careers.good.example/jobs/1" => true,
+      "https://notgood.example/jobs/1" => false,
+      "https://good.example@evil.example/jobs/1" => false,
+      "https://job-boards.greenhouse.io/ours/jobs/1" => true,
+      "https://job-boards.greenhouse.io/theirs/jobs/1" => false,
+      "https://job-boards.greenhouse.io/ours/../theirs/jobs/1" => false,
+      "https://job-boards.greenhouse.io/ours/%2e%2e/theirs/jobs/1" => false,
+      "https://boards.greenhouse.io/embed/job_app?for=theirs" => false,
+      "https://jobs.lever.co/goodco/1" => true,
+      "https://jobs.lever.co/unclaimed/1" => false,
+      "https://thatch.com/jobs/1" => false,
+      "mailto:bad" => false
+    }.each do |url, allowed|
+      it("#{allowed ? "takes" : "refuses"} #{url}") { expect(company.may_post_from?(url)).to be(allowed) }
+    end
+  end
+
   describe "#hiring?" do
     it "is false once the posting of its only live job is gone" do
       company = create(:company)

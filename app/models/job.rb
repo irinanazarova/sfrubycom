@@ -8,6 +8,7 @@ class Job < ApplicationRecord
   GEOS = %w[sf-bay california remote-us].freeze
   LEVELS = %w[entry mid senior staff manager].freeze
   EMPLOYMENT_TYPES = ["Full-time", "Part-time", "Contract", "Internship"].freeze
+  TRACKING_PARAM = /\A(?:utm_\w+|ref|source|src|gh_src|lever-source)(?:=|\z)/
   RUBY_REQUIREMENTS = %w[required strongly_preferred].freeze
   CHIP_KINDS = {
     "focus" => ["Fullstack", "Backend", "Frontend", "Platform", "Infra", "DevOps", "Data", "AI/ML", "Security", "Payments", "Product Eng", "Mobile"],
@@ -68,7 +69,11 @@ class Job < ApplicationRecord
 
   before_save(if: :turning_live?) { self.live_at = Time.current }
 
-  def self.posting_address(url) = url.to_s.downcase.sub(%r{\Ahttps?://(?:www\.)?}, "").split(/[?#]/).first.to_s.chomp("/")
+  def self.posting_address(url)
+    address, query = url.to_s.downcase.split("?", 2)
+    identifying_params = query.to_s.split("&").grep_v(TRACKING_PARAM).sort
+    [address.to_s.sub(%r{\Ahttps?://(?:www\.)?}, "").chomp("/"), *identifying_params].join("?")
+  end
 
   def self.chip_kind(chip) = CHIP_KINDS.find { |_, chips| chips.include?(chip) }&.first
 

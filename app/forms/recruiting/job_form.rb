@@ -5,7 +5,7 @@ module Recruiting
     attribute :recruiter
     attribute :listing, default: -> { {} }
 
-    validate :job_acceptable
+    validate :validate_job
 
     private
 
@@ -13,14 +13,19 @@ module Recruiting
 
     def submit! = job.save_with_revision(user: recruiter.user)
 
-    def job_acceptable
+    def validate_job
       job.valid?
       add_job_errors
       errors.merge!(job.errors)
     end
 
     def add_job_errors
-      job.errors.add(:url, :elsewhere) if job.url.present? && job.url_changed? && !company.owns_posting_url?(job.url)
+      return if job.url.blank?
+
+      job.errors.add(:url, :elsewhere) if job.url_changed? && !company.may_post_from?(job.url)
+      job.errors.add(:url, :on_board_already) if (job.url_changed? || job.status_changed?) && posting_on_board?
     end
+
+    def posting_on_board? = Job.listed.of_posting(job.url).where.not(id: job.id).exists?
   end
 end
