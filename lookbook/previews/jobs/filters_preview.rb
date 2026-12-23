@@ -19,7 +19,7 @@ module Jobs
         build_job(company: saas, title: "Senior Rails Engineer", location: "Oakland, CA"),
         build_job(company: saas, title: "Engineering Manager", location: "Los Angeles, CA (Hybrid)", salary: nil)
       ]
-      Job::Board.new(jobs, filters:, sponsor_ids: [])
+      Job::Board.new(jobs, filters:, featured_company_ids: [])
     end
   end
 end

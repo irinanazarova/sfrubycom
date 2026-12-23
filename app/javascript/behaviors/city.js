@@ -55,7 +55,7 @@ export default {
       if (person) return { key: person, text: person.dataset.cityPerson }
 
       const building = event.target === canvas && scene.buildingAt(event.offsetX, event.offsetY)
-      if (building) return { key: building, text: describe(building), building }
+      if (building) return { key: building.company_slug, text: describe(building), building }
     }
 
     function name(subject) {

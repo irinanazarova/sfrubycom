@@ -137,12 +137,19 @@ describe "Home" do
       visit "/"
       expect(page).to have_css("canvas[width]")
 
-      pyramid = find("canvas").evaluate_script("(({left, width, bottom}) => ({x: left + width * 0.06 + 40, y: bottom - 190}))(this.getBoundingClientRect())")
-      tap_pyramid = -> { page.driver.browser.page.command("Input.synthesizeTapGesture", **pyramid.transform_keys(&:to_sym), gestureSourceType: "touch") }
+      tap_pyramid = -> {
+        pyramid = find("canvas").evaluate_script("(({left, width, bottom}) => ({x: left + width * 0.06 + 40, y: bottom - 190}))(this.getBoundingClientRect())")
+        page.driver.browser.page.command("Input.synthesizeTapGesture", **pyramid.transform_keys(&:to_sym), gestureSourceType: "touch")
+      }
+      canvas_height = -> { find("canvas").evaluate_script("this.height") }
 
       tap_pyramid.call
       expect(page).to have_text("Chime: 2 open Ruby roles, 1 entry level")
       expect(page).to have_current_path("/")
+
+      height_before = canvas_height.call
+      find("[data-city-panorama]").execute_script("this.style.height = `${this.clientHeight + 60}px`")
+      expect(page).to have_no_css("canvas[height='#{height_before}']")
 
       tap_pyramid.call
       expect(page).to have_current_path("/jobs?company=chime")
