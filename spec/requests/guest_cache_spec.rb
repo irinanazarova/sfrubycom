@@ -45,6 +45,21 @@ describe "Guest cache" do
       expect(response.headers["cache-control"]).to include("private")
     end
 
+    it "does not keep a page of another host that a forwarded host names canonical" do
+      host! "preview.example.com"
+      get "/jobs", headers: {"X-Forwarded-Host" => AppConfig.canonical_host}
+
+      expect(response).to have_http_status(:ok)
+      expect(response.headers["cache-control"]).to include("private")
+    end
+
+    it "does not keep the empty answer to a HEAD request" do
+      head "/jobs"
+
+      expect(response).to have_http_status(:ok)
+      expect(response.headers["cache-control"]).to include("private")
+    end
+
     it "does not keep the page without a layout that a Turbo Frame gets" do
       get "/jobs", headers: {"Turbo-Frame" => "jobs"}
 
@@ -76,6 +91,17 @@ describe "Guest cache" do
 
       is_expected.to have_http_status(:ok)
       expect(response.headers["set-cookie"]).to be_present
+    end
+  end
+
+  describe "GET /contact with another status" do
+    let(:request) { get "/contact" }
+
+    before { allow_any_instance_of(PagesController).to receive(:contact) { |controller| controller.head :not_found } }
+
+    it "does not keep a page that is not a success" do
+      is_expected.to have_http_status(:not_found)
+      expect(response.headers["cache-control"].to_s).not_to include("public")
     end
   end
 
