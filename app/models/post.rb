@@ -20,7 +20,6 @@ class Post < ApplicationRecord
 
   scope :published, ->(now = Time.current) { where(published_at: ..now) }
   scope :newest_first, -> { order(published_at: :desc, id: :desc) }
-  scope :readable_by, ->(user) { user&.admin? ? all : published }
 
   def published? = published_at.present? && published_at.past?
 

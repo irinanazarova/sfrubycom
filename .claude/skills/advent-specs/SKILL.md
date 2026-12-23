@@ -24,6 +24,7 @@ Test the logic at the layer where it lives. A spec at a higher layer is slower a
 | A rule or a query of one model | Model spec | `spec/models/` | `record.method`, `Model.scope` |
 | A model concern | Model spec with `with_model` | `spec/models/concerns/` | a temporary model that includes the concern |
 | A write operation with side effects | Form spec | `spec/forms/` | `described_class.with(**context).new(**attrs).save` |
+| Who can see or change a record | Policy spec | `spec/policies/` | `describe_rule :create?` with `succeed` / `failed`; `policy.apply_scope(Model.all, type: :active_record_relation)` for a scope |
 | An LLM call | Agent spec | `spec/agents/` | `described_class.translate!(record, ...)`, with `RubyLLM::Test` stubs |
 | A job | Job spec | `spec/jobs/` | `described_class.perform_now(...)` |
 | Who gets a notification | Notifier spec | `spec/notifiers/` | `described_class.with(record:).deliver` |

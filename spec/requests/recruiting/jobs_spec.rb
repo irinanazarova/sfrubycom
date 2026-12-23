@@ -17,6 +17,10 @@ describe "/recruiting/jobs", :signed_in do
 
     it { is_expected.to have_http_status(:ok) }
 
+    it "lists the jobs that the policy gives" do
+      expect { request }.to have_authorized_scope(:active_record_relation).with(Recruiting::JobPolicy)
+    end
+
     context "N+1", :n_plus_one do
       populate { |n| create_list(:job, n, company:) }
 
@@ -28,6 +32,12 @@ describe "/recruiting/jobs", :signed_in do
 
       it { is_expected.to have_http_status(:not_found) }
     end
+
+    it "is closed for a removed recruiter" do
+      recruiter.remove
+
+      is_expected.to have_http_status(:forbidden)
+    end
   end
 
   describe "GET /new" do
@@ -36,10 +46,47 @@ describe "/recruiting/jobs", :signed_in do
     it { is_expected.to have_http_status(:ok) }
   end
 
+  describe "GET /:slug/edit" do
+    let(:job) { create(:job, company:) }
+    let(:request) { get "/recruiting/jobs/#{job.slug}/edit" }
+
+    it { is_expected.to have_http_status(:ok) }
+
+    context "with a job of the company that is off the board" do
+      let(:job) { create(:job, :pending_review, company:) }
+
+      it { is_expected.to have_http_status(:not_found) }
+    end
+
+    context "with a job of another company" do
+      let(:job) { create(:job) }
+
+      it { is_expected.to have_http_status(:not_found) }
+    end
+  end
+
   describe "POST /" do
     let(:request) { post "/recruiting/jobs", params: {job: form_params} }
 
     before { create(:user, :admin) }
+
+    it "asks the policy about the new job" do
+      expect { request }.to be_authorized_to(:create?, instance_of(Job)).with(Recruiting::JobPolicy)
+    end
+
+    it "adds nothing when the policy refuses" do
+      allow_any_instance_of(Recruiting::JobPolicy).to receive(:create?).and_return(false)
+
+      expect { request }.not_to change(Job, :count)
+      is_expected.to have_http_status(:forbidden)
+    end
+
+    it "adds nothing for a removed recruiter" do
+      recruiter.remove
+
+      expect { request }.not_to change(Job, :count)
+      is_expected.to have_http_status(:forbidden)
+    end
 
     it "puts the job on the board and tells the organizers" do
       expect { request }.to change(company.jobs.listed, :count).by(1).and have_enqueued_mail(RecruiterMailer, :job_added)
@@ -154,6 +201,15 @@ describe "/recruiting/jobs", :signed_in do
       expect { request }.to change { job.reload.status }.to("archived")
       expect(job.revisions.sole.user).to eq(user)
       is_expected.to redirect_to("/recruiting/jobs")
+    end
+
+    context "with a job of another company" do
+      let(:job) { create(:job) }
+
+      it "keeps the job" do
+        expect { request }.not_to change { job.reload.status }
+        is_expected.to have_http_status(:not_found)
+      end
     end
   end
 end
