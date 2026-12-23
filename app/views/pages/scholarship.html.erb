@@ -1,17 +1,12 @@
 <%# locals: () -%>
 
 <% provide :title, "Scholarship Program - San Francisco Ruby Conference 2026" %>
-<% provide :description, "Free tickets to the San Francisco Ruby Conference 2026 for students learning Ruby. Recent grads and career changers are welcome to apply too." %>
+<% provide :description, scholarship_closed? ? "Applications for the 2026 scholarship are closed. How the free student ticket program of the San Francisco Ruby Conference works." :
+  "Free tickets to the San Francisco Ruby Conference 2026 for students learning Ruby. Recent grads and career changers are welcome to apply too." %>
 <% application_url = CommunityConfig.scholarship_application_url %>
 <% email = CommunityConfig.conference_email %>
 <% days_left = ((scholarship_deadline - Time.current) / 1.day).floor %>
-<% deadline_status = if scholarship_closed?
-  "applications are now closed"
-elsif days_left.positive?
-  "#{pluralize(days_left, "day")} left"
-else
-  "closing today"
-end %>
+<% deadline_status = days_left.positive? ? "#{pluralize(days_left, "day")} left" : "closing today" %>
 <% faq_items = [
   {question: "Who can apply?", answer: "The program is for students first: high school, college, or bootcamp. Recent grads, career changers, and self-taught developers are welcome to apply too."},
   {question: "Do I need Ruby experience?", answer: "No. Many scholars have never written a line of Ruby. Curiosity is enough."},
@@ -253,7 +248,11 @@ end %>
   <section aria-labelledby="timeline-title">
     <h2 id="timeline-title" class="heading px-font text-pixel-title">Timeline</h2>
     <div class="panel px-card">
-      <p class="text text-body"><strong class="strong">Apply by <%= scholarship_deadline_text %></strong> <span class="status">(<%= deadline_status %>)</span>. We review applications as they come in and reply to everyone within a few days of the deadline.</p>
+      <% if scholarship_closed? %>
+        <p class="text text-body"><strong class="strong">Applications closed on <%= scholarship_deadline_text %>.</strong></p>
+      <% else %>
+        <p class="text text-body"><strong class="strong">Apply by <%= scholarship_deadline_text %></strong> <span class="status">(<%= deadline_status %>)</span>. We review applications as they come in and reply to everyone within a few days of the deadline.</p>
+      <% end %>
     </div>
   </section>
 

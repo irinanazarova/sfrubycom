@@ -2,9 +2,8 @@
 
 <% year = @conference.year %>
 <% provide :title, "Sponsors - San Francisco Ruby Conference #{year}" %>
-<% provide :description, "Support the Ruby community and connect with top developers. Sponsorship opportunities available for San Francisco Ruby Conference #{year}." %>
+<% provide :description, "The sponsors and the sponsorship packages of the San Francisco Ruby Conference #{year}. Sponsorship of the 2027 conference is open." %>
 <% provide :og_image, "/og/conference-2025.png" %>
-<% contact_id = "sponsor-#{year}-contact" %>
 
 <style scoped>
   @layer components {
@@ -21,12 +20,6 @@
       margin-inline: auto;
     }
 
-    .panel {
-      padding: var(--padding-modal);
-      background-color: var(--color-surface-muted);
-      text-align: center;
-    }
-
     .heading {
       margin: 0 0 var(--gap-feed);
       color: var(--color-text-strong);
@@ -34,36 +27,6 @@
 
     .centered {
       text-align: center;
-    }
-
-    .intro {
-      max-width: var(--width-lede);
-      margin: 0 auto var(--gap-feed);
-      color: var(--color-text-secondary);
-    }
-
-    .stats {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: var(--gap-list);
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .stat {
-      padding: var(--padding-plate-block) var(--padding-plate-inline);
-      background-color: var(--color-surface);
-    }
-
-    .stat-value {
-      display: block;
-      color: var(--color-sponsor-accent);
-    }
-
-    .stat-label {
-      color: var(--color-text-secondary);
     }
 
     .table-scroll {
@@ -94,14 +57,6 @@
       vertical-align: top;
     }
 
-    .row:is([data-on-sale="false"]) {
-      background-color: var(--color-surface-muted);
-
-      .cell {
-        color: var(--color-text-muted);
-      }
-    }
-
     .nowrap {
       white-space: nowrap;
     }
@@ -112,11 +67,6 @@
       border-radius: var(--radius-lg);
       background-color: var(--color-surface-muted);
       color: var(--color-text-muted);
-
-      &:is([data-available="true"]) {
-        background-color: var(--color-package-available-surface);
-        color: var(--color-package-available);
-      }
     }
 
     .summary {
@@ -132,21 +82,6 @@
       &:focus-visible {
         outline: var(--focus-ring-width) solid var(--color-brand);
       }
-    }
-
-    .row-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: var(--gap-inline);
-    }
-
-    .row-action {
-      padding: var(--padding-button-pixel-block) var(--padding-button-pixel-inline);
-      white-space: nowrap;
-    }
-
-    .unavailable {
-      color: var(--color-disabled);
     }
 
     .cta {
@@ -255,32 +190,12 @@
       margin: 0 0 var(--gap-section);
       padding-inline-end: var(--control-touch);
     }
-
-    .sheet-action {
-      width: 100%;
-      padding: var(--padding-button-pixel-block) var(--padding-button-pixel-inline);
-    }
   }
 </style>
 
-<%= render "shared/page_hero", title: "Sponsors", lede: "Support the Ruby community and connect with top developers" %>
+<%= render "shared/page_hero", title: "SF Ruby #{year} sponsors", lede: "The #{year} sponsorship is closed. You can sponsor the 2027 conference." %>
 
 <div class="page">
-  <div class="column container">
-    <section class="panel px-card" aria-labelledby="why-title">
-      <h2 id="why-title" class="heading text-section-title">Why Sponsor the San Francisco Ruby Conference?</h2>
-      <p class="intro text-body">San Francisco Ruby Conference brings together developers from Chime, Gusto, Cisco, Shopify, One Medical, Intercom and many more, and the hottest new Ruby startups like bolt.new, and Fin AI.</p>
-      <ul class="stats">
-        <% [{value: "450", label: "Attendees"}, {value: "70%", label: "Senior Engineers"}, {value: "10%", label: "Engineering Leaders"}].each do |stat| %>
-          <li class="stat px-card">
-            <span class="stat-value px-font text-pixel-title"><%= stat[:value] %></span>
-            <span class="stat-label text-meta"><%= stat[:label] %></span>
-          </li>
-        <% end %>
-      </ul>
-    </section>
-  </div>
-
   <div class="column container">
     <section aria-labelledby="tiers-title">
       <h2 id="tiers-title" class="heading text-section-title">Sponsorship Tiers</h2>
@@ -291,17 +206,15 @@
               <th scope="col" class="column-head text-label">Tier</th>
               <th scope="col" class="column-head text-label">Price</th>
               <th scope="col" class="column-head text-label">Description</th>
-              <th scope="col" class="column-head text-label">Availability</th>
-              <th scope="col" class="column-head text-label"><span class="sr-only">Actions</span></th>
+              <th scope="col" class="column-head text-label">Slots</th>
             </tr>
           </thead>
           <tbody>
             <% @packages.each do |package| %>
-              <% status = if package.available? then "Available" elsif package.on_sale? then "Sold Out" else "Closed" end %>
-              <tr class="row" data-on-sale="<%= package.on_sale? %>">
+              <tr>
                 <th scope="row" class="cell nowrap text-body">
                   <%= [package.name, package.emoji].compact.join(" ") %>
-                  <span class="status text-meta" data-available="<%= package.available? %>"><%= status %></span>
+                  <span class="status text-meta"><%= package.sold_out? ? "Sold Out" : "Closed" %></span>
                 </th>
                 <td class="cell nowrap text-body"><%= package.price_usd ? number_to_currency(package.price_usd, precision: 0) : "Special" %></td>
                 <td class="cell text-body-sm">
@@ -312,18 +225,6 @@
                   <% if package.slots %>
                     <%= package.slots_claimed %>/<%= package.slots %> claimed
                   <% end %>
-                </td>
-                <td class="cell">
-                  <div class="row-actions">
-                    <% if package.available? %>
-                      <button type="button" class="row-action px-btn px-btn--white px-font text-pixel-8 tap-press" commandfor="<%= contact_id %>" command="show-modal">Contact Us</button>
-                      <% if package.payment_url %>
-                        <%= link_to "Send Payment", package.payment_url, class: "row-action px-btn px-btn--gold px-font text-pixel-8 tap-press", target: "_blank", rel: "noopener noreferrer" %>
-                      <% end %>
-                    <% else %>
-                      <span class="unavailable text-body-sm"><%= package.on_sale? ? "Sold Out" : "Not Available" %></span>
-                    <% end %>
-                  </div>
                 </td>
               </tr>
             <% end %>
@@ -336,19 +237,18 @@
   <div class="column container">
     <section class="cta px-card" aria-labelledby="cta-title">
       <div>
-        <h2 id="cta-title" class="cta-title text-section-title">Become a Sponsor</h2>
-        <p class="cta-text text-body">Join leading companies in supporting the Ruby community and connecting with top developers. Custom sponsorship packages are also available.</p>
+        <h2 id="cta-title" class="cta-title text-section-title">Sponsor SF Ruby 2027</h2>
+        <p class="cta-text text-body">Meet the Ruby engineers you want on your team, at the next conference and all year.</p>
       </div>
       <div class="cta-actions">
-        <%= link_to "Download Prospectus", "/sfruby_prospectus.pdf", class: "cta-action px-btn px-btn--white px-font text-pixel-9 tap-press" %>
-        <button type="button" class="cta-action px-btn px-btn--gold px-font text-pixel-9 tap-press" commandfor="<%= contact_id %>" command="show-modal">Contact Us</button>
+        <%= link_to "See 2027 packages", sponsor_2027_path(anchor: "tiers"), class: "cta-action px-btn px-btn--gold px-font text-pixel-9 tap-press" %>
       </div>
     </section>
   </div>
 
   <div class="column container">
     <section aria-labelledby="confirmed-title">
-      <h2 id="confirmed-title" class="heading centered text-section-title">Confirmed Sponsors</h2>
+      <h2 id="confirmed-title" class="heading centered text-section-title">2025 sponsors</h2>
       <ul class="roster">
         <% @tiers.each do |tier| %>
           <% tier.sponsorships.each do |sponsorship| %>
@@ -384,10 +284,5 @@
         <li class="benefit text-body"><span class="check"><%= svg "tabler/outline/check" %></span><%= benefit %></li>
       <% end %>
     </ul>
-    <a href="<%= mailto_url(CommunityConfig.sponsorship_email, subject: "SF Ruby #{year} Sponsorship: #{package.name}") %>"
-      class="sheet-action px-btn px-btn--gold px-font text-pixel-9 tap-press">Contact Us About This Tier</a>
   <% end %>
 <% end %>
-
-<%= render "shared/email_sheet", id: contact_id, title: "Email us about sponsoring", lede: nil,
-  email: CommunityConfig.sponsorship_email, subject: "SF Ruby #{year} Sponsorship", shows_subject: false %>

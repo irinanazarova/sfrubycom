@@ -112,15 +112,16 @@ describe Company do
 
     it "has the job board sponsors, and the hosts for a year after their event" do
       sponsor = create(:sponsorship).company
-      recent_host, hack_day_host, past_host, upcoming_host, party_host = create_list(:company, 5)
+      recent_host, workshop_host, hack_day_host, past_host, upcoming_host, party_host = create_list(:company, 6)
       create(:event, host_company: recent_host, starts_at: 11.months.ago(now))
+      create(:event, host_company: workshop_host, kind: "workshop", starts_at: 1.year.ago(now) - 1.hour)
       create(:event, host_company: hack_day_host, kind: "hackathon", starts_at: 1.month.ago(now))
       create(:event, host_company: past_host, starts_at: 13.months.ago(now))
       create(:event, host_company: upcoming_host, starts_at: 1.month.since(now))
       create(:event, host_company: party_host, kind: "social", starts_at: 1.month.ago(now))
       create(:sponsorship, sponsor_tier: create(:sponsor_tier, job_board: false))
 
-      expect(described_class.featured_on_job_board).to contain_exactly(sponsor, recent_host, hack_day_host)
+      expect(described_class.featured_on_job_board).to contain_exactly(sponsor, recent_host, workshop_host, hack_day_host)
     end
   end
 

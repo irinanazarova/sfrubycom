@@ -344,7 +344,8 @@
           </span>
           <% if job.entry_level? %>
             <span class="badge px-font text-pixel-8" data-badge="entry">Entry level</span>
-          <% elsif promoted %>
+          <% end %>
+          <% if promoted %>
             <span class="badge px-font text-pixel-8" data-badge="featured">Featured</span>
           <% end %>
           <% if company.yc? %>

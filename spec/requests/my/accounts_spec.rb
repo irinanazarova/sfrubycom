@@ -8,7 +8,8 @@ describe "/my/account", :signed_in do
   end
 
   describe "DELETE /" do
-    let(:request) { delete "/my/account" }
+    let(:params) { {user_id: user.id} }
+    let(:request) { delete "/my/account", params: }
 
     specify do
       user
@@ -17,6 +18,13 @@ describe "/my/account", :signed_in do
 
       get "/my/account"
       expect(response).to redirect_to("/auth/sign_in")
+    end
+
+    it "keeps the account when the page was open for another one" do
+      params[:user_id] = create(:user).id
+
+      expect { request }.not_to change(User, :count)
+      expect(flash[:alert]).to be_present
     end
   end
 end

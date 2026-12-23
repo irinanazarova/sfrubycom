@@ -35,7 +35,7 @@ Your company can host one: [read what hosting takes](https://sfruby.com/host).
 
 ## Find a Ruby job, or hire
 
-[The job board](https://sfruby.com/jobs) lists open Ruby and Rails roles at any company, in California or remote in the US. The roles of conference sponsors and recent hosts come first, then the entry-level ones. Filter by remote or on-site, by level, by salary and by stack. An organizer reads every role before it goes on the board, and new roles go to the #jobs channel of the Slack.
+[The job board](https://sfruby.com/jobs) lists open Ruby and Rails roles at any company, in California or remote in the US. The roles of conference sponsors and recent hosts come first, then the entry-level ones. Filter by remote or on-site, by level, by salary and by stack. Recruiters publish the roles of their own company, and an organizer reads every role that the daily scan finds. New roles go to the #jobs channel of the Slack.
 
 To list a role at your company, open the board and choose "Post a Job" for the rules.
 
