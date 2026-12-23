@@ -19,11 +19,27 @@ class Avo::Resources::Introduction < Avo::BaseResource
       return error("Select the requests of one company: they all go to the same contact") if query.map(&:company_id).uniq.many?
 
       query.each do |introduction|
-        if introduction.pass_on(company_contact_email: fields[:company_contact_email])
+        if introduction.pass_on_by_email(company_contact_email: fields[:company_contact_email])
           IntroductionMailer.with(introduction:, organizer: current_user).introduction.deliver_later
           succeed "Introduced #{introduction.user.name} to #{introduction.company.name}"
         else
           error "Not introduced: #{introduction.user.name}. #{introduction.errors.full_messages.to_sentence.presence || "The request is #{introduction.status.humanize.downcase}"}"
+        end
+      end
+    end
+  end
+
+  class PassOnToCabinetAction < Avo::BaseAction
+    self.name = "Pass on to the recruiters"
+    self.message = "The recruiters of the company see the request in their cabinet, and in their next summary."
+
+    def handle(query:, **)
+      query.each do |introduction|
+        if introduction.pass_on_to_cabinet
+          succeed "Passed on: #{introduction.user.name}"
+        else
+          reason = introduction.requested? ? "The company has no active recruiter" : "The request is #{introduction.status.humanize.downcase}"
+          error "Not passed on: #{introduction.user.name}. #{reason}"
         end
       end
     end
@@ -61,6 +77,8 @@ class Avo::Resources::Introduction < Avo::BaseResource
     field :contact_email, as: :text, readonly: true, hide_on: :index, help: "The address the person chose for the company"
     field :shares_attendance, as: :boolean, readonly: true, hide_on: :index
     field :company_contact_email, as: :text, readonly: true, hide_on: :index
+    field :stage, as: :text, readonly: true
+    field :company_note, as: :textarea, readonly: true, hide_on: :index
     field :created_at, as: :date_time, readonly: true
     field :passed_on_at, as: :date_time, readonly: true, hide_on: :index
     field :reported_outcome, as: :text, readonly: true
@@ -72,6 +90,7 @@ class Avo::Resources::Introduction < Avo::BaseResource
 
   def actions
     action PassOnAction
+    action PassOnToCabinetAction
     action DeclineAction
   end
 end

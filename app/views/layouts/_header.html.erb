@@ -1,4 +1,4 @@
-<%# locals: (conference: nil, dark_hero: true, signed_in: false) -%>
+<%# locals: (conference: nil, dark_hero: true, account_page: nil) -%>
 
 <style scoped>
   @layer components {
@@ -132,7 +132,7 @@
         ["Slack", CommunityConfig.slack_url, true],
         ["Videos", "/videos"],
         ["Blog", "/blog"],
-        *([["Profile", my_profile_path]] if signed_in)
+        *([account_page] if account_page)
       ].each do |name, href, external| %>
         <%= link_to name, href, class: "link px-font text-pixel-10", target: ("_blank" if external), rel: ("noopener noreferrer" if external) %>
       <% end %>

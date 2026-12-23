@@ -50,7 +50,18 @@ Rails.application.routes.draw do
   mount Marksmith::Engine => Marksmith.configuration.mount_path
   mount_avo
 
-  resources :invitations, only: :show, path: "join", param: :code
+  resources :invitations, only: :show, path: "join", param: :code do
+    resource :registration_request, only: :create, module: :recruiting
+  end
+  get "recruiting", to: redirect("/recruiting/candidates")
+  namespace :recruiting do
+    resource :registration, only: %i[new create]
+    resources :candidates, only: %i[index show update]
+    resource :settings, only: %i[show update]
+    resources :recruiters, only: [], param: :token do
+      resource :unsubscription, only: %i[show create], module: nil, controller: "/recruiting/unsubscriptions"
+    end
+  end
   resources :profiles, only: :show, path: "p", param: :handle, constraints: {handle: /[A-Za-z0-9_-]+/}, format: false
   namespace :my do
     resource :profile, only: %i[show update]

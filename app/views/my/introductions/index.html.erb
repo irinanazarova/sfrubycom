@@ -32,7 +32,7 @@
 <div class="introductions-page container">
   <%= render "my/nav" %>
   <h1 class="text-page-title">Your introductions</h1>
-  <p class="hint text-body">Only you and the organizers see this list. A company sees you after we pass your request on.</p>
+  <p class="hint text-body">Only you and the organizers see this list. A company sees only the request that you sent to it.</p>
   <% if @introductions.any? %>
     <%= render "my/introductions/list", introductions: @introductions %>
   <% else %>

@@ -9,7 +9,7 @@ class My::FeedbacksController < My::BaseController
     @feedback = current_user.feedbacks.new(params.expect(feedback: %i[kind message page]))
 
     if @feedback.save
-      redirect_to my_jobs_path, status: :see_other, notice: t(".thanks")
+      redirect_to account_home_path, status: :see_other, notice: t(".thanks")
     else
       render :new, status: :unprocessable_content
     end

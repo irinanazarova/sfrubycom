@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_22_170000) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_22_180000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -106,6 +106,15 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_170000) do
     t.datetime "updated_at", null: false
     t.index ["company_id"], name: "index_company_aliases_on_company_id"
     t.index ["name"], name: "index_company_aliases_on_name", unique: true
+  end
+
+  create_table "company_domains", force: :cascade do |t|
+    t.integer "company_id", null: false
+    t.string "domain", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_company_domains_on_company_id"
+    t.index ["domain"], name: "index_company_domains_on_domain", unique: true
   end
 
   create_table "conference_crew_members", force: :cascade do |t|
@@ -242,6 +251,15 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_170000) do
     t.index ["company_id"], name: "index_host_profiles_on_company_id", unique: true
   end
 
+  create_table "introduction_stage_changes", force: :cascade do |t|
+    t.integer "introduction_id", null: false
+    t.integer "user_id"
+    t.string "stage", null: false
+    t.datetime "created_at", null: false
+    t.index ["introduction_id"], name: "index_introduction_stage_changes_on_introduction_id"
+    t.index ["user_id"], name: "index_introduction_stage_changes_on_user_id"
+  end
+
   create_table "introductions", force: :cascade do |t|
     t.integer "user_id", null: false
     t.integer "company_id", null: false
@@ -260,6 +278,8 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_170000) do
     t.datetime "outcome_reported_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "stage", default: "to_review", null: false
+    t.text "company_note"
     t.index ["company_id"], name: "index_introductions_on_company_id"
     t.index ["job_id"], name: "index_introductions_on_job_id"
     t.index ["status"], name: "index_introductions_on_status"
@@ -278,7 +298,9 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_170000) do
     t.datetime "revoked_at"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "company_id"
     t.index ["code"], name: "index_invitations_on_code", unique: true
+    t.index ["company_id"], name: "index_invitations_on_company_id"
     t.index ["person_id"], name: "index_invitations_on_person_id"
     t.index ["user_id"], name: "index_invitations_on_user_id"
     t.check_constraint "person_id IS NULL OR github_login IS NOT NULL", name: "invitations_person_with_github_login"
@@ -448,6 +470,18 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_170000) do
     t.index ["name", "occurred_on"], name: "index_product_events_on_name_and_occurred_on"
     t.index ["subject_type", "subject_id"], name: "index_product_events_on_subject"
     t.index ["user_id", "occurred_on"], name: "index_product_events_on_daily_visit", unique: true, where: "name = 'visit'"
+  end
+
+  create_table "recruiters", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.integer "company_id", null: false
+    t.string "summary_frequency", default: "daily", null: false
+    t.datetime "covered_until", null: false
+    t.datetime "removed_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["company_id"], name: "index_recruiters_on_company_id"
+    t.index ["user_id"], name: "index_recruiters_on_user_id", unique: true
   end
 
   create_table "repositories", force: :cascade do |t|
@@ -702,6 +736,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_170000) do
   add_foreign_key "api_tokens", "users"
   add_foreign_key "cloud_cards", "conference_teams", column: "team_id"
   add_foreign_key "company_aliases", "companies"
+  add_foreign_key "company_domains", "companies"
   add_foreign_key "conference_crew_members", "conferences"
   add_foreign_key "conference_crew_members", "people"
   add_foreign_key "conference_days", "conferences"
@@ -713,9 +748,12 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_170000) do
   add_foreign_key "feedbacks", "feedback_themes", column: "theme_id", on_delete: :nullify
   add_foreign_key "feedbacks", "users", on_delete: :nullify
   add_foreign_key "host_profiles", "companies"
+  add_foreign_key "introduction_stage_changes", "introductions", on_delete: :cascade
+  add_foreign_key "introduction_stage_changes", "users", on_delete: :nullify
   add_foreign_key "introductions", "companies"
   add_foreign_key "introductions", "jobs", on_delete: :nullify
   add_foreign_key "introductions", "users", on_delete: :cascade
+  add_foreign_key "invitations", "companies"
   add_foreign_key "invitations", "people", on_delete: :nullify
   add_foreign_key "invitations", "users", on_delete: :nullify
   add_foreign_key "job_alerts", "users", on_delete: :cascade
@@ -733,6 +771,8 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_170000) do
   add_foreign_key "posts", "events"
   add_foreign_key "posts", "people", column: "author_id"
   add_foreign_key "product_events", "users", on_delete: :nullify
+  add_foreign_key "recruiters", "companies"
+  add_foreign_key "recruiters", "users", on_delete: :cascade
   add_foreign_key "revisions", "api_tokens"
   add_foreign_key "schedule_block_slots", "schedule_blocks"
   add_foreign_key "schedule_block_slots", "talks"

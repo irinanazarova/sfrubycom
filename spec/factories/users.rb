@@ -36,6 +36,11 @@ FactoryBot.define do
   end
 
   factory :invitation do
+    trait :for_recruiter do
+      audience { "recruiter" }
+      company { association(:company_domain).company }
+    end
+
     name { "Ada" }
   end
 end

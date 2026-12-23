@@ -17,6 +17,9 @@ production:
   feedback_requests:
     class: FeedbackRequestsJob
     schedule: every day at 10:07am America/Los_Angeles
+  recruiter_summaries:
+    class: RecruiterSummariesJob
+    schedule: every day at 8:22am America/Los_Angeles
   introduction_outcome_requests:
     class: IntroductionOutcomeRequestsJob
     schedule: every day at 10:37am America/Los_Angeles

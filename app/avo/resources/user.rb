@@ -12,7 +12,7 @@ class Avo::Resources::User < Avo::BaseResource
     def handle(fields:, **)
       email = User.normalize_value_for(:email, fields[:email])
 
-      return error("Enter an email") if email.blank?
+      return error("Enter one email address, without a name") unless URI::MailTo::EMAIL_REGEXP.match?(email)
       return error("A user with this email exists") if User.with_confirmed_address(email)
 
       token = Auth::InvitationToken.generate(email)

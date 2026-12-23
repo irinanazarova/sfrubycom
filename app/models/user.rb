@@ -11,8 +11,10 @@ class User < ApplicationRecord
   has_many :invitations, dependent: :delete_all
   has_many :job_marks, dependent: :delete_all
   has_many :job_alerts, dependent: :delete_all
+  has_one :recruiter, dependent: :delete
   has_many :introductions, dependent: :delete_all
   has_many :product_events
+  has_many :stage_changes, class_name: "Introduction::StageChange", dependent: :nullify
   has_many :feedbacks, dependent: :nullify
   has_many :people, dependent: :nullify
   has_many :talks, -> { distinct }, through: :people
@@ -25,11 +27,12 @@ class User < ApplicationRecord
 
   validates :name, :email, presence: true
   validates :email, uniqueness: true
+  validates :email, format: {with: URI::MailTo::EMAIL_REGEXP}, if: :will_save_change_to_email?
   validate :email_not_confirmed_by_another_user, if: :will_save_change_to_email?
 
   before_destroy :anonymize_product_events
 
-  scope :feedback_request_due, ->(now = Time.current) { engineer.where(admin: false, feedback_requested_at: nil, created_at: ..now - FEEDBACK_REQUEST_DELAY) }
+  scope :feedback_request_due, ->(now = Time.current) { where(admin: false, feedback_requested_at: nil, created_at: ..now - FEEDBACK_REQUEST_DELAY) }
   scope :admins, -> { where(admin: true) }
 
   def self.with_confirmed_address(email) = find_by(email:) || User::Email.confirmed.find_by(email:)&.user

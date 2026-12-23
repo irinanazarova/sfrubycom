@@ -19,5 +19,12 @@ describe ProductReview do
       expect(review.weeks).to eq([Date.new(2026, 12, 21), Date.new(2026, 12, 14)])
       expect(people_counts).to include("joined" => [0, 2], "applied" => [2, 0], "visited" => [0, 0])
     end
+
+    it "counts a recruiter who came as an engineer among the recruiters too" do
+      create(:recruiter).user.update!(audience: "engineer", created_at: Time.utc(2026, 12, 22))
+      joined = review.funnel("recruiter").find { it.metric == "joined" }
+
+      expect(joined.people_counts).to eq([2, 0])
+    end
   end
 end

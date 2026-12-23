@@ -18,4 +18,11 @@ class ApplicationMailer < ActionMailer::Base
     @body = body
     mail(to: email, subject: t(".subject", app: AppConfig.app_name, env: Rails.env))
   end
+
+  private
+
+  def allow_one_click_unsubscribe(url)
+    headers["List-Unsubscribe"] = "<#{url}>"
+    headers["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
+  end
 end

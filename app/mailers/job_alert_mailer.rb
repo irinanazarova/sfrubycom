@@ -9,8 +9,7 @@ class JobAlertMailer < ApplicationMailer
     @listed_jobs = @jobs.first(MAX_LISTED_JOBS)
     @unsubscription_url = job_alert_unsubscription_url(@alert.generate_token_for(:unsubscribe))
 
-    headers["List-Unsubscribe"] = "<#{@unsubscription_url}>"
-    headers["List-Unsubscribe-Post"] = "List-Unsubscribe=One-Click"
+    allow_one_click_unsubscribe(@unsubscription_url)
     mail(to: user.email, subject: t(".subject", count: @jobs.size, title: @jobs.first.title, company: @jobs.first.company.name))
   end
 end
