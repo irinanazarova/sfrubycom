@@ -3,6 +3,7 @@ class Person < ApplicationRecord
   include Sluggable
   include SlugNumberable
 
+  belongs_to :user, optional: true
   has_one_attached :photo do |attachable|
     attachable.variant :portrait, resize_to_fill: [480, 600], format: :webp, process: :later
   end

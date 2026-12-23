@@ -299,12 +299,14 @@
             label: "Search jobs by role, company, or stack" %>
         </div>
 
+        <% if current_user&.engineer? %><%= render "job_alerts/offer", filters: @board.params, alert: @alert %><% end %>
+
         <p class="showing text-body-sm">Showing <span class="total-value"><%= results.size %></span> of <%= @board.total_count %> roles</p>
 
         <% if results.any? %>
           <ol class="list">
             <% results.each do |job| %>
-              <li><%= render "jobs/job", job:, promoted: @board.promoted?(job) %></li>
+              <li><%= render "jobs/job", job:, promoted: @board.promoted?(job), marks: (@marks_by_job_id.fetch(job.id, []) if @marks_by_job_id), introduction: @introductions_by_job_id&.fetch(job.id, nil) %></li>
             <% end %>
           </ol>
         <% else %>

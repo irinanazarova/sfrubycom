@@ -6,7 +6,8 @@ module Auth
     attribute :email
     attribute :name
 
-    validates :email, :name, presence: true
+    validates :email, format: {with: URI::MailTo::EMAIL_REGEXP}
+    validates :name, presence: true
 
     def submit!
       User.create!(email:, name:)

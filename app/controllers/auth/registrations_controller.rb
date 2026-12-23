@@ -28,7 +28,7 @@ module Auth
 
       if @invitation_token.nil?
         redirect_to auth_sign_in_path, alert: t("auth.registrations.invalid")
-      elsif User.exists?(email: @invitation_token.email)
+      elsif User.with_confirmed_address(@invitation_token.email)
         redirect_to auth_sign_in_path, alert: t("auth.registrations.registered")
       end
     end

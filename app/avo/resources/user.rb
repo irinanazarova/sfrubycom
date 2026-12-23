@@ -12,8 +12,8 @@ class Avo::Resources::User < Avo::BaseResource
     def handle(fields:, **)
       email = User.normalize_value_for(:email, fields[:email])
 
-      return error("Enter an email") if email.blank?
-      return error("A user with this email exists") if User.exists?(email:)
+      return error("Enter one email address, without a name") unless URI::MailTo::EMAIL_REGEXP.match?(email)
+      return error("A user with this email exists") if User.with_confirmed_address(email)
 
       token = Auth::InvitationToken.generate(email)
       UserMailer.with(email:).invitation(token).deliver_later
@@ -28,7 +28,9 @@ class Avo::Resources::User < Avo::BaseResource
     field :id, as: :id
     field :email, as: :text, link_to_record: true
     field :name, as: :text
+    field :audience, as: :select, enum: ::User.audiences
     field :admin, as: :boolean
+    field :people, as: :has_many
   end
 
   def actions

@@ -29,7 +29,7 @@ class StarsController < ApplicationController
     pending = session.delete(:pending_star)
     return redirect_to(posts_path, alert: t("stars.failed")) unless pending && state_matches?(pending)
 
-    @post = Post.readable_by(current_user).find_by!(slug: pending["post"])
+    @post = authorized_scope(Post.all).find_by!(slug: pending["post"])
     return redirect_to(post_path(@post), alert: t("stars.declined")) if params[:code].blank?
 
     session[:github_stars_token] = authorization.token_for(code: params[:code], redirect_uri: stars_callback_url)
@@ -43,7 +43,7 @@ class StarsController < ApplicationController
   private
 
   def set_post
-    @post = Post.readable_by(current_user).find_by!(slug: params[:post_slug])
+    @post = authorized_scope(Post.all).find_by!(slug: params[:post_slug])
   end
 
   def star(repository_name)

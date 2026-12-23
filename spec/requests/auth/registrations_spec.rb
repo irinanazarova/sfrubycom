@@ -22,6 +22,12 @@ describe "/auth/registrations" do
       end
     end
 
+    context "when the email is a confirmed address of a user" do
+      before { create(:user_email, email:) }
+
+      it { is_expected.to redirect_to("/auth/sign_in") }
+    end
+
     specify "?token=invalid" do
       params[:token] = "invalid"
 

@@ -22,7 +22,7 @@ class Api::SchemasController < Api::BaseController
       resource: resource_path.delete_prefix("api/"),
       key: controller.key_attribute,
       actions:,
-      attributes: model.column_names.map { attribute_schema(model, it, writable: controller.writable_attributes.include?(it.to_sym), required: required.include?(it)) }
+      attributes: controller.visible_attributes.map { attribute_schema(model, it, writable: controller.writable_attributes.include?(it.to_sym), required: required.include?(it)) }
     }
   end
 
