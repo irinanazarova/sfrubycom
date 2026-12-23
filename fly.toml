@@ -8,7 +8,9 @@ swap_size_mb = 512
 [env]
   APP_HOST = "sfruby.com"
   APP_PROXY_IPS = "66.241.124.151,2a09:8280:1::246:3774:0"
+  CACHE_SIZE = "134217728"
   HTTP_PORT = "8080"
+  MAX_CACHE_ITEM_SIZE = "4194304"
   SOLID_QUEUE_IN_PUMA = "true"
 
 [[mounts]]
