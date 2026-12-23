@@ -1,0 +1,25 @@
+require "system_helper"
+
+describe "Impersonation" do
+  let(:admin) { create(:user, :admin) }
+
+  before do
+    create(:user, :with_profile, name: "Ada Lovelace")
+    sign_in_as(admin)
+  end
+
+  it "shows the site as another person until the admin stops" do
+    visit "/admin/resources/users"
+    click_on "See as this person"
+
+    expect(page).to have_current_path("/my/profile")
+    expect(page).to have_text("You see the site as Ada Lovelace")
+
+    visit "/jobs"
+    click_on "Stop"
+
+    expect(page).to have_current_path("/admin/resources/users")
+    visit "/jobs"
+    expect(page).to have_no_text("You see the site as")
+  end
+end

@@ -467,3 +467,5 @@ en:
         early: "Early-stage"
         growth: "Growth"
         large: "Public / Large"
+  impersonations:
+    view_only: "You see the site as %{name}, so nothing was changed. Press Stop to act as yourself"

@@ -1,0 +1,120 @@
+require "rails_helper"
+
+describe "/admin/impersonation", :signed_in do
+  let_it_be(:admin) { create(:user, :admin) }
+  let_it_be(:engineer) { create(:user, name: "Ada Lovelace") }
+  let(:user) { admin }
+
+  describe "POST /" do
+    let(:params) { {user_id: engineer.id} }
+    let(:request) { post "/admin/impersonation", params: }
+
+    it "records who sees the site as whom" do
+      expect { request }.to change { Impersonation.active.where(user: engineer, organizer: admin).count }.by(1)
+      is_expected.to redirect_to("/my/profile")
+    end
+
+    it "opens the candidates of a recruiter" do
+      params[:user_id] = create(:recruiter).user.id
+
+      is_expected.to redirect_to("/recruiting/candidates")
+    end
+
+    it "ends the one before it" do
+      request
+      post("/admin/impersonation", params: {user_id: create(:user).id})
+
+      expect(Impersonation.active.pluck(:user_id)).not_to include(engineer.id)
+    end
+
+    it "refuses another admin" do
+      params[:user_id] = create(:user, :admin).id
+
+      expect { request }.not_to change(Impersonation, :count)
+      is_expected.to have_http_status(:forbidden)
+    end
+
+    context "as an engineer" do
+      let(:user) { create(:user) }
+
+      it "is not there" do
+        expect { request }.not_to change(Impersonation, :count)
+        is_expected.to have_http_status(:not_found)
+      end
+    end
+  end
+
+  describe "DELETE /" do
+    let(:request) { delete "/admin/impersonation" }
+
+    before { post "/admin/impersonation", params: {user_id: engineer.id} }
+
+    it "ends it" do
+      expect { request }.to change(Impersonation.active, :count).by(-1)
+      is_expected.to redirect_to("/admin/resources/users")
+      expect(session[:impersonation_id]).to be_nil
+    end
+  end
+
+  describe "the site as another person" do
+    let(:recruiter) { create(:recruiter) }
+    let(:candidate) { create(:introduction, :in_cabinet, job: create(:job, company: recruiter.company)) }
+
+    before { post "/admin/impersonation", params: {user_id: recruiter.user_id} }
+
+    it "opens the pages of the person and counts nothing" do
+      expect { get "/recruiting/candidates/#{candidate.id}" }.not_to change(ProductEvent, :count)
+      expect(response).to have_http_status(:ok)
+    end
+
+    it "changes nothing" do
+      expect { patch "/recruiting/candidates/#{candidate.id}", params: {candidate: {stage: "hired"}} }.not_to change { candidate.reload.attributes }
+      expect(response).to redirect_to("/")
+      expect(flash[:alert]).to be_present
+    end
+
+    it "cannot delete the account" do
+      expect { delete "/my/account" }.not_to change(User, :count)
+    end
+
+    it "keeps the admin panel for the admin" do
+      get "/admin/product"
+
+      expect(response).to have_http_status(:ok)
+    end
+
+    it "ends after its time" do
+      travel_to((Impersonation::TTL + 1.minute).from_now) { get "/recruiting/candidates" }
+
+      expect(response).to have_http_status(:not_found)
+    end
+
+    it "ends when the organizer is no longer an admin" do
+      User.where(id: admin.id).update_all(admin: false)
+      get "/recruiting/candidates"
+
+      expect(response).to have_http_status(:not_found)
+    end
+
+    it "ends when the person becomes an admin" do
+      recruiter.user.update!(admin: true)
+      get "/recruiting/candidates"
+
+      expect(response).to have_http_status(:not_found)
+    end
+
+    it "does not go to another admin in the same browser" do
+      sign_in(create(:user, :admin))
+      get "/recruiting/candidates"
+
+      expect(response).to have_http_status(:not_found)
+    end
+
+    it "lets the admin sign out" do
+      delete "/auth/sign_out"
+
+      expect(response).to redirect_to("/auth/sign_in")
+      expect(session[:impersonation_id]).to be_nil
+    end
+  end
+end

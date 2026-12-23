@@ -30,6 +30,11 @@ class Avo::Resources::User < Avo::BaseResource
     field :name, as: :text
     field :audience, as: :select, enum: ::User.audiences
     field :admin, as: :boolean
+    field(:impersonate, as: :text, name: "See the site", as_html: true, hide_on: :forms) do
+      if UserPolicy.new(record, user: current_user).apply(:impersonate?)
+        button_to("See as this person", main_app.impersonation_path, params: {user_id: record.id}, data: {turbo: false}, class: "underline cursor-pointer")
+      end
+    end
     field :people, as: :has_many
   end
 

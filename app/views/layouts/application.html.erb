@@ -60,6 +60,7 @@
     </main>
 
     <%= render "layouts/footer" %>
+    <%= render "layouts/impersonation", user: current_user if impersonation && current_user == impersonation.user %>
     <%= render "layouts/tab_bar", account_page: account_page(current_user) %>
   </body>
 </html>
