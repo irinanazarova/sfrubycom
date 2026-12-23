@@ -58,7 +58,7 @@
     <p class="note text-body"><%= @candidate.note %></p>
     <p class="hint text-body">Write to <a href="mailto:<%= @candidate.contact_email %>" class="link"><%= @candidate.contact_email %></a>.</p>
     <% if @candidate.shared_gatherings.any? %>
-      <p class="hint text-body"><%= @candidate.user.name %> came to <%= pluralize(@candidate.shared_gatherings.size, "SF Ruby event") %>. We count a person only when they check in at the door.</p>
+      <p class="hint text-body"><%= @candidate.user.name %> came to <%= pluralize(@candidate.shared_gatherings.size, "SF Ruby event") %>. We count an event when the person checked in at the door, hosted it or gave a talk there.</p>
     <% end %>
   </section>
 

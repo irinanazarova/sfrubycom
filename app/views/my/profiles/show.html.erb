@@ -69,7 +69,7 @@
 
   <section class="section">
     <h2 class="heading text-section-title">Is an event missing?</h2>
-    <p class="hint text-body-sm">An event shows up when you were checked in at the door on Luma. If you registered with another email, add it here. If you spoke at SF Ruby and a talk is missing, write to <a href="mailto:<%= CommunityConfig.contact_email %>" class="link"><%= CommunityConfig.contact_email %></a>.</p>
+    <p class="hint text-body-sm">An event shows up when you were checked in at the door, were one of its hosts on Luma, or gave a talk there. If you used another email on Luma, add it here. If one of your talks is missing, write to <a href="mailto:<%= CommunityConfig.contact_email %>" class="link"><%= CommunityConfig.contact_email %></a>.</p>
     <div class="panel px-card">
       <%= render "my/profiles/emails", user: current_user %>
     </div>

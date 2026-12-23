@@ -123,4 +123,13 @@ describe Conference do
       expect(conference.errors[:ends_on]).to be_empty
     end
   end
+
+  describe "#over?" do
+    let(:conference) { build(:conference, starts_on: Date.new(2026, 11, 10), ends_on: Date.new(2026, 11, 12)) }
+
+    it "is over from the day after its last day, in its own time zone" do
+      expect(conference).not_to be_over(Time.find_zone!("America/Los_Angeles").local(2026, 11, 12, 23).in_time_zone("Asia/Tokyo"))
+      expect(conference).to be_over(Time.find_zone!("America/Los_Angeles").local(2026, 11, 13))
+    end
+  end
 end
