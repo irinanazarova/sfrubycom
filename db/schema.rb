@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_22_220000) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_23_200000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -49,6 +49,13 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_220000) do
     t.datetime "updated_at", null: false
     t.index ["token_digest"], name: "index_api_tokens_on_token_digest", unique: true
     t.index ["user_id"], name: "index_api_tokens_on_user_id"
+  end
+
+  create_table "blog_subscriptions", force: :cascade do |t|
+    t.string "email", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_blog_subscriptions_on_email", unique: true
   end
 
   create_table "check_ins", force: :cascade do |t|
@@ -475,6 +482,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_22_220000) do
     t.integer "event_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "emailed_at"
     t.index ["author_id"], name: "index_posts_on_author_id"
     t.index ["event_id"], name: "index_posts_on_event_id"
     t.index ["published_at"], name: "index_posts_on_published_at"
