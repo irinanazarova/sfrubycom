@@ -11,8 +11,8 @@ class Avo::Resources::Event < Avo::BaseResource
     field :starts_at, as: :date_time, readonly: true, timezone: AppConfig.time_zone
     field :venue, as: :text, readonly: true, hide_on: :index
     field :luma_url, as: :text, readonly: true, hide_on: :index
-    field :kind, as: :select, enum: ::Event.kinds
-    field :host_company, as: :belongs_to, help: "The company that hosted it. A host gets the jobs board, and its profile shows on /meetup"
+    field :kind, as: :select, enum: ::Event.kinds, help: "Meetup, workshop and hackathon feature the jobs of the host for a year. A Luma event with an unusual name arrives as community: correct it here"
+    field :host_company, as: :belongs_to, help: "The company that hosted it. For a year after a meetup, a workshop or a hackathon, its jobs are featured on /jobs. The host of a meetup or a workshop shows on /meetup once it has a host profile"
     field :conference, as: :belongs_to
     field :featured, as: :boolean
     field :check_ins_imported_at, as: :date_time, readonly: true, hide_on: :index, help: "When the check-ins and the hosts last came from Luma"

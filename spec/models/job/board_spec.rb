@@ -19,6 +19,13 @@ describe Job::Board do
       expect(board.jobs).to eq([sponsored, entry, featured, remote, onsite])
       expect(board.promoted?(sponsored)).to be(true)
     end
+
+    it "puts the jobs of a recent meetup host among the sponsors' jobs" do
+      create(:event, host_company: saas, starts_at: 1.month.ago)
+
+      expect(board.jobs).to eq([onsite, sponsored, featured, entry, remote])
+      expect(board.promoted?(onsite)).to be(true)
+    end
   end
 
   describe "#results" do

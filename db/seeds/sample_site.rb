@@ -127,7 +127,7 @@ job.call("Senior Rails Engineer", harborline, salary: "$180K - $230K", chips: ["
 job.call("Software Engineer, New Grad", tidepool, salary: "$120K - $140K", chips: ["Fullstack", "Mentorship"], posted_on: today - 3.days)
 job.call("Staff Platform Engineer", gearbox, location: "Remote (US)", salary: "$220K - $280K", chips: ["Platform", "Sidekiq"], posted_on: today - 1.week)
 job.call("Product Engineer", lanternworks, status: "pending_review")
-job.call("Data Engineer", lanternworks, status: "held", hold_reason: "Not a sponsor or host yet")
+job.call("Data Engineer", lanternworks, status: "held", hold_reason: "Waiting for the company to confirm the role")
 job.call("Backend Engineer", tidepool, status: "archived", archived_at: today - 1.month, archive_reason: "The posting closed")
 
 NewsItem.create!(slug: "harborline-series-b", published_on: today - 1.week, headline: "Harborline raises a Series B", category: "funding", company: harborline,
