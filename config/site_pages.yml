@@ -57,7 +57,7 @@
   twin:
     section: Conference
     title: Scholarship Program
-    description: Free conference tickets for students learning Ruby, who can apply, and how.
+    description: "The free conference ticket program for students learning Ruby: what it covers and who it is for."
 - path: /contact
 - path: /cc
 - path: /privacy

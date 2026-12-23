@@ -7,7 +7,7 @@ module Shared
       {value: 36, label: "Ruby Startups"},
       {value: 80, label: "Conference Videos", tone: "ruby"},
       {value: 130, label: "Open Jobs", tone: "coin"},
-      {value: "650+", label: "Slack Members", tone: "sky"}
+      {value: CommunityConfig.slack_members_count, label: "Slack Members", tone: "sky"}
     ])
 
     def two_stats = render_with(aria_label: "The photo gallery", stats: [{value: 4, label: "Albums"}, {value: 88, label: "Photos", tone: "coin"}])

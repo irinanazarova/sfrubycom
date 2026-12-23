@@ -18,6 +18,7 @@ describe "Scholarship" do
     travel_to Time.find_zone(AppConfig.time_zone).local(2026, 10, 1, 12)
     visit "/scholarship"
     expect(page).to have_text("Apply by October 30, 11:59 pm Pacific (29 days left)")
+    expect(page).to have_link(href: CommunityConfig.scholarship_application_url)
 
     travel_to Time.find_zone(AppConfig.time_zone).local(2026, 10, 30, 12)
     visit "/scholarship"
@@ -25,6 +26,8 @@ describe "Scholarship" do
 
     travel_to Time.find_zone(AppConfig.time_zone).local(2026, 10, 31, 0, 1)
     visit "/scholarship"
-    expect(page).to have_text("(applications are now closed)")
+    expect(page).to have_text("Applications closed on October 30, 11:59 pm Pacific.")
+    expect(page).to have_no_link(href: CommunityConfig.scholarship_application_url)
+    expect(page).to have_link("See the 2027 conference", href: "/")
   end
 end
