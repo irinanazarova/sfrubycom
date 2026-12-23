@@ -12,7 +12,7 @@ class Avo::Resources::Event < Avo::BaseResource
     field :venue, as: :text, readonly: true, hide_on: :index
     field :luma_url, as: :text, readonly: true, hide_on: :index
     field :kind, as: :select, enum: ::Event.kinds
-    field :host_company, as: :belongs_to, help: "The company that hosted it. A host gets the jobs board, and its profile shows on /meetup"
+    field :host_company, as: :belongs_to, help: "The company that hosted it. For a year after a meetup, a workshop or a hackathon, its jobs are featured on /jobs. Its profile shows on /meetup"
     field :conference, as: :belongs_to
     field :featured, as: :boolean
     field :check_ins_imported_at, as: :date_time, readonly: true, hide_on: :index, help: "When the check-ins and the hosts last came from Luma"
