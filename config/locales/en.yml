@@ -26,7 +26,7 @@ en:
             base:
               account_of_another_user: "This GitHub account belongs to another SF Ruby account. Sign out, and sign in with GitHub to use it"
               another_account_connected: "Your SF Ruby account is connected to another GitHub account"
-              invitation_for_another_login: "Your invitation is for the GitHub account %{login}. Sign in to GitHub with it and connect again"
+              invitation_for_another_login: "The invitation you opened is for the GitHub account %{login}. To use it, sign in to GitHub with that account and open the invitation link again. To connect this account without the invitation, press Connect GitHub again"
         recruiting/registration_request:
           attributes:
             email:

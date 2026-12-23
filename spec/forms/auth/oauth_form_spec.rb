@@ -30,6 +30,15 @@ describe Auth::OAuthForm do
       end
     end
 
+    it "signs in a member who opened the invitation of another login, and leaves GitHub for them to connect" do
+      member = create(:user, email: params[:email])
+      params.merge!(provider: "github", github_login: "mallory", invitation_code: create(:invitation, github_login: "ada").code)
+
+      expect(form.save).to eq(member)
+      expect(member.oauth_providers).to be_empty
+      expect(form.errors).to be_added(:base, :invitation_for_another_login, login: "ada")
+    end
+
     context "when user exists" do
       let_it_be(:user) { create(:user, email: "example@evilmartians.com", name: "Vasya") }
 

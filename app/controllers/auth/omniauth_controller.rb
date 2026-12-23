@@ -30,8 +30,10 @@ module Auth
       return refuse_change if session.key?(:impersonation_id)
 
       form = ConnectionForm.new(user: signed_in_user, **omniauth_params, invitation_code: session[:invitation_code])
-      outcome = form.save ? {notice: t(".connected")} : {alert: form.errors.full_messages.to_sentence}
-      redirect_to my_profile_path, **outcome
+      return redirect_to(my_profile_path, notice: t(".connected")) if form.save
+
+      session.delete(:invitation_code) if form.errors.of_kind?(:base, :invitation_for_another_login)
+      redirect_to my_profile_path, alert: form.errors.full_messages.to_sentence
     end
 
     def user_params

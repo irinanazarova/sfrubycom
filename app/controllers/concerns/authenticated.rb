@@ -29,7 +29,7 @@ module Authenticated
   end
 
   def return_after_auth_to(path)
-    session[:redirect_on_auth] = (path if path && path.bytesize <= MAX_RETURN_PATH_BYTES)
+    session[:redirect_on_auth] = (path if path && path.to_json.bytesize <= MAX_RETURN_PATH_BYTES)
   end
 
   def after_authentication_path

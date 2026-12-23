@@ -42,6 +42,16 @@ describe "/auth/:provider/callback" do
         is_expected.to redirect_to("/my/profile")
       end
 
+      it "drops an invitation for someone else, so the next try connects" do
+        get "/join/#{create(:invitation, github_login: "someone-else").code}"
+
+        expect { request }.not_to change(User::OAuthProvider, :count)
+        expect(flash[:alert]).to include("someone-else")
+
+        post "/auth/developer?connect=true"
+        expect { post "/auth/developer/callback" }.to change(user.oauth_providers, :count).by(1)
+      end
+
       it "changes nothing while an organizer looks at the site as someone else" do
         user.update!(admin: true)
         post "/admin/impersonation", params: {user_id: create(:user).id}

@@ -19,8 +19,7 @@ module Auth
     def submit!
       user = existing_user || create_user
       user.regenerate_auth_token if user.auth_token.blank?
-      user.oauth_providers.find_or_create_by!(provider:, uid:)
-      User::Profile.claim_handle!(user:, handle: github_login) if github_login
+      connect_account(user) unless invitation_for_another_login?
       accept_invitation(user) if invitation
       user
     end
@@ -32,9 +31,14 @@ module Auth
       end
     end
 
+    def connect_account(user)
+      user.oauth_providers.find_or_create_by!(provider:, uid:)
+      User::Profile.claim_handle!(user:, handle: github_login) if github_login
+    end
+
     def accept_invitation(user)
       return if invitation.accept(user:, github_login:)
-      return refuse_login unless invitation.for_login?(github_login)
+      return refuse_login if invitation_for_another_login?
       return if existing_user || registration_open?
 
       errors.add(:base, :registration_closed)
@@ -51,10 +55,12 @@ module Auth
 
     def registration_allowed
       return if existing_user
-      return refuse_login if invitation && !invitation.for_login?(github_login)
+      return refuse_login if invitation_for_another_login?
 
       errors.add(:base, :registration_closed) unless invitation || registration_open?
     end
+
+    def invitation_for_another_login? = invitation && !invitation.for_login?(github_login)
 
     def refuse_login = errors.add(:base, :invitation_for_another_login, login: invitation.github_login)
 

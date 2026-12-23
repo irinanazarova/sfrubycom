@@ -50,7 +50,7 @@
       <li>A profile with the meetups and conferences where you showed up, and the talks you gave.</li>
       <li>Nothing is public until you publish it.</li>
     </ul>
-    <%= render "auth/oauth_buttons" %>
+    <%= render "auth/oauth_buttons", connect: current_user.present? %>
     <p class="hint text-body-sm">
       <% if @invitation.github_login %>
         This invitation is for the GitHub account <%= @invitation.github_login %>.
