@@ -35,7 +35,6 @@
     .packages {
       display: grid;
       gap: var(--gap-feed);
-      scroll-margin-top: var(--offset-anchor);
 
       @media (width >= 40rem) {
         grid-template-columns: repeat(2, 1fr);
@@ -71,7 +70,8 @@
     }
 
     .tiers-title {
-      margin: 0 0 var(--gap-card);
+      margin: 0 0 var(--gap-feed);
+      color: var(--color-text-strong);
       text-align: center;
     }
 
