@@ -1,3 +1,3 @@
 class Hosting < ApplicationRecord
-  include EmailDigested
+  include EmailMatchable
 end

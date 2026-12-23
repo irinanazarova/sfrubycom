@@ -37,7 +37,7 @@ class Conference < ApplicationRecord
 
   def held_on = starts_on
 
-  def over?(now = Time.current) = ends_on < now.to_date
+  def over?(now = Time.current) = ends_on < now.in_time_zone(time_zone).to_date
 
   def edition = year - FIRST_YEAR + 1
 

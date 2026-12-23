@@ -40,8 +40,8 @@ New columns: `jobs.tracking_query`, `jobs.live_at`, `jobs.ruby_requirement`, `co
 |---|---|
 | Presentation | `ProfilesController` (public page), `My::` controllers (profile, emails, jobs, alerts, introductions, account), `Recruiting::` controllers (candidates, jobs, settings), `ProductReviewsController` (organizers), Avo resources and actions |
 | Application | Forms for writes that touch more than one record, jobs, mailers |
-| Domain | The records above, `CheckIn::LumaImport`, `Attendable` (what events and conferences share for check-ins), `Job#apply_url`, `ProductReview` (the funnel, a query object) |
-| Infrastructure | `Luma::Client#guests` |
+| Domain | The records above, `CheckIn::LumaImport`, `Attendable` (what events and conferences share for check-ins and hostings), `EmailMatchable` (the keyed digest that both keep), `Job#apply_url`, `ProductReview` (the funnel, a query object) |
+| Infrastructure | `Luma::Client#guests`, `Luma::Client#hosts` |
 
 - Controllers find records through their owner (`current_user.job_alerts.find(...)`, `current_recruiter.candidates.find(...)`), so access follows from the association and there is no policy layer.
 - Models get plain values. They do not read the session or the current user.

@@ -10,6 +10,12 @@ describe CheckIn do
       expect(described_class.of_emails([" Ada@Example.com "])).to contain_exactly(check_in)
     end
 
+    it "still finds the check-ins kept under the first digest key" do
+      key = Rails.application.key_generator.generate_key("check_ins/email_digest")
+
+      expect(check_in.email_digest).to eq(OpenSSL::HMAC.hexdigest("SHA256", key, "ada@example.com"))
+    end
+
     it "keeps no address" do
       expect(check_in.attributes.values.join(" ")).not_to include("ada")
     end

@@ -22,7 +22,7 @@ describe CheckIn::LumaImport do
   it "keeps the first check-in of each guest who showed up" do
     import
 
-    expect(event.check_ins.sole).to have_attributes(email_digest: EmailDigested.digest("ada@example.com"), checked_in_at: Time.utc(2026, 2, 27, 2, 30))
+    expect(event.check_ins.sole).to have_attributes(email_digest: EmailMatchable.digest("ada@example.com"), checked_in_at: Time.utc(2026, 2, 27, 2, 30))
     expect(event).to have_attributes(check_ins_attempted_at: at, check_ins_imported_at: at)
   end
 
@@ -31,7 +31,7 @@ describe CheckIn::LumaImport do
 
     import
 
-    expect(event.check_ins.reload.pluck(:email_digest)).to eq([EmailDigested.digest("ada@example.com")])
+    expect(event.check_ins.reload.pluck(:email_digest)).to eq([EmailMatchable.digest("ada@example.com")])
   end
 
   it "keeps the check-ins when Luma returns none" do
@@ -49,7 +49,7 @@ describe CheckIn::LumaImport do
     import
 
     expect(client).to have_received(:hosts).with(event.luma_id)
-    expect(event.hostings.reload.pluck(:email_digest)).to eq([EmailDigested.digest("linus@example.com")])
+    expect(event.hostings.reload.pluck(:email_digest)).to eq([EmailMatchable.digest("linus@example.com")])
   end
 
   it "keeps the hosts when Luma returns none" do

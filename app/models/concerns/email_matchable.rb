@@ -1,4 +1,4 @@
-module EmailDigested
+module EmailMatchable
   extend ActiveSupport::Concern
 
   included do
@@ -6,7 +6,7 @@ module EmailDigested
 
     validates :email_digest, presence: true, uniqueness: {scope: %i[gathering_type gathering_id]}
 
-    scope :of_emails, ->(emails) { where(email_digest: emails.map { EmailDigested.digest(it) }) }
+    scope :of_emails, ->(emails) { where(email_digest: emails.map { EmailMatchable.digest(it) }) }
   end
 
   def self.digest(email) = OpenSSL::HMAC.hexdigest("SHA256", digest_key, User.normalize_value_for(:email, email))

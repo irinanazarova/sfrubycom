@@ -5,6 +5,6 @@ FactoryBot.define do
     end
 
     gathering factory: :event
-    email_digest { EmailDigested.digest(email) }
+    email_digest { EmailMatchable.digest(email) }
   end
 end

@@ -18,8 +18,8 @@ module Attendable
   def replace_attendance!(checked_in_at_by_digest:, host_digests:, at:)
     transaction do
       update_columns(check_ins_attempted_at: at, check_ins_imported_at: at)
-      replace_unless_empty!(check_ins, checked_in_at_by_digest.map { |email_digest, checked_in_at| {email_digest:, checked_in_at:} })
-      replace_unless_empty!(hostings, host_digests.map { {email_digest: it} })
+      replace_if_any!(check_ins, with: checked_in_at_by_digest.map { |email_digest, checked_in_at| {email_digest:, checked_in_at:} })
+      replace_if_any!(hostings, with: host_digests.map { {email_digest: it} })
     end
   end
 
@@ -27,10 +27,10 @@ module Attendable
 
   private
 
-  def replace_unless_empty!(records, attributes_of_new_records)
-    return if attributes_of_new_records.empty?
+  def replace_if_any!(records, with:)
+    return if with.empty?
 
     records.delete_all
-    records.create!(attributes_of_new_records)
+    records.create!(with)
   end
 end

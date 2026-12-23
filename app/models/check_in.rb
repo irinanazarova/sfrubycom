@@ -1,5 +1,5 @@
 class CheckIn < ApplicationRecord
-  include EmailDigested
+  include EmailMatchable
 
   validates :checked_in_at, presence: true
 
