@@ -108,7 +108,7 @@ end
     {name: "Ruby", price_usd: 10_000, summary: "A dedicated place to meet the community.",
      benefits: ["Dedicated exhibition space", "Up to 5 conference tickets"], payment_url: "https://buy.stripe.com/sample-ruby"},
     {name: "Emerald", price_usd: 4_000, summary: "Join the conversations with a small team.",
-     benefits: ["Up to 2 conference tickets", "1 SF Ruby job board posting"], payment_url: "https://buy.stripe.com/sample-emerald"},
+     benefits: ["Up to 2 conference tickets", "1 featured job on the SF Ruby job board"], payment_url: "https://buy.stripe.com/sample-emerald"},
     {name: "Host a community event", price_label: "With Ruby or Pickaxe", contact_label: "Ask about hosting", summary: "Make one of the community events yours.",
      benefits: ["At your office or a venue we choose together"]}
   ].each_with_index { |attributes, position| conference.sponsor_packages.create!(position:, slots: 5, slots_claimed: 1, **attributes) }
