@@ -10,7 +10,9 @@ module Jobs
     def introduction_requested = render_with(job: build_job.tap { it.id = 1 }, promoted: false, marks: [], introduction: Introduction.new(id: 1))
 
     def entry_level = render_with(job: build_job(title: "Software Engineer Internship (Summer 2027)", entry_level: true, salary: "$58.65/hr undergraduate, $64.42/hr graduate",
-      chips: ["Fullstack", "GraphQL", "React", "Mentorship"]), promoted: true)
+      chips: ["Fullstack", "GraphQL", "React", "Mentorship"]), promoted: false)
+
+    def entry_level_at_a_sponsor = render_with(job: build_job(title: "Software Engineer, New Grad", entry_level: true), promoted: true)
 
     def yc_backed_without_logo_or_salary
       company = Company.new(name: "Koah Labs", yc: true, industry: "AI / Dev Tools", growth_stage: "seed")

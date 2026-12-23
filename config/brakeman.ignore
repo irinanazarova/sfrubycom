@@ -116,36 +116,46 @@
     {
       "warning_type": "Cross-Site Scripting",
       "warning_code": 4,
-      "fingerprint": "83474867e41b770f8bb6efb4721db16ad21233ad827689728812731dd74d25a5",
+      "fingerprint": "0c169226f5ab99527b177375cfbe220a0b48ff9fe118be64d1ba122b7a5af09b",
       "check_name": "LinkToHref",
       "message": "Potentially unsafe model attribute in `link_to` href",
-      "file": "app/views/sponsor_pages/sponsors_2025.html.erb",
-      "line": 323,
+      "file": "app/views/sponsor_packages/_package.html.erb",
+      "line": 142,
       "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
-      "code": "link_to(\"Send Payment\", (Unresolved Model).new.payment_url, :class => \"row-action px-btn px-btn--gold px-font text-pixel-8 tap-press\", :target => \"_blank\", :rel => \"noopener noreferrer\")",
+      "code": "link_to(\"Pay (Stripe)\", Conference.new.payment_url, :class => \"action pay px-btn px-font text-pixel-9\", :target => \"_blank\", :rel => \"noopener noreferrer\")",
       "render_path": [
         {
           "type": "controller",
           "class": "SponsorPagesController",
-          "method": "sponsors_2025",
-          "line": 8,
+          "method": "sponsor_2026",
+          "line": 14,
           "file": "app/controllers/sponsor_pages_controller.rb",
           "rendered": {
-            "name": "sponsor_pages/sponsors_2025",
-            "file": "app/views/sponsor_pages/sponsors_2025.html.erb"
+            "name": "sponsor_pages/sponsor_2026",
+            "file": "app/views/sponsor_pages/sponsor_2026.html.erb"
+          }
+        },
+        {
+          "type": "template",
+          "name": "sponsor_pages/sponsor_2026",
+          "line": 103,
+          "file": "app/views/sponsor_pages/sponsor_2026.html.erb",
+          "rendered": {
+            "name": "sponsor_packages/_package",
+            "file": "app/views/sponsor_packages/_package.html.erb"
           }
         }
       ],
       "location": {
         "type": "template",
-        "template": "sponsor_pages/sponsors_2025"
+        "template": "sponsor_packages/_package"
       },
-      "user_input": "(Unresolved Model).new.payment_url",
+      "user_input": "Conference.new.payment_url",
       "confidence": "Weak",
       "cwe_id": [
         79
       ],
-      "note": "SponsorPackage validates payment_url as an https URL (format \\Ahttps://\\S+\\z), so a javascript: URL never reaches the view"
+      "note": "SponsorPackage validates payment_url as an https URL (HTTPS_URL), so a javascript: URL never reaches the view"
     }
   ],
   "brakeman_version": "8.1.1"

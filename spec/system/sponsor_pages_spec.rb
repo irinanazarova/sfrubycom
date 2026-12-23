@@ -2,32 +2,28 @@ require "system_helper"
 
 describe "Sponsor 2026" do
   before do
-    conference = create(:conference, year: 2026)
+    conference = create(:conference, year: 2026, starts_on: 1.month.ago.to_date)
     create(:sponsor_package, conference:, name: "Pickaxe tier", payment_url: "https://buy.stripe.com/pickaxe")
     create(:sponsor_package, conference:, name: "Afterparty", price_usd: nil)
     create(:sponsorship, sponsor_tier: create(:sponsor_tier, conference:, name: "Ruby Sponsors"), company: create(:company, name: "Typesense"))
   end
 
-  it "shows the packages and the sponsors, and opens the sponsorship email from a package" do
+  it "keeps the packages and the sponsors, takes no payment, and leads to the 2027 packages" do
     visit "/sponsor-2026"
 
     expect(page).to have_css("article", count: 2)
-    expect(page).to have_link("Pay (Stripe)", count: 1)
     expect(page).to have_css("section[aria-label='Ruby Sponsors']", text: "Typesense")
-
-    within("article", text: "Afterparty") { click_on "Contact" }
-
-    within("dialog[open]") do
-      expect(page).to have_text(CommunityConfig.sponsorship_email)
-      expect(page).to have_no_text("Subject:")
-      expect(page).to have_link("Open in email app", href: "mailto:#{CommunityConfig.sponsorship_email}?subject=SF%20Ruby%202026%20Sponsorship")
-    end
+    expect(page).to have_no_link(href: /stripe/)
+    expect(page).to have_no_link(href: /mailto:/, visible: :all)
+    expect(page).to have_no_button("Contact")
+    expect(page).to have_no_button("Get in touch")
+    expect(page).to have_link("See 2027 packages", href: "/sponsor-2027#tiers")
   end
 end
 
 describe "Sponsor 2027" do
   before do
-    conference = create(:conference, year: 2027)
+    conference = create(:conference, year: 2027, starts_on: 1.year.from_now.to_date)
     create(:sponsor_package, conference:, name: "Pickaxe", price_usd: 20_000, badge: "Year-round hiring", featured: true)
     create(:sponsor_package, conference:, name: "Host a community event", price_usd: nil, price_label: "With Ruby or Pickaxe", contact_label: "Ask about hosting")
   end
@@ -89,9 +85,10 @@ end
 
 describe "Sponsors 2025" do
   before do
-    conference = create(:conference, year: 2025)
+    conference = create(:conference, year: 2025, starts_on: 1.year.ago.to_date)
     create(:sponsor_package, conference:, name: "Emerald", slots: 18, slots_claimed: 14, payment_url: "https://buy.stripe.com/emerald")
     create(:sponsor_package, conference:, name: "Ruby", slots: 10, slots_claimed: 8, on_sale: false, benefits: ["Lightning talk opportunity"])
+    create(:sponsor_package, conference:, name: "Travel", slots: 1, slots_claimed: 1)
     create(:sponsorship, sponsor_tier: create(:sponsor_tier, conference:, name: "Pickaxe"), company: create(:company, name: "Chime"))
   end
 
@@ -99,13 +96,11 @@ describe "Sponsors 2025" do
     visit "/sponsors-2025"
 
     within("tr", text: "Emerald") do
-      expect(page).to have_text("Available")
+      expect(page).to have_text("Closed")
       expect(page).to have_text("14/18 claimed")
-      expect(page).to have_link("Send Payment", href: "https://buy.stripe.com/emerald")
     end
     within("tr", text: "Ruby") do
       expect(page).to have_text("Closed")
-      expect(page).to have_text("Not Available")
       click_on "View benefits"
     end
 
@@ -114,6 +109,10 @@ describe "Sponsors 2025" do
       expect(page).to have_text("Lightning talk opportunity")
     end
 
+    within("tr", text: "Travel") { expect(page).to have_text("Sold Out") }
     expect(page).to have_text("Pickaxe Sponsor")
+    expect(page).to have_no_link(href: /stripe|mailto:/, visible: :all)
+    expect(page).to have_no_button("Contact")
+    expect(page).to have_link("See 2027 packages", href: "/sponsor-2027#tiers")
   end
 end
