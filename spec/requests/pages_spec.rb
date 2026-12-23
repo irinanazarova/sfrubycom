@@ -88,6 +88,7 @@ describe "/scholarship" do
         is_expected.to have_http_status(:ok)
         expect(response.body).to include("Applications closed on")
         expect(response.body).not_to include(CommunityConfig.scholarship_application_url)
+        expect(response.body).not_to match(/we review applications|you can apply from anywhere, as long as you can be in san francisco on/i)
       end
     end
   end
