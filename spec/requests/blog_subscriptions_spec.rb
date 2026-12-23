@@ -77,7 +77,7 @@ end
 
 describe "/blog_subscriptions/:token/unsubscription" do
   let!(:subscription) { create(:blog_subscription) }
-  let(:path) { blog_subscription_unsubscription_path(subscription.generate_token_for(:unsubscribe)) }
+  let(:path) { blog_subscription_unsubscription_path(BlogSubscription::UnsubscriptionToken.generate(subscription.email)) }
 
   it "changes nothing on GET" do
     expect { get path }.not_to change(BlogSubscription, :count)
@@ -89,5 +89,20 @@ describe "/blog_subscriptions/:token/unsubscription" do
 
     expect { 2.times { post unsubscription_path, params: {"List-Unsubscribe" => "One-Click"} } }.to change(BlogSubscription, :count).by(-1)
     expect(response).to have_http_status(:ok)
+  end
+
+  it "also works from an email of an earlier subscription" do
+    old_path = path
+    subscription.destroy!
+    create(:blog_subscription, email: subscription.email)
+
+    expect { post old_path }.to change(BlogSubscription, :count).by(-1)
+  end
+
+  it "refuses a damaged link and a confirmation link" do
+    ["damaged", BlogSubscription::ConfirmationToken.generate(subscription.email)].each do |refused_token|
+      expect { post blog_subscription_unsubscription_path(refused_token) }.not_to change(BlogSubscription, :count)
+      expect(response).to have_http_status(:not_found)
+    end
   end
 end

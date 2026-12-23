@@ -32,13 +32,14 @@ class Avo::Resources::Post < Avo::BaseResource
 
   class EmailSubscribersAction < Avo::BaseAction
     self.name = "Email subscribers"
-    self.message = -> { "Sends the title, the summary and a link to the #{BlogSubscription.count} people who asked for new posts. This works once for each post, and nobody can take it back." }
+    self.message = -> { "Emails \"#{Array(query).map(&:title).to_sentence}\" to everyone who asked for new posts (#{BlogSubscription.count} now): the title, the summary and a link. This works once for each post. \"Back to draft\" stops only the emails that did not leave yet." }
 
     def handle(query:, **)
       return error("Choose one post") unless query.one?
 
       post = query.first
-      return error("Not sent: the post is a draft, or its email went out before") unless post.record_email
+      return error("Not sent: its email went out before") if post.emailed_at
+      return error("Not sent: the post is not public yet") unless post.published?
 
       PostEmailJob.perform_later(post)
       succeed "The email is on its way"
@@ -62,7 +63,7 @@ class Avo::Resources::Post < Avo::BaseResource
     field :slug, as: :text, hide_on: :index, help: "The address: /blog/<slug>. Blank: made from the title. Keep it once published"
     field :share_image, as: :file, is_image: true, accept: "image/png,image/jpeg", hide_on: :index, help: "What Slack, LinkedIn and X show beside the link: 1200x630. Blank: the common image of the blog"
     field :published_at, as: :date_time, timezone: AppConfig.time_zone, help: "Empty: a draft that only organizers can open. The Publish action sets it"
-    field :emailed_at, as: :date_time, readonly: true, hide_on: :forms, timezone: AppConfig.time_zone, help: "When the subscribers got it. The Email subscribers action sends it"
+    field :emailed_at, as: :date_time, disabled: true, hide_on: :forms, timezone: AppConfig.time_zone, help: "When the subscribers got it. The Email subscribers action sends it"
   end
 
   def actions

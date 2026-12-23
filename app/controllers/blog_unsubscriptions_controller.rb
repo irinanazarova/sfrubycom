@@ -15,8 +15,6 @@ class BlogUnsubscriptionsController < ApplicationController
   private
 
   def set_subscription
-    @subscription = BlogSubscription.find_by_token_for!(:unsubscribe, params[:blog_subscription_token])
-  rescue ActiveRecord::RecordNotFound
-    @subscription = nil
+    @subscription = BlogSubscription.find_by(email: BlogSubscription::UnsubscriptionToken.email_from!(params[:blog_subscription_token]))
   end
 end

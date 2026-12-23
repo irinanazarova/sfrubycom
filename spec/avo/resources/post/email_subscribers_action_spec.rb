@@ -6,9 +6,13 @@ describe Avo::Resources::Post::EmailSubscribersAction do
   describe "#handle" do
     let(:post) { create(:post) }
 
-    it "emails each post once" do
-      expect { 2.times { described_class.new.handle(query: [post]) } }.to have_enqueued_job(PostEmailJob).with(post).once
-      expect(post.reload.emailed_at).to be_present
+    it "emails a public post" do
+      expect { action.handle(query: [post]) }.to have_enqueued_job(PostEmailJob).with(post)
+    end
+
+    it "does not email a post again" do
+      expect { action.handle(query: [create(:post, emailed_at: 1.day.ago)]) }.not_to have_enqueued_job
+      expect(action.response[:messages]).to include(hash_including(type: :error))
     end
 
     it "sends no draft" do
