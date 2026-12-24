@@ -51,6 +51,13 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_23_230000) do
     t.index ["user_id"], name: "index_api_tokens_on_user_id"
   end
 
+  create_table "blog_subscriptions", force: :cascade do |t|
+    t.string "email", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_blog_subscriptions_on_email", unique: true
+  end
+
   create_table "check_ins", force: :cascade do |t|
     t.string "gathering_type", null: false
     t.integer "gathering_id", null: false
@@ -475,6 +482,7 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_23_230000) do
     t.integer "event_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "emailed_at"
     t.index ["author_id"], name: "index_posts_on_author_id"
     t.index ["event_id"], name: "index_posts_on_event_id"
     t.index ["published_at"], name: "index_posts_on_published_at"

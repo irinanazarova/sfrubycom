@@ -338,6 +338,34 @@ en:
     feed:
       title: "SF Ruby News"
       description: "The latest from the Ruby ecosystem: funding rounds, product launches, acquisitions, and community events, curated by the San Francisco Ruby community."
+  blog_subscriptions:
+    form:
+      title: "Get new posts by email"
+      email: "Email"
+      submit: "Subscribe"
+      sending: "Sending…"
+      promise: "One email for each post. Unsubscribe with one click."
+    requested:
+      subscribed: "You are on the list. See you in the next post!"
+      check_inbox: "Check your inbox: open the link there to confirm. If you are on the list already, you are all set."
+    create:
+      too_many: "Too many tries for now. Wait an hour, or follow over RSS."
+  blog_confirmations:
+    invalid: "This link is not valid or has expired. Subscribe again to get a new one."
+    update:
+      subscribed: "Done! New posts will come to %{email}"
+  blog_subscription_mailer:
+    confirmation:
+      subject: "Confirm that you want new SF Ruby posts"
+      title: "One more click"
+      body: "Open the link and confirm that you want an email about each new post on the SF Ruby blog. The link is valid for %{days} days."
+      link: "Confirm"
+      ignore: "If you did not ask for this, ignore this email, and we will not write again."
+  post_mailer:
+    published:
+      link: "Read the post"
+      why: "You asked for new posts from the SF Ruby blog."
+      unsubscribe: "Unsubscribe"
   posts:
     watch: "Watch"
     feed:

@@ -105,6 +105,10 @@ Rails.application.routes.draw do
     resource :star, only: :create
   end
   get "stars/callback", to: "stars#callback", as: :stars_callback
+  resources :blog_subscriptions, only: :create, param: :token do
+    resource :unsubscription, only: %i[show create], controller: "blog_unsubscriptions"
+  end
+  resources :blog_confirmations, only: %i[show update], param: :token
   resources :startups, only: :index
   resources :photo_albums, only: :index, path: "photos"
   get "about", to: "pages#about"
