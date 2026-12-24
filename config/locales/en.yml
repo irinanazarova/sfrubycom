@@ -99,6 +99,8 @@ en:
           attributes:
             date:
               outside_conference: "must be a day of the conference"
+            links:
+              not_a_list: "must be a JSON list in square brackets, and each link needs a \"label\" and a \"url\", with a colon after each name"
         user/oauth_provider:
           attributes:
             uid:
