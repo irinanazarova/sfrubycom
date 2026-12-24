@@ -158,7 +158,7 @@
       <% end %>
     </button>
     <% if video %>
-      <a href="<%= videos_path(v: video.youtube_id) %>" class="watch px-plate px-plate--ruby px-font text-pixel-8 tap-press tap-hit"><span aria-hidden="true">&#9654;&#xFE0E;</span> Watch<%= " · #{video_duration(video)}" if video.duration_seconds %></a>
+      <a href="<%= videos_path(v: video.youtube_id) %>" class="watch px-plate px-plate--ruby px-font text-pixel-8 tap-press tap-hit"><%= svg "pixel/play" %> Watch<%= " · #{video_duration(video)}" if video.duration_seconds %></a>
     <% end %>
   </div>
 </li>

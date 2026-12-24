@@ -153,6 +153,12 @@
       gap: var(--gap-cta-lines);
     }
 
+    .tickets-call {
+      display: flex;
+      align-items: center;
+      gap: var(--gap-inline);
+    }
+
     .tickets-tier {
       opacity: var(--opacity-hover-fade);
       white-space: nowrap;
@@ -264,7 +270,7 @@
             <span class="px-coinslot__slot"></span>
           </span>
           <span class="tickets-text">
-            <span class="px-font text-pixel-cta"><span class="px-blink" aria-hidden="true">&#9654;&#xFE0E; </span>Get <%= conference.year %> tickets</span>
+            <span class="tickets-call px-font text-pixel-cta"><span class="px-blink"><%= svg "pixel/play" %></span>Get <%= conference.year %> tickets</span>
             <% if ticket_tier %>
               <span class="tickets-tier px-font text-pixel-8">
                 <%= number_to_currency(ticket_tier.price_usd, precision: 0) %> <%= ticket_tier.name.downcase %><% if ticket_tier.ends_on %> · until <%= l(ticket_tier.ends_on, format: :month_day) %><% end %>

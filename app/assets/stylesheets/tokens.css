@@ -199,7 +199,7 @@
     --font-hero-tagline-weight: var(--font-weight-semibold);
     --font-pixel-cta-size: var(--text-xs);
     --font-pixel-cta-size-wide: var(--text-sm);
-    --font-pixel-cta-leading: var(--text-px-leading);
+    --font-pixel-cta-leading: var(--text-base-leading);
     --font-pixel-cta-weight: var(--font-weight-regular);
     --font-reading-size: var(--text-base);
     --font-reading-size-wide: var(--text-lg);
