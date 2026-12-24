@@ -26,7 +26,9 @@ describe "Recruiting" do
     fill_in "Why this job, in your words", with: "I love payroll"
     click_on "Ask for the introduction"
 
-    expect(page).to have_text("Sent! The recruiters of the company see it now")
+    expect(page).to have_text("Sent! An organizer reads it next")
+
+    engineer.introductions.sole.pass_on_to_cabinet
 
     sign_in_as(User.find_by(name: "Sam"))
     visit "/recruiting/candidates"

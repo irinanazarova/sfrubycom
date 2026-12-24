@@ -122,7 +122,7 @@ en:
         confirmed: "%{email} is confirmed"
     introductions:
       create:
-        requested: "Sent! An organizer reads it and writes to you"
+        requested: "Sent! An organizer reads it next"
         passed_on: "Sent! The recruiters of the company see it now"
         too_many: "%{count} requests a day is our limit. Try again tomorrow"
       destroy:
