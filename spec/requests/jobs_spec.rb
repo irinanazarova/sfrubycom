@@ -65,6 +65,12 @@ describe "/jobs" do
         is_expected.to have_http_status(:ok)
       end
 
+      specify "?utm_source=slack" do
+        params[:utm_source] = "slack"
+
+        is_expected.to have_http_status(:ok)
+      end
+
       specify "?level=entry&utm_source=slack" do
         params.merge!(level: "entry", utm_source: "slack")
 
@@ -86,15 +92,15 @@ describe "/jobs" do
           is_expected.to have_http_status(:forbidden)
         end
       end
+    end
 
-      context "with the crawler of Facebook link previews" do
-        let(:user_agent) { "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)" }
+    context "with the crawler of Facebook link previews" do
+      let(:request) { get "/jobs", params:, headers: {"User-Agent" => "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)"} }
 
-        specify "?geo=sf-bay" do
-          params[:geo] = "sf-bay"
+      specify "?geo=sf-bay" do
+        params[:geo] = "sf-bay"
 
-          is_expected.to have_http_status(:ok)
-        end
+        is_expected.to have_http_status(:ok)
       end
     end
 
