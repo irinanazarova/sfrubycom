@@ -40,10 +40,15 @@ class Avo::Resources::Introduction < Avo::BaseResource
           IntroductionMailer.with(introduction:).passed_on_to_cabinet.deliver_later
           succeed "Passed on: #{introduction.user.name}"
         else
-          reason = introduction.requested? ? "The company has no active recruiter" : "The request is #{introduction.status.humanize.downcase}"
-          error "Not passed on: #{introduction.user.name}. #{reason}"
+          error "Not passed on: #{introduction.user.name}. #{introduction.errors.full_messages.to_sentence.presence || refusal_reason(introduction)}"
         end
       end
+    end
+
+    private
+
+    def refusal_reason(introduction)
+      introduction.requested? ? "The company has no active recruiter" : "The request is #{introduction.status.humanize.downcase}"
     end
   end
 

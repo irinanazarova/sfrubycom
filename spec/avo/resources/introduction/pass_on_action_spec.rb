@@ -24,6 +24,7 @@ describe Avo::Resources::Introduction::PassOnAction do
 
       expect { handle }.not_to have_enqueued_mail
       expect(introduction.reload).to be_requested
+      expect(action.response[:messages]).to include(hash_including(type: :error, body: include("has recruiters here")))
     end
 
     it "sends nothing for a withdrawn request, and says why" do

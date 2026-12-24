@@ -214,7 +214,7 @@ en:
       subject: "%{company} has your introduction"
       title: "%{company} has your introduction"
       greeting: "Hi %{name},"
-      body: "We passed your request about %{job} on to the recruiters of %{company}. They have your note and your profile, and they write to you directly. Good luck!"
+      body: "We passed your request about %{job} on to the recruiters of %{company}. They have your note and your profile, and they can write to you directly. Good luck!"
       link: "See your introductions"
     introduction:
       subject: "%{name}, meet %{company}"
