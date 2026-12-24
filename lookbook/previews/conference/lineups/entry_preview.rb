@@ -21,10 +21,16 @@ module Conference::Lineups
       appearances: [Talk::Speaker.new(talk: Talk.new(title: "Herb to ReActionView", kind: "talk"))]))
 
     def pixel_look
-      talk = build_conference_talk(speaker: "Obie Fernandez", title: "Ruby & AI conversation", company: "Kickass Consulting", role: "Consultant/Fractional CTO")
-      talk.speakers.first.sprite.attach(io: Rails.public_path.join("logo8bit-mascot.png").open, filename: "sprite.png")
+      talk = build_conference_talk(speaker: "Obie Fernandez", title: "Ruby & AI conversation", company: "Kickass Consulting", role: "Consultant/Fractional CTO", sprite: sample_sprite)
       render_with(entry: Conference::Lineup::Entry.new(person: talk.speakers.first.person, appearances: talk.speakers), look: "pixel")
     end
     # @!endgroup
+
+    private
+
+    def sample_sprite
+      ActiveStorage::Blob.find_by(filename: "sample-sprite.png") ||
+        ActiveStorage::Blob.create_and_upload!(io: Rails.public_path.join("logo8bit-mascot.png").open, filename: "sample-sprite.png")
+    end
   end
 end
