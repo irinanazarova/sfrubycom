@@ -19,6 +19,6 @@ Rails.application.config.middleware.use OmniAuth::Builder do
   provider :developer unless Rails.env.production?
 
   if GithubConfig.oauth_configured?
-    provider :github, GithubConfig.client_id, GithubConfig.client_secret, scope: "user:email"
+    provider :github, GithubConfig.client_id, GithubConfig.client_secret, scope: "user:email", origin_param: false
   end
 end

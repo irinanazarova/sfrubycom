@@ -60,7 +60,7 @@ describe Auth::MagicLink do
     end
 
     it "returns nil for an invitation token" do
-      token = Auth::InvitationToken.generate(user.email)
+      token = Auth::RegistrationToken.generate(user.email, expires_in: 1.hour)
 
       expect(described_class.authenticate(token)).to be_nil
     end

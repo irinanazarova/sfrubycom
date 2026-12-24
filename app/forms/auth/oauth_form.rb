@@ -19,22 +19,26 @@ module Auth
     def submit!
       user = existing_user || create_user
       user.regenerate_auth_token if user.auth_token.blank?
-      user.oauth_providers.find_or_create_by!(provider:, uid:)
-      User::Profile.claim_handle!(user:, handle: github_login) if github_login
+      connect_account(user) unless invitation_for_another_login?
       accept_invitation(user) if invitation
       user
     end
 
     def create_user
-      User.new(name:, email:).tap do |user|
+      User.new(name: name.to_s.truncate(User::NAME_MAX_LENGTH), email:).tap do |user|
         user.audience = invitation.audience if invitation
         user.save!
       end
     end
 
+    def connect_account(user)
+      user.oauth_providers.find_or_create_by!(provider:, uid:)
+      User::Profile.claim_handle!(user:, handle: github_login) if github_login
+    end
+
     def accept_invitation(user)
       return if invitation.accept(user:, github_login:)
-      return refuse_login unless invitation.for_login?(github_login)
+      return refuse_login if invitation_for_another_login?
       return if existing_user || registration_open?
 
       errors.add(:base, :registration_closed)
@@ -50,20 +54,17 @@ module Auth
     def invitation = @invitation ||= invitation_code && Invitation.open.find_by(code: invitation_code)
 
     def registration_allowed
-      return if existing_user || registration_open?
-      return errors.add(:base, :registration_closed) unless invitation
+      return if existing_user
+      return refuse_login if invitation_for_another_login?
 
-      refuse_login unless invitation.for_login?(github_login)
+      errors.add(:base, :registration_closed) unless invitation || registration_open?
     end
+
+    def invitation_for_another_login? = invitation && !invitation.for_login?(github_login)
 
     def refuse_login = errors.add(:base, :invitation_for_another_login, login: invitation.github_login)
 
-    def registration_open?
-      case AppConfig.oauth_registration
-      when "open" then true
-      when "domains" then AppConfig.oauth_registration_domains.include?(email.to_s.split("@").last)
-      end
-    end
+    def registration_open? = AppConfig.registration_open_for?(email)
 
     def no_other_account_of_provider
       errors.add(:base, :another_account_connected) if existing_user && existing_user.oauth_providers.where(provider:).where.not(uid:).exists?

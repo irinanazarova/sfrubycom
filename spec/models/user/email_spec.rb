@@ -21,8 +21,12 @@ describe User::Email do
     end
   end
 
-  it "is not the main address of any account" do
-    expect(build(:user_email, :unconfirmed, user:, email: "ada@example.com")).to be_invalid
-    expect(build(:user_email, :unconfirmed, email: "ada@example.com")).to be_invalid
+  it "is not confirmed while it is the main address of an account, and may wait, so that nobody learns whose it is" do
+    [user, create(:user)].each do |person|
+      address = create(:user_email, :unconfirmed, user: person, email: "ada@example.com")
+
+      expect(address.confirm).to be(false)
+      expect(address.reload).not_to be_confirmed
+    end
   end
 end

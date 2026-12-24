@@ -2,7 +2,7 @@ require "rails_helper"
 
 describe "/auth/registrations" do
   let(:email) { "invited@example.com" }
-  let(:token) { Auth::InvitationToken.generate(email) }
+  let(:token) { Auth::RegistrationToken.generate(email, expires_in: 1.hour) }
 
   describe "GET /new" do
     let(:params) { {token:} }
@@ -32,7 +32,7 @@ describe "/auth/registrations" do
       params[:token] = "invalid"
 
       is_expected.to redirect_to("/auth/sign_in")
-      expect(flash[:alert]).to eq("The invitation link is not valid or has expired")
+      expect(flash[:alert]).to eq("This link is not valid or has expired. Enter your email to get a new one.")
     end
   end
 
@@ -51,6 +51,30 @@ describe "/auth/registrations" do
 
       expect { request }.not_to change(User, :count)
       is_expected.to have_http_status(:unprocessable_content)
+    end
+
+    specify "with a name too long for an email" do
+      form_params[:name] = "a" * (User::NAME_MAX_LENGTH + 1)
+
+      expect { request }.not_to change(User, :count)
+      is_expected.to have_http_status(:unprocessable_content)
+    end
+
+    it "does not mention an invitation that was revoked meanwhile" do
+      invitation = create(:invitation)
+      get "/join/#{invitation.code}"
+      invitation.revoke
+      request
+
+      expect(flash[:notice]).to eq("Welcome!")
+    end
+
+    it "keeps an invitation that the person opened before" do
+      get "/join/#{create(:invitation).code}"
+
+      is_expected.to redirect_to("/my/profile")
+      expect(flash[:notice]).to include("Connect GitHub")
+      expect(session[:invitation_code]).to be_present
     end
 
     specify "with invalid token" do

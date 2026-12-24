@@ -21,6 +21,12 @@ en:
               registration_closed: "Sign up with this account is not available. Ask an organizer for an invitation"
               invitation_for_another_login: "This invitation is for the GitHub account %{login}. Sign in to GitHub with it and open the link again"
               another_account_connected: "Your SF Ruby account is connected to another account of this provider"
+        auth/connection:
+          attributes:
+            base:
+              account_of_another_user: "This GitHub account belongs to another SF Ruby account. Sign out, and sign in with GitHub to use it"
+              another_account_connected: "Your SF Ruby account is connected to another GitHub account"
+              invitation_for_another_login: "The invitation you opened is for the GitHub account %{login}. To use it, sign in to GitHub with that account and open the invitation link again. To connect this account without the invitation, press Connect GitHub again"
         recruiting/registration_request:
           attributes:
             email:
@@ -107,7 +113,7 @@ en:
         saved: "Saved"
     emails:
       create:
-        sent: "We sent a link to %{email}. Open it in this browser to confirm the address"
+        sent: "We sent a link to %{email}. Open it in this browser to confirm the address."
         already_confirmed: "%{email} is confirmed already"
         too_many: "Too many addresses for now. Try again in an hour"
       destroy:
@@ -118,7 +124,7 @@ en:
         confirmed: "%{email} is confirmed"
     introductions:
       create:
-        requested: "Sent! An organizer reads it and writes to you"
+        requested: "Sent! An organizer reads it next"
         passed_on: "Sent! The recruiters of the company see it now"
         too_many: "%{count} requests a day is our limit. Try again tomorrow"
       destroy:
@@ -145,35 +151,42 @@ en:
       developer: "Developer Login"
       github: "GitHub"
     oauth_buttons:
-      sign_in_with: "Sign in with %{provider}"
+      sign_in_with: "Continue with %{provider}"
     sessions:
       new:
-        title: "Sign in"
-        subtitle: "Your SF Ruby account."
+        title: "Sign in or join"
+        subtitle: "New here? Use GitHub or your email, and we will create your free account. A member already? Use the ones you joined with."
         or: "or"
     magic_links:
       form:
         email: "Email"
         submit: "Email me a link"
         sending: "Sending…"
+      create:
+        too_many: "Too many links for now. Wait an hour, or use GitHub."
       sent:
         title: "Check your inbox"
-        body: "If that address has an account, a sign-in link is on its way."
+        body: "If we can write to that address, a link is on its way. Open it in this browser to sign in or to finish joining."
       show:
         invalid: "The sign-in link is not valid or has expired"
     registrations:
-      invalid: "The invitation link is not valid or has expired"
+      invalid: "This link is not valid or has expired. Enter your email to get a new one."
       registered: "An account with this email exists. Sign in to continue."
       new:
         title: "Welcome to %{app}!"
-        subtitle: "You are invited as %{email}. Tell us your name to finish."
+        subtitle: "You join as %{email}. Tell us your name to finish."
         name: "Name"
         submit: "Join"
       create:
-        welcome: "Welcome! You can connect a GitHub account to sign in later."
+        welcome: "Welcome!"
+        welcome_with_invitation: "Welcome! Connect GitHub on your profile to use your invitation."
     omniauth:
       create:
         failed: "Authentication failed: %{errors}"
+        connected: "GitHub is connected"
+      failure:
+        not_connected: "GitHub is not connected. Try again when you like"
+        not_signed_in: "GitHub did not sign you in. Try again, or use your email"
   application_mailer:
     check:
       subject: "Test email from %{app} [%{env}]"
@@ -196,7 +209,15 @@ en:
     requested:
       subject: "%{name} asks for an introduction to %{company}"
       title: "%{name} would like to meet %{company}"
-      link: "Introduce or decline"
+      recruiters_here: "%{company} has recruiters here. Pass the request on to them, or decline."
+      no_recruiters_here: "%{company} has no recruiters here. Introduce the two by email, or decline."
+      link: "Open the request"
+    passed_on_to_cabinet:
+      subject: "%{company} has your introduction"
+      title: "%{company} has your introduction"
+      greeting: "Hi %{name},"
+      body: "We passed your request about %{job} on to the recruiters of %{company}. They have your note and your profile, and they can write to you directly. Good luck!"
+      link: "See your introductions"
     introduction:
       subject: "%{name}, meet %{company}"
       title: "%{name}, meet %{company}"
@@ -282,6 +303,13 @@ en:
       title: "Confirm your address"
       body: "Someone asked to add this address to an SF Ruby account. If it was you, open the link in the browser where you are signed in. If not, ignore this email."
       link: "Confirm the address"
+    registration:
+      subject: "Finish joining %{app}"
+      title: "Welcome to %{app}!"
+      body: "Click the link below and tell us your name to create your account. The link is valid for %{minutes} minutes."
+      link: "Create my account"
+      member: "A member already? Then you joined with GitHub or another address: sign in with that one instead, so you do not get a second account."
+      ignore: "If you did not ask for this, ignore this email, and no account is created."
     invitation:
       subject: "You are invited to edit %{app}"
       title: "Welcome to %{app}!"

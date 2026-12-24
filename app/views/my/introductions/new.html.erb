@@ -46,7 +46,9 @@
 <div class="introduction-page container">
   <%= render "my/nav" %>
   <h1 class="text-page-title">Meet <%= @job.company.name %></h1>
-  <% if @job.company.cabinet_open? %>
+  <% if @job.company.cabinet_open? && !current_user.introduced_before? %>
+    <p class="hint text-body">An organizer of SF Ruby reads your request about <strong><%= @job.title %></strong> first, and then the recruiters of <%= @job.company.name %> see it. Once we have introduced you to one company, recruiters here see your requests at once.</p>
+  <% elsif @job.company.cabinet_open? %>
     <p class="hint text-body">The recruiters of <%= @job.company.name %> are here. They see your request about <strong><%= @job.title %></strong> at once.</p>
   <% else %>
     <p class="hint text-body">You ask, and an organizer of SF Ruby introduces you to someone at <%= @job.company.name %> about <strong><%= @job.title %></strong>.</p>
