@@ -3,9 +3,9 @@ class JobsController < ApplicationController
   include GuestCached
 
   REFUSED_CRAWLER = /meta-externalagent/i
-  FILTERS_OPEN_TO_CRAWLERS = [{}, {"level" => "entry"}].freeze
+  FILTERS_OPEN_TO_REFUSED_CRAWLER = [{}, {"level" => "entry"}].freeze
 
-  prepend_before_action :refuse_crawl, if: :crawl_of_filtered_board?
+  before_action :refuse_crawl, if: :crawl_of_filtered_board?
 
   def index
     jobs = Job.listed.newest_first.includes(company: {logo_attachment: {blob: {variant_records: {image_attachment: :blob}}}})
@@ -21,7 +21,7 @@ class JobsController < ApplicationController
 
   def crawl_of_filtered_board?
     request.user_agent.to_s.match?(REFUSED_CRAWLER) &&
-      FILTERS_OPEN_TO_CRAWLERS.exclude?(request.query_parameters.slice(*Job::Board::PARAMS))
+      FILTERS_OPEN_TO_REFUSED_CRAWLER.exclude?(request.query_parameters.slice(*Job::Board::PARAMS))
   end
 
   def refuse_crawl = head(:forbidden)

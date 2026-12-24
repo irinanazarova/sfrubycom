@@ -46,6 +46,19 @@ describe "/jobs" do
         end
       end
 
+      context "with a session", :signed_in do
+        it "refuses a filtered board before it reads the database" do
+          get "/jobs"
+          params[:geo] = "sf-bay"
+          queries = []
+
+          ActiveSupport::Notifications.subscribed(->(event) { queries << event.payload[:sql] }, "sql.active_record") { request }
+
+          expect(response).to have_http_status(:forbidden)
+          expect(queries).to be_empty
+        end
+      end
+
       specify "?level=entry" do
         params[:level] = "entry"
 
