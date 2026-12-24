@@ -71,7 +71,7 @@
     --color-sponsor-featured: var(--color-ruby-50);
     --color-tier-accent: var(--color-ruby-600);
     --color-tier-community: var(--color-indigo-500);
-    --color-tier-emerald: var(--color-grass-500);
+    --color-tier-emerald: var(--color-grass-700);
     --color-tier-muted: var(--color-dark-500);
     --color-disabled: var(--color-dark-400);
     --color-text-on-disabled: oklch(0% 0 0 / 0.6);
@@ -199,7 +199,7 @@
     --font-hero-tagline-weight: var(--font-weight-semibold);
     --font-pixel-cta-size: var(--text-xs);
     --font-pixel-cta-size-wide: var(--text-sm);
-    --font-pixel-cta-leading: var(--text-px-leading);
+    --font-pixel-cta-leading: var(--text-base-leading);
     --font-pixel-cta-weight: var(--font-weight-regular);
     --font-reading-size: var(--text-base);
     --font-reading-size-wide: var(--text-lg);
@@ -408,6 +408,7 @@
     --avatar-md: calc(var(--space) * 8);
     --avatar-lg: calc(var(--space) * 16);
     --sprite-slot: calc(var(--space) * 12);
+    --portrait-speaker: calc(var(--space) * 28);
     --media-card: calc(var(--space) * 40);
     --media-hero: calc(var(--space) * 100);
     --media-video-thumb: calc(var(--space) * 36);
@@ -435,7 +436,6 @@
     --sponsor-logo-tall: calc(var(--space) * 12);
     --sponsor-logo-tall-wide: calc(var(--space) * 20);
     --sponsor-logo-wide-max: calc(var(--space) * 64);
-    --sponsor-logo-roster: calc(var(--space) * 16);
     --island-min-width: calc(var(--space) * 26);
     --island-min-width-wide: calc(var(--space) * 32);
     --island-sprite-xl: calc(var(--space) * 16);

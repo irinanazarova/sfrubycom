@@ -72,7 +72,7 @@ requested ──pass on──▶ passed_on ──withdraw──▶ withdrawn
 - One open introduction per user and job (a unique index).
 - `Recruiter#active?` (not removed, with a confirmed address on a domain of the company) is the one rule for the cabinet, for passing on at once, and for the summary.
 - With no active recruiter at the company, an organizer passes the introduction on in Avo, and types the address of the company contact, which the introduction keeps. One email goes to the contact and the person together, at the address that the person chose. Or the organizer declines, and the person gets a kind email.
-- With an active recruiter, the introduction is passed on at once, to the cabinet, and is in the next summary.
+- With an active recruiter, the first introduction of a person waits for an organizer, because anyone can open an account. The organizer passes it on to the cabinet in Avo and the person gets an email, or declines. "Introduce by email" refuses a company with an active recruiter, because the recruiters would not see the person in their cabinet. Once one introduction of the person was passed on (`User#introduced_before?`), the next ones are passed on at once, to the cabinet, and are in the next summary.
 - An introduction that went out by email does not show up in the cabinet of a recruiter who comes later: the person did not agree to that. A requested one waits for the organizer, who can pass it on to the cabinet. When a company loses its last active recruiter, its new introductions go to the organizers again, and the organizers see the ones that wait in the cabinet.
 - When the job closes, a requested introduction stays with the organizer, who sees that the job is closed.
 - To withdraw ends the access of the company.

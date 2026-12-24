@@ -46,6 +46,8 @@ class User < ApplicationRecord
 
   def confirmed_addresses = [email, *emails.confirmed.pluck(:email)]
 
+  def introduced_before? = introductions.where.not(passed_on_at: nil).exists?
+
   def attended_gatherings
     [*gatherings_of(CheckIn), *gatherings_of(Hosting), *spoken_at_gatherings].uniq.sort_by(&:held_on).reverse
   end

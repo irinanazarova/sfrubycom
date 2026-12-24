@@ -74,6 +74,12 @@ describe "/my/jobs/:job_slug/introductions", :signed_in do
 
     it { is_expected.to have_http_status(:ok) }
 
+    context "when the company has a recruiter here" do
+      before { create(:recruiter, company: create(:company_domain, company: job.company).company) }
+
+      it { is_expected.to have_http_status(:ok) }
+    end
+
     context "without a profile" do
       let(:user) { create(:user) }
 
@@ -91,6 +97,27 @@ describe "/my/jobs/:job_slug/introductions", :signed_in do
       expect { request }.to change(user.introductions.requested.where(job:, shares_attendance: true), :count).by(1)
         .and have_enqueued_mail(IntroductionMailer, :requested)
       is_expected.to redirect_to("/my/introductions")
+    end
+
+    context "when the company has a recruiter here" do
+      before { create(:recruiter, company: create(:company_domain, company: job.company).company) }
+
+      it "keeps the first introduction of a person for an organizer" do
+        expect { request }.to change(user.introductions.requested, :count).by(1)
+          .and have_enqueued_mail(IntroductionMailer, :requested)
+      end
+
+      it "keeps the next one too while no organizer passed one on" do
+        create(:introduction, user:)
+
+        expect { request }.to change(user.introductions.requested, :count).by(1)
+      end
+
+      it "passes the introduction of a person who was introduced before on at once" do
+        create(:introduction, :passed_on, user:).withdraw
+
+        expect { request }.to change(job.company.candidates, :count).by(1).and not_have_enqueued_mail
+      end
     end
 
     it "refuses an address of someone else" do
