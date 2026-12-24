@@ -18,6 +18,7 @@
     section: Conference
     title: San Francisco Ruby Conference 2026
     description: "The 2026 conference archive: the three-day schedule with the talk videos, the speakers, the sponsors, and the crew."
+- path: /speakers-2026
 - path: /schedule-2025
 - path: /speakers-2025
 - path: /sponsors-2025

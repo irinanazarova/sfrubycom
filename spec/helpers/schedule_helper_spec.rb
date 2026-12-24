@@ -47,6 +47,15 @@ describe ScheduleHelper do
     end
   end
 
+  describe "#archived_talk_path" do
+    it "opens the sheet of the talk: by its slug in 2025, by its first speaker since 2026" do
+      speakers = %w[cj-avilla marco-roth].map { build(:talk_speaker, person: build(:person, slug: it)) }
+      panels = [2025, 2026].map { build(:talk, slug: "panel", event: nil, conference: build(:conference, year: it), speakers:) }
+
+      expect(panels.map { helper.archived_talk_path(it) }).to eq(["/schedule-2025#panel", "/2026?speaker=cj-avilla"])
+    end
+  end
+
   describe "#conference_time_range" do
     it "names the half of the day once when both ends share it" do
       expect(helper.conference_time_range(pacific.parse("2026-11-10 10:05"), pacific.parse("2026-11-10 11:55"), conference)).to eq("10:05-11:55 am")

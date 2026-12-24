@@ -162,7 +162,7 @@ Name a state and its attribute after the thing it is about (`editing_reply`, `ed
 
 **Links inside copy that a template keeps in a Ruby list.** A link that `link_to` or `tag` builds inside a Ruby expression (`safe_join`) is a ready string, so it has no scope attribute and no style. Write the text as an array of segments and render it with `shared/_segments` (`["See ", {link: "/sponsor-2027", href: sponsor_2027_path}, "."]`; also `{strong:}`, `{em:}`, `{aside:}`), which styles the link in its own scope.
 
-**Icons.** The `svg` helper (avo-icons, Tabler set) returns markup without the scope. `base.css` gives icons the size `1em` and the color `currentColor`. To size or color an icon, set `font-size` and `color` on a scoped element around it. A button sizes its icon (`--icon-sm`).
+**Icons.** The `svg` helper (avo-icons, Tabler set) returns markup without the scope. `base.css` gives icons the size `1em` and the color `currentColor`. To size or color an icon, set `font-size` and `color` on a scoped element around it. A button sizes its icon (`--icon-sm`). Next to pixel text, use a `pixel/` icon (`svg "pixel/play"`): it is drawn on the grid of the pixel font, as tall as a letter. A text character such as ▶ comes from another font and sits lower.
 
 **Company logos.** A company logo is its `:card` variant: `image_tag polymorphic_url(company.logo.variant(:card))` with the `width` and `height` of `logo_card_size(company)` (`CompaniesHelper`: the size of the variant, from the blob's metadata), so the page keeps its layout while the logos load. The CSS of the image sets `width: auto` and `height: auto` with its own `max-width` and `max-height`, so the attributes give the proportions and the CSS gives the size.
 

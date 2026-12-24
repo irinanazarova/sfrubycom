@@ -15,6 +15,11 @@ class ConferencePagesController < ApplicationController
     end
   end
 
+  def speakers_2026
+    @conference = Conference.find_by!(year: 2026)
+    @lineup = Conference::Lineup.new(@conference)
+  end
+
   def schedule_2025
     @conference = Conference.find_by!(year: 2025)
     @schedule = Conference::Schedule.new(@conference)

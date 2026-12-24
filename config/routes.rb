@@ -93,6 +93,7 @@ Rails.application.routes.draw do
   resources :videos, only: :index
   resources :news, only: :index
   get "2026", to: "conference_pages#conference_2026", as: :conference_2026
+  get "speakers-2026", to: "conference_pages#speakers_2026", as: :speakers_2026
   get "schedule-2025", to: "conference_pages#schedule_2025", as: :schedule_2025
   get "speakers-2025", to: "conference_pages#speakers_2025", as: :speakers_2025
   get "sponsors-2025", to: "sponsor_pages#sponsors_2025", as: :sponsors_2025
