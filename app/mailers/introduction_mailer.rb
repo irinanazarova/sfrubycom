@@ -17,6 +17,10 @@ class IntroductionMailer < ApplicationMailer
     mail(to: both, reply_to: both, subject: t(".subject", name: user.name, company: @introduction.company.name))
   end
 
+  def passed_on_to_cabinet
+    mail(to: user.email, subject: t(".subject", company: @introduction.company.name))
+  end
+
   def declined
     mail(to: user.email, reply_to: CommunityConfig.contact_email, subject: t(".subject", company: @introduction.company.name))
   end

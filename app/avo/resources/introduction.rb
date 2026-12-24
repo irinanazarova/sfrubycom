@@ -17,6 +17,7 @@ class Avo::Resources::Introduction < Avo::BaseResource
 
     def handle(query:, fields:, current_user:, **)
       return error("Select the requests of one company: they all go to the same contact") if query.map(&:company_id).uniq.many?
+      return error("#{query.first.company.name} has recruiters here. Pass the request on to the recruiters") if query.first&.company&.cabinet_open?
 
       query.each do |introduction|
         if introduction.pass_on_by_email(company_contact_email: fields[:company_contact_email])
@@ -31,11 +32,12 @@ class Avo::Resources::Introduction < Avo::BaseResource
 
   class PassOnToCabinetAction < Avo::BaseAction
     self.name = "Pass on to the recruiters"
-    self.message = "The recruiters of the company see the request in their cabinet, and in their next summary."
+    self.message = "The recruiters of the company see the request in their cabinet, and in their next summary. The person gets an email that says so."
 
     def handle(query:, **)
       query.each do |introduction|
         if introduction.pass_on_to_cabinet
+          IntroductionMailer.with(introduction:).passed_on_to_cabinet.deliver_later
           succeed "Passed on: #{introduction.user.name}"
         else
           reason = introduction.requested? ? "The company has no active recruiter" : "The request is #{introduction.status.humanize.downcase}"
@@ -72,6 +74,7 @@ class Avo::Resources::Introduction < Avo::BaseResource
     field :company, as: :belongs_to, readonly: true
     field :job_title, as: :text, readonly: true
     field(:job_state, as: :text, readonly: true, hide_on: :forms) { record.job&.listed? ? "On the board" : "Closed" }
+    field(:recruiters_here, as: :boolean, only_on: :show) { record.company.cabinet_open? }
     field :status, as: :text, readonly: true
     field :note, as: :textarea, readonly: true, hide_on: :index
     field :contact_email, as: :text, readonly: true, hide_on: :index, help: "The address the person chose for the company"

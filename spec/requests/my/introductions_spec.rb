@@ -116,8 +116,7 @@ describe "/my/jobs/:job_slug/introductions", :signed_in do
       it "passes the introduction of a person who was introduced before on at once" do
         create(:introduction, :passed_on, user:).withdraw
 
-        expect { request }.to change(job.company.candidates, :count).by(1)
-        expect { request }.not_to have_enqueued_mail
+        expect { request }.to change(job.company.candidates, :count).by(1).and not_have_enqueued_mail
       end
     end
 

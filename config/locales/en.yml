@@ -207,7 +207,15 @@ en:
     requested:
       subject: "%{name} asks for an introduction to %{company}"
       title: "%{name} would like to meet %{company}"
-      link: "Introduce or decline"
+      recruiters_here: "%{company} has recruiters here. Pass the request on to them, or decline."
+      no_recruiters_here: "%{company} has no recruiters here. Introduce the two by email, or decline."
+      link: "Open the request"
+    passed_on_to_cabinet:
+      subject: "%{company} has your introduction"
+      title: "%{company} has your introduction"
+      greeting: "Hi %{name},"
+      body: "We passed your request about %{job} on to the recruiters of %{company}. They have your note and your profile, and they write to you directly. Good luck!"
+      link: "See your introductions"
     introduction:
       subject: "%{name}, meet %{company}"
       title: "%{name}, meet %{company}"
