@@ -29,59 +29,68 @@
       text-align: center;
     }
 
-    .table-scroll {
-      position: relative;
-      overflow-x: auto;
+    .wall-panel {
+      padding: var(--padding-card);
+      background-color: var(--color-surface);
+
+      @media (width >= 40rem) {
+        padding: var(--padding-modal);
+      }
     }
 
     .packages {
-      width: 100%;
-      min-width: var(--width-content);
-      border: var(--border-thin) solid var(--color-border);
-      border-collapse: collapse;
+      display: grid;
+      gap: var(--gap-feed);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+
+      @media (width >= 40rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      @media (width >= 64rem) {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .package {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--gap-inline);
+      padding: var(--padding-card);
       background-color: var(--color-surface);
     }
 
-    .column-head {
-      padding: var(--padding-row-block) var(--padding-row-inline);
-      background-color: var(--color-surface-muted);
-      color: var(--color-text-muted);
-      text-align: start;
-    }
-
-    .cell {
-      padding: var(--padding-row-block) var(--padding-row-inline);
-      border-top: var(--border-thin) solid var(--color-border);
+    .package-name {
+      margin: 0;
       color: var(--color-text-strong);
-      text-align: start;
-      vertical-align: top;
-    }
-
-    .nowrap {
-      white-space: nowrap;
     }
 
     .status {
-      margin-inline-start: var(--gap-inline);
       padding: var(--padding-plate-block) var(--padding-badge-inline);
-      border-radius: var(--radius-lg);
-      background-color: var(--color-surface-muted);
-      color: var(--color-text-muted);
+    }
+
+    .price {
+      margin: 0;
+      color: var(--color-sponsor-accent);
     }
 
     .summary {
+      flex: 1;
       margin: 0;
+      color: var(--color-text-secondary);
+    }
+
+    .slots {
+      margin: 0;
+      color: var(--color-text-muted);
     }
 
     .benefits-toggle {
-      all: unset;
       margin-top: var(--gap-inline);
-      color: var(--color-sponsor-accent);
-      cursor: pointer;
-
-      &:focus-visible {
-        outline: var(--focus-ring-width) solid var(--color-brand);
-      }
+      padding: var(--padding-button-pixel-block) var(--padding-button-pixel-inline);
     }
 
     .cta {
@@ -120,51 +129,6 @@
       white-space: nowrap;
     }
 
-    .roster {
-      display: grid;
-      gap: var(--gap-feed);
-      max-width: var(--width-content);
-      margin: 0 auto;
-      padding: 0;
-      list-style: none;
-
-      @media (width >= 48rem) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    .sponsor {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: var(--gap-list);
-      height: 100%;
-      padding: var(--padding-modal);
-      background-color: var(--color-surface);
-    }
-
-    .open {
-      position: absolute;
-      inset: 0;
-
-      &:focus-visible {
-        outline: var(--focus-ring-width) solid var(--color-brand);
-        outline-offset: calc(var(--border-pixel) + var(--focus-ring-width));
-      }
-    }
-
-    .sponsor-tier {
-      color: var(--color-text-muted);
-    }
-
-    .sponsor-logo {
-      width: auto;
-      max-width: 100%;
-      height: var(--sponsor-logo-roster);
-      object-fit: contain;
-    }
-
     .benefit-list {
       display: flex;
       flex-direction: column;
@@ -193,44 +157,37 @@
   }
 </style>
 
-<%= render "shared/page_hero", title: "SF Ruby #{year} sponsors", lede: "The #{year} sponsorship is closed. You can sponsor the 2027 conference." %>
+<%= render layout: "shared/page_hero", locals: {title: "SF Ruby #{year} sponsors", lede: "Thank you to the companies behind the first San Francisco Ruby Conference."} do %>
+  <a href="<%= sponsor_2027_path(anchor: "tiers") %>" class="cta-action px-btn px-btn--gold px-font text-pixel-9 tap-press">Sponsor 2027</a>
+<% end %>
 
 <div class="page">
   <div class="column container">
-    <section aria-labelledby="tiers-title">
-      <h2 id="tiers-title" class="heading text-section-title">Sponsorship Tiers</h2>
-      <div class="table-scroll">
-        <table class="packages">
-          <thead>
-            <tr>
-              <th scope="col" class="column-head text-label">Tier</th>
-              <th scope="col" class="column-head text-label">Price</th>
-              <th scope="col" class="column-head text-label">Description</th>
-              <th scope="col" class="column-head text-label">Slots</th>
-            </tr>
-          </thead>
-          <tbody>
-            <% @packages.each do |package| %>
-              <tr>
-                <th scope="row" class="cell nowrap text-body">
-                  <%= [package.name, package.emoji].compact.join(" ") %>
-                  <span class="status text-meta"><%= package.sold_out? ? "Sold Out" : "Closed" %></span>
-                </th>
-                <td class="cell nowrap text-body"><%= package.price_usd ? number_to_currency(package.price_usd, precision: 0) : "Special" %></td>
-                <td class="cell text-body-sm">
-                  <p class="summary"><%= package.summary %></p>
-                  <button type="button" class="benefits-toggle" commandfor="<%= dom_id(package, :benefits) %>" command="show-modal">View benefits</button>
-                </td>
-                <td class="cell nowrap text-body-sm">
-                  <% if package.slots %>
-                    <%= package.slots_claimed %>/<%= package.slots %> claimed
-                  <% end %>
-                </td>
-              </tr>
+    <section class="wall-panel px-card" aria-labelledby="sponsors-title">
+      <h2 id="sponsors-title" class="heading centered text-section-title">SF Ruby <%= year %> was possible thanks to</h2>
+      <%= render "sponsor_tiers/wall", tiers: @tiers %>
+    </section>
+  </div>
+
+  <div class="column container">
+    <section aria-labelledby="packages-title">
+      <h2 id="packages-title" class="heading centered text-section-title"><%= year %> packages (closed)</h2>
+      <ul class="packages">
+        <% @packages.each do |package| %>
+          <li class="package px-card">
+            <% if package.sold_out? %>
+              <span class="status px-plate px-plate--ruby px-font text-pixel-8">Sold out</span>
             <% end %>
-          </tbody>
-        </table>
-      </div>
+            <h3 class="package-name text-card-title"><%= [package.name, package.emoji].compact.join(" ") %></h3>
+            <p class="price px-font text-pixel-title"><%= package.price_usd ? number_to_currency(package.price_usd, precision: 0) : "Special" %></p>
+            <p class="summary text-body-sm"><%= package.summary %></p>
+            <% if package.slots_claimed.to_i.positive? %>
+              <p class="slots text-meta"><%= package.slots_claimed %> of <%= package.slots %> claimed</p>
+            <% end %>
+            <button type="button" class="benefits-toggle px-btn px-btn--white px-font text-pixel-8" commandfor="<%= dom_id(package, :benefits) %>" command="show-modal">View benefits<span class="sr-only"> of <%= package.name %></span></button>
+          </li>
+        <% end %>
+      </ul>
     </section>
   </div>
 
@@ -243,35 +200,6 @@
       <div class="cta-actions">
         <%= link_to "See 2027 packages", sponsor_2027_path(anchor: "tiers"), class: "cta-action px-btn px-btn--gold px-font text-pixel-9 tap-press" %>
       </div>
-    </section>
-  </div>
-
-  <div class="column container">
-    <section aria-labelledby="confirmed-title">
-      <h2 id="confirmed-title" class="heading centered text-section-title">2025 sponsors</h2>
-      <ul class="roster">
-        <% @tiers.each do |tier| %>
-          <% tier.sponsorships.each do |sponsorship| %>
-            <% company = sponsorship.company %>
-            <li>
-              <div class="sponsor px-card">
-                <span class="sponsor-tier text-label"><%= tier.name %> Sponsor</span>
-                <% if company.logo.attached? %>
-                  <% logo_size = logo_card_size(company) %>
-                  <%= image_tag polymorphic_url(company.logo.variant(:card)), alt: "#{company.name} logo", class: "sponsor-logo", loading: "lazy", width: logo_size[:width], height: logo_size[:height] %>
-                <% else %>
-                  <span class="text-card-title"><%= company.name %></span>
-                <% end %>
-                <% if company.url.present? %>
-                  <%= link_to company.url, class: "open", target: "_blank", rel: "noopener noreferrer" do %>
-                    <span class="sr-only"><%= company.name %></span>
-                  <% end %>
-                <% end %>
-              </div>
-            </li>
-          <% end %>
-        <% end %>
-      </ul>
     </section>
   </div>
 </div>

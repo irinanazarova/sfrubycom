@@ -408,6 +408,7 @@
     --avatar-md: calc(var(--space) * 8);
     --avatar-lg: calc(var(--space) * 16);
     --sprite-slot: calc(var(--space) * 12);
+    --portrait-speaker: calc(var(--space) * 28);
     --media-card: calc(var(--space) * 40);
     --media-hero: calc(var(--space) * 100);
     --media-video-thumb: calc(var(--space) * 36);

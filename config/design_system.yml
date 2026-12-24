@@ -561,6 +561,7 @@ sizes:
         "--avatar-md": An avatar next to a reply
         "--avatar-lg": A large avatar (a profile)
         "--sprite-slot": The height of a speaker's pixel sprite beside a talk in the schedule
+        "--portrait-speaker": The side of the square portrait on a speaker card
     media:
       title: Media
       tokens:

@@ -5,10 +5,12 @@
     .heading {
       margin: 0 0 var(--gap-section);
       color: var(--color-text-strong);
+      text-align: center;
     }
 
     .grid {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--gap-feed);
       margin: 0;
       padding: 0;
@@ -29,7 +31,7 @@
   }
 </style>
 
-<h2 id="speakers-title" class="heading text-section-title">All Speakers</h2>
+<h2 id="speakers-title" class="heading px-font text-pixel-title">All speakers</h2>
 <ul class="grid">
   <%= render partial: "conference/lineups/entry", collection: entries, as: :entry, locals: {look:} %>
 </ul>

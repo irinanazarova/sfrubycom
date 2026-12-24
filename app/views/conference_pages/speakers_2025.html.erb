@@ -6,12 +6,6 @@
 
 <style scoped>
   @layer components {
-    .lede-link {
-      color: inherit;
-      text-decoration: underline;
-      text-underline-offset: var(--offset-underline);
-    }
-
     .action {
       gap: var(--gap-inline);
       padding: var(--padding-button-pixel-block) var(--padding-button-pixel-inline);
@@ -40,21 +34,24 @@
       color: var(--color-text-secondary);
     }
 
+    .hero-actions,
     .actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: var(--gap-actions);
+    }
+
+    .actions {
       margin-top: var(--gap-hero-slot);
     }
   }
 </style>
 
-<%= render layout: "shared/page_hero", locals: {title: "Speakers", label: "San Francisco Ruby Conference 2025", next_color: "page"} do %>
-  <p class="text-hero-lede">The 2025 lineup, kept as an archive. Their talks are on <a href="<%= videos_path %>" class="lede-link">video</a>.</p>
-  <div class="actions">
-    <a href="<%= schedule_2025_path %>" class="action px-btn px-btn--gold px-font text-pixel-10 tap-press">2025 schedule</a>
-    <a href="<%= speakers_2026_path %>" class="action px-btn px-btn--white px-font text-pixel-10 tap-press">See the 2026 speakers <%= svg "ph/arrow-right-light" %></a>
+<%= render layout: "shared/page_hero", locals: {title: "Speakers 2025", label: "#{conference_dates(@conference)} · #{@conference.venue}", lede: "The 2025 lineup, kept as an archive. Open a talk for the abstract and the video.", next_color: "page"} do %>
+  <div class="hero-actions">
+    <a href="<%= schedule_2025_path %>" class="action px-btn px-btn--gold px-font text-pixel-9 tap-press">2025 schedule</a>
+    <a href="<%= speakers_2026_path %>" class="action px-btn px-btn--white px-font text-pixel-9 tap-press">2026 speakers</a>
   </div>
 <% end %>
 

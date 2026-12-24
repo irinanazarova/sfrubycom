@@ -102,7 +102,7 @@ describe "/schedule-2025" do
 
       populate do |n|
         create_list(:schedule_block, n, :with_talk, conference:, track: "main").each do |block|
-          create(:talk_speaker, :with_sprite, talk: block.talks.first, person: create(:person, :with_photo))
+          create_list(:talk_speaker, 2, talk: block.talks.first).each { it.update!(person: create(:person, :with_photo)) }
         end
       end
 
