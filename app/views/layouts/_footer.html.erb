@@ -34,12 +34,12 @@
       }
 
       @media (width >= 64rem) {
-        grid-template-columns: repeat(5, 1fr);
+        grid-template-columns: repeat(6, 1fr);
       }
     }
 
     .about {
-      @media (width >= 64rem) {
+      @media (width >= 48rem) {
         grid-column: span 2;
       }
     }
@@ -179,9 +179,10 @@
       </div>
 
       <% {
-        "Discover" => [["2026 conference", "/2026"], ["Startups", "/startups"], ["Videos", "/videos"], ["Jobs", "/jobs"], ["Photos", "/photos"]],
+        "Discover" => [["Startups", "/startups"], ["Videos", "/videos"], ["Jobs", "/jobs"], ["Photos", "/photos"]],
         "Community" => [["Join Slack", CommunityConfig.slack_url, true], ["Meetups", CommunityConfig.luma_url, true], ["Submit a Talk", CommunityConfig.talk_form_url, true], ["Host a Meetup", "/host"], ["Blog", "/blog"]],
-        "About" => [["About SF Ruby", "/about"], ["Scholarship Program", "/scholarship"], ["Sponsor 2027", "/sponsor-2027"], ["Code of Conduct", "/cc"], ["Contact", "/contact"], ["Privacy", "/privacy"]]
+        "About" => [["About SF Ruby", "/about"], ["Scholarship Program", "/scholarship"], ["Sponsor 2027", "/sponsor-2027"], ["Code of Conduct", "/cc"], ["Contact", "/contact"], ["Privacy", "/privacy"]],
+        "Past conferences" => [["2026 schedule", "/2026"], ["2026 speakers", "/speakers-2026"], ["2026 sponsors", "/sponsor-2026"], ["2025 schedule", "/schedule-2025"], ["2025 speakers", "/speakers-2025"], ["2025 sponsors", "/sponsors-2025"]]
       }.each do |title, links| %>
         <div>
           <h2 class="heading px-font text-pixel-10"><%= title %></h2>

@@ -57,6 +57,20 @@ describe "Conference pages" do
     expect(page).to have_css("#day2", visible: true)
   end
 
+  it "leads from the footer to a 2026 speaker and their talk" do
+    visit "/2026"
+    within("footer") { click_on "2026 speakers" }
+
+    within("#speaker-grace-hopper") do
+      expect(page).to have_text("Engineer")
+      click_on "Machine trust"
+    end
+
+    within("dialog#speaker-grace-hopper[open]") do
+      expect(page).to have_text("Why machine trust matters.")
+    end
+  end
+
   it "opens a 2025 talk from its link, on its day" do
     archive = create(:conference, year: 2025, starts_on: Date.new(2025, 11, 19), ends_on: Date.new(2025, 11, 20))
     create(:conference_day, conference: archive)

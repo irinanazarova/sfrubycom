@@ -30,6 +30,14 @@ module ScheduleHelper
 
   def talk_sheet_deep_link(talk, sheet_per:) = sheet_by_speaker?(talk, sheet_per) ? "speaker=#{talk.speakers.first.person.slug}" : "##{talk.slug}"
 
+  def archived_talk_path(talk)
+    if talk.conference.year == 2025
+      schedule_2025_path(anchor: talk.slug)
+    else
+      conference_2026_path(speaker: talk.speakers.first.person.slug)
+    end
+  end
+
   private
 
   def sheet_by_speaker?(talk, sheet_per) = sheet_per == :speaker && talk.speakers.first.present?

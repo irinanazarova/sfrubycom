@@ -147,3 +147,38 @@ describe "/speakers-2025" do
     end
   end
 end
+
+describe "/speakers-2026" do
+  describe "GET /" do
+    let(:request) { get "/speakers-2026" }
+
+    it "is not found before the 2026 conference exists" do
+      is_expected.to have_http_status(:not_found)
+    end
+
+    context "with the 2026 conference" do
+      let_it_be(:conference) { create(:conference, year: 2026) }
+
+      before_all do
+        create(:schedule_block, :with_talk, conference:)
+        create(:talk_speaker, talk: create(:talk, event: nil, conference:), person: create(:person, :with_photo))
+      end
+
+      it { is_expected.to have_http_status(:ok) }
+    end
+
+    context "N+1", :n_plus_one do
+      let_it_be(:conference) { create(:conference, year: 2026) }
+
+      populate do |n|
+        create_list(:schedule_block, n, :with_talk, conference:).each do |block|
+          create(:talk_speaker, :with_sprite, talk: block.talks.first, company: create(:company), person: create(:person, :with_photo))
+        end
+      end
+
+      specify do
+        expect { get "/speakers-2026" }.to perform_constant_number_of_queries
+      end
+    end
+  end
+end

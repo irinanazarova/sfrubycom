@@ -1,4 +1,4 @@
-<%# locals: (entry:) -%>
+<%# locals: (entry:, look:) -%>
 
 <style scoped>
   @layer components {
@@ -38,6 +38,15 @@
           filter: none;
         }
       }
+    }
+
+    .sprite {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      object-position: bottom;
+      image-rendering: pixelated;
     }
 
     .body {
@@ -96,6 +105,7 @@
 </style>
 
 <% person = entry.person %>
+<% sprite = (entry.sprite if look == "pixel") %>
 
 <li id="speaker-<%= person.slug %>" class="entry px-card">
   <% if entry.keynote? %>
@@ -103,8 +113,10 @@
   <% elsif entry.startup_demo? %>
     <span class="badge px-plate px-plate--gold px-font text-pixel-8">Startup Demo</span>
   <% end %>
-  <div class="portrait">
-    <% if person.photo.attached? %>
+  <div class="portrait <%= "px-dither-sky" if sprite %>">
+    <% if sprite %>
+      <%= image_tag polymorphic_url(sprite), class: "sprite", alt: "#{person.name}, pixel character", loading: "lazy" %>
+    <% elsif person.photo.attached? %>
       <%= image_tag polymorphic_url(person.photo.variant(:portrait)), class: "photo", alt: "Photo of #{person.name}", loading: "lazy" %>
     <% end %>
   </div>
@@ -123,7 +135,7 @@
       <% entry.talks.each do |talk| %>
         <li class="text-body-sm">
           <% if talk.schedule_slot %>
-            <a href="<%= schedule_2025_path(anchor: talk.slug) %>" class="talk-link"><%= talk.display_title %></a>
+            <a href="<%= archived_talk_path(talk) %>" class="talk-link"><%= talk.display_title %></a>
           <% else %>
             <%= talk.display_title %>
           <% end %>
