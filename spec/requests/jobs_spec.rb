@@ -31,6 +31,60 @@ describe "/jobs" do
       end
     end
 
+    context "with the AI crawler of Meta" do
+      let(:user_agent) { "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36 (compatible; meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler))" }
+      let(:path) { "/jobs" }
+      let(:request) { get path, params:, headers: {"User-Agent" => user_agent} }
+
+      it { is_expected.to have_http_status(:ok) }
+
+      Job::Board::PARAMS.each do |param|
+        specify "?#{param}=" do
+          params[param] = "remote"
+
+          is_expected.to have_http_status(:forbidden)
+        end
+      end
+
+      specify "?level=entry" do
+        params[:level] = "entry"
+
+        is_expected.to have_http_status(:ok)
+      end
+
+      specify "?level=entry&utm_source=slack" do
+        params.merge!(level: "entry", utm_source: "slack")
+
+        is_expected.to have_http_status(:ok)
+      end
+
+      specify "?level=entry&geo=sf-bay" do
+        params.merge!(level: "entry", geo: "sf-bay")
+
+        is_expected.to have_http_status(:forbidden)
+      end
+
+      context "with the Markdown twin" do
+        let(:path) { "/jobs.md" }
+
+        specify "?geo=sf-bay" do
+          params[:geo] = "sf-bay"
+
+          is_expected.to have_http_status(:forbidden)
+        end
+      end
+
+      context "with the crawler of Facebook link previews" do
+        let(:user_agent) { "facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)" }
+
+        specify "?geo=sf-bay" do
+          params[:geo] = "sf-bay"
+
+          is_expected.to have_http_status(:ok)
+        end
+      end
+    end
+
     context "with jobs" do
       before do
         create(:job, company: create(:company, :with_logo, industry: "Fintech", growth_stage: "growth"))
