@@ -1,5 +1,6 @@
 class JobsController < ApplicationController
   include VisitCounted
+  include GuestCached
 
   def index
     jobs = Job.listed.newest_first.includes(company: {logo_attachment: {blob: {variant_records: {image_attachment: :blob}}}})

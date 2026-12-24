@@ -1,4 +1,6 @@
 class SponsorPagesController < ApplicationController
+  include GuestCached
+
   def sponsors_2025
     @conference = Conference.find_by!(year: 2025)
     @packages = @conference.sponsor_packages
