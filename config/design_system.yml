@@ -560,7 +560,7 @@ sizes:
         "--avatar-sm": An avatar next to a comment or in a list
         "--avatar-md": An avatar next to a reply
         "--avatar-lg": A large avatar (a profile)
-        "--sprite-slot": The height of a speaker's pixel sprite beside a talk in the schedule
+        "--sprite-slot": The height of a speaker's pixel sprite or photo beside a talk in the schedule
         "--portrait-speaker": The side of the square portrait on a speaker card
     media:
       title: Media
@@ -602,7 +602,6 @@ sizes:
         "--sponsor-logo-tall-wide": The same, on wide screens
         "--sponsor-logo-wide-max": 'The widest a wide logo (a mark and two words on one
           line) gets, so it does not dwarf its row'
-        "--sponsor-logo-roster": The height of a logo in the list of a past conference's sponsors
         "--ticker-logo": The height of a sponsor logo in the ticker under the home page hero
         "--ticker-logo-wide": The same, on wide screens
         "--ticker-logo-organizer": The height of an organizer's logo in the ticker, a step larger than a sponsor's
@@ -679,7 +678,7 @@ layout:
         "--width-playlist": The width of the playlist column beside the player on /videos
         "--width-schedule-time": The time column of a break row in a conference schedule
         "--width-schedule-slot-time": The time column of a talk inside a schedule block
-        "--width-schedule-aside": The conversation group beside a talks block in the 2026 schedule
+        "--width-schedule-aside": The conversation group beside a talks block in the schedule, and the narrowest column of its startup demos
         "--width-filters": The filter column beside a list on wide screens (the job board)
         "--width-tooltip": A tooltip
         "--width-dropdown": A dropdown panel or a toast (notifications, flash messages)

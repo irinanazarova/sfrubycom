@@ -8,5 +8,5 @@
   }
 </style>
 
-<% plate = {"main" => "px-plate--gold", "workshop" => "px-plate--orange"}[track] %>
+<% plate = {"main" => "px-plate--gold", "blackbox" => nil, "workshop" => "px-plate--orange"}.fetch(track) %>
 <span class="track px-plate <%= plate %> px-font text-pixel-8"><%= t(track, scope: "schedule.tracks") %></span>

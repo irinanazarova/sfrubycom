@@ -120,9 +120,14 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
   end
 
   def build_conference_talk(speaker:, title:, company: nil, kind: "talk", **speaker_attributes)
-    person = Person.new(name: speaker, slug: speaker.parameterize, socials: speaker_attributes.delete(:socials).to_a)
+    person = Person.new(name: speaker, slug: speaker.parameterize, socials: speaker_attributes.delete(:socials).to_a, photo: speaker_attributes.delete(:photo))
     Talk.new(slug: "2026-#{person.slug}", title:, kind:, cfp_abstract: speaker_attributes.delete(:abstract),
       speakers: [Talk::Speaker.new(person:, company: company && Company.new(name: company, url: "https://#{company.parameterize}.example.com"), **speaker_attributes)])
+  end
+
+  def sample_sprite
+    ActiveStorage::Blob.find_by(filename: "sample-sprite.png") ||
+      ActiveStorage::Blob.create_and_upload!(io: Rails.public_path.join("logo8bit-mascot.png").open, filename: "sample-sprite.png")
   end
 
   def build_schedule_block(kind:, starts: "10:05", ends: "11:55", talks: [], group: nil, conference: build_conference_2026, **attributes)

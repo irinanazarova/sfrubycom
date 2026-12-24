@@ -25,12 +25,5 @@ module Conference::Lineups
       render_with(entry: Conference::Lineup::Entry.new(person: talk.speakers.first.person, appearances: talk.speakers), look: "pixel")
     end
     # @!endgroup
-
-    private
-
-    def sample_sprite
-      ActiveStorage::Blob.find_by(filename: "sample-sprite.png") ||
-        ActiveStorage::Blob.create_and_upload!(io: Rails.public_path.join("logo8bit-mascot.png").open, filename: "sample-sprite.png")
-    end
   end
 end

@@ -92,4 +92,20 @@ describe "Conference pages" do
     expect(page).to have_no_css("dialog[open]")
     expect(page).to have_current_path(%r{/schedule-2025\z}, url: true)
   end
+
+  it "shows the photo of each speaker beside a talk with no pixel sprite" do
+    archive = create(:conference, year: 2025, starts_on: Date.new(2025, 11, 19), ends_on: Date.new(2025, 11, 20))
+    create(:conference_day, conference: archive, date: archive.starts_on)
+    block = create(:schedule_block, conference: archive, track: "main", starts_at: ActiveSupport::TimeZone[archive.time_zone].parse("2025-11-19 9:00"))
+    photographed = create(:talk, event: nil, conference: archive, title: "Derailing Our Application")
+    create_list(:talk_speaker, 2, talk: photographed).each { it.update!(person: create(:person, :with_photo)) }
+    drawn = create(:talk, event: nil, conference: archive, title: "Play with your code")
+    create(:talk_speaker, :with_sprite, talk: drawn, person: create(:person, :with_photo))
+    [photographed, drawn].each_with_index { |talk, position| create(:schedule_block_slot, schedule_block: block, talk:, position:) }
+
+    visit "/schedule-2025"
+
+    within("li li", text: "Derailing Our Application") { expect(page).to have_css("img", count: 2) }
+    within("li li", text: "Play with your code") { expect(page).to have_css("img", count: 1) }
+  end
 end
