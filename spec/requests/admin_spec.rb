@@ -81,11 +81,43 @@ end
 
 describe "/admin sidebar", :signed_in do
   let(:user) { create(:user, :admin) }
+  let(:menu) { Nokogiri::HTML(response.body).at(".avo-sidebar") }
+  let(:to_dos) { menu.at(".sidebar-section").css("a").to_h { [it.text.squish, it["href"]] } }
+  let(:request) { get "/admin/resources/users" }
 
   it "links the meetup recordings" do
-    get "/admin/resources/users"
+    request
 
     expect(response.body).to include('href="/admin/recordings"')
+  end
+
+  it "has every resource and every page of the admin once" do
+    request
+    resources = Avo::BaseResource.descendants.select(&:visible_on_sidebar).map(&:route_key)
+    pages = Rails.root.glob("app/views/avo/sidebar/items/_*.html.erb").map { it.basename(".html.erb").to_s.delete_prefix("_") }
+
+    expect(AdminMenu.groups.flat_map(&:items)).to match_array(resources + pages)
+  end
+
+  it "says when nothing waits for an organizer" do
+    request
+
+    expect(to_dos).to be_empty
+    expect(menu.text).to include("Nothing waits for you")
+  end
+
+  it "counts what waits for an organizer, and opens only that" do
+    waiting = create(:job, :proposed_by_scan, title: "Waiting Role")
+    create(:job, title: "Live Role")
+    create(:introduction)
+    create(:feedback)
+    request
+
+    expect(to_dos.keys).to eq(["Jobs to review (1)", "Introductions to pass on (1)", "Unread feedback (1)"])
+
+    get to_dos.fetch("Jobs to review (1)")
+    expect(response.body).to include(waiting.title)
+    expect(response.body).not_to include("Live Role")
   end
 end
 

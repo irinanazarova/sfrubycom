@@ -36,7 +36,7 @@ The app follows layered architecture (see *Layered Design for Ruby on Rails Appl
 
 | Layer | Folders |
 |---|---|
-| Presentation | `app/controllers`, `app/helpers`, `app/avo` |
+| Presentation | `app/controllers`, `app/helpers`, `app/avo`, `app/components` |
 | Application | `app/agents`, `app/forms`, `app/jobs`, `app/mailers`, `app/notifiers`, `app/policies` |
 | Domain | `app/models`, `config/configs` |
 | Infrastructure | `app/lib` |
@@ -152,7 +152,7 @@ The app follows layered architecture (see *Layered Design for Ruby on Rails Appl
 
 **Emails.** Mailer templates are in `app/views/mailers/`, styled by `email.css` (values from the design tokens, inlined at delivery). Read `app/views/mailers/email.css.spec.md` before you change them.
 
-**Admin.** The admin panel is Avo at `/admin`: companies and users (invite).
+**Admin.** The admin panel is Avo at `/admin`: companies and users (invite). The menu is grouped by task, the most frequent and important first: `config/admin_menu.yml` lists the groups (`AdminMenu`), and a group with `folded: true` starts closed. An item is the URL name of an Avo resource (`job_boards`) or a page of `app/views/avo/sidebar/items/`. Add a new resource to a group there, or it is not in the menu (a spec checks it). Above the groups, "To do" counts what waits for an organizer (jobs to review, introductions to pass on, unread feedback) and opens only that. `Avo::SidebarComponent` in `app/components/avo/` replaces the component of the same name in the Avo gem, since the menu editor of Avo is a paid add-on: compare the two when you update Avo.
 
 **Agent API and CLI.** Agents edit the site data with `bin/sfruby`, a command-line client of the JSON API at `/api` (plain Ruby, no Rails or bundler, so it runs from any checkout). `bin/sfruby schema` lists each resource with its key (a slug, a year or the id), its actions and its attributes: the type, whether it is writable, whether it is required, and the allowed values. `list`, `show`, `create` and `update` read and write records; `history` shows the changes made through the API. Every request carries an API token (`ApiToken`): an organizer issues one in Avo (API tokens, "Issue API token", shown once) or with `bin/rails 'api_tokens:issue[email,name]'`, and revokes it there. A token works while it is not revoked and its user is an organizer; the database keeps only its SHA-256 digest. Every write through the API is saved with `Revisable#save_with_revision`, which records the changeset and the token in a `Revision` (in Avo: Revisions), so an organizer can see who changed what and change it back by hand. The revision is part of the save, so `save_with_revision` is a model method and not a form; an API write that changes two records would be a form that calls it for each. A record's revisions stay after the record is deleted. A resource is an `Api::RecordsController` subclass that names its model, its key and its writable attributes (a JSON column takes a list: `chips='["Backend","Hotwire"]'`); an attribute that is not writable, such as an event's name that Luma owns, is refused with 422. The API cannot delete. To edit a model through the API, include `Revisable` in it, add its controller and its route.
 

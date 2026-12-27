@@ -1,6 +1,6 @@
 Avo.configure do |config|
   config.root_path = "/admin"
-  config.home_path = "/admin/resources/users"
+  config.home_path = "/admin/resources/jobs"
 
   config.current_user_method = :current_user
   config.sign_out_path_name = :auth_sign_out_path
