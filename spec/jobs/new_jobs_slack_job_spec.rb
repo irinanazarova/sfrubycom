@@ -18,7 +18,7 @@ describe NewJobsSlackJob do
         expect(text).to include("Rails Engineer")
         expect(text).not_to include("Closed Role")
       end
-      expect(BotRun.sole.comment).to eq("Posted: #{live.company.name}: Rails Engineer")
+      expect(BotRun.sole.comment).to eq("Announced: #{live.company.name}: Rails Engineer")
     end
 
     it "tries again when Slack refuses the post" do

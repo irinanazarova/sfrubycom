@@ -15,7 +15,7 @@ class JobReviewJob < ApplicationJob
   end
 
   def perform(job)
-    posting = "#{job.company.name}: #{job.title}"
+    posting = "#{job.company&.name}: #{job.title}"
     return self.run_comment = "#{posting}. Skipped: the review is off or the job needs none" unless JobBoardConfig.review? && job.awaiting_review?
 
     self.run_comment = posting
@@ -28,7 +28,7 @@ class JobReviewJob < ApplicationJob
 
   def outcome(job)
     return "No suggestion saved: an organizer decided meanwhile" unless job.pending_review?
-    return "No suggestion: the board did not answer or the posting has no text" unless job.suggested_decision?
+    return "No suggestion: the posting could not be read from its board" unless job.suggested_decision?
 
     "Suggests to #{job.suggested_decision}: #{job.suggested_reason}"
   end

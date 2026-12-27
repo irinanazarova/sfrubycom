@@ -10,7 +10,7 @@ class JobBoardScanJob < ApplicationJob
     closed_links = Job::LinkCheck.new.call
     self.run_comment = [
       "New jobs proposed: #{scan.proposed.size}",
-      "Postings gone: #{scan.gone.size + closed_links.size}",
+      "Live jobs whose posting is gone: #{scan.gone.size + closed_links.size}",
       "Waiting for approval: #{Job.pending_review.count}",
       ("No answer from #{scan.failed_boards.map(&:url).join(", ")}" if scan.failed_boards.any?)
     ].compact.join(". ")
