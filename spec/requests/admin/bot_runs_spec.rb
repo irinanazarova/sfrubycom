@@ -11,6 +11,25 @@ describe "/admin/resources/bot_runs", :signed_in do
 
     it { is_expected.to have_http_status(:ok) }
 
+    it "lists the newest run first, and shortens a long error" do
+      newer = create(:bot_run, status: "failed", error: "Timeout #{"x" * 500}", created_at: 1.minute.from_now)
+      request
+      row_ids = Nokogiri::HTML(response.body).css("tr[data-record-id]").pluck("data-record-id")
+
+      expect(row_ids).to eq([newer.id, run.id].map(&:to_s))
+      expect(response.body).not_to include("x" * 200)
+    end
+
+    it "filters by the bot and by the status" do
+      other = create(:bot_run, bot: "job_review")
+      {Avo::Resources::BotRun::BotFilter => "job_review", Avo::Resources::BotRun::StatusFilter => "running"}.each do |filter, value|
+        get "/admin/resources/bot_runs", params: {encoded_filters: Avo::Filters::BaseFilter.encode_filters({filter.to_s => value})}
+        row_ids = Nokogiri::HTML(response.body).css("tr[data-record-id]").map { it["data-record-id"] }
+
+        expect(row_ids).to eq([other.id.to_s])
+      end
+    end
+
     context "as an engineer" do
       let(:user) { create(:user) }
 

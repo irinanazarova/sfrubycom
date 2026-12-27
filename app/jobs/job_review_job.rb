@@ -27,6 +27,7 @@ class JobReviewJob < ApplicationJob
   private
 
   def outcome(job)
+    return "No suggestion saved: an organizer decided meanwhile" unless job.pending_review?
     return "No suggestion: the board did not answer or the posting has no text" unless job.suggested_decision?
 
     "Suggests to #{job.suggested_decision}: #{job.suggested_reason}"

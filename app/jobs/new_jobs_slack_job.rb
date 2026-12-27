@@ -7,8 +7,11 @@ class NewJobsSlackJob < ApplicationJob
   def perform(job_ids)
     jobs = Job.listed.includes(:company).where(id: job_ids).order(:id).to_a
     return self.run_comment = "Nothing posted: none of the approved jobs is on the board anymore" if jobs.empty?
+    return self.run_comment = "Nothing posted: the Slack webhook is not set" unless NewJobsNotifier.deliverable?(jobs)
 
-    self.run_comment = jobs.map { "#{it.company.name}: #{it.title}" }.join("; ")
+    roles = jobs.map { "#{it.company.name}: #{it.title}" }.join("; ")
+    self.run_comment = "To post: #{roles}"
     NewJobsNotifier.new(jobs).deliver
+    self.run_comment = "Posted: #{roles}"
   end
 end

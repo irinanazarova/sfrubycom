@@ -60,6 +60,14 @@ describe JobReviewJob do
       expect(BotRun.sole.comment).to eq("#{job.company.name}: #{job.title}. Suggests to approve: Rails, San Francisco")
     end
 
+    it "logs that an organizer decided during the review" do
+      allow(JobReviewAgent).to receive(:review!) { it.archive!(reason: "Reposted") }
+
+      described_class.perform_now(job)
+
+      expect(BotRun.sole.comment).to include("an organizer decided meanwhile")
+    end
+
     it "logs that a review ended with no suggestion" do
       described_class.perform_now(job)
 
