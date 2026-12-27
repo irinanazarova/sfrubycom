@@ -1,6 +1,9 @@
 Avo.configure do |config|
   config.root_path = "/admin"
-  config.home_path = "/admin/resources/jobs"
+  config.home_path = -> do
+    waiting = Job.pending_review.any? ? Avo::Resources::Job::StatusFilter.link_params("pending_review") : {}
+    avo.resources_jobs_path(**waiting)
+  end
 
   config.current_user_method = :current_user
   config.sign_out_path_name = :auth_sign_out_path

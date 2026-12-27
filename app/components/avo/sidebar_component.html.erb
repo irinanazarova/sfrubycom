@@ -21,12 +21,12 @@
         </div>
 
         <% AdminMenu.groups.each do |group| %>
-          <div class="sidebar-section" data-controller="menu" data-menu-target="self" data-menu-key-param="admin_menu.<%= group.key %>" data-menu-default-collapsed-state="<%= group.folded ? "collapsed" : "expanded" %>">
-            <%= render Avo::Sidebar::HeadingComponent.new title: group.name, icon: "tabler/outline/#{group.icon}", collapsable: true, collapsed: group.folded %>
-            <%= content_tag :div, class: "sidebar-section__items", hidden: group.folded, data: {menu_target: "items"} do %>
+          <div class="sidebar-section" data-controller="menu" data-menu-target="self" data-menu-key-param="admin_menu.<%= group.key %>" data-menu-default-collapsed-state="<%= folded?(group) ? "collapsed" : "expanded" %>">
+            <%= render Avo::Sidebar::HeadingComponent.new title: group.name, icon: "tabler/outline/#{group.icon}", collapsable: true, collapsed: folded?(group) %>
+            <%= content_tag :div, class: "sidebar-section__items", hidden: folded?(group), data: {menu_target: "items"} do %>
               <% group.items.each do |item| %>
                 <% if (resource = resources_by_key[item]) %>
-                  <%= render Avo::Sidebar::LinkComponent.new label: resource.navigation_label, path: helpers.resources_path(resource:), icon: resource.icon %>
+                  <%= render Avo::Sidebar::LinkComponent.new label: resource.navigation_label, path: helpers.resources_path(resource:), icon: resource.icon, active: on_to_do? ? false : :inclusive %>
                 <% else %>
                   <%= render partial: "/avo/sidebar/items/#{item}" %>
                 <% end %>

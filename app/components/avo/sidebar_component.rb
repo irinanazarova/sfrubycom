@@ -7,12 +7,19 @@ class Avo::SidebarComponent < Avo::BaseComponent
   prop :for_mobile, default: false
 
   def to_dos
-    [
-      ToDo.new(name: "Jobs to review", count: ::Job.pending_review.count, path: filtered_path(Avo::Resources::Job::StatusFilter, "pending_review", :resources_jobs_path), icon: "briefcase"),
-      ToDo.new(name: "Introductions to pass on", count: ::Introduction.requested.count, path: filtered_path(Avo::Resources::Introduction::StatusFilter, "requested", :resources_introductions_path), icon: "users-plus"),
-      ToDo.new(name: "Unread feedback", count: ::Feedback.unread.count, path: helpers.main_app.product_review_path, icon: "message-circle")
+    @to_dos ||= [
+      ToDo.new(name: "Jobs to review", count: ::Job.pending_review.count, icon: "briefcase",
+        path: helpers.avo.resources_jobs_path(**Avo::Resources::Job::StatusFilter.link_params("pending_review"))),
+      ToDo.new(name: "Introductions to pass on", count: ::Introduction.requested.count, icon: "users-plus",
+        path: helpers.avo.resources_introductions_path(**Avo::Resources::Introduction::StatusFilter.link_params("requested"))),
+      ToDo.new(name: "Unread feedback", count: ::Feedback.unread.count, icon: "message-circle",
+        path: helpers.avo.resources_feedbacks_path(**Avo::Resources::Feedback::ReadFilter.link_params("unread")))
     ].select { it.count.positive? }
   end
+
+  def on_to_do? = to_dos.any? { it.path == request.fullpath }
+
+  def folded?(group) = group.folded && group.items.none? { current?(it) }
 
   def resources_by_key = @resources_by_key ||= Avo.resource_manager.resources_for_navigation(helpers._current_user).index_by(&:route_key)
 
@@ -20,5 +27,9 @@ class Avo::SidebarComponent < Avo::BaseComponent
 
   private
 
-  def filtered_path(filter, value, route) = helpers.avo.public_send(route, encoded_filters: Avo::Filters::BaseFilter.encode_filters({filter.to_s => value}))
+  def current?(item)
+    resource = resources_by_key[item] or return false
+
+    "#{request.path}/".start_with?("#{helpers.resources_path(resource:)}/")
+  end
 end

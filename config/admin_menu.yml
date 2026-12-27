@@ -1,6 +1,6 @@
 - name: Job board
   icon: briefcase
-  items: [jobs, companies, job_boards, bot_runs, introductions, recruiters]
+  items: [jobs, introductions, companies, bot_runs, job_boards, recruiters]
 - name: Sponsors and tickets
   icon: heart-handshake
   items: [sponsorships, sponsor_packages, sponsor_tiers, ticket_tiers]

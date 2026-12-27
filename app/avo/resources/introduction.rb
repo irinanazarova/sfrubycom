@@ -1,5 +1,7 @@
 class Avo::Resources::Introduction < Avo::BaseResource
   class StatusFilter < Avo::Filters::SelectFilter
+    extend Avo::LinkedFilter
+
     self.name = "Status"
 
     def apply(_request, query, status) = query.where(status:)

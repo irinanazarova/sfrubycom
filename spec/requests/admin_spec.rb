@@ -107,17 +107,39 @@ describe "/admin sidebar", :signed_in do
   end
 
   it "counts what waits for an organizer, and opens only that" do
-    waiting = create(:job, :proposed_by_scan, title: "Waiting Role")
-    create(:job, title: "Live Role")
-    create(:introduction)
-    create(:feedback)
+    waiting = [create(:job, :proposed_by_scan), create(:introduction), create(:feedback)]
+    create(:job)
+    create(:introduction, status: "declined", job: Job.live.first)
+    create(:feedback, read_at: Time.current)
     request
 
     expect(to_dos.keys).to eq(["Jobs to review (1)", "Introductions to pass on (1)", "Unread feedback (1)"])
 
-    get to_dos.fetch("Jobs to review (1)")
-    expect(response.body).to include(waiting.title)
-    expect(response.body).not_to include("Live Role")
+    to_dos.values.zip(waiting).each do |path, record|
+      get path
+      row_ids = Nokogiri::HTML(response.body).css("tr[data-record-id]").pluck("data-record-id")
+
+      expect(row_ids).to contain_exactly(record.to_param).or contain_exactly(record.id.to_s)
+    end
+  end
+
+  it "folds the rare groups, except the one with the current page" do
+    request
+    expect(Nokogiri::HTML(response.body).at(".avo-sidebar").css(".sidebar-section:has([hidden]) .sidebar-section__title").map(&:text)).to eq(["Conference", "Settings and history"])
+
+    get "/admin/resources/conferences"
+    expect(Nokogiri::HTML(response.body).at(".avo-sidebar").css(".sidebar-section:has([hidden]) .sidebar-section__title").map(&:text)).to eq(["Settings and history"])
+  end
+
+  it "opens the admin on the jobs to review while there are any, else on all jobs" do
+    get "/admin"
+    expect(response).to redirect_to("/admin/resources/jobs")
+
+    create(:job, :proposed_by_scan)
+    get "/admin/resources/users"
+    waiting_jobs = to_dos.fetch("Jobs to review (1)")
+    get "/admin"
+    expect(response).to redirect_to(waiting_jobs)
   end
 end
 
