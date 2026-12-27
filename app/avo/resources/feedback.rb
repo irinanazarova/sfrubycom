@@ -1,4 +1,14 @@
 class Avo::Resources::Feedback < Avo::BaseResource
+  class ReadFilter < Avo::Filters::SelectFilter
+    extend Avo::LinkedFilter
+
+    self.name = "Read"
+
+    def apply(_request, query, value) = (value == "unread") ? query.unread : query.where.not(read_at: nil)
+
+    def options = {unread: "Unread", read: "Read"}
+  end
+
   class MarkReadAction < Avo::BaseAction
     self.name = "Mark as read"
     self.message = "Takes it off the unread list of the product review."
@@ -24,6 +34,10 @@ class Avo::Resources::Feedback < Avo::BaseResource
     field :user, as: :belongs_to, readonly: true
     field :page, as: :text, readonly: true, hide_on: :index
     field :read_at, as: :date_time, readonly: true
+  end
+
+  def filters
+    filter ReadFilter
   end
 
   def actions
