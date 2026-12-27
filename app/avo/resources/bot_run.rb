@@ -15,8 +15,7 @@ class Avo::Resources::BotRun < Avo::BaseResource
     def options = ::BotRun::STATUSES.index_with(&:humanize)
   end
 
-  MAX_INDEX_TEXT_LENGTH = 120
-  SHORT_ON_INDEX = -> { view.index? ? value&.truncate(MAX_INDEX_TEXT_LENGTH) : value }
+  MAX_SUMMARY_LENGTH = 100
 
   self.icon = "tabler/outline/robot"
   self.default_sort_column = :created_at
@@ -27,8 +26,9 @@ class Avo::Resources::BotRun < Avo::BaseResource
     field :bot, as: :text, readonly: true, format_using: -> { value&.humanize }
     field :status, as: :badge, options: {success: "succeeded", danger: "failed", info: "running"},
       help: "Running for hours: a restart of the server usually cut the run off"
-    field :error, as: :text, readonly: true, format_using: SHORT_ON_INDEX
-    field :comment, as: :text, readonly: true, format_using: SHORT_ON_INDEX
+    field(:summary, as: :text, only_on: :index, name: "What happened") { [record.error, record.comment].compact.join(" | ").truncate(MAX_SUMMARY_LENGTH) }
+    field :comment, as: :textarea, readonly: true, hide_on: :index
+    field :error, as: :textarea, readonly: true, hide_on: :index
     field :finished_at, as: :date_time, readonly: true, hide_on: :index
   end
 
