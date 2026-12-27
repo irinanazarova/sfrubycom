@@ -26,10 +26,22 @@ describe JobBoardScanJob do
       end
     end
 
-    it "does nothing while the scan is off" do
+    it "logs what it found and what waits for an organizer" do
+      board = create(:job_board)
+      proposed = create(:job, :proposed_by_scan)
+      allow(scan).to receive(:call).and_return(Job::BoardScan::Result.new(proposed: [proposed], gone: [], failed_boards: [board]))
+      allow(link_check).to receive(:call).and_return([create(:job)])
+
+      JobBoardConfig.with(scan: true) { described_class.perform_now }
+
+      expect(BotRun.sole.comment).to eq("New jobs proposed: 1. Live jobs whose posting is gone: 1. Waiting for approval: 1. No answer from #{board.url}")
+    end
+
+    it "does nothing while the scan is off, and says so in the log" do
       described_class.perform_now
 
       expect(scan).not_to have_received(:call)
+      expect(BotRun.sole.comment).to eq("The scan is turned off")
     end
   end
 end

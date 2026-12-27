@@ -52,6 +52,28 @@ describe JobReviewJob do
       expect(job.reload.review_attempted_at).to eq(Time.current)
     end
 
+    it "logs the suggestion" do
+      allow(JobReviewAgent).to receive(:review!) { it.update!(suggested_decision: "approve", suggested_reason: "Rails, San Francisco") }
+
+      described_class.perform_now(job)
+
+      expect(BotRun.sole.comment).to eq("#{job.company.name}: #{job.title}. Suggests to approve: Rails, San Francisco")
+    end
+
+    it "logs that an organizer decided during the review" do
+      allow(JobReviewAgent).to receive(:review!) { it.archive!(reason: "Reposted") }
+
+      described_class.perform_now(job)
+
+      expect(BotRun.sole.comment).to include("an organizer decided meanwhile")
+    end
+
+    it "logs that a review ended with no suggestion" do
+      described_class.perform_now(job)
+
+      expect(BotRun.sole.comment).to include("No suggestion")
+    end
+
     it "skips a job that an organizer decided meanwhile" do
       job.archive!(reason: "Reposted")
 
@@ -76,6 +98,7 @@ describe JobReviewJob do
       allow(JobReviewAgent).to receive(:review!).and_raise(JobReviewAgent::UnusableAnswer.new("Not JSON"))
 
       expect { described_class.perform_now(job) }.to raise_error(JobReviewAgent::UnusableAnswer)
+      expect(BotRun.sole).to have_attributes(status: "failed", comment: "#{job.company.name}: #{job.title}", error: "JobReviewAgent::UnusableAnswer: Not JSON")
     end
   end
 end
