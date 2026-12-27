@@ -17,9 +17,22 @@ class Avo::SidebarComponent < Avo::BaseComponent
     ].select { it.count.positive? }
   end
 
-  def on_to_do? = to_dos.any? { it.path == request.fullpath }
+  def on_to_do? = to_dos.any? { on?(it) }
 
-  def folded?(group) = group.folded && group.items.none? { current?(it) }
+  def on?(to_do)
+    path, query = to_do.path.split("?")
+    request.path == path && Rack::Utils.parse_query(query) <= request.query_parameters
+  end
+
+  def with_current_page?(group) = group.items.any? { current?(it) }
+
+  def fold_data(group)
+    return {} if with_current_page?(group)
+
+    {controller: "menu", menu_target: "self", menu_key_param: "admin_menu.#{group.key}", menu_default_collapsed_state: group.folded ? "collapsed" : "expanded"}
+  end
+
+  def folded?(group) = group.folded && !with_current_page?(group)
 
   def resources_by_key = @resources_by_key ||= Avo.resource_manager.resources_for_navigation(helpers._current_user).index_by(&:route_key)
 

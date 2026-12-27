@@ -13,7 +13,7 @@
         <div class="sidebar-section">
           <%= render Avo::Sidebar::HeadingComponent.new title: "To do", icon: "tabler/outline/checklist" %>
           <% to_dos.each do |to_do| %>
-            <%= render Avo::Sidebar::LinkComponent.new label: "#{to_do.name} (#{to_do.count})", path: to_do.path, icon: "tabler/outline/#{to_do.icon}", active: :exact %>
+            <%= render Avo::Sidebar::LinkComponent.new label: "#{to_do.name} (#{to_do.count})", path: to_do.path, icon: "tabler/outline/#{to_do.icon}", active: on?(to_do) %>
           <% end %>
           <% if to_dos.empty? %>
             <%= render Avo::Sidebar::LinkComponent.new label: "Nothing waits for you", icon: "tabler/outline/check" %>
@@ -21,8 +21,8 @@
         </div>
 
         <% AdminMenu.groups.each do |group| %>
-          <div class="sidebar-section" data-controller="menu" data-menu-target="self" data-menu-key-param="admin_menu.<%= group.key %>" data-menu-default-collapsed-state="<%= folded?(group) ? "collapsed" : "expanded" %>">
-            <%= render Avo::Sidebar::HeadingComponent.new title: group.name, icon: "tabler/outline/#{group.icon}", collapsable: true, collapsed: folded?(group) %>
+          <%= content_tag :div, class: "sidebar-section", data: fold_data(group) do %>
+            <%= render Avo::Sidebar::HeadingComponent.new title: group.name, icon: "tabler/outline/#{group.icon}", collapsable: !with_current_page?(group), collapsed: folded?(group) %>
             <%= content_tag :div, class: "sidebar-section__items", hidden: folded?(group), data: {menu_target: "items"} do %>
               <% group.items.each do |item| %>
                 <% if (resource = resources_by_key[item]) %>
@@ -32,7 +32,7 @@
                 <% end %>
               <% end %>
             <% end %>
-          </div>
+          <% end %>
         <% end %>
       </div>
     </div>

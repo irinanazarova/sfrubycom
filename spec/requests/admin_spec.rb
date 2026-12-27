@@ -123,6 +123,17 @@ describe "/admin sidebar", :signed_in do
     end
   end
 
+  it "highlights one link: what waits, or the page itself" do
+    create(:job, :proposed_by_scan)
+    request
+    to_do_path = to_dos.fetch("Jobs to review (1)")
+
+    {to_do_path => "Jobs to review (1)", "#{to_do_path}&page=1" => "Jobs to review (1)", "/admin/resources/jobs" => "Jobs"}.each do |path, name|
+      get path
+      expect(Nokogiri::HTML(response.body).at(".avo-sidebar").css("[aria-current]").map { it.text.squish }).to eq([name])
+    end
+  end
+
   it "folds the rare groups, except the one with the current page" do
     request
     expect(Nokogiri::HTML(response.body).at(".avo-sidebar").css(".sidebar-section:has([hidden]) .sidebar-section__title").map(&:text)).to eq(["Conference", "Settings and history"])
