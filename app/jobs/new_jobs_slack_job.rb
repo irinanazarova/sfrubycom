@@ -10,8 +10,8 @@ class NewJobsSlackJob < ApplicationJob
     return self.run_comment = "Nothing posted: the Slack webhook is not set" unless NewJobsNotifier.deliverable?(jobs)
 
     roles = jobs.map { "#{it.company.name}: #{it.title}" }.join("; ")
-    self.run_comment = "To post: #{roles}"
+    self.run_comment = "To announce: #{roles}"
     NewJobsNotifier.new(jobs).deliver
-    self.run_comment = "Posted: #{roles}"
+    self.run_comment = "Announced: #{roles}"
   end
 end

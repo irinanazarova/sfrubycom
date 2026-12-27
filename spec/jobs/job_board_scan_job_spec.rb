@@ -34,7 +34,7 @@ describe JobBoardScanJob do
 
       JobBoardConfig.with(scan: true) { described_class.perform_now }
 
-      expect(BotRun.sole.comment).to eq("New jobs proposed: 1. Postings gone: 1. Waiting for approval: 1. No answer from #{board.url}")
+      expect(BotRun.sole.comment).to eq("New jobs proposed: 1. Live jobs whose posting is gone: 1. Waiting for approval: 1. No answer from #{board.url}")
     end
 
     it "does nothing while the scan is off, and says so in the log" do
