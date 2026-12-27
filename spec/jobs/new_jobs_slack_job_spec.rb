@@ -18,18 +18,21 @@ describe NewJobsSlackJob do
         expect(text).to include("Rails Engineer")
         expect(text).not_to include("Closed Role")
       end
+      expect(BotRun.sole.comment).to eq("#{live.company.name}: Rails Engineer")
     end
 
     it "tries again when Slack refuses the post" do
       allow(webhook).to receive(:post).and_raise(Slack::Webhook::Error)
 
       expect { described_class.perform_now([create(:job).id]) }.to have_enqueued_job(described_class)
+      expect(BotRun.sole).to be_failed
     end
 
     it "posts nothing when no job is live anymore" do
       described_class.perform_now([create(:job, :archived).id])
 
       expect(webhook).not_to have_received(:post)
+      expect(BotRun.sole.comment).to start_with("Nothing posted")
     end
   end
 end

@@ -1,12 +1,19 @@
 class JobBoardScanJob < ApplicationJob
+  include RunLogged
+
   queue_as :default
 
   def perform
-    return unless JobBoardConfig.scan?
+    return self.run_comment = "The scan is turned off" unless JobBoardConfig.scan?
 
-    result = Job::BoardScan.new.call
-    Rails.logger.info("Job board scan: #{result.proposed.size} proposed, #{result.gone.size} gone, no answer from #{result.failed_boards.map(&:url).join(", ").presence || "none"}")
-    Rails.logger.info("Job link check: #{Job::LinkCheck.new.call.size} gone")
+    scan = Job::BoardScan.new.call
+    closed_links = Job::LinkCheck.new.call
+    self.run_comment = [
+      "New jobs proposed: #{scan.proposed.size}",
+      "Postings gone: #{scan.gone.size + closed_links.size}",
+      "Waiting for approval: #{Job.pending_review.count}",
+      ("No answer from #{scan.failed_boards.map(&:url).join(", ")}" if scan.failed_boards.any?)
+    ].compact.join(". ")
     JobReviewJob.enqueue_daily_batch
   end
 end
