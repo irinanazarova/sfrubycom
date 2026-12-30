@@ -22,7 +22,7 @@
         font-weight: var(--font-weight-medium);
       }
 
-      &:is([data-zero]) {
+      &:is([data-zero="true"]) {
         color: var(--color-text-faint);
       }
     }
@@ -45,7 +45,7 @@
         <tr>
           <th class="cell" scope="row"><%= t("product_review.metrics.#{row.metric}") %></th>
           <% row.people_counts.each do |count| %>
-            <td class="cell" <%= tag.attributes(data: {zero: (true if count.zero?)}) %>><%= count %></td>
+            <td class="cell" data-zero="<%= count.zero? %>"><%= count %></td>
           <% end %>
         </tr>
       <% end %>

@@ -363,7 +363,7 @@
           <span class="salary"><span class="level">· </span><%= job.salary %></span>
         <% end %>
       </p>
-      <%= link_to job.apply_url, target: "_blank", rel: "noopener noreferrer", data: {record_click: apply_click_path}, class: "apply px-btn px-btn--gold px-font text-pixel-9 tap-press" do %>
+      <%= link_to job.apply_url, target: "_blank", rel: "noopener noreferrer", "data-record-click": apply_click_path, class: "apply px-btn px-btn--gold px-font text-pixel-9 tap-press" do %>
         Apply <%= svg "ph/arrow-right-light" %><span class="sr-only">: <%= job.title %>, <%= company.name %></span>
       <% end %>
     </div>
@@ -384,7 +384,7 @@
 
       <div class="description">
         <p class="description-text text-body-sm"><%= job.description %></p>
-        <%= link_to job.apply_url, target: "_blank", rel: "noopener noreferrer", data: {record_click: apply_click_path}, class: "posting text-body-sm" do %>View full posting <%= svg "ph/arrow-square-out-light" %><% end %>
+        <%= link_to job.apply_url, target: "_blank", rel: "noopener noreferrer", "data-record-click": apply_click_path, class: "posting text-body-sm" do %>View full posting <%= svg "ph/arrow-square-out-light" %><% end %>
       </div>
     </details>
 

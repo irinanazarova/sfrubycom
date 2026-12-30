@@ -45,6 +45,19 @@ describe "Jobs" do
     end
   end
 
+  it "marks only the open page in the menu, and counts the clicks of members only" do
+    visit "/jobs"
+
+    expect(page).to have_css("#bottom-nav a[aria-current='page']", count: 1, visible: :all)
+    expect(page).to have_no_css("a[aria-current='null']", visible: :all)
+    expect(page).to have_no_css("[data-record-click]:not([data-record-click=''])", visible: :all)
+
+    sign_in_as(create(:user))
+    visit "/jobs"
+
+    expect(page).to have_css("[data-record-click$='/apply_clicks']", visible: :all)
+  end
+
   it "features the entry-level role of a sponsor" do
     create(:job, company: hudu, title: "Software Engineer, New Grad")
     create(:sponsorship, company: hudu)
