@@ -18,8 +18,7 @@ This repository is the code of [sfruby.com](https://sfruby.com).
 ## Give a talk
 
 - **At the conference:** send a proposal through the [call for proposals](https://cfp.sfruby.com).
-- **At a meetup:** tell the community about something you built with Ruby. [Propose a meetup talk](https://forms.gle/EZLqENWd5VjiLduq8).
-- **A startup demo:** show your product to the community in a few minutes. [Apply for a demo slot](https://docs.google.com/forms/d/e/1FAIpQLSdTg1VZIMOyWqffBZgsQxxWbSWYOKmp_kFVnQhtJvlgvdabyw/viewform).
+- **At a meetup:** tell the community about something you built with Ruby, or demo your startup. [Propose a meetup talk](https://sfruby.com/speak).
 
 ## Come to a meetup
 

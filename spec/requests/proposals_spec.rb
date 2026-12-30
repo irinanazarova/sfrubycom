@@ -30,6 +30,13 @@ describe "/speak" do
       is_expected.to have_http_status(:ok)
     end
 
+    it "tells a guest when the draft is gone" do
+      params[:draft] = create(:proposal_draft).tap(&:destroy!).link_token
+
+      is_expected.to have_http_status(:ok)
+      expect(response.body).to include("That talk was sent already")
+    end
+
     specify "with a malformed draft link" do
       params[:draft] = ["1"]
 
@@ -124,6 +131,14 @@ describe "/speak" do
 
         expect { request }.not_to change(Proposal, :count)
         is_expected.to redirect_to("/my/talks/#{user.proposals.sole.id}")
+      end
+
+      it "keeps the changes of a talk that was sent before" do
+        post("/speak", params:)
+        form_params[:duration_minutes] = "30"
+
+        expect { request }.not_to change(Proposal, :count)
+        expect(user.proposals.sole.duration_minutes).to eq(30)
       end
 
       it "sends the talk" do

@@ -43,8 +43,22 @@ describe Proposal do
       expect(proposal.links).to eq(%w[https://medium.com/@a/b,c])
     end
 
+    it "takes a link in another alphabet and leaves out the comma after a link" do
+      proposal.links_text = "https://ru.wikipedia.org/wiki/Руби, github.com/ada;"
+
+      expect(proposal.links).to eq(%w[https://ru.wikipedia.org/wiki/%D0%A0%D1%83%D0%B1%D0%B8 https://github.com/ada])
+      expect(proposal).to be_valid
+    end
+
+    it "says only that there are too many, however many there are" do
+      proposal.links_text = Array.new(50) { "word#{it}" }.join(" ")
+      proposal.validate
+
+      expect(proposal.errors.where(:links).size).to eq(1)
+    end
+
     it "names each link it cannot use, and drops none silently" do
-      ["ada", "https://x.com/a|b", "https://example.com/#{"a" * 500}"].each do |text|
+      ["ada", "a.com,b.com", "https://x.com/a|b", "https://example.com/#{"a" * 500}"].each do |text|
         proposal.links_text = text
 
         expect(proposal).to be_invalid
@@ -70,6 +84,13 @@ describe Proposal do
       expect(proposal.title).to eq("New title")
       expect(proposal.errors).to be_of_kind(:offered_dates, :invalid)
       expect(described_class.find(proposal.id)).to have_attributes(title: "Three minutes of CI", events: [])
+    end
+
+    it "names every problem at once when a date closed" do
+      past = create(:event, starts_at: 1.hour.ago)
+      proposal.revise(event_ids: [past.id], title: "")
+
+      expect(proposal.errors.attribute_names).to include(:title, :offered_dates)
     end
 
     it "does not touch a withdrawn proposal" do

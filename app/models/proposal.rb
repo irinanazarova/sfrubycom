@@ -5,7 +5,7 @@ class Proposal < ApplicationRecord
   SHORT_TEXT_MAX_LENGTH = 120
   MAX_LINKS = 5
   LINK_MAX_LENGTH = 500
-  LINK_SEPARATORS = /[\s,;]*\s+/
+  SITE_HOST = /\A[^,;]+\.[^,;]+\z/
 
   belongs_to :user
   has_many :offered_dates, class_name: "Proposal::OfferedDate", dependent: :delete_all, inverse_of: :proposal
@@ -29,7 +29,9 @@ class Proposal < ApplicationRecord
   def links_text = links.join("\n")
 
   def links_text=(text)
-    self.links = text.to_s.strip.split(LINK_SEPARATORS).compact_blank.map { it.match?(%r{\Ahttps?://}i) ? it : "https://#{it}" }.uniq
+    self.links = text.to_s.split.map { it.sub(/[,;]+\z/, "") }.compact_blank
+      .map { it.match?(%r{\Ahttps?://}i) ? it : "https://#{it}" }
+      .map { |link| link.gsub(/[^[:ascii:]]/) { ERB::Util.url_encode(it) } }.uniq
   end
 
   def event_ids=(ids)
@@ -42,7 +44,8 @@ class Proposal < ApplicationRecord
     dates_last = attributes.to_h.symbolize_keys.partition { |name, _| name != :event_ids }.flatten(1).to_h
     with_lock { (!withdrawn? && update(dates_last)) || raise(ActiveRecord::Rollback) }
   rescue ActiveRecord::RecordInvalid
-    errors.add(:offered_dates, :invalid)
+    validate
+    errors.add(:offered_dates, :invalid) unless errors.include?(:offered_dates)
     false
   end
 
@@ -53,13 +56,15 @@ class Proposal < ApplicationRecord
   private
 
   def links_lead_to_a_site
+    return if links.size > MAX_LINKS
+
     links.each do |link|
       errors.add(:links, :invalid, link: link.truncate(SHORT_TEXT_MAX_LENGTH)) unless link.length <= LINK_MAX_LENGTH && site?(link)
     end
   end
 
   def site?(link)
-    URI.parse(link).host.to_s.include?(".")
+    SITE_HOST.match?(URI.parse(link).host)
   rescue URI::InvalidURIError
     false
   end

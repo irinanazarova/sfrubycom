@@ -44,7 +44,7 @@
     <%= render "proposals/field_errors", proposal:, attribute: :description %>
   </div>
 
-  <fieldset class="choices" <%= tag.attributes(aria: {describedby: described_by[:duration_minutes]}) %>>
+  <fieldset class="choices" <%= tag.attributes("aria-describedby": described_by[:duration_minutes]) %>>
     <legend class="legend text-label">How long?</legend>
     <% Proposal::DURATIONS_MINUTES.each do |minutes| %>
       <label class="checkbox">
@@ -55,7 +55,7 @@
     <%= render "proposals/field_errors", proposal:, attribute: :duration_minutes %>
   </fieldset>
 
-  <fieldset class="choices" <%= tag.attributes(aria: {describedby: described_by[:offered_dates]}) %>>
+  <fieldset class="choices" <%= tag.attributes("aria-describedby": described_by[:offered_dates]) %>>
     <legend class="legend text-label">When could you speak? Pick all that work</legend>
     <%= f.hidden_field :event_ids, value: "", multiple: true, id: nil %>
     <% open_meetups.each do |event| %>

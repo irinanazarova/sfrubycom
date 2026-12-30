@@ -129,7 +129,7 @@ en:
     create:
       kept: "Your talk is saved, but not sent yet. Sign in to send it"
       sent: "Sent! Thank you for offering to speak"
-      sent_already: "You sent this talk already"
+      sent_already: "You sent this talk before. It now has your latest changes"
       too_many: "Too many proposals for now. Keep this page open and try again in an hour"
   my:
     proposals:

@@ -9,7 +9,11 @@ class ProposalsController < ApplicationController
   rate_limit to: MAX_PER_HOUR, within: 1.hour, only: :create, by: -> { current_user&.id || request.remote_ip }, with: -> { refuse_for_now }
 
   def new
-    return redirect_to my_proposals_path, notice: t(".draft_gone") if params[:draft] && !@draft && current_user
+    if params[:draft] && !@draft
+      return redirect_to my_proposals_path, notice: t(".draft_gone") if current_user
+
+      flash.now[:notice] = t(".draft_gone")
+    end
 
     @proposal = @draft&.proposal || Proposal.new(speaker_name: current_user&.name, duration_minutes: Proposal::DURATIONS_MINUTES.first)
     set_open_meetups
@@ -28,14 +32,11 @@ class ProposalsController < ApplicationController
   def submit
     @proposal = current_user.proposals.new(proposal_params)
     sent_already = current_user.proposals.standing.find_by(title: @proposal.title, description: @proposal.description)
-    return finish(sent_already, notice: t(".sent_already")) if sent_already
+    @proposal = sent_already if sent_already
+    return refuse unless sent_already ? sent_already.revise(proposal_params) : @proposal.save
 
-    @proposal.save ? finish(@proposal, notice: t(".sent")) : refuse
-  end
-
-  def finish(proposal, notice:)
     @draft&.destroy
-    redirect_to my_proposal_path(proposal), status: :see_other, notice:
+    redirect_to my_proposal_path(@proposal), status: :see_other, notice: sent_already ? t(".sent_already") : t(".sent")
   end
 
   def keep_draft
