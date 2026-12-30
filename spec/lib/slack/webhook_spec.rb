@@ -9,6 +9,10 @@ describe Slack::Webhook do
     allow(Net::HTTP).to receive(:start).with("hooks.example.com", 443, hash_including(use_ssl: true)).and_yield(http)
   end
 
+  it "keeps an address it cannot read out of the error, since the address is a secret" do
+    expect { described_class.new(url: "https://hooks.example.com/services/SECRET x") }.to raise_error(described_class::Error, "The Slack webhook URL is not valid")
+  end
+
   describe "#post" do
     it "posts the text as JSON, with no link previews" do
       allow(http).to receive(:post).and_return(Net::HTTPOK.new("1.1", "200", "OK"))

@@ -29,6 +29,10 @@
       }
     }
 
+    .subscription {
+      margin-bottom: var(--gap-band-group);
+    }
+
     .lede {
       margin: 0 0 var(--gap-section);
       color: var(--color-text-secondary);
@@ -57,6 +61,8 @@
         <% end %>
       </ul>
     <% end %>
+
+    <div class="subscription"><%= render "blog_subscriptions/form" %></div>
 
     <h2 id="farewell-title" class="title px-font text-pixel-title">Let's talk</h2>
     <p class="lede text-lead">Tell us what you think in Slack, or come to the next meetup.</p>

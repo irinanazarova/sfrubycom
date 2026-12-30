@@ -7,7 +7,7 @@
   <% else %>
     <div class="field">
       <%= f.label :name, "Your name" %>
-      <%= f.text_field :name, required: true, autocomplete: "name" %>
+      <%= f.text_field :name, required: true, maxlength: User::NAME_MAX_LENGTH, autocomplete: "name" %>
     </div>
   <% end %>
   <%= f.submit "Join", class: "button" %>

@@ -1,4 +1,6 @@
 class PagesController < ApplicationController
+  include GuestCached
+
   def about
     @startups_count = Company.listed_startups.count
     @conference_videos_count = Video.conference_videos.count

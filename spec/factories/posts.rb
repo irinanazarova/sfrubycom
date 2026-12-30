@@ -11,6 +11,10 @@ FactoryBot.define do
     end
   end
 
+  factory :blog_subscription do
+    email { Faker::Internet.unique.email }
+  end
+
   factory :repository do
     sequence(:full_name) { "rubyist/gem-#{it}" }
     description { "A useful gem" }

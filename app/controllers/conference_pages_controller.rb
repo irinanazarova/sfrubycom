@@ -1,4 +1,6 @@
 class ConferencePagesController < ApplicationController
+  include GuestCached
+
   def conference_2026
     @conference = Conference.find_by!(year: 2026)
     @schedule = Conference::Schedule.new(@conference)
@@ -11,6 +13,11 @@ class ConferencePagesController < ApplicationController
       format.html
       format.md { @teams = @conference.teams.includes(:company).order(attendees_count: :desc, id: :asc) }
     end
+  end
+
+  def speakers_2026
+    @conference = Conference.find_by!(year: 2026)
+    @lineup = Conference::Lineup.new(@conference)
   end
 
   def schedule_2025

@@ -18,7 +18,7 @@ describe "Profiles" do
 
     expect(page).to have_text("Ada, you are invited")
 
-    click_on "Sign in with Developer Login"
+    click_on "Continue with Developer Login"
 
     expect(page).to have_current_path("/my/profile")
     expect(page).to have_text("Fast Rails")

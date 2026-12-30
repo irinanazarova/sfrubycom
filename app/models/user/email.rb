@@ -8,7 +8,7 @@ class User::Email < ApplicationRecord
   normalizes :email, with: -> { User.normalize_value_for(:email, it) }
 
   validates :email, format: {with: URI::MailTo::EMAIL_REGEXP}, uniqueness: {scope: :user_id}
-  validate :not_confirmed_elsewhere
+  validate :not_confirmed_elsewhere, if: :confirmed?
 
   scope :confirmed, -> { where.not(confirmed_at: nil) }
 

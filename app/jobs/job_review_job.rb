@@ -1,4 +1,6 @@
 class JobReviewJob < ApplicationJob
+  include RunLogged
+
   queue_as :default
   limits_concurrency key: ->(job) { job.company }, duration: 15.minutes
   retry_on RubyLLM::RateLimitError, RubyLLM::OverloadedError, RubyLLM::ServerError, RubyLLM::ServiceUnavailableError, RubyLLM::ConnectionError,
@@ -13,9 +15,21 @@ class JobReviewJob < ApplicationJob
   end
 
   def perform(job)
-    return unless JobBoardConfig.review? && job.awaiting_review?
+    posting = "#{job.company&.name}: #{job.title}"
+    return self.run_comment = "#{posting}. Skipped: the review is off or the job needs none" unless JobBoardConfig.review? && job.awaiting_review?
 
+    self.run_comment = posting
     job.update!(review_attempted_at: Time.current)
     JobReviewAgent.review!(job)
+    self.run_comment = "#{posting}. #{outcome(job)}"
+  end
+
+  private
+
+  def outcome(job)
+    return "No suggestion saved: an organizer decided meanwhile" unless job.pending_review?
+    return "No suggestion: the posting could not be read from its board" unless job.suggested_decision?
+
+    "Suggests to #{job.suggested_decision}: #{job.suggested_reason}"
   end
 end

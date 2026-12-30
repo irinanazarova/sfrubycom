@@ -10,6 +10,8 @@ class Conference::Lineup
 
     def role = appearances.filter_map(&:role).first
 
+    def sprite = appearances.map(&:sprite).find(&:attached?)
+
     def bio = appearances.filter_map(&:bio).first
   end
 
@@ -21,7 +23,7 @@ class Conference::Lineup
 
   def entries
     @entries ||= Talk::Speaker.where(talk: conference.talks)
-      .includes(:company, talk: :schedule_slot, person: {photo_attachment: :blob})
+      .includes(:company, sprite_attachment: :blob, talk: [:schedule_slot, :conference, speakers: :person], person: {photo_attachment: :blob})
       .group_by(&:person).map { |person, appearances| Entry.new(person:, appearances:) }
       .sort_by { [it.keynote? ? 0 : 1, it.person.name.downcase] }
   end

@@ -8,7 +8,7 @@ describe "Authentication" do
 
     expect(page).to have_current_path "/auth/sign_in"
 
-    click_on "Sign in with Developer Login"
+    click_on "Continue with Developer Login"
 
     expect(page).to have_text "User Info"
 

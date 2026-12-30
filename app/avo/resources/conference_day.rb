@@ -12,6 +12,8 @@ class Avo::Resources::ConferenceDay < Avo::BaseResource
     field :theme, as: :text, help: "The heading of the day on the schedule"
     field :tagline, as: :textarea, hide_on: :index
     field :links, as: :code, language: "javascript", hide_on: :index,
+      format_using: -> { value.is_a?(String) ? value : JSON.pretty_generate(value) },
+      update_using: -> { Conference::Day.parse_links(value) },
       help: "The buttons under the day: a list of {\"label\": ..., \"url\": ...}; a mailto: url opens the mail app"
   end
 end

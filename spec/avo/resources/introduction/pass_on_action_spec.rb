@@ -19,6 +19,14 @@ describe Avo::Resources::Introduction::PassOnAction do
       expect(introduction.reload).to be_requested
     end
 
+    it "refuses a company with a recruiter here, who would not see the person in the cabinet" do
+      create(:recruiter, company: create(:company_domain, company: introduction.company).company)
+
+      expect { handle }.not_to have_enqueued_mail
+      expect(introduction.reload).to be_requested
+      expect(action.response[:messages]).to include(hash_including(type: :error, body: include("has recruiters here")))
+    end
+
     it "sends nothing for a withdrawn request, and says why" do
       introduction.withdraw
 

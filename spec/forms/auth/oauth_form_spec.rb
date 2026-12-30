@@ -8,7 +8,7 @@ describe Auth::OAuthForm do
 
   describe "#save" do
     context "when user doesn't exist" do
-      around { |ex| AppConfig.with(oauth_registration: "open", &ex) }
+      around { |ex| AppConfig.with(registration: "open", &ex) }
 
       it "creates a new user, account and oauth credentials" do
         new_user_scope = User.where(email: "example@evilmartians.com", name: "Alien")
@@ -16,6 +16,27 @@ describe Auth::OAuthForm do
         expect { form.save }.to change(new_user_scope, :count).by(1)
           .and change(User::OAuthProvider.where(uid: "test-uid", provider: "test-provider").joins(:user).merge(new_user_scope), :count).by(1)
       end
+    end
+
+    context "with an invitation while registration is open" do
+      around { |ex| AppConfig.with(registration: "open", &ex) }
+
+      it "makes no account for another GitHub login, so the invited person does not end up with two" do
+        invitation = create(:invitation, github_login: "ada")
+        params.merge!(provider: "github", github_login: "mallory", invitation_code: invitation.code)
+
+        expect { form.save }.not_to change(User, :count)
+        expect(invitation.reload).to be_open
+      end
+    end
+
+    it "signs in a member who opened the invitation of another login, and leaves GitHub for them to connect" do
+      member = create(:user, email: params[:email])
+      params.merge!(provider: "github", github_login: "mallory", invitation_code: create(:invitation, github_login: "ada").code)
+
+      expect(form.save).to eq(member)
+      expect(member.oauth_providers).to be_empty
+      expect(form.errors).to be_added(:base, :invitation_for_another_login, login: "ada")
     end
 
     context "when user exists" do
@@ -29,7 +50,7 @@ describe Auth::OAuthForm do
     end
 
     context "when registration is closed" do
-      around { |ex| AppConfig.with(oauth_registration: "closed", &ex) }
+      around { |ex| AppConfig.with(registration: "closed", &ex) }
 
       it "rejects authentication attempt" do
         is_expected.not_to be_valid
@@ -114,7 +135,7 @@ describe Auth::OAuthForm do
     end
 
     context "when registration is limited to domains" do
-      around { |ex| AppConfig.with(oauth_registration: "domains", oauth_registration_domains: %w[evilmartians.com], &ex) }
+      around { |ex| AppConfig.with(registration: "domains", registration_domains: %w[evilmartians.com], &ex) }
 
       it "creates a user with an email from the domains" do
         expect { form.save }.to change(User, :count).by(1)

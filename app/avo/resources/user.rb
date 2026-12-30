@@ -15,7 +15,7 @@ class Avo::Resources::User < Avo::BaseResource
       return error("Enter one email address, without a name") unless URI::MailTo::EMAIL_REGEXP.match?(email)
       return error("A user with this email exists") if User.with_confirmed_address(email)
 
-      token = Auth::InvitationToken.generate(email)
+      token = Auth::RegistrationToken.generate(email, expires_in: AppConfig.invitation_ttl_days.days)
       UserMailer.with(email:).invitation(token).deliver_later
 
       succeed "Invitation sent to #{email}"

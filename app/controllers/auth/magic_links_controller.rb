@@ -1,12 +1,14 @@
 module Auth
   class MagicLinksController < ApplicationController
-    def create
-      @magic_link_form = RequestMagicLinkForm.from(params.require(:auth_magic_link))
+    include EmailLimited
 
-      if @magic_link_form.save
+    limit_emails to: -> { magic_link_form.email }, with: -> { refuse_link }, only: :create, if: -> { magic_link_form.valid? }
+
+    def create
+      if magic_link_form.save
         render partial: "sent"
       else
-        render partial: "form", locals: {form: @magic_link_form}, status: :unprocessable_content
+        render partial: "form", locals: {form: magic_link_form}, status: :unprocessable_content
       end
     end
 
@@ -17,6 +19,15 @@ module Auth
 
       login_user!(user)
       redirect_to after_authentication_path, notice: t("auth.signed_in")
+    end
+
+    private
+
+    def magic_link_form = @magic_link_form ||= RequestMagicLinkForm.new(params.expect(auth_magic_link: [:email]))
+
+    def refuse_link
+      magic_link_form.errors.add(:base, t("auth.magic_links.create.too_many"))
+      render partial: "form", locals: {form: magic_link_form}, status: :too_many_requests
     end
   end
 end

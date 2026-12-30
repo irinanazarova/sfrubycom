@@ -19,6 +19,7 @@ pending_review ──approve──▶ live ──archive──▶ archived
 | Approval | An organizer opens Avo, filters the jobs by "Pending review" and "Suggested decision", reads the suggestion and the draft, corrects the draft, and runs Approve, Hold or Archive. The API cannot change a status. |
 | Recruiter | A recruiter adds a job of their company at `/recruiting/jobs`. It is live at once, the organizers get an email, and nothing goes to the Slack (see `docs/ruby-jobs.md`) |
 | Slack | Approve enqueues `NewJobsSlackJob`, which posts one message for the jobs that went live (`NewJobsNotifier`, `SlackConfig.jobs_webhook_url`) |
+| Log | Every run of the scan, a review, the Slack post and the job alerts is a `BotRun` with its status, comment and error. Avo: Bot runs |
 | Audit | A live job whose posting is gone leaves `/jobs` by itself. Avo: the "Posting gone, hidden from /jobs" filter lists these jobs; Archive takes the reason and the job that replaced it |
 | Hiring badges | `/startups` and `/meetup` show a "Hiring" badge and the open roles of a company with listed jobs (`Job.listed`) |
 

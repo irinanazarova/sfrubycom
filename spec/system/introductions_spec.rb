@@ -22,7 +22,7 @@ describe "Introductions" do
 
     click_on "Ask for the introduction"
 
-    expect(page).to have_text("Sent! An organizer reads it and writes to you")
+    expect(page).to have_text("Sent! An organizer reads it next")
 
     visit "/jobs"
 

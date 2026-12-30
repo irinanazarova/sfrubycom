@@ -6,7 +6,7 @@ default: &default
   host: "localhost"
   port: 3000
 
-  oauth_registration: closed
+  registration: open
 
   magic_link_ttl_minutes: 60
 
@@ -20,8 +20,8 @@ test:
   time_zone: "America/Los_Angeles"
   host: "localhost"
   port: 3000
-  oauth_registration: closed
-  oauth_registration_domains: []
+  registration: closed
+  registration_domains: []
   proxy_ips: []
   magic_link_ttl_minutes: 60
   invitation_ttl_days: 7

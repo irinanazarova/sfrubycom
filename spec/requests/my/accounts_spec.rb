@@ -20,6 +20,14 @@ describe "/my/account", :signed_in do
       expect(response).to redirect_to("/auth/sign_in")
     end
 
+    it "ends the blog emails to every address of the person" do
+      address = create(:user_email, user:)
+      [user.email, address.email].each { create(:blog_subscription, email: it) }
+      create(:blog_subscription)
+
+      expect { request }.to change(BlogSubscription, :count).from(3).to(1)
+    end
+
     it "keeps the account when the page was open for another one" do
       params[:user_id] = create(:user).id
 

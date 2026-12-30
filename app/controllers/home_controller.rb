@@ -1,4 +1,6 @@
 class HomeController < ApplicationController
+  include GuestCached
+
   RECAP_YEAR = 2026
 
   def show

@@ -1,5 +1,6 @@
 class PostsController < ApplicationController
   include StarsRepositories
+  include GuestCached
 
   def index
     @posts = Post.published.newest_first

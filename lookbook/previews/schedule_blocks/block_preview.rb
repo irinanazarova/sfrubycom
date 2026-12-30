@@ -22,6 +22,9 @@ module ScheduleBlocks
     def startup_demos = render_with(block: build_schedule_block(kind: "talks", track: "main",
       talks: ["Chatwithwork", "Bolt.new", "Cedarcode"].map { build_conference_talk(speaker: "#{it} Founder", title: "#{it} demo", company: it, kind: "demo") }))
 
+    def talk_with_speaker_photo = render_with(block: build_schedule_block(kind: "talks", track: "blackbox",
+      talks: [build_conference_talk(speaker: "Sarah Mei", title: "The Role of Software Design in an AI World", photo: sample_sprite)]))
+
     def pause_with_host = render_with(block: build_schedule_block(kind: "welcome", title: "Welcome words", host_name: "Amanda Kinney", starts: "9:00", ends: "9:10"))
 
     def lunch_with_note = render_with(block: build_schedule_block(kind: "lunch", title: "Lunch", starts: "11:55", ends: "13:15",

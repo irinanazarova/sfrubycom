@@ -4,6 +4,8 @@ module Mailers
 
     def introduction = render_email(IntroductionMailer.with(introduction: build_introduction, organizer: build_user(name: "Olga")).introduction)
 
+    def passed_on_to_cabinet = render_email(IntroductionMailer.with(introduction: build_introduction).passed_on_to_cabinet)
+
     def declined = render_email(IntroductionMailer.with(introduction: build_introduction).declined)
 
     def outcome_request = render_email(IntroductionMailer.with(introduction: build_introduction).outcome_request)

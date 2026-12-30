@@ -105,7 +105,7 @@ Order the declarations in a block from stable to volatile, so the reader learns 
 
 1. **Reproduce the order:** `bundle exec rspec --seed <seed>`; isolate with `--bisect`.
 2. **A date-dependent failure?** Look for records compared with `travel_to` times (see "Rules").
-3. **A config-dependent failure?** Run with other values through Anyway Config env variables, for example `APP_OAUTH_REGISTRATION=closed APP_CONTENT_LOCALES=en,ru bundle exec rspec`.
+3. **A config-dependent failure?** Run with other values through Anyway Config env variables, for example `APP_REGISTRATION=closed bundle exec rspec`.
 4. **A system spec:** read [references/system-specs.md](references/system-specs.md) ("Debugging"): waits, live updates, and how to see the AnyCable server log.
 5. **Find slow examples:** `bundle exec rspec --profile 10`. Factory hotspots: `FPROF=1 bundle exec rspec <file>` (a large gap between top-level and total counts is a factory cascade). SQL: `EVENT_PROF=sql.active_record bundle exec rspec <file>`.
 

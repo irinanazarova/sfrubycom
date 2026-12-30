@@ -3,7 +3,7 @@
 <%= form_with model: user, url: my_profile_path, method: :patch, class: "form" do |f| %>
   <div class="field">
     <%= f.label :name %>
-    <%= f.text_field :name, required: true, autocomplete: "name", "aria-invalid": user.errors.include?(:name) %>
+    <%= f.text_field :name, required: true, maxlength: User::NAME_MAX_LENGTH, autocomplete: "name", "aria-invalid": user.errors.include?(:name) %>
     <%= render "my/field_errors", errors: user.errors.where(:name) %>
   </div>
 
@@ -35,7 +35,7 @@
     </div>
     <label class="checkbox">
       <%= p.check_box :published, disabled: !profile.handle? %>
-      <span><%= profile.handle? ? "Make my profile public at #{AppConfig.canonical_host}#{profile_path(profile.handle)}" : "To get a public address, sign in with GitHub" %></span>
+      <span><%= profile.handle? ? "Make my profile public at #{AppConfig.canonical_host}#{profile_path(profile.handle)}" : "To get a public address, connect GitHub" %></span>
     </label>
     <label class="checkbox">
       <%= p.check_box :shows_attendance %>

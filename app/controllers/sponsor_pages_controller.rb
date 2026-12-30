@@ -1,7 +1,9 @@
 class SponsorPagesController < ApplicationController
+  include GuestCached
+
   def sponsors_2025
     @conference = Conference.find_by!(year: 2025)
-    @packages = @conference.sponsor_packages
+    @packages = @conference.sponsor_packages.reorder(price_usd: :desc)
     @tiers = @conference.sponsor_tiers.with_company_logos
   end
 

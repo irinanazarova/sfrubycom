@@ -75,6 +75,13 @@ describe "/recruiting/registration" do
       expect(User.find_by(email:).recruiter).to be_active
     end
 
+    it "shows the error of a name too long for an email" do
+      form_params[:name] = "a" * (User::NAME_MAX_LENGTH + 1)
+
+      expect { request }.not_to change(User, :count)
+      is_expected.to have_http_status(:unprocessable_content)
+    end
+
     it "works once" do
       token
       invitation.accept(user: create(:user), github_login: nil)

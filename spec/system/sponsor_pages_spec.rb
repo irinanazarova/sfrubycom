@@ -92,25 +92,21 @@ describe "Sponsors 2025" do
     create(:sponsorship, sponsor_tier: create(:sponsor_tier, conference:, name: "Pickaxe"), company: create(:company, name: "Chime"))
   end
 
-  it "shows what each package had left, its benefits and the confirmed sponsors" do
+  it "shows the sponsors by tier, then what each closed package had left and its benefits" do
     visit "/sponsors-2025"
 
-    within("tr", text: "Emerald") do
-      expect(page).to have_text("Closed")
-      expect(page).to have_text("14/18 claimed")
-    end
-    within("tr", text: "Ruby") do
-      expect(page).to have_text("Closed")
-      click_on "View benefits"
-    end
+    expect(page).to have_css("h3", text: /Pickaxe/i)
+    expect(page).to have_link("Chime")
+    expect(page).to have_css("h2", text: "2025 packages (closed)")
+    within("li", text: "Emerald") { expect(page).to have_text("14 of 18 claimed") }
+    within("li", text: /Ruby.*8 of 10 claimed/m) { click_on "View benefits of Ruby" }
 
     within("dialog[open]") do
       expect(page).to have_css("h2", text: /Ruby Tier Benefits/i)
       expect(page).to have_text("Lightning talk opportunity")
     end
 
-    within("tr", text: "Travel") { expect(page).to have_text("Sold Out") }
-    expect(page).to have_text("Pickaxe Sponsor")
+    within("li", text: "Travel") { expect(page).to have_text(/Sold out/i) }
     expect(page).to have_no_link(href: /stripe|mailto:/, visible: :all)
     expect(page).to have_no_button("Contact")
     expect(page).to have_link("See 2027 packages", href: "/sponsor-2027#tiers")

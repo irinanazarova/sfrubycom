@@ -27,5 +27,9 @@ class Post < ApplicationRecord
 
   def unpublish = update(published_at: nil)
 
+  def record_email(at: Time.current)
+    with_lock { published? && emailed_at.nil? && update(emailed_at: at) }
+  end
+
   def document = Post::Document.new(body)
 end

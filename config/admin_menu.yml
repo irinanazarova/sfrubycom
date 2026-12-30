@@ -1,0 +1,23 @@
+- name: Job board
+  icon: briefcase
+  items: [jobs, introductions, companies, bot_runs, job_boards, recruiters]
+- name: Sponsors and tickets
+  icon: heart-handshake
+  items: [sponsorships, sponsor_packages, sponsor_tiers, ticket_tiers]
+- name: Meetups
+  icon: calendar-event
+  items: [events, recordings, talks, host_profiles]
+- name: Blog and media
+  icon: writing
+  items: [posts, blog_subscriptions, videos, photo_albums, news_items, news_item_reactions]
+- name: People and feedback
+  icon: users
+  items: [product_review, users, people, invitations, feedbacks, feedback_themes]
+- name: Conference
+  icon: building-carousel
+  folded: true
+  items: [conferences, conference_days, schedule_blocks, schedule_block_slots, conversation_groups, conference_teams, cloud_cards, conference_crew_members]
+- name: Settings and history
+  icon: settings
+  folded: true
+  items: [company_aliases, company_domains, api_tokens, revisions, impersonations]

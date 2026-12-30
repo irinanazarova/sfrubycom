@@ -1,7 +1,9 @@
 require "rails_helper"
 
 {
-  "/conference-2025" => [:moved_permanently, "/"],
+  "/conference-2025" => [:moved_permanently, "/schedule-2025"],
+  "/2025" => [:moved_permanently, "/schedule-2025"],
+  "/schedule-2026" => [:moved_permanently, "/2026#schedule"],
   "/conference-2026" => [:moved_permanently, "/2026"],
   "/register" => [:moved_permanently, "https://lu.ma/sfruby"],
   "/slack" => [:found, CommunityConfig.slack_url],
@@ -10,7 +12,7 @@ require "rails_helper"
   "/startup-demos" => [:moved_permanently, "/startups"],
   "/news/2026-03" => [:found, "/"],
   "/schedule" => [:found, "/2026#schedule"],
-  "/speakers" => [:found, "/2026#schedule"],
+  "/speakers" => [:found, "/speakers-2026"],
   "/sponsors" => [:found, "/sponsor-2027"],
   "/meetup-2026-06" => [:moved_permanently, "/meetup"],
   "/lunch" => [:moved_permanently, "/2026"],

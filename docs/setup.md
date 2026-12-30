@@ -20,7 +20,7 @@ Edit `config/app.yml` (all the settings have comments there):
 - `advent_days`: 24 or 31.
 - `advent_year`: leave it empty for the current year.
 - `content_locales`: the languages that people can translate content into.
-- `oauth_registration`: who can create an account with GitHub or Google (`open`, `domains`, or `closed`).
+- `registration`: who can create an account, with GitHub or by email (`open`, `domains`, or `closed`).
 - In `production:`, set `host` to your domain.
 
 Set the UI languages in `config/application.rb`:

@@ -9,7 +9,7 @@ describe "Invitations" do
     open_email("invited@example.com")
     current_email.click_link "Accept the invitation"
 
-    expect(page).to have_text "You are invited as invited@example.com"
+    expect(page).to have_text "You join as invited@example.com"
 
     fill_in "Name", with: "Invited Organizer"
     click_on "Join"

@@ -8,6 +8,8 @@ class Slack::Webhook
 
   def initialize(url:)
     @url = URI(url)
+  rescue URI::InvalidURIError
+    raise Error, "The Slack webhook URL is not valid"
   end
 
   def post(text)

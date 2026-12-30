@@ -1,5 +1,6 @@
 class Avo::Resources::NewsItemReaction < Avo::BaseResource
   self.model_class = ::NewsItem::Reaction
+  self.icon = "tabler/outline/mood-smile"
   self.title = :title
 
   def fields

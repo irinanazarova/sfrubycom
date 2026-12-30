@@ -9,6 +9,11 @@ class UserMailer < ApplicationMailer
     mail(to: params.fetch(:address).email, subject: t(".subject", app: AppConfig.app_name))
   end
 
+  def registration(token)
+    @token = token
+    mail(to: params.fetch(:email), subject: t(".subject", app: AppConfig.app_name))
+  end
+
   def invitation(token)
     @token = token
     mail(to: params.fetch(:email), subject: t(".subject", app: AppConfig.app_name))

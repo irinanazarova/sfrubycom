@@ -81,11 +81,76 @@ end
 
 describe "/admin sidebar", :signed_in do
   let(:user) { create(:user, :admin) }
+  let(:menu) { Nokogiri::HTML(response.body).at(".avo-sidebar") }
+  let(:to_dos) { menu.at(".sidebar-section").css("a").to_h { [it.text.squish, it["href"]] } }
+  let(:request) { get "/admin/resources/users" }
 
   it "links the meetup recordings" do
-    get "/admin/resources/users"
+    request
 
     expect(response.body).to include('href="/admin/recordings"')
+  end
+
+  it "has every resource and every page of the admin once" do
+    request
+    resources = Avo::BaseResource.descendants.select(&:visible_on_sidebar).map(&:route_key)
+    pages = Rails.root.glob("app/views/avo/sidebar/items/_*.html.erb").map { it.basename(".html.erb").to_s.delete_prefix("_") }
+
+    expect(AdminMenu.groups.flat_map(&:items)).to match_array(resources + pages)
+  end
+
+  it "says when nothing waits for an organizer" do
+    request
+
+    expect(to_dos).to be_empty
+    expect(menu.text).to include("Nothing waits for you")
+  end
+
+  it "counts what waits for an organizer, and opens only that" do
+    waiting = [create(:job, :proposed_by_scan), create(:introduction), create(:feedback)]
+    create(:job)
+    create(:introduction, status: "declined", job: Job.live.first)
+    create(:feedback, read_at: Time.current)
+    request
+
+    expect(to_dos.keys).to eq(["Jobs to review (1)", "Introductions to pass on (1)", "Unread feedback (1)"])
+
+    to_dos.values.zip(waiting).each do |path, record|
+      get path
+      row_ids = Nokogiri::HTML(response.body).css("tr[data-record-id]").pluck("data-record-id")
+
+      expect(row_ids).to contain_exactly(record.to_param).or contain_exactly(record.id.to_s)
+    end
+  end
+
+  it "highlights one link: what waits, or the page itself" do
+    create(:job, :proposed_by_scan)
+    request
+    to_do_path = to_dos.fetch("Jobs to review (1)")
+
+    {to_do_path => "Jobs to review (1)", "#{to_do_path}&page=1" => "Jobs to review (1)", "/admin/resources/jobs" => "Jobs"}.each do |path, name|
+      get path
+      expect(Nokogiri::HTML(response.body).at(".avo-sidebar").css("[aria-current]").map { it.text.squish }).to eq([name])
+    end
+  end
+
+  it "folds the rare groups, except the one with the current page" do
+    request
+    expect(Nokogiri::HTML(response.body).at(".avo-sidebar").css(".sidebar-section:has([hidden]) .sidebar-section__title").map(&:text)).to eq(["Conference", "Settings and history"])
+
+    get "/admin/resources/conferences"
+    expect(Nokogiri::HTML(response.body).at(".avo-sidebar").css(".sidebar-section:has([hidden]) .sidebar-section__title").map(&:text)).to eq(["Settings and history"])
+  end
+
+  it "opens the admin on the jobs to review while there are any, else on all jobs" do
+    get "/admin"
+    expect(response).to redirect_to("/admin/resources/jobs")
+
+    create(:job, :proposed_by_scan)
+    get "/admin/resources/users"
+    waiting_jobs = to_dos.fetch("Jobs to review (1)")
+    get "/admin"
+    expect(response).to redirect_to(waiting_jobs)
   end
 end
 
