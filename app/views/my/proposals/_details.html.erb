@@ -1,0 +1,79 @@
+<%# locals: (proposal:) -%>
+
+<style scoped>
+  @layer components {
+    .details {
+      display: grid;
+      gap: var(--gap-essay);
+    }
+
+    .facts {
+      display: grid;
+      gap: var(--gap-section);
+      margin: 0;
+    }
+
+    .fact {
+      display: grid;
+      gap: var(--gap-icon);
+    }
+
+    .term {
+      color: var(--color-text-muted);
+    }
+
+    .value {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-text);
+      overflow-wrap: anywhere;
+    }
+
+    .description {
+      white-space: pre-line;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--gap-actions-wide);
+    }
+
+    .link {
+      color: var(--color-brand);
+
+      &:hover {
+        color: var(--color-brand-hover);
+      }
+    }
+  }
+</style>
+
+<div class="details">
+  <dl class="facts">
+    <div class="fact">
+      <dt class="term text-meta">What you will show</dt>
+      <dd class="value description text-body"><%= proposal.description %></dd>
+    </div>
+    <div class="fact">
+      <dt class="term text-meta">When you could come</dt>
+      <dd class="value text-body"><%= [*proposal.events.map { it.local_date.strftime("%B %-d") }, *("a later month" if proposal.open_to_later_dates?)].to_sentence(last_word_connector: " or ", two_words_connector: " or ") %></dd>
+    </div>
+    <% if proposal.links.any? %>
+      <div class="fact">
+        <dt class="term text-meta">Links</dt>
+        <% proposal.links.each do |link| %>
+          <dd class="value text-body"><a href="<%= link %>" class="link" rel="nofollow noopener noreferrer" target="_blank"><%= link.sub(%r{\Ahttps?://}, "") %></a></dd>
+        <% end %>
+      </div>
+    <% end %>
+  </dl>
+  <div class="actions">
+    <% if proposal.withdrawn? %>
+      <a href="<%= new_proposal_path %>" class="button">Propose another talk</a>
+    <% else %>
+      <a href="<%= edit_my_proposal_path(proposal) %>" class="button">Edit</a>
+      <%= button_to "Withdraw", my_proposal_path(proposal), method: :delete, class: "button button-secondary" %>
+    <% end %>
+  </div>
+</div>

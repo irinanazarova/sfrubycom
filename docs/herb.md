@@ -87,6 +87,7 @@ export default {
 | `data-city` | Draws the pixel San Francisco of the home page on its canvas, and names the building or the person under the pointer |
 | `data-copy` | Copies the value of the attribute to the clipboard and sets `data-copied` for a moment |
 | `data-header` | Makes the header solid after the page scrolls |
+| `data-live-preview` | Copies what a person types in a form into the parts of the page that preview it: a field `proposal[title]` fills the element with `data-preview-of="proposal[title]"`, and an empty field shows its `data-placeholder` |
 | `data-sheet` | Stops a playing video and returns focus when a sheet dialog closes; keeps a sheet open through a refresh of the same page |
 | `data-toast` | Hides the flash messages |
 

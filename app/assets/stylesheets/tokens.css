@@ -137,6 +137,9 @@
     --text-px-leading: 1.6;
     --text-leading-normal: 1.5;
     --text-leading-relaxed: 1.625;
+    --text-leading-tight: 1.08;
+    --text-leading-snug: 1.2;
+    --text-tracking-tight: -0.02em;
 
     --space: var(--theme-space);
     --space-0-5: calc(var(--space) * 0.5);
@@ -171,6 +174,15 @@
     --font-page-title-size-wide: var(--text-4xl);
     --font-page-title-leading-wide: var(--text-4xl-leading);
     --font-page-title-weight: var(--font-weight-bold);
+    --font-essay-title-size: var(--text-4xl);
+    --font-essay-title-size-wide: var(--text-6xl);
+    --font-essay-title-leading: var(--text-leading-tight);
+    --font-essay-title-weight: var(--font-weight-bold);
+    --font-essay-title-tracking: var(--text-tracking-tight);
+    --font-essay-heading-size: var(--text-2xl);
+    --font-essay-heading-size-wide: var(--text-4xl);
+    --font-essay-heading-leading: var(--text-leading-snug);
+    --font-essay-heading-weight: var(--font-weight-bold);
     --font-section-title-size: var(--text-lg);
     --font-section-title-leading: var(--text-lg-leading);
     --font-section-title-weight: var(--font-weight-semibold);
@@ -280,6 +292,8 @@
     --gap-band-plate: var(--space-6);
     --gap-band-lede: var(--space-5);
     --gap-band-content: var(--space-10);
+    --gap-essay: var(--space-7);
+    --gap-figure: var(--space-4);
     --gap-band-group: var(--space-12);
     --gap-cta: var(--space-4);
     --gap-cta-lines: var(--space-1-5);
@@ -320,6 +334,8 @@
     --padding-button-inline: var(--space-4);
     --padding-card: var(--space-4);
     --padding-card-compact: var(--space-3);
+    --padding-figure: var(--space-6);
+    --padding-essay-block: var(--space-16);
     --padding-sponsor-xl: var(--space-8);
     --padding-sponsor-lg: var(--space-6);
     --padding-sponsor-md: var(--space-4);
@@ -500,6 +516,7 @@
     --height-sheet: 80dvh;
     --width-blurb: 24rem;
     --width-content: 56rem;
+    --width-essay: 65rem;
     --width-packages: 72rem;
     --width-dialog: 42rem;
     --width-filters: calc(var(--space) * 72);

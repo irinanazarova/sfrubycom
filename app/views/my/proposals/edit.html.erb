@@ -1,0 +1,9 @@
+<%# locals: () -%>
+
+<% provide :title, "Edit your talk - SF Ruby" %>
+<% provide :noindex, true %>
+<% provide :light_top, true %>
+
+<%= render layout: "proposals/page", locals: {title: "Edit your talk", lede: "The organizers see the new version as soon as you save it.", proposal: @proposal, photo_url: current_user.profile&.avatar_url, compact_on_phones: true} do %>
+  <%= render "proposals/form", proposal: @proposal, open_meetups: @open_meetups, url: my_proposal_path(@proposal), method: :patch, submit_label: "Save" %>
+<% end %>

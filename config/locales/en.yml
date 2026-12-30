@@ -87,6 +87,18 @@ en:
               on_board_already: "is on the board already"
             replaced_by:
               not_another_live_job: "must be another job that is live on the board"
+        proposal:
+          attributes:
+            offered_dates:
+              blank: "Choose a date, or a later month"
+              invalid: "One of these dates is not open anymore. Choose another"
+            links:
+              invalid: "Write each link in full, like github.com/you/project"
+              too_long: "Send up to %{count} links"
+        proposal/offered_date:
+          attributes:
+            event:
+              not_open: "is not open for proposals"
         talk:
           attributes:
             base:
@@ -107,7 +119,21 @@ en:
               taken: "is connected to another user"
             provider:
               taken: "has another connected account. Disconnect it first"
+  proposals:
+    durations:
+      "10": "One idea, or a demo of your startup"
+      "20": "A story, with the details"
+      "30": "A deep dive"
+    create:
+      kept: "Your talk is saved. Sign in, and you can send it"
+      sent: "Sent! Thank you for offering to speak"
+      too_many: "Too many proposals for now. Try again in an hour"
   my:
+    proposals:
+      update:
+        saved: "Saved"
+      destroy:
+        withdrawn: "Withdrawn"
     profiles:
       update:
         saved: "Saved"

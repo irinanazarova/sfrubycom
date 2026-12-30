@@ -1,0 +1,62 @@
+<%# locals: () -%>
+
+<% provide :title, "Your talks - SF Ruby" %>
+<% provide :noindex, true %>
+<% provide :light_top, true %>
+
+<style scoped>
+  @layer components {
+    .proposals-page {
+      display: grid;
+      gap: var(--gap-page);
+      max-width: var(--width-content);
+      padding-top: calc(var(--height-header) + var(--padding-page-block));
+      padding-bottom: var(--padding-page-block);
+    }
+
+    .rows {
+      margin: 0;
+      padding: 0;
+      border-top: var(--border-thin) solid var(--color-border);
+      list-style: none;
+    }
+
+    .row {
+      display: grid;
+      gap: var(--gap-icon);
+      padding-block: var(--padding-row-block);
+      border-bottom: var(--border-thin) solid var(--color-border);
+      overflow-wrap: anywhere;
+    }
+
+    .state,
+    .hint {
+      margin: 0;
+      color: var(--color-text-secondary);
+    }
+
+    .link {
+      color: var(--color-brand);
+
+      &:hover {
+        color: var(--color-brand-hover);
+      }
+    }
+  }
+</style>
+
+<div class="proposals-page container">
+  <%= render "my/nav" %>
+  <h1 class="text-page-title">Your talks</h1>
+  <% if @proposals.any? %>
+    <ol class="rows">
+      <% @proposals.each do |proposal| %>
+        <li class="row">
+          <a href="<%= my_proposal_path(proposal) %>" class="link text-label"><%= proposal.title %></a>
+          <span class="state text-meta"><%= proposal.withdrawn? ? "You withdrew it" : "Sent #{l(proposal.created_at, format: :weekday_day)}. The organizers have it" %></span>
+        </li>
+      <% end %>
+    </ol>
+  <% end %>
+  <p class="hint text-body"><%= "Nothing here yet. " if @proposals.none? %><a href="<%= new_proposal_path %>" class="link">Propose a talk</a> for the monthly meetup.</p>
+</div>

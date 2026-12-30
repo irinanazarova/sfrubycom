@@ -161,7 +161,7 @@
     <h2 id="talk-cta-title" class="cta-title px-font text-pixel-title">Want to give a talk?</h2>
     <p class="cta-lede text-lead">We're always looking for speakers, at the meetup and on the conference stage.</p>
     <div class="cta-actions">
-      <%= link_to "Meetup talk", CommunityConfig.talk_form_url, target: "_blank", rel: "noopener noreferrer", class: "cta-action px-btn px-btn--gold px-font text-pixel-10 tap-press" %>
+      <%= link_to "Meetup talk", new_proposal_path, class: "cta-action px-btn px-btn--gold px-font text-pixel-10 tap-press" %>
       <%= link_to "Conference CFP", CommunityConfig.cfp_url, target: "_blank", rel: "noopener noreferrer", class: "cta-action px-btn px-btn--white px-font text-pixel-10 tap-press" %>
       <%= link_to "Join Slack", CommunityConfig.slack_url, target: "_blank", rel: "noopener noreferrer", class: "cta-action px-btn px-btn--white px-font text-pixel-10 tap-press" %>
     </div>
