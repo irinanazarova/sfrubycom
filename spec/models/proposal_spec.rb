@@ -37,10 +37,19 @@ describe Proposal do
       expect(proposal).to be_valid
     end
 
-    it "refuses a word that is no site" do
-      proposal.links_text = "ada"
+    it "keeps a comma inside a link" do
+      proposal.links_text = "https://medium.com/@a/b,c"
 
-      expect(proposal).to be_invalid
+      expect(proposal.links).to eq(%w[https://medium.com/@a/b,c])
+    end
+
+    it "names each link it cannot use, and drops none silently" do
+      ["ada", "https://x.com/a|b", "https://example.com/#{"a" * 500}"].each do |text|
+        proposal.links_text = text
+
+        expect(proposal).to be_invalid
+        expect(proposal.errors).to be_of_kind(:links, :invalid)
+      end
     end
   end
 
@@ -52,6 +61,15 @@ describe Proposal do
 
       expect(proposal.revise(title: "", event_ids: [meetup.id])).to be_falsey
       expect(described_class.find(proposal.id).events).to be_empty
+    end
+
+    it "refuses a date that closed meanwhile and keeps the other edits in the form" do
+      past = create(:event, starts_at: 1.hour.ago)
+
+      expect(proposal.revise(event_ids: [past.id], title: "New title")).to be(false)
+      expect(proposal.title).to eq("New title")
+      expect(proposal.errors).to be_of_kind(:offered_dates, :invalid)
+      expect(described_class.find(proposal.id)).to have_attributes(title: "Three minutes of CI", events: [])
     end
 
     it "does not touch a withdrawn proposal" do

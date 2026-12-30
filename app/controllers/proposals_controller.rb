@@ -4,10 +4,13 @@ class ProposalsController < ApplicationController
 
   MAX_PER_HOUR = 20
 
-  rate_limit to: MAX_PER_HOUR, within: 1.hour, only: :create, with: -> { redirect_to new_proposal_path, alert: t("proposals.create.too_many") }
+  before_action :set_draft
+
+  rate_limit to: MAX_PER_HOUR, within: 1.hour, only: :create, by: -> { current_user&.id || request.remote_ip }, with: -> { refuse_for_now }
 
   def new
-    @draft = Proposal::Draft.find_by_link(params[:draft])
+    return redirect_to my_proposals_path, notice: t(".draft_gone") if params[:draft] && !@draft && current_user
+
     @proposal = @draft&.proposal || Proposal.new(speaker_name: current_user&.name, duration_minutes: Proposal::DURATIONS_MINUTES.first)
     set_open_meetups
   end
@@ -18,12 +21,21 @@ class ProposalsController < ApplicationController
 
   private
 
+  def set_draft
+    @draft = Proposal::Draft.find_by_link(params[:draft])
+  end
+
   def submit
     @proposal = current_user.proposals.new(proposal_params)
-    return refuse unless @proposal.save
+    sent_already = current_user.proposals.standing.find_by(title: @proposal.title, description: @proposal.description)
+    return finish(sent_already, notice: t(".sent_already")) if sent_already
 
-    Proposal::Draft.find_by_link(params[:draft])&.destroy
-    redirect_to my_proposal_path(@proposal), status: :see_other, notice: t(".sent")
+    @proposal.save ? finish(@proposal, notice: t(".sent")) : refuse
+  end
+
+  def finish(proposal, notice:)
+    @draft&.destroy
+    redirect_to my_proposal_path(proposal), status: :see_other, notice:
   end
 
   def keep_draft
@@ -35,9 +47,14 @@ class ProposalsController < ApplicationController
     redirect_to auth_sign_in_path, status: :see_other, notice: t(".kept")
   end
 
-  def refuse
-    @draft = Proposal::Draft.find_by_link(params[:draft])
+  def refuse(status: :unprocessable_content)
     set_open_meetups
-    render :new, status: :unprocessable_content
+    render :new, status:
+  end
+
+  def refuse_for_now
+    @proposal = Proposal.new(proposal_params)
+    flash.now[:alert] = t("proposals.create.too_many")
+    refuse(status: :too_many_requests)
   end
 end

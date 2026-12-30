@@ -93,7 +93,7 @@ en:
               blank: "Choose a date, or a later month"
               invalid: "One of these dates is not open anymore. Choose another"
             links:
-              invalid: "Write each link in full, like github.com/you/project"
+              invalid: "%{link} does not look like a link. Write it like github.com/you/project"
               too_long: "Send up to %{count} links"
         proposal/offered_date:
           attributes:
@@ -120,14 +120,17 @@ en:
             provider:
               taken: "has another connected account. Disconnect it first"
   proposals:
+    new:
+      draft_gone: "That talk was sent already, or its link is older than a week"
     durations:
-      "10": "One idea, or a demo of your startup"
+      "10": "One idea, something from work, or a demo of your startup"
       "20": "A story, with the details"
       "30": "A deep dive"
     create:
-      kept: "Your talk is saved. Sign in, and you can send it"
+      kept: "Your talk is saved, but not sent yet. Sign in to send it"
       sent: "Sent! Thank you for offering to speak"
-      too_many: "Too many proposals for now. Try again in an hour"
+      sent_already: "You sent this talk already"
+      too_many: "Too many proposals for now. Keep this page open and try again in an hour"
   my:
     proposals:
       update:

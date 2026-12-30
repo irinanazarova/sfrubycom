@@ -56,8 +56,8 @@
       <dd class="value description text-body"><%= proposal.description %></dd>
     </div>
     <div class="fact">
-      <dt class="term text-meta">When you could come</dt>
-      <dd class="value text-body"><%= [*proposal.events.map { it.local_date.strftime("%B %-d") }, *("a later month" if proposal.open_to_later_dates?)].to_sentence(last_word_connector: " or ", two_words_connector: " or ") %></dd>
+      <dt class="term text-meta">When you could speak</dt>
+      <dd class="value text-body"><%= [*proposal.events.map { it.local_date.strftime("%B %-d") }, *("a later month" if proposal.open_to_later_dates?)].to_sentence(last_word_connector: " or ", two_words_connector: " or ").presence || "The meetup you chose is not on the calendar anymore. Edit your talk to pick another date" %></dd>
     </div>
     <% if proposal.links.any? %>
       <div class="fact">
@@ -73,7 +73,7 @@
       <a href="<%= new_proposal_path %>" class="button">Propose another talk</a>
     <% else %>
       <a href="<%= edit_my_proposal_path(proposal) %>" class="button">Edit</a>
-      <%= button_to "Withdraw", my_proposal_path(proposal), method: :delete, class: "button button-secondary" %>
+      <%= button_to "Withdraw", my_proposal_path(proposal), method: :delete, class: "button button-secondary", form: {data: {turbo_confirm: "Withdraw this talk? You can't undo it, but you can offer it again."}} %>
     <% end %>
   </div>
 </div>

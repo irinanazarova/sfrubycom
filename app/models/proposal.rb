@@ -4,6 +4,8 @@ class Proposal < ApplicationRecord
   DESCRIPTION_MAX_LENGTH = 3_000
   SHORT_TEXT_MAX_LENGTH = 120
   MAX_LINKS = 5
+  LINK_MAX_LENGTH = 500
+  LINK_SEPARATORS = /[\s,;]*\s+/
 
   belongs_to :user
   has_many :offered_dates, class_name: "Proposal::OfferedDate", dependent: :delete_all, inverse_of: :proposal
@@ -27,13 +29,21 @@ class Proposal < ApplicationRecord
   def links_text = links.join("\n")
 
   def links_text=(text)
-    self.links = Person::SocialLink.parse([text]).map(&:url)
+    self.links = text.to_s.strip.split(LINK_SEPARATORS).compact_blank.map { it.match?(%r{\Ahttps?://}i) ? it : "https://#{it}" }.uniq
+  end
+
+  def event_ids=(ids)
+    super(Event.where(id: ids).ids)
   end
 
   def withdrawn? = withdrawn_at.present?
 
   def revise(attributes)
-    with_lock { (!withdrawn? && update(attributes)) || raise(ActiveRecord::Rollback) }
+    dates_last = attributes.to_h.symbolize_keys.partition { |name, _| name != :event_ids }.flatten(1).to_h
+    with_lock { (!withdrawn? && update(dates_last)) || raise(ActiveRecord::Rollback) }
+  rescue ActiveRecord::RecordInvalid
+    errors.add(:offered_dates, :invalid)
+    false
   end
 
   def withdraw(at: Time.current)
@@ -43,7 +53,15 @@ class Proposal < ApplicationRecord
   private
 
   def links_lead_to_a_site
-    errors.add(:links, :invalid) unless links.all? { URI.parse(it).host&.include?(".") }
+    links.each do |link|
+      errors.add(:links, :invalid, link: link.truncate(SHORT_TEXT_MAX_LENGTH)) unless link.length <= LINK_MAX_LENGTH && site?(link)
+    end
+  end
+
+  def site?(link)
+    URI.parse(link).host.to_s.include?(".")
+  rescue URI::InvalidURIError
+    false
   end
 
   def some_date

@@ -23,6 +23,8 @@
   }
 </style>
 
+<% described_by = ->(attribute, hint = nil) { [hint, ("proposal-#{attribute.to_s.dasherize}-error" if proposal.errors.include?(attribute))].compact.join(" ").presence } %>
+
 <%= form_with model: proposal, url:, method:, scope: :proposal, class: "form" do |f| %>
   <% if proposal.errors.any? { it.attribute != :user } %>
     <p class="field-error" role="alert">Something needs a fix below.</p>
@@ -30,19 +32,19 @@
 
   <div class="field">
     <%= f.label :title, "Title" %>
-    <%= f.text_field :title, required: true, maxlength: Proposal::TITLE_MAX_LENGTH, autocomplete: "off", "aria-invalid": proposal.errors.include?(:title), "aria-describedby": "proposal-title-hint" %>
+    <%= f.text_field :title, required: true, maxlength: Proposal::TITLE_MAX_LENGTH, autocomplete: "off", "aria-invalid": proposal.errors.include?(:title), "aria-describedby": described_by[:title, "proposal-title-hint"] %>
     <p id="proposal-title-hint" class="hint text-meta">A working title is fine.</p>
-    <%= render "my/field_errors", errors: proposal.errors.where(:title) %>
+    <%= render "proposals/field_errors", proposal:, attribute: :title %>
   </div>
 
   <div class="field">
     <%= f.label :description, "What will you show us?" %>
-    <%= f.text_area :description, rows: 6, required: true, maxlength: Proposal::DESCRIPTION_MAX_LENGTH, "aria-invalid": proposal.errors.include?(:description),
+    <%= f.text_area :description, rows: 6, required: true, maxlength: Proposal::DESCRIPTION_MAX_LENGTH, "aria-invalid": proposal.errors.include?(:description), "aria-describedby": described_by[:description],
           placeholder: "Our test suite took 22 minutes. Now it takes 3, on one machine. I'll show the two changes that did it, and the one that broke production." %>
-    <%= render "my/field_errors", errors: proposal.errors.where(:description) %>
+    <%= render "proposals/field_errors", proposal:, attribute: :description %>
   </div>
 
-  <fieldset class="choices">
+  <fieldset class="choices" <%= tag.attributes(aria: {describedby: described_by[:duration_minutes]}) %>>
     <legend class="legend text-label">How long?</legend>
     <% Proposal::DURATIONS_MINUTES.each do |minutes| %>
       <label class="checkbox">
@@ -50,11 +52,11 @@
         <span><strong><%= minutes %> minutes.</strong> <%= t("proposals.durations.#{minutes}") %></span>
       </label>
     <% end %>
-    <%= render "my/field_errors", errors: proposal.errors.where(:duration_minutes) %>
+    <%= render "proposals/field_errors", proposal:, attribute: :duration_minutes %>
   </fieldset>
 
-  <fieldset class="choices">
-    <legend class="legend text-label">When could you come?</legend>
+  <fieldset class="choices" <%= tag.attributes(aria: {describedby: described_by[:offered_dates]}) %>>
+    <legend class="legend text-label">When could you speak? Pick all that work</legend>
     <%= f.hidden_field :event_ids, value: "", multiple: true, id: nil %>
     <% open_meetups.each do |event| %>
       <label class="checkbox">
@@ -66,34 +68,32 @@
       <%= f.check_box :open_to_later_dates %>
       <span>A later month</span>
     </label>
-    <% proposal.errors.where(:offered_dates).each do |error| %>
-      <p class="field-error"><%= error.message %></p>
-    <% end %>
+    <%= render "proposals/field_errors", proposal:, attribute: :offered_dates, full: false %>
   </fieldset>
 
   <div class="field">
     <%= f.label :speaker_name, "Your name" %>
-    <%= f.text_field :speaker_name, required: true, maxlength: Proposal::SHORT_TEXT_MAX_LENGTH, autocomplete: "name", "aria-invalid": proposal.errors.include?(:speaker_name) %>
-    <%= render "my/field_errors", errors: proposal.errors.where(:speaker_name) %>
+    <%= f.text_field :speaker_name, required: true, maxlength: Proposal::SHORT_TEXT_MAX_LENGTH, autocomplete: "name", "aria-invalid": proposal.errors.include?(:speaker_name), "aria-describedby": described_by[:speaker_name] %>
+    <%= render "proposals/field_errors", proposal:, attribute: :speaker_name %>
   </div>
 
   <div class="field">
     <%= f.label :company_name, "Where you work, or your startup (optional)" %>
-    <%= f.text_field :company_name, maxlength: Proposal::SHORT_TEXT_MAX_LENGTH, autocomplete: "organization" %>
-    <%= render "my/field_errors", errors: proposal.errors.where(:company_name) %>
+    <%= f.text_field :company_name, maxlength: Proposal::SHORT_TEXT_MAX_LENGTH, autocomplete: "organization", "aria-invalid": proposal.errors.include?(:company_name), "aria-describedby": described_by[:company_name] %>
+    <%= render "proposals/field_errors", proposal:, attribute: :company_name %>
   </div>
 
   <div class="field">
     <%= f.label :links_text, "Links (optional)" %>
-    <%= f.text_area :links_text, rows: 2, placeholder: "github.com/you/project", "aria-invalid": proposal.errors.include?(:links), "aria-describedby": "proposal-links-hint" %>
+    <%= f.text_area :links_text, rows: 2, placeholder: "github.com/you/project", "aria-invalid": proposal.errors.include?(:links), "aria-describedby": described_by[:links, "proposal-links-hint"] %>
     <p id="proposal-links-hint" class="hint text-meta">Your GitHub, your product, an earlier talk. One per line.</p>
-    <% proposal.errors.where(:links).each do |error| %>
-      <p class="field-error"><%= error.message %></p>
-    <% end %>
+    <%= render "proposals/field_errors", proposal:, attribute: :links, full: false %>
   </div>
 
+  <p class="hint text-meta">Sending is not a commitment: we agree on the date with you first. We record the talks and put them on YouTube.</p>
+
   <div class="field">
-    <%= f.submit submit_label, class: "button button-block", data: {turbo_submits_with: "Sending"} %>
+    <%= f.submit submit_label, class: "button button-block", data: {turbo_submits_with: "One moment"} %>
     <% if note %>
       <p class="hint text-meta"><%= note %></p>
     <% end %>

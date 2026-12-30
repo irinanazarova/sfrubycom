@@ -48,6 +48,13 @@ describe "/my/talks", :signed_in do
       is_expected.to redirect_to("/my/talks/#{proposal.id}")
     end
 
+    specify "with a date that closed meanwhile" do
+      form_params[:event_ids] = [create(:event, starts_at: 1.hour.ago).id]
+
+      is_expected.to have_http_status(:unprocessable_content)
+      expect(response.body).to include("not open anymore", "Two minutes of CI")
+    end
+
     specify "without a title" do
       form_params[:title] = ""
 

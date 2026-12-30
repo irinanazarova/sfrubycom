@@ -30,6 +30,28 @@ describe "/speak" do
       is_expected.to have_http_status(:ok)
     end
 
+    specify "with a malformed draft link" do
+      params[:draft] = ["1"]
+
+      is_expected.to have_http_status(:ok)
+    end
+
+    it "still shows a draft whose meetup was deleted" do
+      draft = create(:proposal_draft)
+      draft.update!(content: draft.content.merge("event_ids" => [meetup.id]))
+      meetup.destroy!
+      params[:draft] = draft.link_token
+
+      is_expected.to have_http_status(:ok)
+      expect(response.body).to include("Three minutes of CI")
+    end
+
+    context "with the link of a draft that was sent", :signed_in do
+      before { params[:draft] = create(:proposal_draft).tap(&:destroy!).link_token }
+
+      it { is_expected.to redirect_to("/my/talks") }
+    end
+
     context "N+1", :n_plus_one do
       populate { |n| create_list(:company, n).each { create(:event, starts_at: 3.weeks.from_now, host_company: it) } }
 
@@ -87,7 +109,23 @@ describe "/speak" do
       expect(response).to redirect_to(%r{/speak\?draft=})
     end
 
+    it "shows the talk again when one visitor sends too many" do
+      counting_store = ActiveSupport::Cache::MemoryStore.new
+      allow(ProposalsController.cache_store).to receive(:increment) { |*args, **options| counting_store.increment(*args, **options) }
+      ProposalsController::MAX_PER_HOUR.times { post "/speak", params: }
+
+      is_expected.to have_http_status(:too_many_requests)
+      expect(response.body).to include("Three minutes of CI")
+    end
+
     context "when signed in", :signed_in do
+      it "sends a talk once, also from two devices" do
+        post("/speak", params:)
+
+        expect { request }.not_to change(Proposal, :count)
+        is_expected.to redirect_to("/my/talks/#{user.proposals.sole.id}")
+      end
+
       it "sends the talk" do
         expect { request }.to change(user.proposals, :count).by(1)
         proposal = user.proposals.sole

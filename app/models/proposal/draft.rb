@@ -7,7 +7,7 @@ class Proposal::Draft < ApplicationRecord
 
   validate :proposal_lacks_only_its_user
 
-  def self.find_by_link(token) = find_signed(token, purpose: :proposal)
+  def self.find_by_link(token) = find_signed(token.to_s, purpose: :proposal)
 
   def link_token = signed_id(purpose: :proposal, expires_in: RETENTION)
 

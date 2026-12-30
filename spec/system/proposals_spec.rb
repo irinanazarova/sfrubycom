@@ -19,9 +19,9 @@ describe "Talk proposals" do
 
       within("figure") { expect(page).to have_text("20 min") }
 
-      click_on "Send my talk"
+      click_on "Continue"
 
-      expect(page).to have_text("Your talk is saved")
+      expect(page).to have_text("Your talk is saved, but not sent yet")
 
       click_on "Continue with Developer Login"
       fill_in "Name", with: "Ada Lovelace"
@@ -42,7 +42,7 @@ describe "Talk proposals" do
 
       expect(page).to have_text("Two minutes of CI")
 
-      click_on "Withdraw"
+      accept_confirm { click_on "Withdraw" }
 
       expect(page).to have_text("You withdrew this talk")
       expect(member.proposals.sole).to be_withdrawn

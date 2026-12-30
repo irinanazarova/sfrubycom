@@ -4,7 +4,9 @@
 
 ## Send a proposal
 
-A person fills in the form at <%= canonical_url(new_proposal_path) %> and signs in with GitHub or an email address. It asks for a title, what you will show, the length (<%= Proposal::DURATIONS_MINUTES.to_sentence(last_word_connector: " or ", two_words_connector: " or ") %> minutes), the dates you could come, your name, where you work and links.
+A person fills in the form at <%= canonical_url(new_proposal_path) %> and signs in with GitHub or an email address. It asks for a title, what you will show, the length (<%= Proposal::DURATIONS_MINUTES.to_sentence(last_word_connector: " or ", two_words_connector: " or ") %> minutes), the dates you could speak, your name, where you work and links.
+
+Sending is not a commitment: the organizers agree on the date with the speaker first. The talks are recorded and go on YouTube.
 
 ## Dates that are open
 <% if @open_meetups.empty? %>

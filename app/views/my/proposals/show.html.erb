@@ -6,7 +6,7 @@
 
 <%= render layout: "proposals/page", locals: {
       title: @proposal.withdrawn? ? "You withdrew this talk" : "We have your talk",
-      lede: @proposal.withdrawn? ? "The organizers will not plan it. You are welcome with another one any time." : "The organizers read every proposal. When yours fits a meetup, we write to #{current_user.email} and ask you to confirm the date.",
+      lede: @proposal.withdrawn? ? "We won't schedule it. You can offer another one any time." : "The organizers read every proposal. When yours fits a meetup, we write to #{current_user.email} and ask you to confirm the date.",
       proposal: @proposal, photo_url: current_user.profile&.avatar_url
     } do %>
   <%= render "my/proposals/details", proposal: @proposal %>

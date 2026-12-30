@@ -2,6 +2,7 @@
 
 <% provide :title, "Speak at the SF Ruby meetup" %>
 <% provide :description, "Show San Francisco's Ruby community what you built. Propose a talk or a startup demo for the monthly meetup. Ten minutes is plenty." %>
+<% provide :og_image, "/og/speak.png" %>
 <% provide :light_top, true %>
 <% provide :untracked, true if @draft %>
 
@@ -11,6 +12,6 @@
       lede: ready_to_send ? "Read it once more, then send it." : "Every month, Ruby engineers and founders meet in San Francisco to see what others are making. Ten minutes is plenty, and a first talk is welcome.",
       proposal: @proposal, photo_url: current_user&.profile&.avatar_url, compact_on_phones: true
     } do %>
-  <%= render "proposals/form", proposal: @proposal, open_meetups: @open_meetups, url: proposals_path(draft: @draft&.link_token), submit_label: "Send my talk",
-        note: ("You sign in on the next page, with GitHub or your email. What you wrote waits for you." unless current_user) %>
+  <%= render "proposals/form", proposal: @proposal, open_meetups: @open_meetups, url: proposals_path(draft: @draft&.link_token), submit_label: current_user ? "Send my talk" : "Continue",
+        note: ("Next, sign in with GitHub or your email. We keep what you wrote, and you send it after that." unless current_user) %>
 <% end %>

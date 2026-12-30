@@ -8,6 +8,6 @@ module ProposalEdited
   def proposal_params = params.expect(proposal: PERMITTED)
 
   def set_open_meetups
-    @open_meetups = Event.where(id: Event.open_to_proposals.select(:id)).or(Event.where(id: @proposal.event_ids)).soonest_first.includes(:host_company)
+    @open_meetups = Event.where(id: Event.open_to_proposals.select(:id)).or(Event.where(id: Proposal::OfferedDate.where(proposal_id: @proposal.id).select(:event_id))).soonest_first.includes(:host_company)
   end
 end
