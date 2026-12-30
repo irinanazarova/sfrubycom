@@ -52,6 +52,14 @@ describe "Jobs" do
     expect(page).to have_no_css("a[aria-current='null']", visible: :all)
     expect(page).to have_no_css("[data-record-click]:not([data-record-click=''])", visible: :all)
 
+    page.execute_script(<<~JS)
+      window.requests = []
+      window.fetch = (url) => { window.requests.push(url); return Promise.resolve() }
+      document.addEventListener("click", (event) => event.preventDefault())
+    JS
+    find(".apply", match: :first).click
+    expect(page.evaluate_script("window.requests")).to be_empty
+
     sign_in_as(create(:user))
     visit "/jobs"
 
