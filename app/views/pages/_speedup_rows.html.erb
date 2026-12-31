@@ -70,7 +70,7 @@
         border-color: var(--color-brand);
       }
 
-      &:is([data-median] *)::after {
+      &:is([data-median="true"] *)::after {
         display: block;
       }
     }
@@ -96,7 +96,7 @@
   }
 </style>
 
-<%= tag.div(class: "speedups", data: {median: ("" if median)}) do %>
+<div class="speedups" data-median="<%= median.present? %>">
   <p class="legend text-meta"><%= title %>. The grey line is <%= tie_name %>, 1x<% if median %>; the <span class="mark-median">red line is the median, <%= times_label(median.round(1)) %></span><% end %>.</p>
   <ol class="rows">
     <% rows.each do |row| %>
@@ -109,4 +109,4 @@
       </li>
     <% end %>
   </ol>
-<% end %>
+</div>

@@ -130,6 +130,21 @@ describe "Home" do
     within("#all-year") { expect(page).to have_link("December at Sentry", href: "/blog/december-at-sentry") }
   end
 
+  it "plays the opening address in place, and leaves a meetup recording a link to YouTube" do
+    create(:video, youtube_id: Video::OPENING_ADDRESS_2026_YOUTUBE_ID, title: "Opening address")
+    recording = create(:video_chapter, video: create(:video)).video
+
+    visit "/"
+    page.execute_script("document.addEventListener('click', (event) => event.preventDefault())")
+
+    find("#meetup a[href='#{recording.watch_url}'].video").click
+    expect(page).to have_no_css("#meetup iframe")
+    expect(page).to have_css("#meetup a[href='#{recording.watch_url}'].video")
+
+    find("#why-ruby a[aria-label='Watch Opening address']").click
+    expect(page).to have_css("#why-ruby iframe[title='Opening address']")
+  end
+
   it "leaves out the jobs, the recording and the video without records" do
     visit "/"
 

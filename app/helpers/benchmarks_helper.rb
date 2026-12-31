@@ -33,7 +33,12 @@ module BenchmarksHelper
   def frameworks_headline(frameworks) = "Rails serves #{against_fastapi(frameworks.requests_ratio(frameworks.rails_as_shipped), "requests")}"
 
   def against_fastapi(ratio, amount)
-    whole_percent_from_one(ratio).zero? ? "as many #{amount} as FastAPI" : "#{percent_difference(ratio)} #{amount} than FastAPI"
+    percent = whole_percent_from_one(ratio)
+    if percent.zero?
+      "as many #{amount} as FastAPI"
+    else
+      "#{percent}% #{(ratio < 1) ? "fewer" : "more"} #{amount} than FastAPI"
+    end
   end
 
   def memory_comparison(ratio) = ((ratio - 1).abs <= BenchmarkReport::TIE_MARGIN) ? "the same memory" : "#{percent_difference(ratio)} memory"

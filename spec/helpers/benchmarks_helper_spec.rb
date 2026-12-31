@@ -42,8 +42,9 @@ describe BenchmarksHelper do
   end
 
   describe "#against_fastapi" do
-    it "says as many when the difference rounds to zero" do
+    it "counts requests as more or fewer, and says as many when the difference rounds to zero" do
       expect(helper.against_fastapi(1.39, "requests")).to eq("39% more requests than FastAPI")
+      expect(helper.against_fastapi(0.73, "requests")).to eq("27% fewer requests than FastAPI")
       expect(helper.against_fastapi(1.004, "requests a second")).to eq("as many requests a second as FastAPI")
     end
   end
