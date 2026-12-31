@@ -163,3 +163,7 @@ Turbo changes the page in place (morphs, frames, streams), and the Herb runtime 
 - `image_tag` does not resolve Active Storage objects: pass a full URL (`image_tag polymorphic_url(blob.variant(:thumb))`). Do not use `url_for`: in a view it returns a path, and a `direct` route (imgproxy-rails) loses its host.
 - Action Text removes the scope attributes from attachments in rich text. The styles of rich text content (mentions) are global, in `rich_text.css`.
 - Markup that is stored in rich text (the mention in the editor) is rendered by a `.html.ruby` partial, so that it has no Herb markers.
+
+## Attributes without a value
+
+A `nil` inside a nested `aria:` or `data:` hash renders as the text `null` (`aria-current="null"`). Name an attribute that can be `nil` flat: `"aria-current": ("page" if current)` renders it empty. An empty attribute still matches a selector such as `[data-zero]` and still starts a behavior, so compare the value (`[data-zero="true"]`), and return early in the behavior. Herb drops a `**hash` that a template passes to a helper such as `link_to`.

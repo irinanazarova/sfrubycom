@@ -1,5 +1,7 @@
 export default {
   connect(element) {
+    if (!element.dataset.recordClick) return
+
     const record = () => {
       if (document.querySelector("[data-view-only]")) return
 

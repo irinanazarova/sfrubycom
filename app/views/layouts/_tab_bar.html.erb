@@ -198,7 +198,7 @@
   <nav id="bottom-nav" class="panel" aria-label="Primary">
     <% [["Home", "/", "house"], ["Meetup", "/meetup", "users-three"], ["Slack", CommunityConfig.slack_url, "slack-logo", true], ["Jobs", "/jobs", "briefcase"]].each do |name, href, icon, external| %>
       <% current = !external && active.(href) %>
-      <a href="<%= href %>" class="tab tap-press" <%= tag.attributes(target: ("_blank" if external), rel: ("noopener noreferrer" if external), aria: {current: ("page" if current)}) %>>
+      <a href="<%= href %>" class="tab tap-press" <%= tag.attributes(target: ("_blank" if external), rel: ("noopener noreferrer" if external), "aria-current": ("page" if current)) %>>
         <span class="label px-font text-pixel-8">
           <span class="icon"><%= svg "ph/#{icon}-#{current ? "fill" : "light"}" %></span>
           <%= name %>
@@ -225,7 +225,7 @@
   <nav aria-label="More destinations">
     <% more_items.each do |name, href, icon| %>
       <% current = active.(href) %>
-      <a href="<%= href %>" class="row tap-press text-body" <%= tag.attributes(aria: {current: ("page" if current)}) %>>
+      <a href="<%= href %>" class="row tap-press text-body" <%= tag.attributes("aria-current": ("page" if current)) %>>
         <span class="row-icon"><%= svg "ph/#{icon}-#{current ? "fill" : "light"}" %></span>
         <%= name %>
         <span class="caret"><%= svg "ph/caret-right-light" %></span>
