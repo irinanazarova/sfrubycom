@@ -1,0 +1,9 @@
+<%# locals: (proposal:, attribute:, full: true) -%>
+
+<% if proposal.errors.include?(attribute) %>
+  <div id="proposal-<%= attribute.to_s.dasherize %>-error">
+    <% proposal.errors.where(attribute).each do |error| %>
+      <p class="field-error"><%= full ? error.full_message : error.message %></p>
+    <% end %>
+  </div>
+<% end %>

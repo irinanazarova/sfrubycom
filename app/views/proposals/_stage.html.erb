@@ -1,0 +1,98 @@
+<%# locals: (proposal:, photo_url: nil, compact_on_phones: false) -%>
+
+<style scoped>
+  @layer components {
+    .figure {
+      display: grid;
+      margin: 0;
+      border: var(--border-pixel) solid var(--color-ink);
+      background-color: var(--color-paper);
+      box-shadow: var(--shadow-pixel);
+    }
+
+    .screen {
+      display: grid;
+      gap: var(--gap-figure);
+      padding: var(--padding-figure);
+      border-bottom: var(--border-pixel) solid var(--color-ink);
+      background-color: var(--color-surface);
+    }
+
+    .title {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-ink);
+      overflow-wrap: anywhere;
+    }
+
+    .speaker {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--gap-list-compact);
+    }
+
+    .photo {
+      display: grid;
+      place-items: center;
+      width: var(--avatar-lg);
+      height: var(--avatar-lg);
+      border: var(--border-pixel-sm) solid var(--color-ink);
+      background-color: var(--color-coin);
+      color: var(--color-ink);
+      font-size: var(--icon-md);
+      object-fit: cover;
+    }
+
+    .credit {
+      display: grid;
+      overflow-wrap: anywhere;
+    }
+
+    .name {
+      color: var(--color-ink);
+    }
+
+    .company,
+    .duration {
+      color: var(--color-text-secondary);
+    }
+
+    .art {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .screen:is([data-compact-on-phones="true"] *) {
+      @media (width < 56rem) {
+        border-bottom: none;
+      }
+    }
+
+    .art:is([data-compact-on-phones="true"] *) {
+      @media (width < 56rem) {
+        display: none;
+      }
+    }
+  }
+</style>
+
+<figure class="figure" data-compact-on-phones="<%= compact_on_phones %>" aria-label="Your talk on the SF Ruby stage">
+  <div class="screen">
+    <p class="title text-essay-heading" data-preview-of="proposal[title]" data-placeholder="Your talk"><%= proposal.title.presence || "Your talk" %></p>
+    <div class="speaker">
+      <% if photo_url %>
+        <img src="<%= photo_url %>" alt="" width="<%= User::Profile::AVATAR_SIZE_PX %>" height="<%= User::Profile::AVATAR_SIZE_PX %>" class="photo">
+      <% else %>
+        <span class="photo"><%= svg "ph/user-light" %></span>
+      <% end %>
+      <span class="credit">
+        <span class="name text-label" data-preview-of="proposal[speaker_name]" data-placeholder="You"><%= proposal.speaker_name.presence || "You" %></span>
+        <span class="company text-meta" data-preview-of="proposal[company_name]"><%= proposal.company_name %></span>
+      </span>
+      <span class="duration text-meta"><span data-preview-of="proposal[duration_minutes]"><%= proposal.duration_minutes %></span> min</span>
+    </div>
+  </div>
+  <img src="/speak/stage.svg" alt="" width="575" height="424" class="art">
+</figure>

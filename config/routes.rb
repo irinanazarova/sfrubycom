@@ -74,6 +74,7 @@ Rails.application.routes.draw do
       resources :marks, only: %i[update destroy], param: :kind, controller: "job_marks"
     end
     resources :job_alerts, only: %i[create destroy]
+    resources :proposals, only: %i[index show edit update destroy], path: "talks"
     resources :introductions, only: %i[index destroy] do
       resource :outcome, only: %i[edit update], controller: "introduction_outcomes"
     end
@@ -88,6 +89,8 @@ Rails.application.routes.draw do
   end
 
   resource :meetup, only: :show
+  get "speak", to: "proposals#new", as: :new_proposal
+  post "speak", to: "proposals#create", as: :proposals
   resources :jobs, only: :index
   get "jobs/post", to: redirect("/jobs")
   resources :videos, only: :index

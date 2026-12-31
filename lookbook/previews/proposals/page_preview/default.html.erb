@@ -1,0 +1,5 @@
+<%# locals: (proposal:, open_meetups:, **) -%>
+
+<%= render layout: "proposals/page", locals: {title: "Show us what you built", lede: "Ten minutes is plenty, and a first talk is welcome.", proposal:} do %>
+  <%= render "proposals/form", proposal:, open_meetups:, url: "#", submit_label: "Send my talk" %>
+<% end %>

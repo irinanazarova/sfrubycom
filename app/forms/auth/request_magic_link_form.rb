@@ -3,6 +3,7 @@ module Auth
     self.model_name = "Auth::MagicLink"
 
     attribute :email
+    attribute :return_path
 
     normalizes :email, with: -> { User.normalize_value_for(:email, it) }
 
@@ -10,7 +11,7 @@ module Auth
 
     def submit!
       if (user = User.with_confirmed_address(email))
-        UserMailer.with(user:, email:).magic_link(MagicLink.generate_for(user)).deliver_later
+        UserMailer.with(user:, email:).magic_link(MagicLink.generate_for(user, return_path:)).deliver_later
       elsif AppConfig.registration_open_for?(email)
         UserMailer.with(email:).registration(registration_token).deliver_later
       end
@@ -19,6 +20,6 @@ module Auth
 
     private
 
-    def registration_token = RegistrationToken.generate(email, expires_in: AppConfig.magic_link_ttl_minutes.minutes)
+    def registration_token = RegistrationToken.generate(email, return_path:, expires_in: AppConfig.magic_link_ttl_minutes.minutes)
   end
 end
