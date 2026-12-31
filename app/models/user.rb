@@ -16,6 +16,7 @@ class User < ApplicationRecord
   has_many :job_alerts, dependent: :delete_all
   has_one :recruiter, dependent: :delete
   has_many :introductions, dependent: :delete_all
+  has_many :proposals, dependent: :destroy
   has_many :product_events
   has_many :stage_changes, class_name: "Introduction::StageChange", dependent: :nullify
   has_many :revisions, dependent: :nullify

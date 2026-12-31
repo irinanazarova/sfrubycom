@@ -18,5 +18,5 @@ Categories: <%= @playlist.categories.map { "[#{t("videos.categories.#{it.key}")}
 
 ## Speak at SF Ruby
 
-- A meetup talk: <%= CommunityConfig.talk_form_url %>
+- A meetup talk: <%= markdown_url(new_proposal_path) %>
 - The conference CFP: <%= CommunityConfig.cfp_url %>

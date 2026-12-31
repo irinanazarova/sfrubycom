@@ -3,6 +3,7 @@ module Auth
     before_action :require_token
 
     def new
+      return_after_auth_to(@registration_token.return_path) if @registration_token.return_path
       @registration_form = RegistrationForm.new(token: params[:token], email: @registration_token.email)
     end
 

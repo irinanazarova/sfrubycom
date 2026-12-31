@@ -60,6 +60,11 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
     Job::Shortlist.new([build_job, build_job(title: "New Grad Engineer")])
   end
 
+  def build_proposal(title: "Three minutes of CI", **attributes)
+    Proposal.new(id: 1, title:, speaker_name: "Ada Lovelace", company_name: "Engines", duration_minutes: 20, open_to_later_dates: true,
+      description: "Our test suite took 22 minutes. Now it takes 3, on one machine.", links: ["https://github.com/ada/engine"], **attributes)
+  end
+
   def build_news_item(headline: "Gusto raises $200M Series F at a $10B valuation", **attributes)
     NewsItem.new(slug: headline.parameterize, headline:, published_on: Date.new(2026, 11, 3), category: "funding", source: "TechCrunch",
       summary: "Gusto raised $200M led by Fidelity, at a $10B valuation. The round funds its payroll platform and 300 hires.",

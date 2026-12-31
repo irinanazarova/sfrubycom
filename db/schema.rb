@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.2].define(version: 2026_12_26_170000) do
+ActiveRecord::Schema[8.2].define(version: 2026_12_30_180000) do
   create_table "active_storage_attachments", force: :cascade do |t|
     t.string "name", null: false
     t.string "record_type", null: false
@@ -513,6 +513,38 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_26_170000) do
     t.index ["user_id", "occurred_on"], name: "index_product_events_on_daily_visit", unique: true, where: "name = 'visit'"
   end
 
+  create_table "proposal_drafts", force: :cascade do |t|
+    t.json "content", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_proposal_drafts_on_created_at"
+  end
+
+  create_table "proposal_offered_dates", force: :cascade do |t|
+    t.integer "proposal_id", null: false
+    t.integer "event_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["event_id"], name: "index_proposal_offered_dates_on_event_id"
+    t.index ["proposal_id", "event_id"], name: "index_proposal_offered_dates_on_proposal_id_and_event_id", unique: true
+  end
+
+  create_table "proposals", force: :cascade do |t|
+    t.integer "user_id", null: false
+    t.string "speaker_name", null: false
+    t.string "company_name"
+    t.string "title", null: false
+    t.text "description", null: false
+    t.integer "duration_minutes", null: false
+    t.json "links", default: [], null: false
+    t.boolean "open_to_later_dates", default: false, null: false
+    t.datetime "withdrawn_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["user_id"], name: "index_proposals_on_user_id"
+    t.check_constraint "duration_minutes IN (10, 20, 30)", name: "proposals_duration_minutes"
+  end
+
   create_table "recruiters", force: :cascade do |t|
     t.integer "user_id", null: false
     t.integer "company_id", null: false
@@ -816,6 +848,9 @@ ActiveRecord::Schema[8.2].define(version: 2026_12_26_170000) do
   add_foreign_key "posts", "events"
   add_foreign_key "posts", "people", column: "author_id"
   add_foreign_key "product_events", "users", on_delete: :nullify
+  add_foreign_key "proposal_offered_dates", "events", on_delete: :cascade
+  add_foreign_key "proposal_offered_dates", "proposals", on_delete: :cascade
+  add_foreign_key "proposals", "users", on_delete: :cascade
   add_foreign_key "recruiters", "companies"
   add_foreign_key "recruiters", "users", on_delete: :cascade
   add_foreign_key "revisions", "api_tokens"

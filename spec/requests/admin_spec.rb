@@ -28,6 +28,7 @@ describe "/admin resources", :signed_in do
   let(:user) { create(:user, :admin) }
 
   before do
+    create(:proposal)
     company = create(:company, slug: "railsco")
     company.aliases.create!(name: "Rails Co HQ")
     company.create_host_profile!(summary: "Payroll for small teams.", tag: "Built with Rails")
@@ -46,7 +47,7 @@ describe "/admin resources", :signed_in do
     create(:conference_crew_member, conference: block.conference)
   end
 
-  %w[companies host_profiles company_aliases events talks people videos jobs job_boards conferences sponsor_tiers sponsorships sponsor_packages ticket_tiers news_items news_item_reactions
+  %w[companies host_profiles company_aliases events proposals talks people videos jobs job_boards conferences sponsor_tiers sponsorships sponsor_packages ticket_tiers news_items news_item_reactions
     conference_days schedule_blocks schedule_block_slots conversation_groups conference_crew_members].each do |resource|
     it "lists the #{resource}" do
       get "/admin/resources/#{resource}"

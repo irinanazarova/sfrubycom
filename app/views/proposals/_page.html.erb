@@ -1,0 +1,78 @@
+<%# locals: (title:, lede:, proposal:, photo_url: nil, compact_on_phones: false) -%>
+
+<style scoped>
+  @layer components {
+    .speak {
+      padding-top: calc(var(--height-header) + var(--padding-page-block));
+      padding-bottom: var(--padding-essay-block);
+      background-color: var(--color-paper);
+    }
+
+    .column {
+      display: grid;
+      gap: var(--gap-essay);
+      max-width: var(--width-essay);
+      margin-inline: auto;
+      padding-inline: var(--container-padding);
+    }
+
+    .head {
+      display: grid;
+      gap: var(--gap-section);
+      max-width: var(--width-lede);
+    }
+
+    .title,
+    .lede {
+      margin: 0;
+      font-family: var(--font-display);
+    }
+
+    .title {
+      color: var(--color-ink);
+    }
+
+    .lede {
+      color: var(--color-text-secondary);
+    }
+
+    .work {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      align-items: start;
+      gap: var(--gap-essay);
+
+      @media (width >= 56rem) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: var(--gap-band-content);
+      }
+    }
+
+    .panel {
+      min-width: 0;
+    }
+
+    .preview {
+      min-width: 0;
+
+      @media (width >= 56rem) {
+        position: sticky;
+        top: calc(var(--height-header) + var(--gap-section));
+        order: 1;
+      }
+    }
+  }
+</style>
+
+<div class="speak">
+  <div class="column">
+    <header class="head">
+      <h1 class="title text-essay-title"><%= title %></h1>
+      <p class="lede text-reading"><%= lede %></p>
+    </header>
+    <div class="work" data-live-preview>
+      <div class="preview"><%= render "proposals/stage", proposal:, photo_url:, compact_on_phones: %></div>
+      <div class="panel"><%= yield %></div>
+    </div>
+  </div>
+</div>

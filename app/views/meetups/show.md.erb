@@ -20,8 +20,7 @@ The <%= @conference.name %>: <%= l(@conference.starts_on, format: :long_month_da
 ## Take part
 
 - All events and RSVPs: <%= CommunityConfig.luma_url %>
-- Submit a talk: <%= CommunityConfig.talk_form_url %>
-- Demo your startup: <%= CommunityConfig.startup_demo_form_url %>
+- Submit a talk or demo your startup: <%= markdown_url(new_proposal_path) %>
 - Host the meetup at your office: <%= canonical_url("/host") %>
 <% if @recordings.any? %>
 

@@ -1,0 +1,21 @@
+# Speak at the SF Ruby meetup
+
+> Every month, Ruby engineers and founders meet in San Francisco to see what others are making. Talks and startup demos are in person. Ten minutes is plenty, and a first talk is welcome.
+
+## Send a proposal
+
+A person fills in the form at <%= canonical_url(new_proposal_path) %> and signs in with GitHub or an email address. It asks for a title, what you will show, the length (<%= Proposal::DURATIONS_MINUTES.to_sentence(last_word_connector: " or ", two_words_connector: " or ") %> minutes), the dates you could speak, your name, where you work and links.
+
+Sending is not a commitment: the organizers agree on the date with the speaker first. The talks are recorded and go on YouTube.
+
+## Dates that are open
+<% if @open_meetups.empty? %>
+
+No date is on the calendar yet. You can offer to speak in a later month.
+<% end %>
+
+<% @open_meetups.each do |event| %>
+- <%= l(event.local_starts_at, format: :weekday_day) %><%= " at #{event.host_company&.name || event.venue}" if event.host_company || event.venue %>: <%= event.luma_url %>
+<% end %>
+
+The conference has its own call for proposals: <%= CommunityConfig.cfp_url %>

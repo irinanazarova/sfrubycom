@@ -10,6 +10,27 @@
     }
   }
 
+  .text-essay-title {
+    font-size: var(--font-essay-title-size);
+    line-height: var(--font-essay-title-leading);
+    font-weight: var(--font-essay-title-weight);
+    letter-spacing: var(--font-essay-title-tracking);
+
+    @media (width >= 48rem) {
+      font-size: var(--font-essay-title-size-wide);
+    }
+  }
+
+  .text-essay-heading {
+    font-size: var(--font-essay-heading-size);
+    line-height: var(--font-essay-heading-leading);
+    font-weight: var(--font-essay-heading-weight);
+
+    @media (width >= 48rem) {
+      font-size: var(--font-essay-heading-size-wide);
+    }
+  }
+
   .text-section-title {
     font-size: var(--font-section-title-size);
     line-height: var(--font-section-title-leading);

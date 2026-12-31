@@ -1,6 +1,8 @@
 typography:
   classes:
     page-title: The title of a page (h1). Larger from 40rem
+    essay-title: 'The title of a long-form page that argues one claim (/ruby-vs-python), in the display font with tight tracking. Larger from 48rem'
+    essay-heading: 'A section heading of a long-form page that states its finding (/ruby-vs-python). Larger from 48rem'
     section-title: The title of a section in a page
     card-title: The title in a card
     lead: An introduction or a main text that is larger than the body
@@ -75,6 +77,9 @@ typography:
         "--text-px-leading":
         "--text-leading-normal":
         "--text-leading-relaxed":
+        "--text-leading-tight":
+        "--text-leading-snug":
+        "--text-tracking-tight":
 spacing:
   groups:
     gap:
@@ -121,6 +126,8 @@ spacing:
         "--gap-band-plate": Between the plate and the title of a full-width band of the home page
         "--gap-band-lede": Between the title and the lede of a band, and between a day heading of a band and its cards
         "--gap-band-content": Between the head of a band and its content
+        "--gap-essay": Between the blocks of a section of a long-form page (/ruby-vs-python)
+        "--gap-figure": Between the parts of a figure (a chart, its controls, its caption)
         "--gap-band-group": Between the groups of a band (the days of the 2026 recap) and before its action
         "--gap-cta": Between the coin and the text of a large call-to-action block
         "--gap-cta-lines": Between the ask and the price line of a large call-to-action block
@@ -147,6 +154,8 @@ spacing:
         "--padding-button-inline": The sides of a button
         "--padding-card": A card
         "--padding-card-compact": A small card
+        "--padding-figure": The inside of a figure box on a long-form page
+        "--padding-essay-block": Above and below a section of a long-form page
         "--padding-sponsor-xl": The sides of a logo card of an xl tier
         "--padding-sponsor-lg": The sides of a logo card of an lg tier
         "--padding-sponsor-md": The sides of a logo card of an md or sm tier, on phones
@@ -672,6 +681,7 @@ layout:
       title: Widths
       tokens:
         "--width-content": 'A page of text: a question, a person, the about page'
+        "--width-essay": The column of a long-form page with wide figures (/ruby-vs-python)
         "--width-packages": 'The packages of a sponsor page: three cards in a row'
         "--width-form": A page with a form (sign-in, profile settings)
         "--width-dialog": "A details dialog on a wide screen (a startup); a bottom sheet on phones"

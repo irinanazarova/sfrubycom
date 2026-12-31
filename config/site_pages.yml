@@ -27,6 +27,11 @@
     section: Community
     title: Meetup
     description: "The monthly SF Ruby meetup: the next dates, the latest recordings, and the companies that host it."
+- path: /speak
+  twin:
+    section: Community
+    title: Speak at the meetup
+    description: "How to propose a talk or a startup demo for the monthly SF Ruby meetup, and the dates that are open."
 - path: /jobs
   twin:
     section: Community
