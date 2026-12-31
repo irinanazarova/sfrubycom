@@ -93,7 +93,7 @@ Space has roles: the token says what the space is for, not how big it is. Pick t
 | `--gap-*` | The space between items (`gap`, and margins between stacked items) | `--gap-inline` (avatar and name), `--gap-card`, `--gap-list`, `--gap-page` |
 | `--padding-*` | The inside of a box | `--padding-card`, `--padding-row-block`, `--padding-banner-inline` |
 | `--indent-*` | An indent | `--indent-thread`, `--indent-list` |
-| `--offset-*` | The position of a floating or overlapping element | `--offset-popover`, `--offset-badge` |
+| `--offset-*` | The position of a floating or overlapping element | `--offset-popover`, `--offset-count` |
 | `--overlap-*` | How much items overlap | `--overlap-avatar` |
 
 - A value that two roles share today can change for one role later. Do not use a role for another purpose because its value fits.

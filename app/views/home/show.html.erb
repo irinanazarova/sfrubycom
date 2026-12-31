@@ -1,6 +1,7 @@
 <%# locals: () -%>
 
-<% if @conference %>
+<% if @conference && !@conference.over? %>
+  <% conference_line = "The San Francisco Ruby Conference is at #{@conference.venue} on #{l(@conference.starts_on, format: :long_month_day_year)}." %>
   <% if @ticket_tier %>
     <% tickets = "#{@ticket_tier.name} tickets #{number_to_currency(@ticket_tier.price_usd, precision: 0)}" %>
     <% tickets += " until #{l(@ticket_tier.ends_on, format: :month_day)}" if @ticket_tier.ends_on %>
@@ -8,7 +9,7 @@
 <% end %>
 <% provide :description, [
   "Ruby was born in Japan and grew up in San Francisco. SF Ruby meets every month at a company in the city, and lists Ruby jobs in the Bay Area and remote.",
-  ("The San Francisco Ruby Conference is at #{@conference.venue} on #{l(@conference.starts_on, format: :long_month_day_year)}." if @conference && !@conference.over?),
+  conference_line,
   ("#{tickets}." if tickets)
 ].compact.join(" ") %>
 

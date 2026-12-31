@@ -2,6 +2,8 @@ module BenchmarksHelper
   SPOTLIGHT_CUBE_SIZE_PX = 16
   SPOTLIGHT_CUBES_PER_1X = 5
 
+  SpeedupRow = Data.define(:name, :figure, :ratio, :material)
+
   def percent_difference(ratio)
     percent = whole_percent_from_one(ratio)
     if percent.zero?
@@ -28,7 +30,13 @@ module BenchmarksHelper
 
   def speed_headline(report) = "Ruby with ZJIT is #{times_label(report.small_program_median_speedup.round)} faster than CPython"
 
-  def frameworks_headline(frameworks) = "Rails serves #{percent_difference(frameworks.requests_ratio(frameworks.rails_as_shipped))} requests than FastAPI"
+  def frameworks_headline(frameworks) = "Rails serves #{against_fastapi(frameworks.requests_ratio(frameworks.rails_as_shipped), "requests")}"
+
+  def against_fastapi(ratio, amount)
+    whole_percent_from_one(ratio).zero? ? "as many #{amount} as FastAPI" : "#{percent_difference(ratio)} #{amount} than FastAPI"
+  end
+
+  def memory_comparison(ratio) = ((ratio - 1).abs <= BenchmarkReport::TIE_MARGIN) ? "the same memory" : "#{percent_difference(ratio)} memory"
 
   def short_answer(report)
     frameworks = report.frameworks
@@ -36,14 +44,14 @@ module BenchmarksHelper
       "#{report.small_programs.size} Are We Fast Yet benchmarks and is #{times_label(report.small_program_median_speedup.round)} faster " \
       "at the median (#{times_label(report.yjit_small_program_median_speedup.round(1))} with YJIT). On released versions, with the " \
       "defaults of rails new and #{frameworks.workers_count} workers each, Rails serves " \
-      "#{percent_difference(frameworks.requests_ratio(frameworks.rails_as_shipped))} requests a second than FastAPI in the same memory."
+      "#{against_fastapi(frameworks.requests_ratio(frameworks.rails_as_shipped), "requests a second")} in #{memory_comparison(frameworks.memory_ratio(frameworks.rails_as_shipped))}."
   end
 
   def benchmark_figures(report)
     frameworks = report.frameworks
     [
       {figure: times_label(report.small_program_median_speedup.round), text: "Ruby with ZJIT against CPython, at the median of #{report.small_programs.size} Are We Fast Yet benchmarks"},
-      {figure: signed_percent_difference(frameworks.requests_ratio(frameworks.rails_as_shipped)), text: "requests a second for Rails against FastAPI, in the same memory"}
+      {figure: signed_percent_difference(frameworks.requests_ratio(frameworks.rails_as_shipped)), text: "requests a second for Rails against FastAPI, in #{memory_comparison(frameworks.memory_ratio(frameworks.rails_as_shipped))}"}
     ]
   end
 
@@ -55,28 +63,39 @@ module BenchmarksHelper
     "#{first.strftime("%B")} #{first.day} and #{last.day}, #{last.year}"
   end
 
-  def comparison_bars(comparisons)
-    comparisons.map do |comparison|
-      VoxelBarChart::Bar.new(
-        label: "#{comparison.name} #{number_with_precision(comparison.ruby_speedup, precision: 2)}x",
-        value: comparison.ruby_speedup,
-        material: (comparison.outcome == :ruby_faster) ? :ruby : :stone
+  def small_program_rows(report)
+    report.small_programs_fastest_first.map do |program|
+      SpeedupRow.new(
+        name: program.name,
+        figure: "#{number_with_precision(program.ruby_speedup, precision: 2)}x",
+        ratio: program.ruby_speedup,
+        material: (program.outcome == :ruby_faster) ? :ruby : :stone
       )
     end
   end
 
-  def framework_bars(frameworks, measure)
-    frameworks.rows_measured_with_fastapi.sort_by { -frameworks.ratio(it, measure) }.map do |row|
-      VoxelBarChart::Bar.new(
-        label: [row.name, row.note, framework_amount(row, measure)].compact.join(" "),
-        value: frameworks.ratio(row, measure),
+  def framework_rows(frameworks, measure, rows: frameworks.rows_measured_with_fastapi)
+    rows.sort_by { -frameworks.ratio(it, measure) }.map do |row|
+      SpeedupRow.new(
+        name: [row.name, row.note].compact.join(" "),
+        figure: (measure == :requests) ? "#{number_with_delimiter(row.rps)}/s" : "#{row.memory_mb} MB",
+        ratio: frameworks.ratio(row, measure),
         material: (row == frameworks.fastapi) ? :stone : :ruby
       )
     end
   end
 
+  def speedup_bars(rows) = rows.map { VoxelBarChart::Bar.new(label: "#{it.name} #{it.figure}", value: it.ratio, material: it.material) }
+
+  def framework_chart_title(measure)
+    case measure
+    in :requests then "Requests per second, against FastAPI"
+    in :memory then "Memory, against FastAPI: lower is better"
+    end
+  end
+
   def framework_duel(frameworks)
-    [frameworks.fastapi, frameworks.rails_as_shipped].map do |row|
+    frameworks.duel.map do |row|
       VoxelDuel::Tower.new(
         name: row.versioned_name,
         detail: row.runtime,
@@ -89,11 +108,19 @@ module BenchmarksHelper
 
   def small_program_chart(report)
     {
-      bars: comparison_bars(report.small_programs_fastest_first),
+      bars: speedup_bars(small_program_rows(report)),
       tie_label: report.python,
       series_label: "#{report.ruby}, ZJIT on: #{times_label(report.small_program_median_speedup.round)} faster at the median",
       notes: [small_program_title(report)]
     }
+  end
+
+  def small_program_speedups(report)
+    {rows: small_program_rows(report), title: "Ruby's speed against #{report.python}", tie_name: "a tie", median: report.small_program_median_speedup}
+  end
+
+  def framework_speedups(frameworks, measure, rows: frameworks.rows_measured_with_fastapi)
+    {rows: framework_rows(frameworks, measure, rows:), title: framework_chart_title(measure), tie_name: "FastAPI"}
   end
 
   def small_program_caption(report)
@@ -102,13 +129,13 @@ module BenchmarksHelper
       "#{report.ruby} with ZJIT; #{report.python}, the fastest of #{report.python_small_program_builds_count} builds, JIT on or off. ",
       "One #{report.machine_name}, #{report.measured_on.strftime("%B %Y")}. ",
       "PyPy and TruffleRuby are faster than both on these programs; this compares the default runtimes, CRuby with ZJIT turned on and CPython. ",
-      {link: comparison_page_label, href: AppConfig.canonical_url(ruby_vs_python_path)}
+      {link: AppConfig.canonical_url(ruby_vs_python_path).delete_prefix("https://").delete_prefix("http://"), href: AppConfig.canonical_url(ruby_vs_python_path)}
     ]
   end
 
   def framework_chart(frameworks, measure)
     {
-      bars: framework_bars(frameworks, measure),
+      bars: speedup_bars(framework_rows(frameworks, measure)),
       tie_label: "FastAPI",
       notes: [framework_chart_title(measure)],
       cube_size_px: SPOTLIGHT_CUBE_SIZE_PX,
@@ -116,8 +143,8 @@ module BenchmarksHelper
     }
   end
 
-  def framework_rounds(frameworks)
-    counts = [frameworks.fastapi, frameworks.rails_as_shipped, frameworks.rails_on_pitchfork].map(&:rounds_count).uniq.sort
+  def framework_rounds(rows)
+    counts = rows.map(&:rounds_count).uniq.sort
     counts.one? ? counts.first.to_s : "#{counts.first} to #{counts.last}"
   end
 
@@ -125,21 +152,5 @@ module BenchmarksHelper
 
   def small_program_title(report) = "Ruby against CPython on #{report.small_programs.size} Are We Fast Yet benchmarks"
 
-  def framework_chart_title(measure)
-    case measure
-    in :requests then "Requests per second, against FastAPI"
-    in :memory then "Memory, against FastAPI: lower is better"
-    end
-  end
-
-  def comparison_page_label = AppConfig.canonical_url(ruby_vs_python_path).delete_prefix("https://").delete_prefix("http://")
-
   def whole_percent_from_one(ratio) = ((ratio - 1).abs * 100).round
-
-  def framework_amount(row, measure)
-    case measure
-    in :requests then "#{number_with_delimiter(row.rps)}/s"
-    in :memory then "#{row.memory_mb} MB"
-    end
-  end
 end

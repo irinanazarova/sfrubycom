@@ -61,6 +61,10 @@ describe "/" do
       specify do
         expect { get "/" }.to perform_constant_number_of_queries
       end
+
+      specify ".md" do
+        expect { get "/index.md" }.to perform_constant_number_of_queries
+      end
     end
   end
 end

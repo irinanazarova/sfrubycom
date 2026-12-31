@@ -14,7 +14,7 @@ describe VoxelRace do
     end
 
     specify "a lane is as long as its total time, one cube for each 25 ms" do
-      lengths = race.placed_lanes.map { |placed| placed.steps.sum { |step| step.faces.count { it.side == :top } } / described_class::LANE_WIDTH }
+      lengths = race.placed_lanes.map { |placed| placed.steps.sum { |step| step.faces.count { it.side == :top } } / described_class::LANE_WIDTH_CUBES }
 
       expect(lengths).to eq([6, 8])
     end

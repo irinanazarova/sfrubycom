@@ -47,4 +47,14 @@ describe VoxelScene do
       expect(face.points).to eq("1.2,2 3,4.6")
     end
   end
+
+  describe VoxelScene::Box do
+    describe "#union" do
+      it "is the smallest box that holds both" do
+        box = described_class.new(x: 0, y: 0, width: 10, height: 5).union(described_class.new(x: -4, y: 2, width: 6, height: 8))
+
+        expect(box).to eq(described_class.new(x: -4, y: 0, width: 14, height: 10))
+      end
+    end
+  end
 end

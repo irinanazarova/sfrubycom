@@ -20,7 +20,7 @@ Talks and demos at a different San Francisco company each month, then time to ta
 
 <% if @upcoming_events.any? %>
 <% @upcoming_events.each do |event| %>
-- **<%= event.name %>**: <%= l(event.local_starts_at, format: :weekday_day) %>, <%= l(event.local_starts_at, format: :clock) %><%= " at #{event.venue}" if event.venue %>. [RSVP](<%= event.luma_url %>)
+- **<%= event.name %>**: <%= l(event.local_starts_at, format: :weekday_day) %>, <%= l(event.local_starts_at, format: :clock) %><%= " at #{event.venue}" if event.venue %>. <%= "#{registration_status(event)}. " if registration_status(event) %>[RSVP](<%= event.luma_url %>)
 <% end %>
 <% else %>
 No meetup is on the calendar yet. Dates appear on [Luma](<%= CommunityConfig.luma_url %>).
@@ -67,7 +67,7 @@ From the blog: [<%= @latest_post.title %>](<%= markdown_url(post_path(@latest_po
 
 ## Once a year, the San Francisco Ruby Conference
 
-<%= l(@conference.starts_on, format: :long_month_day_year) %>, at <%= @conference.venue %>, San Francisco. Year <%= @conference.edition %>. One day of talks and conversations with the people who build on Ruby in San Francisco. Organized by [Evil Martians](https://evilmartians.com) and SF Ruby.
+<%= l(@conference.starts_on, format: :long_month_day_year) %>, at <%= @conference.venue %>, San Francisco. Year <%= @conference.edition %>. One day of talks and conversations with the people who build on Ruby in San Francisco.
 
 Tickets on Luma<% if @ticket_tier %>, <%= number_to_currency(@ticket_tier.price_usd, precision: 0) %><%= " until #{l(@ticket_tier.ends_on, format: :month_day)}" if @ticket_tier.ends_on %><% end %>: <%= @conference.ticket_url("index-md") %>
 

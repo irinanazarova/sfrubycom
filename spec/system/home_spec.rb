@@ -21,6 +21,7 @@ describe "Home" do
     expect(page).to have_css("meta[name='description'][content*='Early bird tickets $199 until #{I18n.l(early_bird.ends_on, format: :month_day)}.']", visible: :all)
     expect(page).to have_link(href: conference.ticket_url("header"), class: "plausible-event-placement=header", text: "BUY TICKETS")
     within("nav[aria-label='Main']") { expect(page).to have_link(href: "/#conference", text: "CONF 2027") }
+    expect(page).to have_css("nav[aria-label='More destinations'] a[href='/#conference']", text: "2027 conference", visible: :all)
 
     within("section[aria-labelledby='hero-title']") do
       expect(page).to have_css("h1", text: "Ruby was born in Japan. It grew up in San Francisco.", normalize_ws: true)
@@ -102,6 +103,7 @@ describe "Home" do
       expect(page).to have_css("h2", text: "SF Ruby all year round")
       expect(page).to have_link("Slack", href: CommunityConfig.slack_url)
       expect(page).to have_link("Blog", href: "/blog")
+      expect(page).to have_link("Startups", href: "/startups")
       expect(page).to have_no_link("News")
     end
   end
@@ -145,12 +147,16 @@ describe "Home" do
     end
   end
 
-  it "drops the conference link and section once the conference is over" do
+  it "drops the conference link, the section and the tickets once the conference is over" do
+    create(:ticket_tier, conference:, name: "Door", price_usd: 299, ends_on: nil, position: 1)
+
     travel_to(conference.ends_on + 2.days) do
       visit "/"
 
       within("nav[aria-label='Main']") { expect(page).to have_no_link(href: "/#conference") }
+      expect(page).to have_no_css("nav[aria-label='More destinations'] a[href='/#conference']", visible: :all)
       expect(page).to have_no_css("#conference")
+      expect(page).to have_no_css("meta[name='description'][content*='tickets']", visible: :all)
     end
   end
 end

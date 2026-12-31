@@ -1,5 +1,16 @@
-<%# locals: (compiled:, **) -%>
+<%# locals: (state:, **) -%>
 
-<%= tag.div("data-compiled": ("" if compiled)) do %>
-  <%= render "pages/voxel_jit", blocks_count: 12 %>
+<% threshold_calls = BenchmarkReport.ruby_vs_python.zjit_call_threshold %>
+
+<% if state == "interactive" %>
+  <div data-jit-model data-threshold-calls="<%= threshold_calls %>" data-calls-per-click="5">
+    <%= render "pages/voxel_jit", blocks_count: 12 %>
+    <p class="text-meta">Calls: <span data-jit-calls>0</span> of <%= threshold_calls %></p>
+    <button type="button" class="button button-secondary" data-jit-call hidden>Call the method 5 times</button>
+    <button type="button" class="button button-secondary" data-jit-reset hidden>Start over</button>
+  </div>
+<% else %>
+  <%= tag.div("data-compiled": ("" if state == "compiled")) do %>
+    <%= render "pages/voxel_jit", blocks_count: 12, block_state: state %>
+  <% end %>
 <% end %>

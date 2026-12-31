@@ -162,6 +162,14 @@
       }
     }
 
+    .chart-wide-note {
+      display: none;
+
+      @media (width >= 48rem) {
+        display: inline;
+      }
+    }
+
     .art {
       display: block;
       width: 100%;
@@ -344,7 +352,7 @@
           <%= render "pages/voxel_towers", **small_program_chart(report), id: "small-programs" %>
         </div>
         <div class="chart-narrow">
-          <%= render "pages/speedup_rows", report: %>
+          <%= render "pages/speedup_rows", **small_program_speedups(report) %>
         </div>
         <figcaption id="towers-caption" class="caption text-meta"><%= render "shared/segments", segments: small_program_caption(report) %></figcaption>
       </figure>
@@ -357,9 +365,14 @@
           </nav>
         </div>
         <figure class="figure" aria-labelledby="frameworks-caption">
-          <% baseline, challenger = framework_duel(frameworks) %>
-          <%= render "pages/voxel_duel", baseline:, challenger:, delta_label: signed_percent_difference(frameworks.requests_ratio(shipped_rails)), id: "frameworks" %>
-          <figcaption id="frameworks-caption" class="caption text-meta">Requests per second, the mean of <%= framework_rounds(frameworks) %> rounds. The glass marks FastAPI's figure. <%= frameworks.workload %>, on <%= frameworks.machine %>; <%= frameworks.ruby %>, <%= frameworks.python %>; <%= measurement_period(frameworks) %>.</figcaption>
+          <div class="chart-wide">
+            <% baseline, challenger = framework_duel(frameworks) %>
+            <%= render "pages/voxel_duel", baseline:, challenger:, delta_label: signed_percent_difference(frameworks.requests_ratio(shipped_rails)), id: "frameworks" %>
+          </div>
+          <div class="chart-narrow">
+            <%= render "pages/speedup_rows", **framework_speedups(frameworks, :requests, rows: frameworks.duel) %>
+          </div>
+          <figcaption id="frameworks-caption" class="caption text-meta">Requests per second, the mean of <%= framework_rounds(frameworks.duel) %> rounds. <span class="chart-wide-note">The glass marks FastAPI's figure. </span><%= frameworks.workload %>, on <%= frameworks.machine %>; <%= frameworks.ruby %>, <%= frameworks.python %>; <%= measurement_period(frameworks) %>.</figcaption>
         </figure>
       </div>
     </div>
@@ -406,7 +419,7 @@
       <h2 id="reading-title" class="heading text-essay-heading">Ruby takes fewer tokens than Python</h2>
       <p class="reading text-reading">You read your code far more often than you write it, and now your agents read it too.</p>
       <figure class="figure" aria-labelledby="code-caption">
-        <pre class="code text-body-sm" aria-label="Lines from a Rails model"><code><span class="kw">class</span> Job &lt; ApplicationRecord
+        <pre class="code text-body-sm" tabindex="0" role="region" aria-label="Lines from a Rails model"><code><span class="kw">class</span> Job &lt; ApplicationRecord
   belongs_to :company, optional: <span class="kw">true</span>
 
   validates :hold_reason, presence: <span class="kw">true</span>, if: :held?

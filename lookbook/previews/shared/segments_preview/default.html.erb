@@ -1,3 +1,14 @@
-<%# locals: (segments:, **) -%>
+<%# locals: (segments:, quiet: false, tone: nil, **) -%>
 
-<p class="text-body"><%= render "shared/segments", segments: %></p>
+<style scoped>
+  @layer components {
+    .tone:is([data-tone="night"]) {
+      padding: var(--padding-card);
+      background-color: var(--color-night-chapter);
+    }
+  }
+</style>
+
+<div class="tone" data-tone="<%= tone %>">
+  <p class="text-body"><%= render "shared/segments", segments:, quiet: %></p>
+</div>

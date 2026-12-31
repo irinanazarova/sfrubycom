@@ -151,6 +151,14 @@
       }
     }
 
+    .chart-wide-note {
+      display: none;
+
+      @media (width >= 48rem) {
+        display: inline;
+      }
+    }
+
     .caption {
       max-width: var(--width-lede);
       padding: var(--padding-figure);
@@ -234,7 +242,7 @@
           <%= render "pages/voxel_towers", **small_program_chart(report), id: "small-programs" %>
         </div>
         <div class="chart-narrow">
-          <%= render "pages/speedup_rows", report: %>
+          <%= render "pages/speedup_rows", **small_program_speedups(report) %>
         </div>
         <figcaption id="towers-caption" class="caption text-meta"><%= render "shared/segments", segments: small_program_caption(report) %></figcaption>
       </figure>
@@ -247,13 +255,23 @@
       <p class="reading text-reading">We built the same blog in each framework, the way its own guides build it, and served it from one 8-core Linux machine with <%= frameworks.workers_count %> workers each. With the defaults of <code>rails new</code>, Rails served <%= number_with_delimiter(shipped_rails.rps) %> requests a second to FastAPI's <%= number_with_delimiter(fastapi.rps) %>, in <%= shipped_rails.memory_mb %> MB to FastAPI's <%= fastapi.memory_mb %> MB. On Pitchfork, Rails serves <%= times_label(frameworks.requests_ratio(pitchfork)) %> FastAPI's requests in <%= percent_difference(frameworks.memory_ratio(pitchfork)) %> memory. Roda, a small Ruby framework, served <%= times_label(frameworks.requests_ratio(roda)) %> FastAPI's requests in <%= percent_difference(frameworks.memory_ratio(roda)) %> memory, on a second machine of the same type, in the same round as FastAPI.</p>
 
       <figure class="figure" aria-labelledby="framework-requests-caption">
-        <%= render "pages/voxel_towers", **framework_chart(frameworks, :requests), id: "framework-requests" %>
-        <figcaption id="framework-requests-caption" class="caption text-meta"><%= BenchmarksHelper::SPOTLIGHT_CUBES_PER_1X %> cubes stand for FastAPI's figure, and the glass marks it. The better of 32 and 64 concurrent connections, the mean of <%= framework_rounds(frameworks) %> rounds. On two other machines, Rails without jemalloc served <%= times_label(frameworks.other_machines_requests_ratio.round(1)) %> FastAPI's requests.</figcaption>
+        <div class="chart-wide">
+          <%= render "pages/voxel_towers", **framework_chart(frameworks, :requests), id: "framework-requests" %>
+        </div>
+        <div class="chart-narrow">
+          <%= render "pages/speedup_rows", **framework_speedups(frameworks, :requests) %>
+        </div>
+        <figcaption id="framework-requests-caption" class="caption text-meta"><span class="chart-wide-note"><%= BenchmarksHelper::SPOTLIGHT_CUBES_PER_1X %> cubes stand for FastAPI's figure, and the glass marks it. </span>The better of 32 and 64 concurrent connections, the mean of <%= framework_rounds(frameworks.rows_measured_with_fastapi) %> rounds. On two other machines, Rails without jemalloc served <%= times_label(frameworks.other_machines_requests_ratio.round(1)) %> FastAPI's requests.</figcaption>
       </figure>
 
       <figure class="figure" aria-labelledby="framework-memory-caption">
-        <%= render "pages/voxel_towers", **framework_chart(frameworks, :memory), id: "framework-memory" %>
-        <figcaption id="framework-memory-caption" class="caption text-meta"><%= BenchmarksHelper::SPOTLIGHT_CUBES_PER_1X %> cubes stand for FastAPI's figure, and the glass marks it. The total PSS of every server process after each run, the mean of <%= framework_rounds(frameworks) %> rounds.</figcaption>
+        <div class="chart-wide">
+          <%= render "pages/voxel_towers", **framework_chart(frameworks, :memory), id: "framework-memory" %>
+        </div>
+        <div class="chart-narrow">
+          <%= render "pages/speedup_rows", **framework_speedups(frameworks, :memory) %>
+        </div>
+        <figcaption id="framework-memory-caption" class="caption text-meta"><span class="chart-wide-note"><%= BenchmarksHelper::SPOTLIGHT_CUBES_PER_1X %> cubes stand for FastAPI's figure, and the glass marks it. </span>The total PSS of every server process after each run, the mean of <%= framework_rounds(frameworks.rows_measured_with_fastapi) %> rounds.</figcaption>
       </figure>
 
       <p class="footnote text-meta">Django (<%= django.server %>) served <%= number_with_delimiter(django.rps) %> requests a second in <%= django.memory_mb %> MB on the same machine. Rails as shipped serves <%= times_label(shipped_rails.rps_vs(django)) %> its requests in <%= percent_difference(shipped_rails.memory_vs(django)) %> memory; on Pitchfork, <%= times_label(pitchfork.rps_vs(django)) %> in <%= percent_difference(pitchfork.memory_vs(django)) %>.</p>
@@ -267,7 +285,8 @@
         <p class="answer-text text-lead"><%= answer %></p>
         <button type="button" class="copy button button-secondary" data-copy="<%= answer %> <%= canonical_url(ruby_vs_python_path) %>">
           <span class="copy-idle">Copy with the link</span>
-          <span class="copy-done" aria-live="polite">Copied</span>
+          <span class="copy-done" aria-hidden="true">Copied</span>
+          <span class="sr-only" aria-live="polite"><span class="copy-done">Copied</span></span>
         </button>
       </div>
     </div>
@@ -287,7 +306,7 @@
         </div>
         <div class="fact">
           <dt class="fact-name text-label">Frameworks</dt>
-          <dd class="fact-text text-body">The same blog in each framework, on one <%= frameworks.machine %>, <%= measurement_period(frameworks) %>, with <%= frameworks.workers_count %> workers each. Released versions: <%= frameworks.ruby %>; <%= frameworks.python %>. Each figure is the mean of <%= framework_rounds(frameworks) %> rounds. Requests per second are the better of 32 and 64 concurrent connections; memory is the total PSS of every server process after each run.</dd>
+          <dd class="fact-text text-body">The same blog in each framework, on one <%= frameworks.machine %>, <%= measurement_period(frameworks) %>, with <%= frameworks.workers_count %> workers each. Released versions: <%= frameworks.ruby %>; <%= frameworks.python %>. Each figure is the mean of <%= framework_rounds(frameworks.rows_measured_with_fastapi) %> rounds. Requests per second are the better of 32 and 64 concurrent connections; memory is the total PSS of every server process after each run.</dd>
         </div>
         <div class="fact">
           <dt class="fact-name text-label">Not measured yet</dt>

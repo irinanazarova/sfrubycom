@@ -26,11 +26,7 @@ class BenchmarkReport < Data.define(:built_on, :measured_on, :machine_name, :mac
     def comparison(build) = Comparison.new(name:, ruby_speedup: public_send(:"#{build}_speedup"))
   end
 
-  Race = Data.define(:workload, :task, :ruby_ms, :python_ms) do
-    def ruby_total_ms = ruby_ms.sum
-
-    def python_total_ms = python_ms.sum
-  end
+  Race = Data.define(:workload, :task, :ruby_ms, :python_ms)
 
   Tokens = Data.define(:tokenizers, :ported_ratios, :rosetta_tasks_count, :rosetta_ratio) do
     def ported_savings = ported_ratios.map { 1 - it }.sort
@@ -66,6 +62,8 @@ class BenchmarkReport < Data.define(:built_on, :measured_on, :machine_name, :mac
 
     def roda = framework("roda")
 
+    def duel = [fastapi, rails_as_shipped]
+
     def rows_measured_with_fastapi = rows.select(&:measured_with_fastapi?)
 
     def ratio(row, measure)
@@ -97,8 +95,6 @@ class BenchmarkReport < Data.define(:built_on, :measured_on, :machine_name, :mac
     )
   end
 
-  def race_workload = web_workloads.find { it.name == race.workload }
-
   def small_program_wins = small_programs.count { it.outcome == :ruby_faster }
 
   def yjit_small_program_wins = small_programs.count { it.yjit_comparison.outcome == :ruby_faster }
@@ -110,10 +106,6 @@ class BenchmarkReport < Data.define(:built_on, :measured_on, :machine_name, :mac
   def small_program_median_speedup = median(small_programs.map(&:ruby_speedup))
 
   def yjit_small_program_median_speedup = median(small_programs.map { it.yjit_comparison.ruby_speedup })
-
-  def web_score(build) = web_workloads.map { it.comparison(build).outcome }.tally
-
-  def python_wins(build) = web_workloads.map { it.comparison(build) }.select { it.outcome == :python_faster }
 
   private
 

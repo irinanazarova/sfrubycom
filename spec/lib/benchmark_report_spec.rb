@@ -8,21 +8,16 @@ describe BenchmarkReport do
   end
 
   describe "#small_program_median_speedup" do
+    let(:attributes) { YAML.load_file(Rails.root.join("config/ruby_vs_python.yml"), symbolize_names: true, permitted_classes: [Date]) }
+
     it "averages the two middle speedups of an even count" do
       expect(report.small_program_median_speedup).to be_within(0.001).of(4.015)
     end
-  end
 
-  describe "#web_score" do
-    it "counts a speedup within 5% of 1x as a tie" do
-      expect(report.web_score(:shipped)).to eq(ruby_faster: 3, tie: 1, python_faster: 4)
-      expect(report.web_score(:tuned)).to eq(ruby_faster: 5, python_faster: 3)
-    end
-  end
+    it "takes the middle speedup of an odd count" do
+      small_programs = [[10.0, 20.0], [10.0, 30.0], [10.0, 90.0]].map { |ruby_ms, python_ms| {name: "Run", ruby_ms:, python_ms:, ruby_yjit_ms: ruby_ms} }
 
-  describe "#python_wins" do
-    it do
-      expect(report.python_wins(:tuned).map(&:name)).to eq(["Report aggregation", "Text processing", "Session signing"])
+      expect(described_class.new(**attributes, small_programs:).small_program_median_speedup).to eq(3)
     end
   end
 
@@ -32,10 +27,12 @@ describe BenchmarkReport do
     end
   end
 
-  describe "Framework#versioned_name" do
-    it "names a framework with its version when the data has one" do
-      expect(report.frameworks.fastapi.versioned_name).to eq("FastAPI 0.170.1")
-      expect(report.frameworks.roda.versioned_name).to eq("Roda")
+  describe BenchmarkReport::Framework do
+    describe "#versioned_name" do
+      it "names a framework with its version when the data has one" do
+        expect(described_class.new(key: "fastapi", name: "FastAPI", server: "Uvicorn", version: "0.170.1").versioned_name).to eq("FastAPI 0.170.1")
+        expect(described_class.new(key: "roda", name: "Roda", server: "Puma").versioned_name).to eq("Roda")
+      end
     end
   end
 
@@ -59,12 +56,6 @@ describe BenchmarkReport do
     end
   end
 
-  describe "#race_workload" do
-    it "is the web workload that the race runs" do
-      expect(report.race_workload.name).to eq(report.race.workload)
-    end
-  end
-
   describe BenchmarkReport::Frameworks do
     subject(:frameworks) { BenchmarkReport.ruby_vs_python.frameworks }
 
@@ -74,6 +65,12 @@ describe BenchmarkReport do
     describe "#rows_measured_with_fastapi" do
       it "leaves out a row measured on another machine, which has only its ratios" do
         expect(frameworks.rows_measured_with_fastapi.map(&:key)).to eq(%w[fastapi rails_shipped rails_pitchfork])
+      end
+    end
+
+    describe "#duel" do
+      it "is FastAPI, then Rails as shipped" do
+        expect(frameworks.duel.map(&:key)).to eq(%w[fastapi rails_shipped])
       end
     end
 
@@ -124,8 +121,11 @@ describe BenchmarkReport do
   describe "#yjit_small_program_median_speedup" do
     it "takes the median of the YJIT runs against the same CPython times" do
       expect(report.yjit_small_program_median_speedup).to be_within(0.01).of(2.76)
-      expect(report.yjit_small_program_wins).to eq(13)
     end
+  end
+
+  describe "#yjit_small_program_wins" do
+    it { expect(report.yjit_small_program_wins).to eq(13) }
   end
 
   describe BenchmarkReport::Tokens do

@@ -4,9 +4,13 @@ module Pages
 
     # @!group States
 
-    def interpreted = render_with(compiled: false)
+    def interpreted = render_with(state: "interpreted")
 
-    def compiled = render_with(compiled: true)
+    def counted = render_with(state: "counted")
+
+    def compiled = render_with(state: "compiled")
+
+    def interactive = render_with(state: "interactive")
 
     # @!endgroup
   end

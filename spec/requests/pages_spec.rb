@@ -35,6 +35,7 @@ describe "/ruby-vs-python" do
 
       expect(response).to have_http_status(:ok)
       expect(response.media_type).to eq("text/markdown")
+      expect(response.body).to include(BenchmarkReport.ruby_vs_python.frameworks.fastapi.rps.to_fs(:delimited), "> On development builds, Ruby 4.1 with ZJIT beats CPython 3.16")
     end
   end
 end
@@ -50,6 +51,7 @@ describe "/why-ruby" do
 
       expect(response).to have_http_status(:ok)
       expect(response.media_type).to eq("text/markdown")
+      expect(response.body).to include("4x faster", "(#{RubyTools.url("Are We Fast Yet")})")
     end
   end
 end

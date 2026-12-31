@@ -61,7 +61,7 @@
       color: var(--color-ink);
 
       &:hover {
-        color: var(--color-brand);
+        color: var(--color-link-hover);
       }
     }
 
@@ -76,7 +76,8 @@
 <% places = [
   {name: "Slack", href: CommunityConfig.slack_url, text: "Where SF Ruby talks between meetups.", external: true},
   {name: "Videos", href: videos_path, text: "Conference talks, meetup recordings and founder interviews."},
-  {name: "Blog", href: posts_path, text: "What SF Ruby is up to, and what the people in it build."}
+  {name: "Blog", href: posts_path, text: "What SF Ruby is up to, and what the people in it build."},
+  {name: "Startups", href: startups_path, text: "Ruby startups in the Bay Area, with their demos."}
 ] %>
 
 <%= render layout: "home/section", locals: {id: "all-year", layout: "split"} do %>

@@ -161,7 +161,6 @@ spacing:
         "--padding-island-inline-wide": The sides of the group of characters on an island, from 40rem
         "--padding-room-block": Above and below the companies in the room, on phones
         "--padding-room-block-wide": Above and below the companies in the room, from 48rem
-        "--padding-hero": Text on a large cover image
         "--padding-row-block": Top and bottom of a row in a list or a panel
         "--padding-row-inline": The sides of a row in a list or a panel
         "--padding-banner-block": Top and bottom of a banner
@@ -179,11 +178,9 @@ spacing:
         "--padding-badge-inline": The sides of a badge, and of a label on a video thumbnail
         "--padding-button-wrapped-block": The top and bottom of a button whose text wraps to two lines on phones
         "--padding-header-inline": The sides of the header, the footer and the tab
-          bar on phones, and of the home hero's text, which lines up with the logo
-        "--padding-header-inline-sm": The sides of the header, the footer and the
-          home hero's text from 40rem
-        "--padding-header-inline-lg": The sides of the header and the footer from
-          64rem, and the left side of the home hero's text
+          bar on phones
+        "--padding-header-inline-sm": The sides of the header and the footer from 40rem
+        "--padding-header-inline-lg": The sides of the header and the footer from 64rem
         "--padding-button-pixel-block": The top and bottom of a pixel button
         "--padding-button-pixel-inline": The sides of a pixel button
         "--padding-footer-block": The top and bottom of the footer body
@@ -220,7 +217,6 @@ spacing:
       note: Where a floating or overlapping element goes.
       tokens:
         "--offset-popover": The space between a control and its popover or menu
-        "--offset-badge": How far a dot or a small badge goes out of the corner
         "--offset-count": How far a counter goes out of the corner
         "--offset-voxel-float": How high a floating voxel object rises at the top of its float
         "--offset-edge": The space between a floating control and the edge of the

@@ -26,7 +26,7 @@ Ruby's speed against the fastest of <%= report.python_small_program_builds_count
 
 We built the same blog in Rails and in FastAPI, the way each one's guides build it. With the defaults of `rails new` and <%= frameworks.workers_count %> workers each, Rails served <%= number_with_delimiter(shipped_rails.rps) %> requests a second to FastAPI's <%= number_with_delimiter(fastapi.rps) %>, in <%= shipped_rails.memory_mb %> MB to FastAPI's <%= fastapi.memory_mb %> MB.
 
-Requests per second, the mean of <%= framework_rounds(frameworks) %> rounds. <%= frameworks.workload %>, on <%= frameworks.machine %>; <%= frameworks.ruby %>, <%= frameworks.python %>; <%= measurement_period(frameworks) %>.
+Requests per second, the mean of <%= framework_rounds(frameworks.duel) %> rounds. <%= frameworks.workload %>, on <%= frameworks.machine %>; <%= frameworks.ruby %>, <%= frameworks.python %>; <%= measurement_period(frameworks) %>.
 
 See the full comparison: <%= markdown_url(ruby_vs_python_path) %>
 

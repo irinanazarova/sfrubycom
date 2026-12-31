@@ -29,8 +29,12 @@
     }
 
     .delta-label {
-      fill: var(--color-brand);
+      fill: var(--color-link);
       font-family: var(--font-display);
+
+      &:is([data-tone="night"] *) {
+        fill: var(--color-brand);
+      }
     }
   }
 </style>

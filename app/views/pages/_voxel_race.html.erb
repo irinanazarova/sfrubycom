@@ -51,8 +51,8 @@
     <% voxel_race.placed_lanes.each do |placed| %>
       <% name_x, name_y = placed.name_position %>
       <% time_x, time_y = placed.time_position %>
-      <text x="<%= name_x.round(1) %>" y="<%= name_y.round(1) %>" font-size="13" text-anchor="end" class="lane-name"><%= placed.lane.name %></text>
-      <text x="<%= time_x.round(1) %>" y="<%= time_y.round(1) %>" font-size="14" transform="rotate(<%= VoxelScene::AXIS_ANGLE_DEGREES %> <%= time_x.round(1) %> <%= time_y.round(1) %>)" class="lane-time" style="--done-at: <%= placed.steps.last.done_at_ms %>ms"><%= number_with_precision(placed.lane.total_ms / 1000.0, precision: 2) %> s</text>
+      <text x="<%= name_x.round(1) %>" y="<%= name_y.round(1) %>" font-size="<%= VoxelRace::NAME_FONT_PX %>" text-anchor="end" class="lane-name"><%= placed.lane.name %></text>
+      <text x="<%= time_x.round(1) %>" y="<%= time_y.round(1) %>" font-size="<%= VoxelRace::TIME_FONT_PX %>" transform="rotate(<%= VoxelScene::AXIS_ANGLE_DEGREES %> <%= time_x.round(1) %> <%= time_y.round(1) %>)" class="lane-time" style="--done-at: <%= placed.steps.last.done_at_ms %>ms"><%= number_with_precision(placed.lane.total_ms / 1000.0, precision: 2) %> s</text>
     <% end %>
   </g>
   <%= render "shared/voxel_grain", id: "race-grain", view_box: %>
