@@ -53,7 +53,8 @@
 
   <body class="shell">
     <a href="#main" class="skip-link">Skip to content</a>
-    <%= render "layouts/header", conference: Conference.upcoming, dark_hero: !content_for?(:light_top), account_page: account_page(current_user) %>
+    <% upcoming_conference = Conference.upcoming %>
+    <%= render "layouts/header", conference: upcoming_conference, dark_hero: !content_for?(:light_top), account_page: account_page(current_user) %>
     <div id="flash"><%= render "layouts/flash" %></div>
 
     <main id="main" class="shell-main" tabindex="-1">
@@ -62,6 +63,6 @@
 
     <%= render "layouts/footer" %>
     <%= render "layouts/impersonation", user: current_user if impersonation && current_user == impersonation.user %>
-    <%= render "layouts/tab_bar", account_page: account_page(current_user) %>
+    <%= render "layouts/tab_bar", conference: upcoming_conference, account_page: account_page(current_user) %>
   </body>
 </html>

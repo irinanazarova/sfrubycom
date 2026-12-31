@@ -1,0 +1,62 @@
+<%# locals: (baseline:, challenger:, delta_label:, id:) -%>
+
+<% duel = VoxelDuel.new(baseline, challenger) %>
+<% view_box = duel.view_box %>
+<% delta_x, delta_y = duel.delta_position %>
+
+<style scoped>
+  @layer components {
+    .duel {
+      display: block;
+      width: 100%;
+      height: auto;
+      background-image: radial-gradient(var(--color-voxel-sky), var(--color-voxel-sky-edge));
+    }
+
+    .glass {
+      fill: var(--color-voxel-glass);
+      stroke: var(--color-voxel-glass-edge);
+    }
+
+    .figure-label {
+      fill: var(--color-ink);
+      font-family: var(--font-display);
+    }
+
+    .name-label {
+      fill: var(--color-voxel-label);
+      font-family: var(--font-mono);
+    }
+
+    .delta-label {
+      fill: var(--color-link);
+      font-family: var(--font-display);
+
+      &:is([data-tone="night"] *) {
+        fill: var(--color-brand);
+      }
+    }
+  }
+</style>
+
+<svg viewBox="<%= view_box.to_svg %>" width="<%= view_box.width.round %>" height="<%= view_box.height.round %>" class="duel" role="img" aria-label="<%= duel.towers.map { [it.name, it.detail].compact.join(" on ") + ": #{it.figure}" }.join(", ") %>">
+  <g stroke-width="<%= VoxelScene::EDGE_STROKE_WIDTH %>" stroke-linejoin="round">
+    <%= render "shared/voxel_faces", faces: duel.faces_under_tie %>
+    <polygon points="<%= duel.tie_plane.points %>" class="glass" stroke-dasharray="<%= VoxelScene::GLASS_DASH_PATTERN %>"></polygon>
+    <%= render "shared/voxel_faces", faces: duel.faces_over_tie, waterline: duel.method(:waterline?) %>
+  </g>
+  <g aria-hidden="true">
+    <% duel.placed_towers.each do |placed| %>
+      <% figure_x, figure_y = placed.figure_position %>
+      <% name_x, name_y = placed.name_position %>
+      <text x="<%= figure_x.round(1) %>" y="<%= figure_y.round(1) %>" font-size="<%= VoxelDuel::FIGURE_FONT_PX %>" text-anchor="middle" class="figure-label"><%= placed.tower.figure %></text>
+      <text x="<%= name_x.round(1) %>" y="<%= name_y.round(1) %>" font-size="<%= VoxelDuel::NAME_FONT_PX %>" text-anchor="middle" class="name-label"><%= placed.tower.name %></text>
+      <% if placed.tower.detail %>
+        <% detail_x, detail_y = placed.detail_position %>
+        <text x="<%= detail_x.round(1) %>" y="<%= detail_y.round(1) %>" font-size="<%= VoxelDuel::DETAIL_FONT_PX %>" text-anchor="middle" class="name-label"><%= placed.tower.detail %></text>
+      <% end %>
+    <% end %>
+    <text x="<%= delta_x.round(1) %>" y="<%= delta_y.round(1) %>" font-size="<%= VoxelDuel::DELTA_FONT_PX %>" text-anchor="end" dominant-baseline="middle" class="delta-label"><%= delta_label %></text>
+  </g>
+  <%= render "shared/voxel_grain", id: "#{id}-grain", view_box: %>
+</svg>

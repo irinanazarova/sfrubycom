@@ -61,7 +61,7 @@
     <% open_meetups.each do |event| %>
       <label class="checkbox">
         <%= f.check_box :event_ids, {multiple: true, include_hidden: false, checked: proposal.event_ids.include?(event.id)}, event.id %>
-        <span><strong><%= l(event.local_starts_at, format: :weekday_day) %></strong><%= " at #{event.host_company&.name || event.venue}" if event.host_company || event.venue %></span>
+        <span><strong><%= l(event.local_starts_at, format: :weekday_day) %></strong><%= " at #{event.place_name}" if event.place_name %></span>
       </label>
     <% end %>
     <label class="checkbox">

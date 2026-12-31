@@ -17,6 +17,10 @@
     letter-spacing: var(--font-essay-title-tracking);
 
     @media (width >= 48rem) {
+      font-size: var(--font-essay-title-size-medium);
+    }
+
+    @media (width >= 80rem) {
       font-size: var(--font-essay-title-size-wide);
     }
   }
@@ -69,26 +73,6 @@
     }
   }
 
-  .text-hero-tagline {
-    font-size: var(--font-hero-tagline-size);
-    line-height: var(--font-hero-tagline-leading);
-    font-weight: var(--font-hero-tagline-weight);
-
-    @media (width >= 48rem) {
-      font-size: var(--font-hero-tagline-size-wide);
-    }
-  }
-
-  .text-pixel-cta {
-    font-size: var(--font-pixel-cta-size);
-    line-height: var(--font-pixel-cta-leading);
-    font-weight: var(--font-pixel-cta-weight);
-
-    @media (width >= 48rem) {
-      font-size: var(--font-pixel-cta-size-wide);
-    }
-  }
-
   .text-hero-lede {
     font-size: var(--font-hero-lede-size);
     line-height: var(--font-hero-lede-leading);
@@ -107,6 +91,7 @@
     font-size: var(--font-reading-size);
     line-height: var(--font-reading-leading);
     font-weight: var(--font-reading-weight);
+    font-variation-settings: var(--font-reading-variation);
 
     @media (width >= 48rem) {
       font-size: var(--font-reading-size-wide);
@@ -127,6 +112,7 @@
     font-size: var(--font-body-size);
     line-height: var(--font-body-leading);
     font-weight: var(--font-body-weight);
+    font-variation-settings: var(--font-body-variation);
   }
 
   .text-body-sm {

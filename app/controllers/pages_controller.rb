@@ -7,6 +7,14 @@ class PagesController < ApplicationController
     @jobs_count = Job.listed.count
   end
 
+  def ruby_vs_python
+    @report = BenchmarkReport.ruby_vs_python
+  end
+
+  def why_ruby
+    @report = BenchmarkReport.ruby_vs_python
+  end
+
   def contact
   end
 

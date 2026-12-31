@@ -3,20 +3,51 @@
 <style scoped>
   @layer components {
     .ticker {
-      width: 100%;
-      padding-block: var(--padding-row-block);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--gap-inline) var(--gap-ticker);
+      padding: var(--padding-row-block) var(--padding-header-inline);
       border-top: var(--border-pixel) solid var(--color-ink);
-    }
+      background-color: var(--color-surface);
 
-    .group {
-      gap: var(--gap-ticker);
-      padding-right: var(--gap-ticker);
+      @media (width >= 40rem) {
+        flex-wrap: nowrap;
+        padding-inline: var(--padding-header-inline-lg) 0;
+      }
     }
 
     .label {
       flex-shrink: 0;
-      color: var(--color-text-on-sky);
+      margin: 0;
+      color: var(--color-text-muted);
       white-space: nowrap;
+    }
+
+    .track {
+      display: flex;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      user-select: none;
+
+      &:hover .group {
+        animation-play-state: paused;
+      }
+    }
+
+    .group {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      gap: var(--gap-ticker);
+      min-width: 100%;
+      padding-right: var(--gap-ticker);
+      animation: var(--animation-ticker-scroll);
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
     }
 
     .brand {
@@ -32,21 +63,16 @@
   }
 </style>
 
-<% organizers, sponsors = tiers.partition(&:organizers?).map { |group| group.flat_map(&:sponsorships).map(&:company).uniq } %>
-<% sections = [
-  {heading: "Organized by", companies: organizers, organizer: true},
-  {heading: "#{year} sponsors", companies: sponsors, organizer: false}
-].reject { it[:companies].empty? } %>
+<% companies = tiers.partition(&:organizers?).flatten.flat_map { |tier| tier.sponsorships.map { [it.company, tier.organizers?] } }.uniq(&:first) %>
 <% repeats_to_cover_wide_screens = 2 %>
 
-<div class="ticker px-ticker">
-  <% [false, true].each do |clone| %>
-    <div class="group px-ticker__group" aria-hidden="<%= clone %>">
-      <% repeats_to_cover_wide_screens.times do %>
-        <% sections.each do |section| %>
-          <% section => {heading:, companies:, organizer:} %>
-          <span class="label px-font text-pixel-8"><%= heading %></span>
-          <% companies.each do |company| %>
+<section class="ticker" aria-labelledby="ticker-title">
+  <p id="ticker-title" class="label text-meta">Thank you, <%= year %> sponsors</p>
+  <div class="track">
+    <% [false, true].each do |clone| %>
+      <div class="group" aria-hidden="<%= clone %>">
+        <% repeats_to_cover_wide_screens.times do %>
+          <% companies.each do |company, organizer| %>
             <% if clone || company.url.blank? %>
               <%= render "sponsor_tiers/ticker_logo", company:, organizer:, decorative: clone %>
             <% else %>
@@ -56,7 +82,7 @@
             <% end %>
           <% end %>
         <% end %>
-      <% end %>
-    </div>
-  <% end %>
-</div>
+      </div>
+    <% end %>
+  </div>
+</section>

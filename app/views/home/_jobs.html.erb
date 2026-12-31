@@ -1,0 +1,114 @@
+<%# locals: (shortlist:) -%>
+
+<style scoped>
+  @layer components {
+    .head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--gap-section) var(--gap-essay);
+    }
+
+    .heading {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-ink);
+    }
+
+    .link {
+      color: var(--color-link);
+      text-decoration: underline;
+      text-underline-offset: var(--border-pixel);
+
+      &:hover {
+        color: var(--color-link-hover);
+      }
+    }
+
+    .columns {
+      display: grid;
+      gap: var(--gap-essay);
+
+      @media (width >= 56rem) {
+        grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+        align-items: start;
+        gap: var(--gap-essay-columns);
+      }
+    }
+
+    .seekers {
+      display: grid;
+      gap: var(--gap-essay);
+    }
+
+    .lede {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-text-secondary);
+    }
+
+    .jobs {
+      margin: 0;
+      padding: 0;
+      border-bottom: var(--border-pixel-sm) solid var(--color-ink);
+      list-style: none;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--gap-actions-wide);
+    }
+
+    .hiring {
+      display: grid;
+      gap: var(--gap-card);
+      padding: var(--padding-figure);
+      border: var(--border-pixel) solid var(--color-ink);
+      background-color: var(--color-surface);
+    }
+
+    .hiring-title {
+      margin: 0;
+      color: var(--color-ink);
+    }
+
+    .hiring-text {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-text-secondary);
+    }
+
+    .hiring-button {
+      justify-self: start;
+      margin-top: var(--gap-card);
+    }
+  }
+</style>
+
+<%= render layout: "home/section", locals: {id: "jobs", tone: "surface"} do %>
+  <div class="head">
+    <h2 id="jobs-title" class="heading text-essay-heading">Your next Ruby job</h2>
+    <a href="<%= jobs_path %>" class="link text-body-sm"><%= pluralize(shortlist.roles_count, "open role") %> at <%= pluralize(shortlist.companies_count, "company") %></a>
+  </div>
+  <div class="columns">
+    <div class="seekers">
+      <p class="lede text-reading">From new grad to staff, in the Bay Area and remote. Your profile stays private until you publish it. Ask for an introduction to a role, and we write one email to the team and to you, together.</p>
+      <ul class="jobs">
+        <% (shortlist.experienced + shortlist.entry_level).each do |job| %>
+          <li><%= render "home/row", href: jobs_path(anchor: job.slug), title: job.title, meta: "#{job.company.name}, #{job.location}", badge: ("Entry level" if job.entry_level?) %></li>
+        <% end %>
+      </ul>
+      <div class="actions">
+        <a href="<%= jobs_path %>" class="button button-secondary">See all jobs</a>
+        <a href="<%= my_profile_path %>" class="button button-secondary">Make a profile</a>
+      </div>
+    </div>
+    <div class="hiring">
+      <h3 class="hiring-title text-card-title">Hiring Ruby engineers?</h3>
+      <p class="hiring-text text-body">Sponsors’ roles come first on the job board, where engineers ask us for an introduction to your team.</p>
+      <a href="<%= sponsors_path %>" class="hiring-button button button-secondary">Become a sponsor</a>
+    </div>
+  </div>
+<% end %>

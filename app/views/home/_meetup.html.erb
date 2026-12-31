@@ -1,0 +1,174 @@
+<%# locals: (next_meetup:, more_upcoming:, recording:) -%>
+
+<style scoped>
+  @layer components {
+    .column {
+      display: grid;
+      align-content: start;
+      gap: var(--gap-essay);
+    }
+
+    .heading {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-ink);
+    }
+
+    .lede {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-text-secondary);
+    }
+
+    .next {
+      display: grid;
+      gap: var(--gap-card);
+      padding: var(--padding-figure);
+      border: var(--border-pixel) solid var(--color-ink);
+      background-color: var(--color-surface);
+    }
+
+    .meta {
+      margin: 0;
+      color: var(--color-text-muted);
+    }
+
+    .name {
+      margin: 0;
+      color: var(--color-ink);
+    }
+
+    .rsvp {
+      justify-self: start;
+      margin-top: var(--gap-card);
+    }
+
+    .later-title {
+      margin: 0;
+      color: var(--color-ink);
+    }
+
+    .later {
+      display: grid;
+      gap: var(--gap-card);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .event {
+      display: grid;
+      gap: var(--gap-icon);
+      padding-inline-start: var(--padding-card);
+      border-inline-start: var(--border-pixel) solid var(--color-ink);
+    }
+
+    .event-name {
+      color: var(--color-ink);
+    }
+
+    .link {
+      color: var(--color-link);
+      text-decoration: underline;
+      text-underline-offset: var(--border-pixel);
+
+      &:hover {
+        color: var(--color-link-hover);
+      }
+    }
+
+    .side,
+    .recording {
+      display: grid;
+      align-content: start;
+      gap: var(--gap-section);
+    }
+
+    .speak {
+      display: grid;
+      gap: var(--gap-card);
+      justify-items: start;
+      padding: var(--padding-figure);
+      border: var(--border-pixel) solid var(--color-ink);
+      background-color: var(--color-surface);
+    }
+
+    .speak-title {
+      margin: 0;
+      color: var(--color-ink);
+    }
+
+    .speak-text {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-text-secondary);
+    }
+
+    .speak-button {
+      margin-top: var(--gap-card);
+    }
+
+    .talks {
+      margin: var(--gap-card) 0 0;
+      padding: 0;
+      border-bottom: var(--border-pixel-sm) solid var(--color-ink);
+      list-style: none;
+    }
+  }
+</style>
+
+<%= render layout: "home/section", locals: {id: "meetup", layout: "split"} do %>
+  <div class="column">
+    <h2 id="meetup-title" class="heading text-essay-heading">The monthly meetup</h2>
+    <p class="lede text-reading">Talks and demos at a different San Francisco company each month, then time to talk. Free.</p>
+    <p class="lede text-reading">Each month, 70 to 100 people come: engineers from beginners to staff, and founders. Everyone who's curious about Ruby or loves it is welcome.</p>
+    <% if next_meetup %>
+      <% starts_at = next_meetup.local_starts_at %>
+      <article class="next">
+        <p class="meta text-meta">Next</p>
+        <h3 class="name text-card-title"><%= next_meetup.name %></h3>
+        <p class="meta text-meta">
+          <time datetime="<%= starts_at.iso8601 %>"><%= l(starts_at.to_date, format: :weekday_month_day) %>, <%= l(starts_at, format: :clock) %></time><% if next_meetup.venue %>, <%= next_meetup.venue %><% end %>
+        </p>
+        <% if (status = registration_status(next_meetup)) %>
+          <p class="meta text-meta"><%= status %></p>
+        <% end %>
+        <a href="<%= next_meetup.luma_url %>" target="_blank" rel="noopener noreferrer" class="rsvp button">RSVP on Luma</a>
+      </article>
+    <% else %>
+      <p class="lede text-reading">No meetup is on the calendar yet. <a href="<%= CommunityConfig.luma_url %>" target="_blank" rel="noopener noreferrer" class="link">Follow us on Luma</a> to hear about the next one.</p>
+    <% end %>
+    <% if more_upcoming.any? %>
+      <h3 class="later-title text-label">Also on the calendar</h3>
+      <ul class="later">
+        <% more_upcoming.each do |event| %>
+          <li class="event">
+            <a href="<%= event.luma_url %>" target="_blank" rel="noopener noreferrer" class="event-name text-label"><%= event.name %></a>
+            <span class="meta text-meta"><%= l(event.local_date, format: :weekday_month_day) %>, <%= l(event.local_starts_at, format: :clock) %></span>
+          </li>
+        <% end %>
+      </ul>
+    <% end %>
+    <a href="<%= meetup_path %>" class="link text-body-sm">Past meetups, recordings and hosts</a>
+  </div>
+  <div class="side">
+    <% if recording %>
+      <div class="recording">
+        <p class="meta text-meta">Missed one? Enjoy the recording. <%= l(recording.recorded_on, format: :month_year) %>:</p>
+        <%= render "home/video_link", video: recording, href: recording.watch_url, external: true %>
+        <% if recording.chapters.any? %>
+          <ol class="talks">
+            <% recording.chapters.each do |chapter| %>
+              <li><%= render "home/row", href: chapter.watch_url, title: chapter.talk.display_title, meta: talk_credits(chapter.talk), timecode: (clock_time(chapter.start_second) if chapter.start_second), external: true %></li>
+            <% end %>
+          </ol>
+        <% end %>
+      </div>
+    <% end %>
+    <div class="speak">
+      <h3 class="speak-title text-card-title">Speak at the meetup</h3>
+      <p class="speak-text text-body">Show what you built: a talk or a demo of your startup. Ten minutes is plenty, and a first talk is welcome.</p>
+      <a href="<%= new_proposal_path %>" class="speak-button button button-secondary">Propose a talk</a>
+    </div>
+  </div>
+<% end %>

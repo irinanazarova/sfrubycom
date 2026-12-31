@@ -187,7 +187,7 @@
     {value: scholarship_deadline.strftime("%b %-d"), label: scholarship_closed? ? "Applications closed" : "Apply by", tone: "sky"}
   ] %>
   <% if scholarship_closed? %>
-    <a href="<%= root_path %>" class="apply px-btn px-btn--gold px-font text-pixel-9 tap-press">See the 2027 conference</a>
+    <a href="<%= root_path(anchor: "conference") %>" class="apply px-btn px-btn--gold px-font text-pixel-9 tap-press">See the 2027 conference</a>
   <% else %>
     <a href="<%= application_url %>" target="_blank" rel="noopener noreferrer" class="apply px-btn px-btn--gold px-font text-pixel-9 tap-press">Apply</a>
   <% end %>

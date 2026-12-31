@@ -1,0 +1,102 @@
+<%# locals: (conference:, ticket_tier:) -%>
+
+<style scoped>
+  @layer components {
+    .column {
+      display: grid;
+      align-content: center;
+      gap: var(--gap-essay);
+    }
+
+    .when {
+      margin: 0;
+      color: var(--color-text-muted);
+    }
+
+    .heading {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-ink);
+      text-wrap: balance;
+    }
+
+    .lede {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-text-secondary);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--gap-actions-wide);
+    }
+
+    .tier {
+      font-weight: var(--font-weight-regular);
+      opacity: var(--opacity-hover-fade);
+    }
+
+    .sponsor {
+      display: grid;
+      gap: var(--gap-card);
+      justify-items: start;
+      padding: var(--padding-figure);
+      border: var(--border-pixel) solid var(--color-ink);
+      background-color: var(--color-paper);
+    }
+
+    .sponsor-title {
+      margin: 0;
+      color: var(--color-ink);
+    }
+
+    .sponsor-text {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-text-secondary);
+    }
+
+    .sponsor-button {
+      margin-top: var(--gap-card);
+    }
+
+    .photos {
+      display: grid;
+      gap: var(--gap-essay);
+    }
+
+    .photo {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: var(--border-pixel) solid var(--color-ink);
+    }
+  }
+</style>
+
+<%= render layout: "home/section", locals: {id: "conference", tone: "surface", layout: "split"} do %>
+  <div class="column">
+    <p class="when text-meta"><%= l(conference.starts_on, format: :long_month_day_year) %>, at <%= conference.venue %>. Year <%= t("conferences.edition_words.#{conference.edition}", default: conference.edition.to_s).downcase %>.</p>
+    <h2 id="conference-title" class="heading text-essay-heading">Once a year, the San Francisco Ruby Conference</h2>
+    <p class="lede text-reading">One day of talks and conversations with the people who build on Ruby in San Francisco.</p>
+    <div class="actions">
+      <a href="<%= conference.ticket_url("home-conference") %>" target="_blank" rel="noopener noreferrer" class="button <%= ticket_event_class("home-conference") %>">
+        Get tickets
+        <% if ticket_tier %>
+          <span class="tier"><%= number_to_currency(ticket_tier.price_usd, precision: 0) %><% if ticket_tier.ends_on %> until <%= l(ticket_tier.ends_on, format: :month_day) %><% end %></span>
+        <% end %>
+      </a>
+    </div>
+    <div class="sponsor">
+      <h3 class="sponsor-title text-card-title">Sponsor the <%= conference.year %> conference</h3>
+      <p class="sponsor-text text-body">Your team meets the Ruby engineers in the room, and we name you on stage.</p>
+      <a href="<%= sponsors_path %>" class="sponsor-button button button-secondary">Sponsor <%= conference.year %></a>
+    </div>
+  </div>
+  <div class="photos">
+    <img src="/conf-2026-stage.webp" alt="Irina Nazarova on the SFJAZZ stage at SF Ruby Conference 2026, under the pixel-art conference logo." width="1280" height="720" loading="lazy" class="photo">
+    <img src="/home/conference-2026-team.webp" alt="The team behind SF Ruby Conference 2026, twelve people arm in arm on the SFJAZZ stage, most in red conference T-shirts." width="1600" height="900" loading="lazy" class="photo">
+  </div>
+<% end %>

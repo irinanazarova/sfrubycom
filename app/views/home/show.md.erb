@@ -1,84 +1,77 @@
-# <%= @conference&.name || "SF Ruby" %>
+# Ruby was born in Japan. It grew up in San Francisco.
 
-<% if @conference %>
-> <%= l(@conference.starts_on, format: :long_month_day_year) %> at <%= @conference.venue %>, San Francisco. Year <%= @conference.edition %> of the conference, organized by [Evil Martians](https://evilmartians.com) and SF Ruby, the community for Ruby developers and founders in San Francisco: monthly meetups, talks, jobs, and the conference.
+> Stripe, Figma, GitHub, Gusto and Chime grew up here on Ruby. Once a month, SF Ruby meets at an HQ in the city to show what we're building, and to hire each other.
 
-## Tickets
+## Starting a company? Start it on Ruby.
 
-Buy on Luma: <%= @conference.ticket_url("index-md") %>
-<% unless @conference.over? %>
+“Ruby’s best years might be ahead of it.” Garry Tan, President and CEO of Y Combinator, opening SF Ruby Conference 2026<% if @opening_address %>: <%= canonical_url(videos_path(v: @opening_address.youtube_id)) %><% end %>.
 
-## Sponsor <%= @conference.year %>
+A new Rails app comes with background jobs, email, uploads and deploys, and sign-in takes one command, so your first week goes to the product. Ruby code stays easy to read, for you and for the agents that write it with you.
 
-Hire great Ruby developers all year. Ruby engineers read our job board and come to our events.
+<% benchmark_figures(@report).each do |figure| -%>
+- **<%= figure[:figure] %>**: <%= figure[:text] %>
+<% end -%>
 
-<% sponsorship_reasons(@conference).each do |reason| %>
-- **<%= reason[:title] %>.** <%= reason[:text] %>
-<% end %>
+Why build on Ruby: <%= markdown_url(why_ruby_path) %>. How we measured: <%= markdown_url(ruby_vs_python_path) %>.
 
-<% if @conference.sponsor_packages.any? %>
-Packages:
-
-<% @conference.sponsor_packages.each do |package| %>
-- **<%= package.name %>**: <%= sponsor_package_price(package) %>. <%= package.summary %>
-<% end %>
-
-<% end %>
-Every package with its benefits: <%= markdown_url(sponsor_2027_path) %>. Questions: <%= CommunityConfig.sponsorship_email %>.
-<% end %>
-<% else %>
-> The community for Ruby developers and founders in San Francisco: monthly meetups, talks, jobs, and the San Francisco Ruby Conference.
-<% end %>
-
-<% if @shortlist.any? %>
-## New Ruby jobs
-
-<% {"Just posted" => @shortlist.experienced, "Entry level" => @shortlist.entry_level}.each do |heading, jobs| %>
-<% next if jobs.empty? %>
-<%= heading %>:
-
-<% jobs.each do |job| %>
-- [<%= job.title %>](<%= canonical_url(jobs_path(anchor: job.slug)) %>): <%= job.company.name %>, <%= job.location %>
-<% end %>
-
-<% end %>
-All jobs: <%= markdown_url(jobs_path) %>.
-
-<% end %>
-<% if @latest_post %>
-## From the blog
-
-[<%= @latest_post.title %>](<%= markdown_url(post_path(@latest_post)) %>): <%= @latest_post.summary %>
-
-<% end %>
-<% if @latest_recording %>
-## Latest meetup recording
-
-[<%= @latest_recording.title %>](<%= @latest_recording.watch_url %>)
-
-<%= render "meetups/talks", video: @latest_recording %>
-
-<% end %>
 ## The monthly meetup
 
-Talks and demos at a Ruby company in San Francisco. Free.
+Talks and demos at a different San Francisco company each month, then time to talk. Free. Each month, 70 to 100 people come: engineers from beginners to staff, and founders. Everyone who's curious about Ruby or loves it is welcome.
 
 <% if @upcoming_events.any? %>
 <% @upcoming_events.each do |event| %>
-- **<%= event.name %>**: <%= l(event.local_starts_at, format: :weekday_day) %>, <%= l(event.local_starts_at, format: :clock) %><%= " at #{event.venue}" if event.venue %>. [RSVP](<%= event.luma_url %>)
+- **<%= event.name %>**: <%= l(event.local_starts_at, format: :weekday_day) %>, <%= l(event.local_starts_at, format: :clock) %><%= " at #{event.venue}" if event.venue %>. <%= "#{registration_status(event)}. " if registration_status(event) %>[RSVP](<%= event.luma_url %>)
 <% end %>
 <% else %>
 No meetup is on the calendar yet. Dates appear on [Luma](<%= CommunityConfig.luma_url %>).
 <% end %>
 
-Recordings and hosts: <%= markdown_url(meetup_path) %>.
+<% if @latest_recording %>
+Missed one? Enjoy the recording: [<%= @latest_recording.title %>](<%= @latest_recording.watch_url %>)
 
-## SF Ruby all year round
+<%= render "meetups/talks", video: @latest_recording %>
 
-- [Jobs](<%= markdown_url(jobs_path) %>): Ruby and Rails roles in California and remote in the US.<% if @skyline.any? %> Right now: <%= pluralize(@skyline.roles_count, "open role") %> at <%= pluralize(@skyline.companies_count, "company") %>.<% end %>
-- [Startups](<%= markdown_url(startups_path) %>): companies building on Ruby.
+<% end %>
+Speak at the meetup: show what you built, in a talk or a demo of your startup. Ten minutes is plenty, and a first talk is welcome. Propose a talk: <%= markdown_url(new_proposal_path) %>.
+
+Past meetups, recordings and hosts: <%= markdown_url(meetup_path) %>.
+
+<% if @shortlist.any? %>
+## Your next Ruby job
+
+<%= pluralize(@shortlist.roles_count, "open role") %> at <%= pluralize(@shortlist.companies_count, "company") %>, from new grad to staff, in the Bay Area and remote. Your profile stays private until you publish it. Ask for an introduction to a role, and we write one email to the team and to you, together.
+
+<% @shortlist.experienced.each do |job| %>
+- [<%= job.title %>](<%= canonical_url(jobs_path(anchor: job.slug)) %>): <%= job.company.name %>, <%= job.location %>
+<% end %>
+<% @shortlist.entry_level.each do |job| %>
+- [<%= job.title %>](<%= canonical_url(jobs_path(anchor: job.slug)) %>) (entry level): <%= job.company.name %>, <%= job.location %>
+<% end %>
+
+All jobs: <%= markdown_url(jobs_path) %>. Make a profile: <%= canonical_url(my_profile_path) %>.
+
+Hiring Ruby engineers? Sponsors’ roles come first on the job board, where engineers ask us for an introduction to your team: <%= canonical_url(sponsors_path) %>.
+
+<% end %>
+## Between meetups
+
+<% if @latest_post %>
+From the blog: [<%= @latest_post.title %>](<%= markdown_url(post_path(@latest_post)) %>). <%= @latest_post.summary %>
+
+<% end %>
+- Slack, where SF Ruby talks between meetups: <%= CommunityConfig.slack_url %>
 - [Videos](<%= markdown_url(videos_path) %>): conference talks, meetup recordings and founder interviews.
-- [2025 sponsors](<%= canonical_url(sponsors_2025_path) %>)
-- Slack: <%= CommunityConfig.slack_url %>
-- Blog: <%= markdown_url(posts_path) %>
-- Questions: <%= CommunityConfig.contact_email %>
+- [Blog](<%= markdown_url(posts_path) %>): what SF Ruby is up to, and what the people in it build.
+- [Startups](<%= markdown_url(startups_path) %>): Ruby startups in the Bay Area, with their demos.
+<% if @conference && !@conference.over? %>
+
+## Once a year, the San Francisco Ruby Conference
+
+<%= l(@conference.starts_on, format: :long_month_day_year) %>, at <%= @conference.venue %>, San Francisco. Year <%= @conference.edition %>. One day of talks and conversations with the people who build on Ruby in San Francisco.
+
+Tickets on Luma<% if @ticket_tier %>, <%= number_to_currency(@ticket_tier.price_usd, precision: 0) %><%= " until #{l(@ticket_tier.ends_on, format: :month_day)}" if @ticket_tier.ends_on %><% end %>: <%= @conference.ticket_url("index-md") %>
+
+Sponsor the <%= @conference.year %> conference: your team meets the Ruby engineers in the room, and we name you on stage. Packages: <%= canonical_url(sponsors_path) %>. Questions: <%= CommunityConfig.sponsorship_email %>.
+<% end %>
+
+Questions: <%= CommunityConfig.contact_email %>

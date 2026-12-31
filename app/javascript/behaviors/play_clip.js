@@ -2,6 +2,8 @@ const handlers = new WeakMap()
 
 export default {
   connect(element) {
+    if (!element.dataset.playClip) return
+
     const play = (event) => {
       const opensInNewTab = event.metaKey || event.ctrlKey || event.shiftKey
       if (opensInNewTab) return
@@ -25,6 +27,7 @@ export default {
   },
 
   disconnect(element) {
-    element.removeEventListener("click", handlers.get(element))
+    const play = handlers.get(element)
+    if (play) element.removeEventListener("click", play)
   }
 }

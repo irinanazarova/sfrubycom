@@ -62,7 +62,7 @@
       align-items: center;
       gap: var(--gap-nav);
 
-      @media (width >= 64rem) {
+      @media (width >= 72rem) {
         display: flex;
       }
 
@@ -125,7 +125,7 @@
 
     <nav class="nav" aria-label="Main">
       <% [
-        ["Conf 2026", "/2026"],
+        (["Conf #{conference.year}", root_path(anchor: "conference")] if conference && !conference.over?),
         ["Meetup", "/meetup"],
         ["Jobs", "/jobs"],
         ["Sponsor", "/sponsor-2027"],
@@ -133,7 +133,7 @@
         ["Videos", "/videos"],
         ["Blog", "/blog"],
         (account_page || ["Sign in", auth_sign_in_path])
-      ].each do |name, href, external| %>
+      ].compact.each do |name, href, external| %>
         <%= link_to name, href, class: "link px-font text-pixel-10", target: ("_blank" if external), rel: ("noopener noreferrer" if external) %>
       <% end %>
 

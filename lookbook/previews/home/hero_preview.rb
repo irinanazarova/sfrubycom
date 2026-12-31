@@ -3,22 +3,11 @@ module Home
     self.default_preview_template = "home/hero_preview/default"
 
     # @!group States
-    def early_bird = render_with(ticket_tier: TicketTier.new(name: "Early bird", price_usd: 199, ends_on: Date.new(2027, 4, 30)))
+    def next_meetup_at_a_host = render_with(next_meetup: build_event(name: "SF Ruby Meetup, January @ Datadog", host_company: Company.new(name: "Datadog")))
 
-    def tier_without_a_deadline = render_with(ticket_tier: TicketTier.new(name: "Company-sponsored", price_usd: 650))
+    def next_meetup_at_a_venue = render_with(next_meetup: build_event(name: "SF Ruby Meetup", venue: "Datadog HQ"))
 
-    def nothing_on_sale = render_with(ticket_tier: nil)
-
-    def no_open_roles = render_with(ticket_tier: nil, skyline: Job::Skyline.new([]))
+    def no_meetup_on_the_calendar = render_with(next_meetup: nil)
     # @!endgroup
-
-    private
-
-    def render_with(**locals)
-      super(conference: build_conference, sponsored_conference: build_conference(year: 2026), ticker_tiers: [
-        build_sponsor_tier("Organizers", organizers: true, sponsors: [["Evil Martians", "tall"]]),
-        build_sponsor_tier("Ruby Sponsors", sponsors: [["Buildkite"], ["Typesense"], ["WorkOS"]])
-      ], skyline: build_skyline, crowd: [], **locals)
-    end
   end
 end

@@ -28,6 +28,31 @@ describe "Scholarship" do
     visit "/scholarship"
     expect(page).to have_text("Applications closed on October 30, 11:59 pm Pacific.")
     expect(page).to have_no_link(href: CommunityConfig.scholarship_application_url)
-    expect(page).to have_link("See the 2027 conference", href: "/")
+    expect(page).to have_link("See the 2027 conference", href: "/#conference")
+  end
+end
+
+describe "Ruby vs Python" do
+  it "charts the benchmarks and the frameworks, and gives a short answer with a button to copy it" do
+    visit "/ruby-vs-python"
+
+    report = BenchmarkReport.ruby_vs_python
+    expect(page).to have_css("h1", text: "Ruby with ZJIT is 4x faster than CPython")
+    expect(page).to have_css("#small-programs svg[aria-label*='Mandelbrot']")
+    expect(page).to have_css("#frameworks svg[aria-label*='FastAPI 909/s']")
+    within("#answer") do
+      expect(page).to have_text(report.ruby_short)
+      expect(page).to have_button("Copy with the link")
+    end
+  end
+end
+
+describe "Why Ruby" do
+  it "makes the case with the measured numbers and links the full comparison" do
+    visit "/why-ruby"
+
+    expect(page).to have_css("svg[aria-label*='Mandelbrot']")
+    expect(page).to have_link("See the full comparison", href: "/ruby-vs-python")
+    expect(page).to have_link("small programs", href: RubyTools.url("Are We Fast Yet"))
   end
 end

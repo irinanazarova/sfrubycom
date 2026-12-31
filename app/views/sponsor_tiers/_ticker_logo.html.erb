@@ -12,10 +12,6 @@
         height: var(--ticker-logo-wide);
       }
 
-      &:is([data-silhouette="true"]) {
-        filter: brightness(0) invert(1);
-      }
-
       &:is([data-shape="wide"]) {
         max-width: var(--ticker-logo-wide-max);
       }
@@ -31,16 +27,16 @@
 
     .name {
       flex-shrink: 0;
-      color: var(--color-text-on-sky);
+      color: var(--color-text-secondary);
+      font-family: var(--font-display);
       white-space: nowrap;
     }
   }
 </style>
 
-<% logo = company.logo_on_dark.attached? ? company.logo_on_dark : company.logo %>
-<% if logo.attached? %>
-  <%= image_tag polymorphic_url(logo.variant(:card)), alt: decorative ? "" : company.name, width: logo.metadata[:width], height: logo.metadata[:height],
-    class: "logo", "data-shape": company.logo_shape, data: {silhouette: !company.logo_on_dark.attached?, organizer: organizer}, loading: "eager" %>
+<% if company.logo.attached? %>
+  <%= image_tag polymorphic_url(company.logo.variant(:card)), alt: decorative ? "" : company.name, **logo_card_size(company),
+    class: "logo", "data-shape": company.logo_shape, data: {organizer: organizer}, loading: "eager" %>
 <% else %>
-  <span class="name px-font text-pixel-8" aria-hidden="<%= decorative %>"><%= company.name %></span>
+  <span class="name text-card-title" aria-hidden="<%= decorative %>"><%= company.name %></span>
 <% end %>

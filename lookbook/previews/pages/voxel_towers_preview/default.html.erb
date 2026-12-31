@@ -1,0 +1,8 @@
+<%# locals: (tone:, chart:, **) -%>
+
+<% report = BenchmarkReport.ruby_vs_python %>
+<% towers = (chart == :small_programs) ? small_program_chart(report) : framework_chart(report.frameworks, chart) %>
+
+<div data-tone="<%= tone %>">
+  <%= render "pages/voxel_towers", **towers, id: "preview-#{chart}" %>
+</div>

@@ -24,11 +24,6 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
     Conference.new(year:, name: "San Francisco Ruby Conference #{year}", starts_on:, ends_on:, venue: "SFJAZZ", luma_url: "https://luma.com/sfrubyconf#{year}", **attributes)
   end
 
-  def build_talk_video(title, speaker:, company:, kind: "talk", youtube_id: "lsYyTPKoHEM", recorded_on: Date.new(2026, 11, 10), duration_seconds: 2231)
-    talk = Talk.new(title:, kind:, speakers: [Talk::Speaker.new(person: Person.new(name: speaker), company: company && Company.new(name: company))])
-    Video.new(youtube_id:, title:, recorded_on:, duration_seconds:).tap { it.chapters.build(talk:) }
-  end
-
   def build_recording(title: "SF Bay Area Ruby Meetup - August 2026", host: "Gusto", talks: [])
     chapters = talks.map do |talk_title, speaker_names, company_name, start_second|
       speakers = speaker_names.map { Talk::Speaker.new(person: Person.new(name: it), company: company_name && Company.new(name: company_name)) }
@@ -49,13 +44,6 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
       chips: ["Backend", "Payments", "Sidekiq", "Mentorship"], url: "https://jobs.example.com/gusto", posted_on: Date.new(2026, 11, 1), **attributes)
   end
 
-  def build_skyline(roles_by_company: {"Chime" => 11, "Gusto" => 7, "Fleetio" => 6, "Binti" => 5, "AppFolio" => 4, "Persona" => 2, "Buildkite" => 2, "TRMNL" => 1, "Tern" => 1})
-    Job::Skyline.new(roles_by_company.flat_map { |name, roles_count|
-      company = Company.new(name:)
-      Array.new(roles_count) { |index| build_job(title: index.zero? ? "New Grad Engineer" : "Software Engineer", company:) }
-    })
-  end
-
   def build_shortlist
     Job::Shortlist.new([build_job, build_job(title: "New Grad Engineer")])
   end
@@ -63,6 +51,10 @@ class ApplicationViewComponentPreview < ViewComponentContrib::Preview::Base
   def build_proposal(title: "Three minutes of CI", **attributes)
     Proposal.new(id: 1, title:, speaker_name: "Ada Lovelace", company_name: "Engines", duration_minutes: 20, open_to_later_dates: true,
       description: "Our test suite took 22 minutes. Now it takes 3, on one machine.", links: ["https://github.com/ada/engine"], **attributes)
+  end
+
+  def build_opening_address
+    Video.new(youtube_id: Video::OPENING_ADDRESS_2026_YOUTUBE_ID, title: "Opening address", recorded_on: Date.new(2026, 9, 9), presenter_name: "Garry Tan", duration_seconds: 107)
   end
 
   def build_news_item(headline: "Gusto raises $200M Series F at a $10B valuation", **attributes)

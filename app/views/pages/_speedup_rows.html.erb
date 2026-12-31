@@ -1,0 +1,112 @@
+<%# locals: (rows:, title:, tie_name:, median: nil) -%>
+
+<% longest = rows.map(&:ratio).max %>
+
+<style scoped>
+  @layer components {
+    .speedups {
+      display: grid;
+      gap: var(--gap-card);
+      padding: var(--padding-figure);
+    }
+
+    .legend {
+      margin: 0;
+      color: var(--color-voxel-label);
+
+      &:is([data-tone="night"] *) {
+        color: var(--color-on-night-secondary);
+      }
+    }
+
+    .rows {
+      display: grid;
+      gap: var(--gap-icon);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: var(--width-speedup-name) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--gap-inline);
+    }
+
+    .name,
+    .value {
+      color: var(--color-voxel-label);
+
+      &:is([data-tone="night"] *) {
+        color: var(--color-on-night-secondary);
+      }
+    }
+
+    .track {
+      position: relative;
+      height: var(--height-speedup-bar);
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        inset-block: calc(-1 * var(--gap-icon));
+        border-left: var(--border-pixel-sm) solid;
+      }
+
+      &::before {
+        left: calc(var(--tie) * 100%);
+        border-color: var(--color-voxel-glass-edge);
+
+        &:is([data-tone="night"] *) {
+          border-color: var(--color-voxel-night-glass-edge);
+        }
+      }
+
+      &::after {
+        display: none;
+        left: calc(var(--median) * 100%);
+        border-color: var(--color-brand);
+      }
+
+      &:is([data-median="true"] *)::after {
+        display: block;
+      }
+    }
+
+    .bar {
+      display: block;
+      width: calc(var(--share) * 100%);
+      height: 100%;
+      background-image: repeating-linear-gradient(90deg, var(--color-voxel-ruby-top) 0 calc(var(--width-speedup-cube) - var(--border-pixel-sm)), transparent 0 var(--width-speedup-cube));
+
+      &:is([data-material="stone"]) {
+        background-image: repeating-linear-gradient(90deg, var(--color-voxel-stone-top) 0 calc(var(--width-speedup-cube) - var(--border-pixel-sm)), transparent 0 var(--width-speedup-cube));
+      }
+    }
+
+    .mark-median {
+      color: var(--color-link);
+
+      &:is([data-tone="night"] *) {
+        color: var(--color-brand);
+      }
+    }
+  }
+</style>
+
+<div class="speedups" data-median="<%= median.present? %>">
+  <p class="legend text-meta"><%= title %>. The grey line is <%= tie_name %>, 1x<% if median %>; the <span class="mark-median">red line is the median, <%= times_label(median.round(1)) %></span><% end %>.</p>
+  <ol class="rows">
+    <% rows.each do |row| %>
+      <li class="row">
+        <span class="name text-meta"><%= row.name %></span>
+        <span class="track" style="--share: <%= row.ratio.fdiv(longest).round(4) %>; --tie: <%= 1.fdiv(longest).round(4) %>; --median: <%= median ? median.fdiv(longest).round(4) : 0 %>" aria-hidden="true">
+          <span class="bar" data-material="<%= row.material %>"></span>
+        </span>
+        <span class="value text-meta"><%= row.figure %></span>
+      </li>
+    <% end %>
+  </ol>
+</div>

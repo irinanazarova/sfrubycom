@@ -13,6 +13,19 @@ describe "Jobs" do
       create(:job, company: hudu, gone_from_board_at: Time.zone.local(2026, 12, 21))]
   end
 
+  it "shows one company's roles from a link, and the chip takes the filter off" do
+    visit "/jobs?company=#{hudu.slug}"
+
+    expect(page).to have_text("Showing 1 of 2 roles")
+    expect(page).to have_no_css("h3", text: "Staff Engineer, Payroll")
+
+    find("a[aria-label='Remove the filter Hudu']").click
+
+    expect(page).to have_text("Showing 2 of 2 roles")
+    expect(page).to have_css("h3", text: "Staff Engineer, Payroll")
+    expect(page).to have_current_path("/jobs")
+  end
+
   it "narrows the board with a filter and a search, and shows a role's details" do
     visit "/jobs"
 

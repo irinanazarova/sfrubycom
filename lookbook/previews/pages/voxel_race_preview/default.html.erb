@@ -1,0 +1,13 @@
+<%# locals: (animated:, **) -%>
+
+<% report = BenchmarkReport.ruby_vs_python %>
+<% lanes = {race: report.race, ruby_name: "#{report.ruby_short}, ZJIT", python_name: "#{report.python_short}, fastest build"} %>
+
+<% if animated %>
+  <div data-race>
+    <%= render "pages/voxel_race", **lanes %>
+    <button type="button" class="button button-secondary" data-race-replay hidden>Run the race again</button>
+  </div>
+<% else %>
+  <%= render "pages/voxel_race", **lanes %>
+<% end %>

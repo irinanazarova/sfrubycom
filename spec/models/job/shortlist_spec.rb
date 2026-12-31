@@ -25,6 +25,14 @@ describe Job::Shortlist do
     it { expect(shortlist.entry_level).to eq([new_grad]) }
   end
 
+  describe "#roles_count" do
+    it { expect(shortlist.roles_count).to eq(4) }
+  end
+
+  describe "#companies_count" do
+    it { expect(shortlist.companies_count).to eq(2) }
+  end
+
   describe "#any?" do
     it "is false without jobs" do
       expect(shortlist).to be_any

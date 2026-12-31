@@ -54,7 +54,7 @@ Add a utility class only when a template uses it. `.tap-press` gives a primary a
 - Component CSS has no absolute values (`1.5rem`, `12px`, `#fff`, `oklch(...)`). Only `theme.css` and `tokens.css` have them.
 - Templates use roles, never the steps of a scale: spacing roles (`--gap-*`, `--padding-*`, ...) for space and the text classes (`.text-*`) for text. `--space-N` and `--text-*` are primitives for `tokens.css` only (see "Typography" and "Spacing roles").
 - Size tokens have semantic names by component kind (`--avatar-sm`, `--icon-md`), not a general scale. Name a new token by its role, not by its value. Make it from `--space` when it must scale with the density.
-- Exception: the breakpoint `40rem` in `@media (width >= 40rem)`. Custom properties do not work in media conditions.
+- Exception: breakpoints in media conditions (`@media (width >= 40rem)`), since custom properties do not work there. The common ones: `40rem` (phones to tablets), `48rem`, `56rem` (the two columns of a home page section and the home hero), `64rem`, `72rem` (the header's full navigation; below it, the tab bar) and `80rem`.
 - Exception: optional, self-contained components (for example, `layouts/_decorations`) can keep their own values.
 - Exception: scene art keeps its own positions and sizes (the clouds of `shared/_page_hero` and `conference_teams/_room`), with `<%# herb:disable style-no-literal-values all %>`.
 
@@ -79,8 +79,6 @@ Each kind of text has a role: a class in `typography.css` that sets the size, th
 | `.text-label` | Names, labels, buttons |
 | `.text-meta` | Small details: dates, counts |
 | `.text-badge` | Text in a badge or a counter |
-| `.text-hero-tagline` | The statement of the conference hero on the home page (display font) |
-| `.text-pixel-cta` | The ask of a large call-to-action block (Get 2027 tickets), and the name on a card over a full-width photo (the venue) |
 
 - Use the class. Scoped CSS can override it for a one-off, with the role tokens (`--font-<role>-size`, `--font-<role>-leading`, `--font-<role>-weight`) or a weight token (`--font-weight-medium`). For example, a date is `.text-meta`, and from 40rem it uses `--font-body-sm-size`.
 - `font-size`, `line-height`, and `font-weight` in scoped CSS take a token (a role, an icon size, a component variable such as `--avatar-size`), never a literal or a `--text-*` primitive. Exceptions: `inherit` and `line-height: 1`.
@@ -95,7 +93,7 @@ Space has roles: the token says what the space is for, not how big it is. Pick t
 | `--gap-*` | The space between items (`gap`, and margins between stacked items) | `--gap-inline` (avatar and name), `--gap-card`, `--gap-list`, `--gap-page` |
 | `--padding-*` | The inside of a box | `--padding-card`, `--padding-row-block`, `--padding-banner-inline` |
 | `--indent-*` | An indent | `--indent-thread`, `--indent-list` |
-| `--offset-*` | The position of a floating or overlapping element | `--offset-popover`, `--offset-badge` |
+| `--offset-*` | The position of a floating or overlapping element | `--offset-popover`, `--offset-count` |
 | `--overlap-*` | How much items overlap | `--overlap-avatar` |
 
 - A value that two roles share today can change for one role later. Do not use a role for another purpose because its value fits.
@@ -156,7 +154,7 @@ Name a state and its attribute after the thing it is about (`editing_reply`, `ed
 
 **Page transitions.** Navigations use Turbo's built-in view transitions (`<meta name="view-transition">` in the layout, not in test). A page refresh (a visit to the current URL) skips the transition (`morphing.js`): a transition draws the page as snapshots for a moment, and the snapshots lose live effects such as the header blur. To morph an element between pages, give it the same `view-transition-name` on both pages: the root element sets the name in a custom property (`style="--cover-transition: question-<%= question.id %>-cover"`), and the scoped CSS reads it (`view-transition-name: var(--cover-transition)`). A name must be unique among the rendered elements; a hidden layout (`display: none`) does not count. Name the whole block that should move (a cover with its overlay), not only the image inside it: unnamed parts fade with the page and blink. A block that changes its proportions gets a `view-transition-class` with a fill rule in `transitions.css` (`question-cover`). `transitions.css` has the global `::view-transition-*` rules (reduced motion).
 
-**Data attributes of helpers.** Herb compiles a shorthand value in the `data:` hash of `image_tag` to the text of a hash (`data: {organizer:}` gives `data-organizer="{&quot;organizer&quot;:true}"`). Write the value: `data: {organizer: organizer}`.
+**Data attributes of helpers.** Herb compiles a shorthand value in the `data:` hash of `image_tag` to the text of a hash (`data: {organizer:}` gives `data-organizer="{&quot;organizer&quot;:true}"`). Write the value: `data: {organizer: organizer}`. Herb also keeps a `nil` attribute of `tag.attributes`, `tag.div` and the other `tag` helpers: `"data-play-clip": nil` gives `data-play-clip=""`, and `data: {median: nil}` gives `data-median="null"`. A behavior attaches to the attribute whatever its value, so a behavior that reads a value returns at once when it is empty (`behaviors/play_clip.js`, `deep_link.js`, `record_click.js`); a state that CSS selects by presence is a literal attribute in an `if` branch, or a value that CSS compares (`data-median="<%= median.present? %>"` with `[data-median="true"]`).
 
 **Active Storage images.** Herb compiles `image_tag` to HTML with `image_path`, which cannot resolve an Active Storage object: pass a full URL, `image_tag polymorphic_url(blob.variant(:thumb))` (not `url_for`: in a view it returns a path, and the imgproxy host is lost).
 
@@ -170,7 +168,7 @@ Name a state and its attribute after the thing it is about (`editing_reply`, `ed
 
 **Brand logos.** Third-party logos (GitHub, Google) are SVG files in `app/assets/svgs/brands/`, with `class="icon"`; render them with the same helper (`svg "brands/github"`). Keep the brand colors of a logo in its file. The colors of the brand buttons are tokens in `tokens.css` (`--color-github*`, `--color-google*`), from the brand guidelines.
 
-**A ticker (`.px-ticker`) scrolls two identical groups.** `pixel.css` slides two `.px-ticker__group` children one group's width to the left, and the second group takes the place of the first, so the loop has no seam. The second group is `aria-hidden` and has no links, so a screen reader reads each brand once and the keyboard reaches each link once. Each group repeats its content enough times to be wider than a wide screen (`sponsor_tiers/_ticker`). Every image in a group has its intrinsic `width` and `height` and `loading="eager"`: an image that loads late changes the width of its group in the middle of the animation, and Safari then jumps.
+**A ticker scrolls two identical groups.** `sponsor_tiers/_ticker` slides its two groups one group's width to the left (`--animation-ticker-scroll`, still under reduced motion), and the second group takes the place of the first, so the loop has no seam. The second group is `aria-hidden` and has no links, so a screen reader reads each brand once and the keyboard reaches each link once. Each group repeats its content enough times to be wider than a wide screen. Every image in a group has its intrinsic `width` and `height` and `loading="eager"`: an image that loads late changes the width of its group in the middle of the animation, and Safari then jumps.
 
 **Variants: pass a name, map it to a token.** herb-lint cannot match a selector to a dynamic class or attribute value. So a partial takes a variant name in its strict locals and sets a custom property from a token:
 

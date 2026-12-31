@@ -115,6 +115,8 @@ Rails.application.routes.draw do
   resources :startups, only: :index
   resources :photo_albums, only: :index, path: "photos"
   get "about", to: "pages#about"
+  get "ruby-vs-python", to: "pages#ruby_vs_python", as: :ruby_vs_python
+  get "why-ruby", to: "pages#why_ruby", as: :why_ruby
   get "contact", to: "pages#contact"
   get "host", to: "pages#host"
   get "scholarship", to: "pages#scholarship"

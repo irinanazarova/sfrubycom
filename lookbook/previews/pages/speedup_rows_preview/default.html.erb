@@ -1,0 +1,23 @@
+<%# locals: (chart:, tone:, **) -%>
+
+<% report = BenchmarkReport.ruby_vs_python %>
+<% frameworks = report.frameworks %>
+<% speedups = case chart
+   in "small_programs" then small_program_speedups(report)
+   in "requests" then framework_speedups(frameworks, :requests)
+   in "memory" then framework_speedups(frameworks, :memory)
+   in "duel" then framework_speedups(frameworks, :requests, rows: frameworks.duel)
+   end %>
+
+<style scoped>
+  @layer components {
+    .tone:is([data-tone="night"]) {
+      padding: var(--padding-card);
+      background-color: var(--color-night-chapter);
+    }
+  }
+</style>
+
+<div class="tone" data-tone="<%= tone %>">
+  <%= render "pages/speedup_rows", **speedups %>
+</div>

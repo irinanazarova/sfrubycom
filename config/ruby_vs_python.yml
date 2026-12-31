@@ -1,0 +1,98 @@
+built_on: 2026-12-21
+measured_on: 2026-12-22
+machine_name: Apple M2 Pro
+machine: Apple M2 Pro, 6 performance and 4 efficiency cores, 32 GB, macOS 26.7
+ruby: Ruby 4.1.0dev
+ruby_short: Ruby 4.1
+python: CPython 3.16.0a3
+python_short: CPython 3.16
+python_web_builds_count: 8
+python_small_program_builds_count: 4
+zjit_call_threshold: 30
+source_url: https://github.com/evilmartians/ruby-vs-python-bench
+tokens:
+  tokenizers: OpenAI's o200k and cl100k
+  ported_ratios: [0.965, 0.970]
+  rosetta_tasks_count: 1214
+  rosetta_ratio: 0.769
+race:
+  workload: JSON API
+  task: Serialize an API payload of orders to JSON, parse it back and total it
+  ruby_ms: [103, 96, 97, 101, 95, 96, 97, 95, 96, 96, 104, 97]
+  python_ms: [197, 196, 201, 198, 195, 199, 198, 199, 195, 196, 197, 195]
+small_programs:
+  - {name: Bounce, ruby_ms: 17.81, python_ms: 121.42, ruby_yjit_ms: 27.62}
+  - {name: CD, ruby_ms: 9.91, python_ms: 36.28, ruby_yjit_ms: 12.85}
+  - {name: DeltaBlue, ruby_ms: 9.25, python_ms: 23.22, ruby_yjit_ms: 8.6}
+  - {name: Havlak, ruby_ms: 323.59, python_ms: 1665.72, ruby_yjit_ms: 551.89}
+  - {name: Json, ruby_ms: 96.74, python_ms: 197.23, ruby_yjit_ms: 113.61}
+  - {name: List, ruby_ms: 20.1, python_ms: 130.08, ruby_yjit_ms: 27.76}
+  - {name: Mandelbrot, ruby_ms: 177.06, python_ms: 97.76, ruby_yjit_ms: 176.28}
+  - {name: NBody, ruby_ms: 75.95, python_ms: 122.44, ruby_yjit_ms: 81.5}
+  - {name: Permute, ruby_ms: 23.36, python_ms: 161.06, ruby_yjit_ms: 42.68}
+  - {name: Queens, ruby_ms: 21.87, python_ms: 95.53, ruby_yjit_ms: 36.07}
+  - {name: Richards, ruby_ms: 27.63, python_ms: 186.96, ruby_yjit_ms: 53.1}
+  - {name: Sieve, ruby_ms: 79.16, python_ms: 183.69, ruby_yjit_ms: 103.52}
+  - {name: Storage, ruby_ms: 104.96, python_ms: 209.12, ruby_yjit_ms: 103.72}
+  - {name: Towers, ruby_ms: 25.91, python_ms: 150.44, ruby_yjit_ms: 49.9}
+web_workloads:
+  - name: JSON API
+    task: Serialize orders to JSON, parse them back, total them
+    shipped_speedup: 2.03
+    tuned_speedup: 1.96
+  - name: ORM hydration
+    task: Cast database rows into validated model objects and serialize them
+    shipped_speedup: 1.97
+    tuned_speedup: 2.12
+  - name: HTML rendering
+    task: Render a product listing with escaping, like a compiled template
+    shipped_speedup: 1.35
+    tuned_speedup: 1.72
+  - name: Request parsing
+    task: Parse raw HTTP requests, with headers, query, cookies and form
+    shipped_speedup: 0.98
+    tuned_speedup: 1.54
+  - name: Routing
+    task: Match paths against Rails-style routes and extract the params
+    shipped_speedup: 0.69
+    tuned_speedup: 1.85
+  - name: Report aggregation
+    task: Filter, group, sum, sort and take the top N of a collection
+    shipped_speedup: 0.68
+    tuned_speedup: 0.83
+  - name: Text processing
+    task: Build slugs, render a Markdown subset, count words, cut excerpts
+    shipped_speedup: 0.60
+    tuned_speedup: 0.75
+  - name: Session signing
+    task: Sign and verify session cookies with JSON, base64url and HMAC-SHA256
+    shipped_speedup: 0.75
+    tuned_speedup: 0.78
+frameworks:
+  first_measured_on: 2026-12-29
+  measured_on: 2026-12-30
+  workers_count: 8
+  machine: Fly.io performance-8x, 8 vCPU AMD EPYC, Debian trixie
+  workload: Blog with SQLite, 60% list, 25% post, 10% JSON, 5% comment POST
+  ruby: Ruby 4.1.0 with YJIT, Rails 8.1.4.1
+  python: Python 3.15.3 with PGO and LTO, FastAPI 0.170.1
+  other_machines_requests_ratios: [1.20, 1.18]
+  rows:
+    - {key: fastapi, name: FastAPI, version: 0.170.1, runtime: Python 3.15.3, server: "fastapi run, 8 workers", rps: 909, memory_mb: 888, rounds_count: 5}
+    - {key: rails_shipped, name: Rails, version: 8.1.4.1, runtime: "Ruby 4.1.0, YJIT", server: "Puma 8 × 3, jemalloc", rps: 1261, memory_mb: 864, rounds_count: 5, note: as shipped}
+    - {key: rails_pitchfork, name: Rails, version: 8.1.4.1, runtime: "Ruby 4.1.0, YJIT", server: "Pitchfork 8 × 1, jemalloc", rps: 1356, memory_mb: 612, rounds_count: 3, note: on Pitchfork}
+    - {key: roda, name: Roda, server: "Puma 8 × 3", rps_vs_fastapi: 3.7, memory_vs_fastapi: 0.66}
+  puma_single_thread:
+    key: rails_puma_single_thread
+    name: Rails
+    server: "Puma 8 × 1, jemalloc"
+    rps: 1367
+    memory_mb: 817
+    rounds_count: 3
+  django:
+    key: django
+    name: Django
+    server: "Gunicorn sync, 17 workers, Jinja2"
+    rps: 922
+    memory_mb: 753
+    rounds_count: 5

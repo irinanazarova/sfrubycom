@@ -44,6 +44,8 @@ class Event < ApplicationRecord
 
   def local_date = local_starts_at.to_date
 
+  def place_name = host_company&.name || venue
+
   def fully_booked? = spots_remaining == 0
 
   def spots_left? = spots_remaining.to_i.positive?

@@ -15,7 +15,7 @@ No date is on the calendar yet. You can offer to speak in a later month.
 <% end %>
 
 <% @open_meetups.each do |event| %>
-- <%= l(event.local_starts_at, format: :weekday_day) %><%= " at #{event.host_company&.name || event.venue}" if event.host_company || event.venue %>: <%= event.luma_url %>
+- <%= l(event.local_starts_at, format: :weekday_day) %><%= " at #{event.place_name}" if event.place_name %>: <%= event.luma_url %>
 <% end %>
 
 The conference has its own call for proposals: <%= CommunityConfig.cfp_url %>

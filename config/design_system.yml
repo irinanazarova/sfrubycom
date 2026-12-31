@@ -1,12 +1,12 @@
 typography:
   classes:
     page-title: The title of a page (h1). Larger from 40rem
-    essay-title: 'The title of a long-form page that argues one claim (/ruby-vs-python), in the display font with tight tracking. Larger from 48rem'
-    essay-heading: 'A section heading of a long-form page that states its finding (/ruby-vs-python). Larger from 48rem'
+    essay-title: 'The title of a long-form page that argues one claim (/ruby-vs-python) and of the home page hero, in the display font with tight tracking. A step larger from 48rem, and the largest from 80rem, where a two-column hero leaves its text column room'
+    essay-heading: 'A section heading of a long-form page that states its finding (/ruby-vs-python), or of a home page section. Larger from 48rem'
     section-title: The title of a section in a page
     card-title: The title in a card
     lead: An introduction or a main text that is larger than the body
-    body: The body text (the page default)
+    body: The body text (the page default), at a normal width in the display font
     body-sm: 'Secondary text: hints, messages, notes'
     label: 'Short emphasized text: names, labels, buttons'
     meta: 'Small details: dates, counts'
@@ -17,9 +17,7 @@ typography:
     hero-title: The pixel title of a PageHero
     hero-lede: The one-line lede under a hero title
     pixel-title: 'Press Start 2P for a section heading or a number in a hero''s stats. Larger from 48rem'
-    hero-tagline: 'The one-line statement of the conference hero on the home page, in the display font. Larger from 48rem'
-    pixel-cta: 'Press Start 2P for the ask of a large call-to-action block (Get 2027 tickets) and the name on a card over a full-width photo (the venue). Larger from 48rem'
-    reading: 'The text of a blog post, in the display font at a normal width (`.prose`). Larger from 48rem'
+    reading: 'Long-form text: a blog post (`.prose`), the paragraphs of an essay page, in the display font at a normal width. Larger from 48rem'
     pixel-stat: 'Press Start 2P for a big number in a blog post. Larger from 48rem'
   groups:
     families:
@@ -42,9 +40,9 @@ typography:
         "--font-weight-semibold": Section titles
         "--font-weight-bold": Page titles, a bold emphasis (an FAQ question)
         "--font-weight-light": Body text (Martian Mono reads light on the pixel pages)
-        "--font-variation-reading": 'Reading text in the display font (a news lead): the
-          font-variation-settings for regular weight at normal width, since the display
-          font loads wide'
+        "--font-variation-reading": 'Reading text in the display font (`.text-reading`,
+          `.text-body`, `.prose`): the font-variation-settings for regular weight at normal
+          width, since the display font loads wide'
     scale:
       title: Scale
       note: 'The text sizes, each with its line height (-leading). The text roles
@@ -122,15 +120,12 @@ spacing:
         "--gap-sponsor-rows": Between the rows of the sponsor wall
         "--gap-sponsor-shared-row": Between the tiers that share a row of the sponsor wall
         "--gap-sponsor-heading": Under the heading of a sponsor tier
-        "--gap-ticker": Between the labels and the logos of the sponsor ticker on the home page
-        "--gap-band-plate": Between the plate and the title of a full-width band of the home page
-        "--gap-band-lede": Between the title and the lede of a band, and between a day heading of a band and its cards
-        "--gap-band-content": Between the head of a band and its content
-        "--gap-essay": Between the blocks of a section of a long-form page (/ruby-vs-python)
+        "--gap-ticker": Between the label and the logos of the sponsor strip on the home page, and between the logos
+        "--gap-band-content": Between the head of a band and its content (the talk proposal page)
+        "--gap-essay-columns": Between the two columns of a home page section, on wide screens
+        "--gap-essay": Between the blocks of a section of a long-form page (/ruby-vs-python) and of the home page
         "--gap-figure": Between the parts of a figure (a chart, its controls, its caption)
-        "--gap-band-group": Between the groups of a band (the days of the 2026 recap) and before its action
-        "--gap-cta": Between the coin and the text of a large call-to-action block
-        "--gap-cta-lines": Between the ask and the price line of a large call-to-action block
+        "--gap-band-group": Under the heading group of a band, before its action (the end of a blog post)
         "--gap-islands": Between the islands of a row of the companies in the room, on phones
         "--gap-islands-wide": Between the islands of a row of the companies in the room, from 40rem
         "--gap-islands-spread": Between the small islands (pairs and threes) of the companies in the room, from 48rem
@@ -154,8 +149,8 @@ spacing:
         "--padding-button-inline": The sides of a button
         "--padding-card": A card
         "--padding-card-compact": A small card
-        "--padding-figure": The inside of a figure box on a long-form page
-        "--padding-essay-block": Above and below a section of a long-form page
+        "--padding-figure": The inside of a figure box on a long-form page, or of a box on the home page
+        "--padding-essay-block": Above and below a section of a long-form page or of the home page
         "--padding-sponsor-xl": The sides of a logo card of an xl tier
         "--padding-sponsor-lg": The sides of a logo card of an lg tier
         "--padding-sponsor-md": The sides of a logo card of an md or sm tier, on phones
@@ -166,17 +161,13 @@ spacing:
         "--padding-island-inline-wide": The sides of the group of characters on an island, from 40rem
         "--padding-room-block": Above and below the companies in the room, on phones
         "--padding-room-block-wide": Above and below the companies in the room, from 48rem
-        "--padding-hero": Text on a large cover image
         "--padding-row-block": Top and bottom of a row in a list or a panel
         "--padding-row-inline": The sides of a row in a list or a panel
         "--padding-banner-block": Top and bottom of a banner
         "--padding-banner-inline": The sides of a banner
         "--padding-icon-button": A button with only an icon
         "--padding-empty-block": Top and bottom of an empty state
-        "--padding-band-block": Top and bottom of a full-width band of the home page (the 2026 recap, the meetup)
-        "--padding-band-block-wide": The same, on wide screens
-        "--padding-band-block-compact": Top and bottom of a short band (SF Ruby, all year round)
-        "--padding-band-top-under-ticker": Above a band that follows the sponsor ticker of the hero, on wide screens (the 2026 recap)
+        "--padding-band-block-compact": Top and bottom of a short band (the blog index, a post, its farewell)
         "--padding-modal": A modal dialog
         "--padding-popover": A popover
         "--padding-menu": A small menu
@@ -184,17 +175,14 @@ spacing:
         "--padding-tooltip-inline": The sides of a tooltip
         "--padding-chip-inline": The sides of a chip
         "--padding-chip-block": The top and bottom of a chip that sizes to its text (the demo chip of a startup card)
-        "--padding-badge-inline": The sides of a badge
+        "--padding-badge-inline": The sides of a badge, and of a label on a video thumbnail
+        "--padding-button-wrapped-block": The top and bottom of a button whose text wraps to two lines on phones
         "--padding-header-inline": The sides of the header, the footer and the tab
           bar on phones
-        "--padding-header-inline-sm": The sides of the header and the footer from
-          40rem
-        "--padding-header-inline-lg": The sides of the header and the footer from
-          64rem
+        "--padding-header-inline-sm": The sides of the header and the footer from 40rem
+        "--padding-header-inline-lg": The sides of the header and the footer from 64rem
         "--padding-button-pixel-block": The top and bottom of a pixel button
         "--padding-button-pixel-inline": The sides of a pixel button
-        "--padding-cta-block": The top and bottom of a large call-to-action block (Get 2027 tickets)
-        "--padding-cta-inline": The sides of a large call-to-action block
         "--padding-footer-block": The top and bottom of the footer body
         "--padding-footer-legal": Above the legal line of the footer
         "--padding-footer-link-block": 'A footer link on phones: a 44px tap row'
@@ -229,8 +217,8 @@ spacing:
       note: Where a floating or overlapping element goes.
       tokens:
         "--offset-popover": The space between a control and its popover or menu
-        "--offset-badge": How far a dot or a small badge goes out of the corner
         "--offset-count": How far a counter goes out of the corner
+        "--offset-voxel-float": How high a floating voxel object rises at the top of its float
         "--offset-edge": The space between a floating control and the edge of the
           screen
         "--offset-floating": The space between a floating banner and the bottom of
@@ -305,6 +293,8 @@ colors:
         "--color-brand": 'The main accent (the coral of the logo letters): links,
           primary buttons, focus outlines'
         "--color-brand-hover": The brand color under the pointer
+        "--color-link": A text link on a light background, darker than the brand color so that it reaches 4.5:1 on white and on the paper
+        "--color-link-hover": A text link on a light background under the pointer
         "--color-on-brand": Text and icons on the brand color
         "--color-page": The background of the page
         "--color-surface": The background of cards, inputs, and popovers on the page
@@ -393,6 +383,47 @@ colors:
         "--color-tag-signal-border": The border of a signal chip
         "--color-badge-entry": The "Entry level" badge of a job
         "--color-badge-yc": The "YC" badge of a company backed by Y Combinator
+        "--color-voxel-sky": The center of the pale sky behind a voxel scene
+        "--color-voxel-sky-edge": The edge of the pale sky behind a voxel scene
+        "--color-voxel-seam": The thin line between two cubes of a voxel scene, darker than any face it outlines
+        "--color-voxel-ruby-top": The lit top of a ruby cube in a voxel scene (a tower where Ruby is faster)
+        "--color-voxel-ruby-left": The left side of a ruby cube, in half shade
+        "--color-voxel-ruby-right": The right side of a ruby cube, in shade
+        "--color-voxel-stone-top": The lit top of a gray cube in a voxel scene (a tower where Python is faster)
+        "--color-voxel-stone-left": The left side of a gray cube, in half shade
+        "--color-voxel-stone-right": The right side of a gray cube, in shade
+        "--color-voxel-ground-top": The lit top of a ground cube in a voxel scene
+        "--color-voxel-ground-left": The left side of a ground cube, in half shade
+        "--color-voxel-ground-right": The right side of a ground cube, in shade
+        "--color-voxel-glass": The glass plane of a voxel chart that marks a tie (1x)
+        "--color-voxel-glass-edge": The dashed edge of the glass plane, the line where it meets a tower, and its label
+        "--color-voxel-label": A label on the ground of a voxel chart
+        "--color-night-chapter": The background of a night chapter, the dark voxel look that sets one chapter of an essay apart
+        "--color-night-chapter-sky": The center of the night sky behind a voxel scene in a night chapter
+        "--color-on-night": Headings and figures on a night chapter
+        "--color-on-night-secondary": Body text, captions and chart labels on a night chapter
+        "--color-voxel-night-seam": The thin line between two cubes at night
+        "--color-voxel-night-ruby-top": The top of a ruby cube at night
+        "--color-voxel-night-ruby-left": The left side of a ruby cube at night
+        "--color-voxel-night-ruby-right": The right side of a ruby cube at night
+        "--color-voxel-night-stone-top": The top of a gray cube at night
+        "--color-voxel-night-stone-left": The left side of a gray cube at night
+        "--color-voxel-night-stone-right": The right side of a gray cube at night
+        "--color-voxel-night-ground-top": The top of a ground cube at night
+        "--color-voxel-night-ground-left": The left side of a ground cube at night
+        "--color-voxel-night-ground-right": The right side of a ground cube at night
+        "--color-voxel-night-glass": The glass plane of a tie at night
+        "--color-voxel-night-glass-edge": The edge of the glass plane at night, its waterline and its label
+        "--color-voxel-gold-top": The top of a gold cube (a block the JIT compiled)
+        "--color-voxel-gold-left": The left side of a gold cube
+        "--color-voxel-gold-right": The right side of a gold cube
+        "--color-voxel-blue-top": The top of a blue cube (a block whose calls the JIT counts)
+        "--color-voxel-blue-left": The left side of a blue cube
+        "--color-voxel-blue-right": The right side of a blue cube
+        "--color-code-surface": The background of a code sample on a page
+        "--color-code-text": The plain text of a code sample
+        "--color-code-keyword": A keyword in a code sample (def, do, end)
+        "--color-code-string": A string in a code sample
         "--color-hiring": The "Hiring" badge of a company with live jobs, and the heading of its open roles
         "--color-hiring-surface": The background of the open roles of a company in its dialog
         "--color-video-studio": The dot of an interview on /videos
@@ -549,6 +580,7 @@ sizes:
         "--control-touch": A round touch target (44px, iOS HIG)
         "--control-tabbar": The height of the mobile tab bar and the side of its gold
           block
+        "--control-play": The side of the play button on a video thumbnail
         "--logo-header": The logo mark in the header
         "--logo-footer": The logo mark in the footer
         "--grabber-width": The width of the grab handle of a bottom sheet
@@ -576,7 +608,6 @@ sizes:
       tokens:
         "--media-card": The height of the cover of a calendar card
         "--media-hero": The height of a question cover and a large image
-        "--media-video-thumb": The width of a video thumbnail beside its title, in a phone card (the 2026 recap)
         "--height-preview": The height of a cut reply preview
     divider:
       title: Dividers
@@ -611,9 +642,9 @@ sizes:
         "--sponsor-logo-tall-wide": The same, on wide screens
         "--sponsor-logo-wide-max": 'The widest a wide logo (a mark and two words on one
           line) gets, so it does not dwarf its row'
-        "--ticker-logo": The height of a sponsor logo in the ticker under the home page hero
+        "--ticker-logo": The height of a sponsor logo in the strip at the foot of the home page
         "--ticker-logo-wide": The same, on wide screens
-        "--ticker-logo-organizer": The height of an organizer's logo in the ticker, a step larger than a sponsor's
+        "--ticker-logo-organizer": The height of an organizer's logo in the strip, a step larger than a sponsor's
         "--ticker-logo-organizer-wide": The same, on wide screens
         "--ticker-logo-wide-max": 'The widest a wide logo gets in the ticker, so it runs
           no longer than the others'
@@ -673,15 +704,17 @@ layout:
         "--width-hero": The content of a hero
         "--width-hero-wide": The content of a wide hero
         "--width-lede": A lede under a title
-        "--width-band": The content of the home page hero and of its 2026 recap
-        "--width-tagline": The statement of the conference hero, so it breaks into two lines
-        "--height-venue": The height of the venue photo band of the home page
-        "--height-venue-wide": The same, on wide screens
+        "--width-band": The content of a wide page (a product review)
     widths:
       title: Widths
       tokens:
         "--width-content": 'A page of text: a question, a person, the about page'
-        "--width-essay": The column of a long-form page with wide figures (/ruby-vs-python)
+        "--width-essay": The column of a long-form page with wide figures (/ruby-vs-python), and of the home page sections
+        "--width-essay-term": The column of the terms in a list of facts on a long-form page, from 40rem
+        "--width-speedup-name": The column of the benchmark names in the phone version of the benchmarks chart
+        "--width-speedup-cube": One cube of a bar, gap included, in the phone version of the benchmarks chart
+        "--height-speedup-bar": The height of a bar in the phone version of the benchmarks chart
+        "--width-row-time": The column of the start times beside the talks of a recording on the home page
         "--width-packages": 'The packages of a sponsor page: three cards in a row'
         "--width-form": A page with a form (sign-in, profile settings)
         "--width-dialog": "A details dialog on a wide screen (a startup); a bottom sheet on phones"
@@ -721,12 +754,13 @@ effects:
         "--blur-sm": The blur behind the translucent header
         "--gradient-media-overlay": The dark fade over an image that keeps its text
           readable
+        "--mask-art-fade": The soft edge of a picture whose own background differs
+          from the page, such as the home hero art
         "--shadow-pixel-sm": The hard shadow of a plate
         "--shadow-pixel-button": The hard shadow of a pixel button
         "--shadow-pixel-button-hover": 'A pixel button under the pointer: it lifts'
         "--shadow-pixel": The hard shadow of a pixel card or dialog
         "--shadow-text-pixel": Extruded display text in ink
-        "--shadow-text-outlined": Display text with an ink line on every side, readable on a sky of any color (the hero of the home page)
         "--shadow-text-pixel-sm": Extruded body-size text on a sky
         "--shadow-text-ruby": Extruded display text in deep ruby, like the logo letters
     motion:
@@ -734,6 +768,9 @@ effects:
       tokens:
         "--transition-colors": The change of colors on hover and focus
         "--transition-opacity": The fade of a link that dims on hover
+        "--animation-ticker-scroll": The slow slide of the sponsor logos along the strip at the foot of the home page, one group of logos per loop
+        "--animation-voxel-float": The slow rise and fall of a voxel object above its plinth (the gems of /why-ruby and of the home page hero)
+        "--animation-race-arrive": Hides a block of the replayed race until its measured time (set in --done-at) has passed
     states:
       title: States
       tokens:

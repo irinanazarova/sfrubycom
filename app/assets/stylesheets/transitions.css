@@ -13,3 +13,21 @@
     }
   }
 }
+
+@keyframes voxel-float {
+  50% {
+    transform: translateY(calc(var(--offset-voxel-float) * -1));
+  }
+}
+
+@keyframes ticker-scroll {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes race-arrive {
+  from {
+    visibility: hidden;
+  }
+}

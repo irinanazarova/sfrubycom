@@ -1,0 +1,468 @@
+<%# locals: () -%>
+
+<% report = @report %>
+<% median = report.small_program_median_speedup %>
+<% frameworks = report.frameworks %>
+<% fastapi = frameworks.fastapi %>
+<% shipped_rails = frameworks.rails_as_shipped %>
+<% pitchfork = frameworks.rails_on_pitchfork %>
+<% puma_single_thread = frameworks.puma_single_thread %>
+<% tokens = report.tokens %>
+<% lede = "With Rails, a team of two has the whole web stack on the first day. Ruby code stays easy to read, for you and for the agents that write it with you. And Ruby with ZJIT is #{times_label(median.round)} faster than CPython on the #{report.small_programs.size} Are We Fast Yet benchmarks." %>
+<% tool = method(:ruby_tool_link) %>
+<% primitives = [
+  {need: "Data", tools: [tool.("Active Record")], text: "Models, migrations, validations and queries on SQLite, Postgres or MySQL."},
+  {need: "Web server", tools: [tool.("Puma")], text: "The default, with threads in each worker.", later: ["In our benchmark, ", tool.("Pitchfork"), " from Shopify served #{number_with_delimiter(pitchfork.rps)} requests a second to Puma's #{number_with_delimiter(puma_single_thread.rps)} with one thread per worker, in #{percent_difference(pitchfork.memory_vs(puma_single_thread))} memory. ", tool.("Falcon"), " suits apps that mostly wait on LLM calls or streams."]},
+  {need: "Sign-in", tools: [tool.("Authentication generator")], text: ["One command, ", {code: "bin/rails generate authentication"}, ", writes sessions, password resets and rate limits. You add the sign-up form."]},
+  {need: "Authorization", tools: [tool.("Action Policy")], text: "Who can do what, in one policy class per model, with scopes that filter lists and matchers for your tests."},
+  {need: "Background jobs", tools: [tool.("Solid Queue")], text: "Jobs and recurring tasks, run from your database.", later: ["When the volume grows, ", tool.("Sidekiq"), " runs them on Redis. For long workflows that must survive restarts, ", tool.("Temporal"), " has a Ruby SDK."]},
+  {need: "Frontend", tools: [tool.("Hotwire"), " and ", tool.("Herb")], text: "Hotwire updates pages from the server without a single-page app. Herb lints your HTML and ERB templates, and has an experimental formatter.", later: ["For React, Vue or Svelte, ", tool.("Inertia.js"), " renders them from your Rails controllers, with no API in between."]},
+  {need: "Live updates", tools: [tool.("Action Cable")], text: "WebSockets, with your channels written in Ruby.", later: ["When connections reach the thousands, or messages need delivery guarantees, ", tool.("AnyCable"), " serves the same channels from Go."]},
+  {need: "Uploads", tools: [tool.("Active Storage")], text: "Files on S3 or on disk, with image variants made on demand.", later: [tool.("imgproxy"), " resizes images on the fly in a server of its own, away from your app."]},
+  {need: "Email", tools: [tool.("Action Mailer"), " and ", tool.("Action Mailbox")], text: "Send email, and receive it into your app."},
+  {need: "Rich text", tools: [tool.("Action Text"), " and ", tool.("Lexxy")], text: ["Lexxy is the editor, built on ", tool.("Lexical"), ", with attachments stored with your records."], later: ["For documents that several people edit at once, ", tool.("y-rb"), " brings Y.js to Ruby."]},
+  {need: "Cache", tools: [tool.("Solid Cache")], text: "A cache in your database. It lives on disk, so it can grow far larger than a cache in memory."},
+  {need: "JavaScript", tools: [tool.("Import maps"), " and ", tool.("Propshaft")], text: "No build step by default.", later: ["When your frontend needs a bundler, ", tool.("Vite Ruby"), " adds Vite, with hot reload."]},
+  {need: "AI features", tools: [tool.("RubyLLM")], text: "Chat, tools, streaming and embeddings with OpenAI, Anthropic, Gemini or a local model, behind one API.", later: [tool.("Anthropic Ruby SDK", "Anthropic"), " and ", tool.("OpenAI Ruby SDK", "OpenAI"), " publish official Ruby SDKs too, and ", tool.("onnxruntime-ruby"), " runs a model trained in Python inside your app."]},
+  {need: "Secrets", tools: [tool.("Credentials")], text: "Encrypted in the repository, with a file per environment if you want one.", later: "Keep the key only in your CI's secrets, such as GitHub Actions, and the coding agents working in your repository can't read the values."}
+] %>
+<% trailblazers = [
+  {company: "37signals", text: [tool.("Rails"), " itself, ", tool.("Hotwire"), ", ", tool.("Kamal"), " for deploys, and the ", tool.("Solid Queue"), ", ", tool.("Solid Cache"), " and ", tool.("Solid Cable"), " defaults of Rails 8."]},
+  {company: "Shopify", text: [tool.("YJIT"), " and ", tool.("ZJIT"), ", the two just-in-time compilers inside Ruby. Shopify engineers also built ", tool.("Prism"), ", Ruby's parser, and ", tool.("Ruby LSP"), "."]},
+  {company: "Stripe", text: [tool.("Sorbet"), ", a type checker for Ruby. Stripe built it for its own codebase, now ", tool.("Stripe monorepo", "about 50 million lines of Ruby"), ", and opened the source in 2019."]},
+  {company: "GitHub", text: [tool.("Trilogy"), ", the MySQL client of GitHub's Rails monolith, an adapter in Rails itself since 7.1, and ", tool.("ViewComponent"), ", which builds views as Ruby objects you can test on their own."]},
+  {company: "Gusto", text: ["The ", tool.("packs tools"), ", such as ", tool.("code_ownership"), ", that keep a large Rails app in modules as the team grows."]},
+  {company: "thoughtbot", text: [tool.("factory_bot"), " and ", tool.("shoulda-matchers"), " for tests, ", tool.("Clearance"), " for sign-in and ", tool.("Administrate"), " for admin panels."]},
+  {company: "Evil Martians", text: [tool.("AnyCable"), ", ", tool.("imgproxy"), ", ", tool.("Lefthook"), ", ", tool.("TestProf"), " and ", tool.("Action Policy"), ". Evil Martians also organize SF Ruby."]}
+] %>
+
+<% provide :title, "Why build your startup on Ruby - SF Ruby" %>
+<% provide :description, lede %>
+<% provide :og_image, "/og/why-ruby.png" %>
+<% provide :light_top, true %>
+
+<style scoped>
+  @layer components {
+    .essay {
+      background-color: var(--color-paper);
+      color: var(--color-text);
+    }
+
+    .section {
+      padding-block: var(--padding-essay-block);
+
+      &:is([data-tone="surface"]) {
+        background-color: var(--color-surface);
+      }
+
+      & + & {
+        border-top: var(--border-pixel) solid var(--color-ink);
+      }
+    }
+
+    .hero {
+      padding-top: calc(var(--height-header) + var(--padding-page-block));
+    }
+
+    .column {
+      display: grid;
+      gap: var(--gap-essay);
+      max-width: var(--width-essay);
+      margin-inline: auto;
+      padding-inline: var(--container-padding);
+    }
+
+    .hero-grid {
+      display: grid;
+      gap: var(--gap-essay);
+
+      @media (width >= 56rem) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+      }
+    }
+
+    .hero-text {
+      display: grid;
+      gap: var(--gap-essay);
+    }
+
+    .pair {
+      display: grid;
+      gap: var(--gap-essay);
+
+      @media (width >= 56rem) {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+      }
+    }
+
+    .pair-text {
+      display: grid;
+      gap: var(--gap-card);
+    }
+
+    .title {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-ink);
+      text-wrap: balance;
+    }
+
+    .heading {
+      max-width: var(--width-hero);
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-ink);
+      text-wrap: balance;
+    }
+
+    .reading {
+      max-width: var(--width-lede);
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-text-secondary);
+    }
+
+    .link {
+      color: var(--color-link);
+      text-decoration: underline;
+      text-underline-offset: var(--border-pixel);
+
+      &:hover {
+        color: var(--color-link-hover);
+      }
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--gap-actions-wide);
+    }
+
+    .figure {
+      display: grid;
+      margin: 0;
+      border: var(--border-pixel) solid var(--color-ink);
+      background-color: var(--color-surface);
+      box-shadow: var(--shadow-pixel);
+    }
+
+    .chart-wide {
+      display: none;
+
+      @media (width >= 48rem) {
+        display: block;
+      }
+    }
+
+    .chart-narrow {
+      @media (width >= 48rem) {
+        display: none;
+      }
+    }
+
+    .chart-wide-note {
+      display: none;
+
+      @media (width >= 48rem) {
+        display: inline;
+      }
+    }
+
+    .art {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .scene {
+      position: relative;
+    }
+
+    .gem {
+      position: absolute;
+      inset: 0;
+      animation: var(--animation-voxel-float);
+
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
+      }
+    }
+
+    .caption {
+      max-width: var(--width-lede);
+      padding: var(--padding-figure);
+      color: var(--color-text-muted);
+    }
+
+    .next {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--gap-inline) var(--gap-feed);
+    }
+
+    .primitives {
+      display: grid;
+      gap: var(--gap-feed) var(--gap-essay);
+      margin: 0;
+
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .primitive {
+      display: grid;
+      align-content: start;
+      gap: var(--gap-inline);
+      padding-top: var(--padding-card);
+      border-top: var(--border-thin) solid var(--color-ink);
+    }
+
+    .primitive-need {
+      color: var(--color-ink);
+    }
+
+    .primitive-body {
+      display: grid;
+      gap: var(--gap-inline);
+      margin: 0;
+    }
+
+    .primitive-tools {
+      margin: 0;
+      color: var(--color-ink);
+    }
+
+    .primitive-text {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-text-secondary);
+    }
+
+    .primitive-later {
+      margin: 0;
+      color: var(--color-text-muted);
+    }
+
+    .facts {
+      display: grid;
+      gap: var(--gap-feed);
+      max-width: var(--width-lede);
+      margin: 0;
+    }
+
+    .fact {
+      display: grid;
+      gap: var(--gap-icon);
+      padding-top: var(--padding-card);
+      border-top: var(--border-thin) solid var(--color-ink);
+
+      @media (width >= 40rem) {
+        grid-template-columns: var(--width-essay-term) 1fr;
+        gap: var(--gap-card);
+      }
+    }
+
+    .fact-name {
+      color: var(--color-ink);
+    }
+
+    .fact-text {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-text-secondary);
+    }
+
+    .code {
+      overflow-x: auto;
+      margin: 0;
+      padding: var(--padding-figure);
+      background-color: var(--color-code-surface);
+      color: var(--color-code-text);
+    }
+
+    .kw {
+      color: var(--color-code-keyword);
+    }
+
+    .str {
+      color: var(--color-code-string);
+    }
+
+    .quote {
+      display: grid;
+      gap: var(--gap-card);
+      max-width: var(--width-lede);
+      margin: 0;
+      padding: var(--padding-figure);
+      border-left: var(--border-pixel) solid var(--color-ink);
+      background-color: var(--color-surface);
+    }
+
+    .quote-text {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-ink);
+    }
+
+    .quote-by {
+      color: var(--color-text-muted);
+    }
+  }
+</style>
+
+<article class="essay">
+  <section class="section hero" aria-labelledby="title">
+    <div class="column">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <h1 id="title" class="title text-essay-title">Build your startup on Ruby</h1>
+          <p class="reading text-reading"><%= lede %></p>
+          <div class="actions">
+            <a href="<%= startups_path %>" class="button">Meet the startups</a>
+            <a href="<%= ruby_vs_python_path %>" class="button button-secondary">See the benchmarks</a>
+          </div>
+        </div>
+        <figure class="figure">
+          <div class="scene">
+            <img src="/why-ruby/downtown-night-base.webp" alt="A ruby made of small cubes floats above downtown San Francisco at night, built from indigo cubes: Salesforce Tower, the Transamerica Pyramid and their neighbors." width="1384" height="1592" class="art" fetchpriority="high">
+            <img src="/why-ruby/downtown-night-gem.webp" alt="" width="1384" height="1592" class="art gem" fetchpriority="high">
+          </div>
+        </figure>
+      </div>
+
+      <nav aria-label="On this page" class="next text-body-sm">
+        <a href="#speed" class="link">Speed</a>
+        <a href="#rails" class="link">What a new Rails app has</a>
+        <a href="#trailblazers" class="link">Open source tools</a>
+        <a href="#reading" class="link">Code that reads well</a>
+        <a href="#y-combinator" class="link">Y Combinator</a>
+      </nav>
+    </div>
+  </section>
+
+  <section id="speed" class="section" data-tone="surface" aria-labelledby="speed-title">
+    <div class="column">
+      <h2 id="speed-title" class="heading text-essay-heading"><%= speed_headline(report) %></h2>
+      <p class="reading text-reading">On raw speed, Ruby with ZJIT wins <%= report.small_program_wins %> of the <%= report.small_programs.size %> <a href="<%= RubyTools.url("Are We Fast Yet") %>" class="link">small programs</a> that language teams use to compare their compilers, and is <%= times_label(median.round) %> faster at the median. With YJIT, it wins <%= report.yjit_small_program_wins %> and is <%= times_label(report.yjit_small_program_median_speedup.round(1)) %> faster.</p>
+      <figure class="figure" aria-labelledby="towers-caption">
+        <div class="chart-wide">
+          <%= render "pages/voxel_towers", **small_program_chart(report), id: "small-programs" %>
+        </div>
+        <div class="chart-narrow">
+          <%= render "pages/speedup_rows", **small_program_speedups(report) %>
+        </div>
+        <figcaption id="towers-caption" class="caption text-meta"><%= render "shared/segments", segments: small_program_caption(report) %></figcaption>
+      </figure>
+      <div class="pair">
+        <div class="pair-text">
+          <h3 class="heading text-section-title"><%= frameworks_headline(frameworks) %></h3>
+          <p class="reading text-reading">We built the same blog in Rails and in FastAPI, the way each one's guides build it. With the defaults of <code>rails new</code> and <%= frameworks.workers_count %> workers each, Rails served <%= number_with_delimiter(shipped_rails.rps) %> requests a second to FastAPI's <%= number_with_delimiter(fastapi.rps) %>, in <%= shipped_rails.memory_mb %> MB to FastAPI's <%= fastapi.memory_mb %> MB.</p>
+          <nav aria-label="More on speed" class="next text-body-sm">
+            <a href="<%= ruby_vs_python_path %>" class="link">See the full comparison</a>
+          </nav>
+        </div>
+        <figure class="figure" aria-labelledby="frameworks-caption">
+          <div class="chart-wide">
+            <% baseline, challenger = framework_duel(frameworks) %>
+            <%= render "pages/voxel_duel", baseline:, challenger:, delta_label: signed_percent_difference(frameworks.requests_ratio(shipped_rails)), id: "frameworks" %>
+          </div>
+          <div class="chart-narrow">
+            <%= render "pages/speedup_rows", **framework_speedups(frameworks, :requests, rows: frameworks.duel) %>
+          </div>
+          <figcaption id="frameworks-caption" class="caption text-meta">Requests per second, the mean of <%= framework_rounds(frameworks.duel) %> rounds. <span class="chart-wide-note">The glass marks FastAPI's figure. </span><%= frameworks.workload %>, on <%= frameworks.machine %>; <%= frameworks.ruby %>, <%= frameworks.python %>; <%= measurement_period(frameworks) %>.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="rails" class="section" aria-labelledby="rails-title">
+    <div class="column">
+      <h2 id="rails-title" class="heading text-essay-heading">Rails 8 ships the whole stack</h2>
+      <p class="reading text-reading">Background jobs, email, uploads, live pages and the cache come with a new app, and sign-in takes one command, so your first week goes to the product. Jobs, the cache and WebSockets run on your database, so there is no Redis to run. When you outgrow a default, a gem takes its place.</p>
+      <dl class="primitives">
+        <% primitives.each do |primitive| %>
+          <div class="primitive">
+            <dt class="primitive-need text-card-title"><%= primitive[:need] %></dt>
+            <dd class="primitive-body">
+              <p class="primitive-tools text-body"><%= render "shared/segments", segments: primitive[:tools], quiet: true %></p>
+              <p class="primitive-text text-body"><%= render "shared/segments", segments: primitive[:text] %></p>
+              <% if primitive[:later] %>
+                <p class="primitive-later text-body-sm"><%= render "shared/segments", segments: primitive[:later] %></p>
+              <% end %>
+            </dd>
+          </div>
+        <% end %>
+      </dl>
+    </div>
+  </section>
+
+  <section id="trailblazers" class="section" data-tone="surface" aria-labelledby="trailblazers-title">
+    <div class="column">
+      <h2 id="trailblazers-title" class="heading text-essay-heading">You start with the tools that 37signals, Shopify, Stripe, GitHub, Gusto, thoughtbot and Evil Martians gave back</h2>
+      <p class="reading text-reading">These companies open-sourced the tools they built for their own Ruby apps. Some matter on day one, like the compilers. Others, like packs and Trilogy, matter once you have a large team, and they are ready when you get there.</p>
+      <dl class="facts">
+        <% trailblazers.each do |trailblazer| %>
+          <div class="fact">
+            <dt class="fact-name text-label"><%= trailblazer[:company] %></dt>
+            <dd class="fact-text text-body"><%= render "shared/segments", segments: trailblazer[:text] %></dd>
+          </div>
+        <% end %>
+      </dl>
+    </div>
+  </section>
+
+  <section id="reading" class="section" aria-labelledby="reading-title">
+    <div class="column">
+      <h2 id="reading-title" class="heading text-essay-heading">Ruby takes fewer tokens than Python</h2>
+      <p class="reading text-reading">You read your code far more often than you write it, and now your agents read it too.</p>
+      <figure class="figure" aria-labelledby="code-caption">
+        <pre class="code text-body-sm" tabindex="0" role="region" aria-label="Lines from a Rails model"><code><span class="kw">class</span> Job &lt; ApplicationRecord
+  belongs_to :company, optional: <span class="kw">true</span>
+
+  validates :hold_reason, presence: <span class="kw">true</span>, if: :held?
+  validates :archive_reason, presence: <span class="kw">true</span>, if: :archived?
+
+  scope :listed, -&gt; { live.where(gone_from_board_at: <span class="kw">nil</span>) }
+  scope :newest_first, -&gt; { order(posted_on: :desc, id: :asc) }
+
+  <span class="kw">def</span> hold(reason:) = change_status(<span class="str">"held"</span>, hold_reason: reason)
+<span class="kw">end</span></code></pre>
+        <figcaption id="code-caption" class="caption text-meta">Lines from the job board model of this site.</figcaption>
+      </figure>
+      <p class="reading text-reading">Ported line for line, the same <%= report.small_programs.size %> programs take <%= token_saving_range(tokens) %> fewer tokens in Ruby than in Python. Across <%= number_with_delimiter(tokens.rosetta_tasks_count) %> Rosetta Code tasks, solved by different people in each language, the Ruby solutions take <%= whole_percent(tokens.rosetta_saving) %> fewer in total: that is closer to how people write each language. Counted with <%= tokens.tokenizers %> tokenizers.</p>
+      <figure class="quote">
+        <blockquote class="quote-text text-lead" cite="https://www.artima.com/articles/the-philosophy-of-ruby">
+          <p>“So Ruby is designed to make programmers happy.”</p>
+        </blockquote>
+        <figcaption class="quote-by text-meta">Yukihiro Matsumoto, creator of Ruby, quoted <a href="https://www.artima.com/articles/the-philosophy-of-ruby" class="link">in an interview with Bill Venners, 2003</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="y-combinator" class="section" data-tone="surface" aria-labelledby="y-combinator-title">
+    <div class="column">
+      <h2 id="y-combinator-title" class="heading text-essay-heading">Y Combinator's own software runs on Rails</h2>
+      <p class="reading text-reading">YC's software team <a href="https://www.ycombinator.com/software" class="link">lists its stack</a> as Rails, React and Postgres. Its CEO opened SF Ruby Conf 2026 <a href="<%= Video.watch_url(Video::OPENING_ADDRESS_2026_YOUTUBE_ID) %>" class="link">by video</a>.</p>
+      <figure class="quote">
+        <blockquote class="quote-text text-lead" cite="https://x.com/garrytan/status/2018368128108167344">
+          <p>“I think people are sleeping a bit on how much Ruby on Rails + Claude Code is a <em>crazy unlock</em> - I mean Rails was designed for people who love syntactic sugar, and LLMs are sugar fiends.”</p>
+        </blockquote>
+        <figcaption class="quote-by text-meta">Garry Tan, President and CEO of Y Combinator, <a href="https://x.com/garrytan/status/2018368128108167344" class="link">on X, February 2, 2026</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="join-title">
+    <div class="column">
+      <h2 id="join-title" class="heading text-essay-heading">Build it with SF Ruby</h2>
+      <p class="reading text-reading">Founders and engineers who ship on Ruby meet in San Francisco. Come and show what you are building.</p>
+      <div class="actions">
+        <a href="<%= meetup_path %>" class="button">Come to a meetup</a>
+        <a href="<%= jobs_path %>" class="button button-secondary">Hire Rubyists</a>
+      </div>
+    </div>
+  </section>
+</article>
