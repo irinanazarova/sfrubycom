@@ -1,0 +1,5 @@
+<%# locals: (**) -%>
+
+<% frameworks = BenchmarkReport.ruby_vs_python.frameworks %>
+<% baseline, challenger = framework_duel(frameworks) %>
+<%= render "pages/voxel_duel", baseline:, challenger:, delta_label: signed_percent_difference(frameworks.requests_ratio(frameworks.rails_as_shipped)), id: "preview" %>

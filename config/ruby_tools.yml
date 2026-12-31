@@ -1,0 +1,51 @@
+Active Record: https://guides.rubyonrails.org/active_record_basics.html
+Puma: https://puma.io
+Pitchfork: https://github.com/Shopify/pitchfork
+Falcon: https://github.com/socketry/falcon
+Authentication generator: https://guides.rubyonrails.org/security.html#authentication
+Action Policy: https://actionpolicy.evilmartians.io
+Solid Queue: https://github.com/rails/solid_queue
+Sidekiq: https://sidekiq.org
+Temporal: https://github.com/temporalio/sdk-ruby
+Hotwire: https://hotwired.dev
+Herb: https://herb-tools.dev
+Inertia.js: https://inertia-rails.dev
+Action Cable: https://guides.rubyonrails.org/action_cable_overview.html
+AnyCable: https://anycable.io
+Active Storage: https://guides.rubyonrails.org/active_storage_overview.html
+imgproxy: https://imgproxy.net
+Action Mailer: https://guides.rubyonrails.org/action_mailer_basics.html
+Action Mailbox: https://guides.rubyonrails.org/action_mailbox_basics.html
+Action Text: https://guides.rubyonrails.org/action_text_overview.html
+Lexxy: https://github.com/basecamp/lexxy
+Lexical: https://lexical.dev
+y-rb: https://github.com/y-crdt/yrb
+Solid Cache: https://github.com/rails/solid_cache
+Import maps: https://github.com/rails/importmap-rails
+Propshaft: https://github.com/rails/propshaft
+Vite Ruby: https://vite-ruby.netlify.app
+RubyLLM: https://rubyllm.com
+Anthropic Ruby SDK: https://github.com/anthropics/anthropic-sdk-ruby
+OpenAI Ruby SDK: https://github.com/openai/openai-ruby
+onnxruntime-ruby: https://github.com/ankane/onnxruntime-ruby
+Credentials: https://guides.rubyonrails.org/security.html#custom-credentials
+YJIT: https://github.com/ruby/ruby/blob/master/doc/jit/yjit.md
+ZJIT: https://github.com/ruby/ruby/blob/master/doc/jit/zjit.md
+Prism: https://github.com/ruby/prism
+Ruby LSP: https://github.com/Shopify/ruby-lsp
+Sorbet: https://sorbet.org
+Trilogy: https://github.com/trilogy-libraries/trilogy
+ViewComponent: https://viewcomponent.org
+packs tools: https://github.com/rubyatscale
+code_ownership: https://github.com/rubyatscale/code_ownership
+Lefthook: https://github.com/evilmartians/lefthook
+TestProf: https://test-prof.evilmartians.io
+Are We Fast Yet: https://github.com/smarr/are-we-fast-yet
+factory_bot: https://github.com/thoughtbot/factory_bot
+shoulda-matchers: https://github.com/thoughtbot/shoulda-matchers
+Clearance: https://github.com/thoughtbot/clearance
+Administrate: https://github.com/thoughtbot/administrate
+Rails: https://rubyonrails.org
+Kamal: https://kamal-deploy.org
+Solid Cable: https://github.com/rails/solid_cable
+Stripe monorepo: https://stripe.dev/blog/selective-test-execution-at-stripe-fast-ci-for-a-50m-line-ruby-monorepo

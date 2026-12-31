@@ -1,0 +1,50 @@
+<%# locals: (href:, title:, meta:, badge: nil, timecode: nil, external: false) -%>
+
+<style scoped>
+  @layer components {
+    .row {
+      display: grid;
+      gap: var(--gap-icon) var(--gap-section);
+      padding-block: var(--padding-card-compact);
+      border-top: var(--border-pixel-sm) solid var(--color-ink);
+      color: var(--color-ink);
+      text-decoration: none;
+
+      &:is([data-layout="timed"]) {
+        grid-template-columns: var(--width-row-time) minmax(0, 1fr);
+        align-items: baseline;
+      }
+
+      &:hover .title {
+        text-decoration: underline;
+        text-underline-offset: var(--offset-underline);
+      }
+    }
+
+    .timecode {
+      grid-row: span 2;
+      color: var(--color-text-muted);
+    }
+
+    .badge {
+      padding: 0 var(--padding-badge-inline);
+      border: var(--border-pixel-sm) solid var(--color-ink);
+      background-color: var(--color-coin);
+      white-space: nowrap;
+    }
+
+    .meta {
+      color: var(--color-text-muted);
+    }
+  }
+</style>
+
+<a href="<%= href %>" class="row" data-layout="<%= timecode ? "timed" : "plain" %>" <%= tag.attributes(target: ("_blank" if external), rel: ("noopener noreferrer" if external)) %>>
+  <% if timecode %>
+    <span class="timecode text-meta"><%= timecode %></span>
+  <% end %>
+  <span class="title text-label"><%= title %><% if badge %> <span class="badge text-badge"><%= badge %></span><% end %></span>
+  <% if meta %>
+    <span class="meta text-meta"><%= meta %></span>
+  <% end %>
+</a>

@@ -24,6 +24,36 @@ describe "/about" do
   end
 end
 
+describe "/ruby-vs-python" do
+  describe "GET /" do
+    let(:request) { get "/ruby-vs-python" }
+
+    it { is_expected.to have_http_status(:ok) }
+
+    specify ".md" do
+      get "/ruby-vs-python.md"
+
+      expect(response).to have_http_status(:ok)
+      expect(response.media_type).to eq("text/markdown")
+    end
+  end
+end
+
+describe "/why-ruby" do
+  describe "GET /" do
+    let(:request) { get "/why-ruby" }
+
+    it { is_expected.to have_http_status(:ok) }
+
+    specify ".md" do
+      get "/why-ruby.md"
+
+      expect(response).to have_http_status(:ok)
+      expect(response.media_type).to eq("text/markdown")
+    end
+  end
+end
+
 describe "/contact" do
   describe "GET /" do
     let(:request) { get "/contact" }

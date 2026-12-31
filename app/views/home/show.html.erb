@@ -1,20 +1,19 @@
 <%# locals: () -%>
 
 <% if @conference %>
-  <% provide :title, "#{@conference.name} - SF Ruby" %>
   <% if @ticket_tier %>
     <% tickets = "#{@ticket_tier.name} tickets #{number_to_currency(@ticket_tier.price_usd, precision: 0)}" %>
     <% tickets += " until #{l(@ticket_tier.ends_on, format: :month_day)}" if @ticket_tier.ends_on %>
   <% end %>
-  <% provide :description, [
-    "The San Francisco Ruby Conference is back at #{@conference.venue} on #{l(@conference.starts_on, format: :long_month_day_year)}.",
-    ("#{tickets}." if tickets),
-    "Sponsorships are open, and SF Ruby meets every month."
-  ].compact.join(" ") %>
-  <% provide :og_image, "/og/conference-2027.png" %>
 <% end %>
+<% provide :description, [
+  "Ruby was born in Japan and grew up in San Francisco. SF Ruby meets every month at a company in the city, and lists Ruby jobs in the Bay Area and remote.",
+  ("The San Francisco Ruby Conference is at #{@conference.venue} on #{l(@conference.starts_on, format: :long_month_day_year)}." if @conference && !@conference.over?),
+  ("#{tickets}." if tickets)
+].compact.join(" ") %>
 
-<%= render "home/page", conference: @conference, ticket_tier: @ticket_tier, sponsored_conference: @sponsored_conference, ticker_tiers: @ticker_tiers, skyline: @skyline, crowd: @crowd,
-  shortlist: @shortlist, latest_post: @latest_post, latest_recording: @latest_recording, lowest_sponsorship_usd: @lowest_sponsorship_usd,
-  recap_conference: @recap_conference, recap_videos: @recap_videos, next_meetup: @next_meetup, more_upcoming: @more_upcoming,
-  soonest_conference: @soonest_conference %>
+<% provide :og_image, "/og/home.png" %>
+<% provide :light_top, true %>
+
+<%= render "home/page", conference: @conference, ticket_tier: @ticket_tier, sponsored_conference: @sponsored_conference, ticker_tiers: @ticker_tiers,
+  opening_address: @opening_address, report: @report, shortlist: @shortlist, latest_post: @latest_post, latest_recording: @latest_recording, next_meetup: @next_meetup, more_upcoming: @more_upcoming %>

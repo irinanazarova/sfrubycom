@@ -1,12 +1,28 @@
-<%# locals: (segments:) -%>
+<%# locals: (segments:, quiet: false) -%>
 
 <style scoped>
   @layer components {
     .link {
-      color: var(--color-brand);
+      color: var(--color-link);
+      text-decoration: underline;
+      text-underline-offset: var(--border-pixel);
 
       &:hover {
-        text-decoration: underline;
+        color: var(--color-link-hover);
+      }
+
+      &:is([data-tone="night"] *) {
+        color: var(--color-brand);
+      }
+
+      &:is([data-quiet="true"]) {
+        color: inherit;
+        text-decoration-thickness: var(--border-pixel-sm);
+        text-decoration-color: var(--color-brand);
+
+        &:hover {
+          color: var(--color-link-hover);
+        }
       }
     }
 
@@ -16,4 +32,4 @@
   }
 </style>
 
-<% Array(segments).each do |segment| %><% if segment.is_a?(Hash) && segment[:href] %><a href="<%= segment[:href] %>" class="link"><%= segment[:link] %></a><% elsif segment.is_a?(Hash) && segment[:aside] %><span class="aside"><%= segment[:aside] %></span><% elsif segment.is_a?(Hash) && segment[:strong] %><strong><%= segment[:strong] %></strong><% elsif segment.is_a?(Hash) && segment[:em] %><em><%= segment[:em] %></em><% else %><%= segment %><% end %><% end %>
+<% Array(segments).each do |segment| %><% if segment.is_a?(Hash) && segment[:href] %><a href="<%= segment[:href] %>" class="link" data-quiet="<%= quiet %>"><%= segment[:link] %></a><% elsif segment.is_a?(Hash) && segment[:aside] %><span class="aside"><%= segment[:aside] %></span><% elsif segment.is_a?(Hash) && segment[:strong] %><strong><%= segment[:strong] %></strong><% elsif segment.is_a?(Hash) && segment[:em] %><em><%= segment[:em] %></em><% elsif segment.is_a?(Hash) && segment[:code] %><code><%= segment[:code] %></code><% else %><%= segment %><% end %><% end %>

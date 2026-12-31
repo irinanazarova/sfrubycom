@@ -1,0 +1,104 @@
+<%# locals: (post:) -%>
+
+<style scoped>
+  @layer components {
+    .post {
+      display: grid;
+      align-content: start;
+      gap: var(--gap-section);
+    }
+
+    .meta {
+      margin: 0;
+      color: var(--color-text-muted);
+    }
+
+    .heading {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-ink);
+      text-wrap: balance;
+    }
+
+    .heading-link {
+      color: inherit;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+        text-underline-offset: var(--offset-underline);
+      }
+    }
+
+    .lede {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-text-secondary);
+    }
+
+    .link {
+      color: var(--color-link);
+      text-decoration: underline;
+      text-underline-offset: var(--border-pixel);
+
+      &:hover {
+        color: var(--color-link-hover);
+      }
+    }
+
+    .places {
+      display: grid;
+      gap: var(--gap-feed);
+      margin: 0;
+    }
+
+    .place {
+      padding-inline-start: var(--padding-card);
+      border-inline-start: var(--border-pixel) solid var(--color-ink);
+    }
+
+    .place-link {
+      color: var(--color-ink);
+
+      &:hover {
+        color: var(--color-brand);
+      }
+    }
+
+    .place-text {
+      font-family: var(--font-display);
+      margin: var(--gap-icon) 0 0;
+      color: var(--color-text-secondary);
+    }
+  }
+</style>
+
+<% places = [
+  {name: "Slack", href: CommunityConfig.slack_url, text: "Where SF Ruby talks between meetups.", external: true},
+  {name: "Videos", href: videos_path, text: "Conference talks, meetup recordings and founder interviews."},
+  {name: "Blog", href: posts_path, text: "What SF Ruby is up to, and what the people in it build."}
+] %>
+
+<%= render layout: "home/section", locals: {id: "all-year", layout: "split"} do %>
+  <div class="post">
+    <% if post %>
+      <p class="meta text-meta">From the blog</p>
+      <h2 id="all-year-title" class="heading text-essay-heading"><a href="<%= post_path(post) %>" class="heading-link"><%= post.title %></a></h2>
+      <% if post.summary.present? %>
+        <p class="lede text-reading"><%= post.summary %></p>
+      <% end %>
+      <a href="<%= posts_path %>" class="link text-body-sm">Read the blog</a>
+    <% else %>
+      <h2 id="all-year-title" class="heading text-essay-heading">SF Ruby all year round</h2>
+      <p class="lede text-reading">Between meetups: the Slack, the videos and the blog.</p>
+    <% end %>
+  </div>
+  <dl class="places">
+    <% places.each do |place| %>
+      <div class="place">
+        <dt class="text-label"><a href="<%= place[:href] %>" class="place-link" <%= tag.attributes(target: ("_blank" if place[:external]), rel: ("noopener noreferrer" if place[:external])) %>><%= place[:name] %></a></dt>
+        <dd class="place-text text-body"><%= place[:text] %></dd>
+      </div>
+    <% end %>
+  </dl>
+<% end %>

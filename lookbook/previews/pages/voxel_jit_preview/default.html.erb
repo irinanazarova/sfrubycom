@@ -1,0 +1,5 @@
+<%# locals: (compiled:, **) -%>
+
+<%= tag.div("data-compiled": ("" if compiled)) do %>
+  <%= render "pages/voxel_jit", blocks_count: 12 %>
+<% end %>

@@ -335,82 +335,6 @@
     display: none;
   }
 
-  @keyframes px-ticker-scroll {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-100%);
-    }
-  }
-  .px-ticker {
-    display: flex;
-    overflow: hidden;
-    background: var(--color-ink);
-    user-select: none;
-  }
-  .px-ticker__group {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-    min-width: 100%;
-    animation: px-ticker-scroll var(--px-ticker-duration, 95s) linear infinite;
-  }
-  .px-ticker:hover .px-ticker__group {
-    animation-play-state: paused;
-  }
-
-  @keyframes px-coin-drop {
-    0%,
-    60% {
-      transform: translateY(10%);
-    }
-    75% {
-      transform: translateY(140%);
-    }
-    76% {
-      transform: translateY(-130%);
-    }
-    92%,
-    100% {
-      transform: translateY(10%);
-    }
-  }
-  .px-coinslot {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 3rem;
-  }
-  .px-coinslot__well {
-    height: 2rem;
-    width: 100%;
-    overflow: hidden;
-    display: flex;
-    justify-content: center;
-  }
-  .px-coinslot__coin {
-    width: 1.5rem;
-    height: 1.5rem;
-    animation: px-coin-drop 2.4s cubic-bezier(0.4, 0, 1, 1) infinite;
-  }
-  .px-coinslot__slot {
-    width: 2.75rem;
-    height: 0.875rem;
-    background: var(--color-ink);
-    position: relative;
-  }
-  .px-coinslot__slot::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 1.5rem;
-    height: 4px;
-    background: var(--color-coin);
-  }
-
   .px-fighter-cell {
     display: flex;
     align-items: center;
@@ -502,13 +426,6 @@
     }
     .px-blink {
       animation: none;
-    }
-    .px-ticker__group {
-      animation: none;
-    }
-    .px-coinslot__coin {
-      animation: none;
-      transform: translateY(10%);
     }
     .px-island-btn__item {
       animation: none;

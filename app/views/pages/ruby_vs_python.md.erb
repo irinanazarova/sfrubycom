@@ -1,0 +1,65 @@
+<%# locals: () -%>
+<% report = @report %>
+<% small_program_count = report.small_programs.size %>
+<% frameworks = report.frameworks %>
+<% fastapi = frameworks.fastapi %>
+<% shipped_rails = frameworks.rails_as_shipped %>
+<% pitchfork = frameworks.rails_on_pitchfork %>
+<% roda = frameworks.roda %>
+<% django = frameworks.django %>
+# <%= speed_headline(report) %>
+
+We measured <%= report.ruby_short %> against <%= report.python_short %> on the <%= small_program_count %> Are We Fast Yet benchmarks, on one machine in <%= report.measured_on.strftime("%B %Y") %>. Then we served the same blog from Rails, Roda and FastAPI on a Linux server.
+
+<% benchmark_figures(report).each do |figure| -%>
+- **<%= figure[:figure] %>**: <%= figure[:text] %>
+<% end -%>
+
+HTML version: <%= canonical_url(ruby_vs_python_path) %>
+
+## With ZJIT, Ruby wins <%= report.small_program_wins %> of <%= small_program_count %> benchmarks
+
+Are We Fast Yet ports the same small programs to many languages under the same rules (Marr, Daloze and Mössenböck, 2016): a JSON parser, a constraint solver, a physics simulation, a loop finder. Below is Ruby's speed against CPython's fastest build; above 1x, Ruby is faster. Only <%= report.small_program_losses.map(&:name).to_sentence %> is slower in Ruby.
+
+| Benchmark | Ruby's speedup |
+|---|---:|
+<% report.small_programs_fastest_first.each do |program| -%>
+| <%= program.name %> | <%= number_with_precision(program.ruby_speedup, precision: 2) %>x |
+<% end -%>
+
+<%= small_program_caption(report).map { it.is_a?(Hash) ? it[:href] : it }.join %>
+
+## <%= frameworks_headline(frameworks) %>
+
+We built the same blog in each framework, the way its own guides build it, and served it from one 8-core Linux machine with <%= frameworks.workers_count %> workers each. With the defaults of `rails new`, Rails served <%= number_with_delimiter(shipped_rails.rps) %> requests a second to FastAPI's <%= number_with_delimiter(fastapi.rps) %>, in <%= shipped_rails.memory_mb %> MB to FastAPI's <%= fastapi.memory_mb %> MB. On Pitchfork, Rails serves <%= times_label(frameworks.requests_ratio(pitchfork)) %> FastAPI's requests in <%= percent_difference(frameworks.memory_ratio(pitchfork)) %> memory. Roda, a small Ruby framework, served <%= times_label(frameworks.requests_ratio(roda)) %> FastAPI's requests in <%= percent_difference(frameworks.memory_ratio(roda)) %> memory, on a second machine of the same type, in the same round as FastAPI.
+
+| Framework | Server | Requests/s | Memory |
+|---|---|---:|---:|
+<% frameworks.rows.each do |row| -%>
+| <%= [row.name, row.note].compact.join(" ") %> | <%= row.server %> | <%= row.rps ? number_with_delimiter(row.rps) : "#{times_label(frameworks.requests_ratio(row))} FastAPI" %> | <%= row.memory_mb ? "#{row.memory_mb} MB" : "#{percent_difference(frameworks.memory_ratio(row))} than FastAPI" %> |
+<% end -%>
+
+Requests per second are the better of 32 and 64 concurrent connections, the mean of <%= framework_rounds(frameworks) %> rounds; memory is the total PSS of every server process after each run. On two other machines, Rails without jemalloc served <%= times_label(frameworks.other_machines_requests_ratio.round(1)) %> FastAPI's requests.
+
+Django (<%= django.server %>) served <%= number_with_delimiter(django.rps) %> requests a second in <%= django.memory_mb %> MB on the same machine. Rails as shipped serves <%= times_label(shipped_rails.rps_vs(django)) %> its requests in <%= percent_difference(shipped_rails.memory_vs(django)) %> memory; on Pitchfork, <%= times_label(pitchfork.rps_vs(django)) %> in <%= percent_difference(pitchfork.memory_vs(django)) %>.
+
+## The short answer, to copy
+
+> <%= short_answer(report) %>
+
+## How we measured
+
+- Benchmarks: the <%= small_program_count %> Are We Fast Yet programs on one <%= report.machine %>, <%= report.measured_on.to_fs(:long) %>. <%= report.ruby %> from the main branch, built from source on <%= report.built_on.to_fs(:long) %>, with ZJIT; with YJIT, Ruby wins <%= report.yjit_small_program_wins %> and is <%= times_label(report.yjit_small_program_median_speedup.round(1)) %> faster at the median. <%= report.python %> from the main branch, built the same day with PGO and LTO; each benchmark takes the fastest of <%= report.python_small_program_builds_count %> CPython builds, JIT on or off.
+- Benchmark score: 3 fresh processes of 12 iterations each, in shuffled order. The score is the median of the second half of the iterations, after the JIT warms up. A run whose checksum differs from the other language's fails.
+- Frameworks: the same blog in each framework, on one <%= frameworks.machine %>, <%= measurement_period(frameworks) %>, with <%= frameworks.workers_count %> workers each. Released versions: <%= frameworks.ruby %>; <%= frameworks.python %>. Each figure is the mean of <%= framework_rounds(frameworks) %> rounds. Requests per second are the better of 32 and 64 concurrent connections; memory is the total PSS of every server process after each run.
+- Not measured yet: the benchmarks on the released Ruby 4.1.0 and Python 3.15, and on Linux.
+- Code and data: most of the benchmark code was written with coding agents. The code, the raw results and how to run them again: <%= report.source_url %>
+
+## Build it with SF Ruby
+
+Founders and engineers who ship on Ruby meet in San Francisco. Come and show what you are building.
+
+- Meetups: <%= markdown_url(meetup_path) %>
+- Startups that build on Ruby: <%= markdown_url(startups_path) %>
+- Why build on Ruby: <%= markdown_url(why_ruby_path) %>
+- Ruby and Rails jobs: <%= markdown_url(jobs_path) %>

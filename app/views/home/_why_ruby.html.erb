@@ -1,0 +1,80 @@
+<%# locals: (video:, report:) -%>
+
+<style scoped>
+  @layer components {
+    .column {
+      display: grid;
+      align-content: start;
+      gap: var(--gap-essay);
+    }
+
+    .quote {
+      display: grid;
+      gap: var(--gap-card);
+      margin: 0;
+      padding-inline-start: var(--padding-card);
+      border-inline-start: var(--border-pixel) solid var(--color-ink);
+    }
+
+    .quote-text {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-ink);
+    }
+
+    .quote-by {
+      color: var(--color-text-muted);
+    }
+
+    .heading {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-ink);
+      text-wrap: balance;
+    }
+
+    .lede {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-text-secondary);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--gap-actions-wide);
+    }
+
+    .link {
+      color: var(--color-link);
+      text-decoration: underline;
+      text-underline-offset: var(--border-pixel);
+
+      &:hover {
+        color: var(--color-link-hover);
+      }
+    }
+  }
+</style>
+
+<%= render layout: "home/section", locals: {id: "why-ruby", tone: "surface", layout: "split"} do %>
+  <div class="column">
+    <% if video %>
+      <%= render "home/video_link", video:, href: videos_path(v: video.youtube_id), plays_in_place: true %>
+    <% end %>
+    <figure class="quote">
+      <blockquote class="quote-text text-lead">“Ruby’s best years might be ahead of it.”</blockquote>
+      <figcaption class="quote-by text-meta">Garry Tan, President and CEO of Y Combinator, opening SF Ruby Conference 2026</figcaption>
+    </figure>
+  </div>
+  <div class="column">
+    <h2 id="why-ruby-title" class="heading text-essay-heading">Starting a company? Start it on Ruby.</h2>
+    <p class="lede text-reading">A new Rails app comes with background jobs, email, uploads and deploys, and sign-in takes one command, so your first week goes to the product. Ruby code stays easy to read, for you and for the agents that write it with you.</p>
+    <%= render "shared/benchmark_figures", report: %>
+    <div class="actions">
+      <a href="<%= why_ruby_path %>" class="button button-secondary">Why build on Ruby</a>
+      <a href="<%= ruby_vs_python_path %>" class="link text-body-sm">How we measured</a>
+    </div>
+  </div>
+<% end %>

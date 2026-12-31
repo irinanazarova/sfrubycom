@@ -1,0 +1,318 @@
+<%# locals: () -%>
+
+<% report = @report %>
+<% small_program_count = report.small_programs.size %>
+<% frameworks = report.frameworks %>
+<% fastapi = frameworks.fastapi %>
+<% shipped_rails = frameworks.rails_as_shipped %>
+<% pitchfork = frameworks.rails_on_pitchfork %>
+<% roda = frameworks.roda %>
+<% django = frameworks.django %>
+<% answer = short_answer(report) %>
+
+<% provide :title, "Is Ruby faster than Python? #{report.ruby_short} against #{report.python_short} - SF Ruby" %>
+<% provide :description, "#{answer} The measurements, Rails against FastAPI, and how we measured." %>
+<% provide :og_image, "/og/why-ruby.png" %>
+<% provide :light_top, true %>
+
+<style scoped>
+  @layer components {
+    .essay {
+      background-color: var(--color-paper);
+      color: var(--color-text);
+    }
+
+    .section {
+      padding-block: var(--padding-essay-block);
+
+      &:is([data-tone="surface"]) {
+        background-color: var(--color-surface);
+      }
+
+      &:is([data-tone="night"]) {
+        background-color: var(--color-night-chapter);
+        color: var(--color-on-night-secondary);
+      }
+
+      & + & {
+        border-top: var(--border-pixel) solid var(--color-ink);
+      }
+    }
+
+    .hero {
+      padding-top: calc(var(--height-header) + var(--padding-page-block));
+    }
+
+    .column {
+      display: grid;
+      gap: var(--gap-essay);
+      max-width: var(--width-essay);
+      margin-inline: auto;
+      padding-inline: var(--container-padding);
+    }
+
+    .title {
+      max-width: var(--width-hero-wide);
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-ink);
+      text-wrap: balance;
+    }
+
+    .heading {
+      max-width: var(--width-hero);
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-ink);
+      text-wrap: balance;
+
+      &:is([data-tone="night"] *) {
+        color: var(--color-on-night);
+      }
+    }
+
+    .reading {
+      max-width: var(--width-lede);
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-text-secondary);
+
+      &:is([data-tone="night"] *) {
+        color: var(--color-on-night-secondary);
+      }
+    }
+
+    .link {
+      color: var(--color-link);
+      text-decoration: underline;
+      text-underline-offset: var(--border-pixel);
+
+      &:hover {
+        color: var(--color-link-hover);
+      }
+    }
+
+    .answer {
+      display: grid;
+      gap: var(--gap-card);
+      max-width: var(--width-lede);
+      padding: var(--padding-figure);
+      border-left: var(--border-pixel) solid var(--color-ink);
+      background-color: var(--color-surface);
+    }
+
+    .answer-text {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-ink);
+    }
+
+    .copy {
+      justify-self: start;
+    }
+
+    .copy-done {
+      display: none;
+    }
+
+    .copy-done:is([data-copied] *) {
+      display: inline;
+    }
+
+    .copy-idle:is([data-copied] *) {
+      display: none;
+    }
+
+    .figure {
+      display: grid;
+      margin: 0;
+      border: var(--border-pixel) solid var(--color-ink);
+      background-color: var(--color-surface);
+      box-shadow: var(--shadow-pixel);
+
+      &:is([data-tone="night"] *) {
+        border-color: var(--color-voxel-night-ground-top);
+        background-color: var(--color-night-chapter);
+        box-shadow: none;
+      }
+    }
+
+    .chart-wide {
+      display: none;
+
+      @media (width >= 48rem) {
+        display: block;
+      }
+    }
+
+    .chart-narrow {
+      @media (width >= 48rem) {
+        display: none;
+      }
+    }
+
+    .caption {
+      max-width: var(--width-lede);
+      padding: var(--padding-figure);
+      color: var(--color-text-muted);
+
+      &:is([data-tone="night"] *) {
+        color: var(--color-on-night-secondary);
+      }
+    }
+
+    .footnote {
+      max-width: var(--width-lede);
+      margin: 0;
+      color: var(--color-text-muted);
+    }
+
+    .facts {
+      display: grid;
+      gap: var(--gap-feed);
+      max-width: var(--width-lede);
+      margin: 0;
+    }
+
+    .fact {
+      display: grid;
+      gap: var(--gap-icon);
+      padding-top: var(--padding-card);
+      border-top: var(--border-thin) solid var(--color-ink);
+
+      @media (width >= 40rem) {
+        grid-template-columns: var(--width-essay-term) 1fr;
+        gap: var(--gap-card);
+      }
+    }
+
+    .fact-name {
+      color: var(--color-ink);
+    }
+
+    .fact-text {
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-text-secondary);
+    }
+
+    .next {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--gap-inline) var(--gap-feed);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--gap-actions-wide);
+    }
+  }
+</style>
+
+<article class="essay">
+  <section class="section hero" aria-labelledby="title">
+    <div class="column">
+      <h1 id="title" class="title text-essay-title"><%= speed_headline(report) %></h1>
+      <p class="reading text-reading">We measured <%= report.ruby_short %> against <%= report.python_short %> on the <%= small_program_count %> Are We Fast Yet benchmarks, on one machine in <%= report.measured_on.strftime("%B %Y") %>. Then we served the same blog from Rails, Roda and FastAPI on a Linux server.</p>
+      <%= render "shared/benchmark_figures", report: %>
+      <nav aria-label="On this page" class="next text-body-sm">
+        <a href="#small-programs" class="link"><%= small_program_count %> benchmarks</a>
+        <a href="#frameworks" class="link">Rails against FastAPI</a>
+        <a href="#answer" class="link">The short answer</a>
+        <a href="#method" class="link">How we measured</a>
+      </nav>
+    </div>
+  </section>
+
+  <section id="small-programs" class="section" data-tone="night" aria-labelledby="small-programs-title">
+    <div class="column">
+      <h2 id="small-programs-title" class="heading text-essay-heading">With ZJIT, Ruby wins <%= report.small_program_wins %> of <%= small_program_count %> benchmarks</h2>
+      <p class="reading text-reading">Are We Fast Yet ports the same small programs to many languages under the same rules (Marr, Daloze and Mössenböck, 2016): a JSON parser, a constraint solver, a physics simulation, a loop finder. The chart shows Ruby's speed against CPython's fastest build; above 1x, Ruby is faster. Only <%= report.small_program_losses.map(&:name).to_sentence %> is slower in Ruby.</p>
+      <figure class="figure" aria-labelledby="towers-caption">
+        <div class="chart-wide">
+          <%= render "pages/voxel_towers", **small_program_chart(report), id: "small-programs" %>
+        </div>
+        <div class="chart-narrow">
+          <%= render "pages/speedup_rows", report: %>
+        </div>
+        <figcaption id="towers-caption" class="caption text-meta"><%= render "shared/segments", segments: small_program_caption(report) %></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="frameworks" class="section" data-tone="surface" aria-labelledby="frameworks-title">
+    <div class="column">
+      <h2 id="frameworks-title" class="heading text-essay-heading"><%= frameworks_headline(frameworks) %></h2>
+      <p class="reading text-reading">We built the same blog in each framework, the way its own guides build it, and served it from one 8-core Linux machine with <%= frameworks.workers_count %> workers each. With the defaults of <code>rails new</code>, Rails served <%= number_with_delimiter(shipped_rails.rps) %> requests a second to FastAPI's <%= number_with_delimiter(fastapi.rps) %>, in <%= shipped_rails.memory_mb %> MB to FastAPI's <%= fastapi.memory_mb %> MB. On Pitchfork, Rails serves <%= times_label(frameworks.requests_ratio(pitchfork)) %> FastAPI's requests in <%= percent_difference(frameworks.memory_ratio(pitchfork)) %> memory. Roda, a small Ruby framework, served <%= times_label(frameworks.requests_ratio(roda)) %> FastAPI's requests in <%= percent_difference(frameworks.memory_ratio(roda)) %> memory, on a second machine of the same type, in the same round as FastAPI.</p>
+
+      <figure class="figure" aria-labelledby="framework-requests-caption">
+        <%= render "pages/voxel_towers", **framework_chart(frameworks, :requests), id: "framework-requests" %>
+        <figcaption id="framework-requests-caption" class="caption text-meta"><%= BenchmarksHelper::SPOTLIGHT_CUBES_PER_1X %> cubes stand for FastAPI's figure, and the glass marks it. The better of 32 and 64 concurrent connections, the mean of <%= framework_rounds(frameworks) %> rounds. On two other machines, Rails without jemalloc served <%= times_label(frameworks.other_machines_requests_ratio.round(1)) %> FastAPI's requests.</figcaption>
+      </figure>
+
+      <figure class="figure" aria-labelledby="framework-memory-caption">
+        <%= render "pages/voxel_towers", **framework_chart(frameworks, :memory), id: "framework-memory" %>
+        <figcaption id="framework-memory-caption" class="caption text-meta"><%= BenchmarksHelper::SPOTLIGHT_CUBES_PER_1X %> cubes stand for FastAPI's figure, and the glass marks it. The total PSS of every server process after each run, the mean of <%= framework_rounds(frameworks) %> rounds.</figcaption>
+      </figure>
+
+      <p class="footnote text-meta">Django (<%= django.server %>) served <%= number_with_delimiter(django.rps) %> requests a second in <%= django.memory_mb %> MB on the same machine. Rails as shipped serves <%= times_label(shipped_rails.rps_vs(django)) %> its requests in <%= percent_difference(shipped_rails.memory_vs(django)) %> memory; on Pitchfork, <%= times_label(pitchfork.rps_vs(django)) %> in <%= percent_difference(pitchfork.memory_vs(django)) %>.</p>
+    </div>
+  </section>
+
+  <section id="answer" class="section" aria-labelledby="answer-title">
+    <div class="column">
+      <h2 id="answer-title" class="heading text-essay-heading">The short answer, to copy</h2>
+      <div class="answer">
+        <p class="answer-text text-lead"><%= answer %></p>
+        <button type="button" class="copy button button-secondary" data-copy="<%= answer %> <%= canonical_url(ruby_vs_python_path) %>">
+          <span class="copy-idle">Copy with the link</span>
+          <span class="copy-done" aria-live="polite">Copied</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section id="method" class="section" data-tone="surface" aria-labelledby="method-title">
+    <div class="column">
+      <h2 id="method-title" class="heading text-essay-heading">How we measured</h2>
+      <dl class="facts">
+        <div class="fact">
+          <dt class="fact-name text-label">Benchmarks</dt>
+          <dd class="fact-text text-body">The <%= small_program_count %> Are We Fast Yet programs on one <%= report.machine %>, <%= report.measured_on.to_fs(:long) %>. <%= report.ruby %> from the main branch, built from source on <%= report.built_on.to_fs(:long) %>, with ZJIT; with YJIT, Ruby wins <%= report.yjit_small_program_wins %> and is <%= times_label(report.yjit_small_program_median_speedup.round(1)) %> faster at the median. <%= report.python %> from the main branch, built the same day with PGO and LTO; each benchmark takes the fastest of <%= report.python_small_program_builds_count %> CPython builds, JIT on or off.</dd>
+        </div>
+        <div class="fact">
+          <dt class="fact-name text-label">Benchmark score</dt>
+          <dd class="fact-text text-body">3 fresh processes of 12 iterations each, in shuffled order. The score is the median of the second half of the iterations, after the JIT warms up. A run whose checksum differs from the other language's fails.</dd>
+        </div>
+        <div class="fact">
+          <dt class="fact-name text-label">Frameworks</dt>
+          <dd class="fact-text text-body">The same blog in each framework, on one <%= frameworks.machine %>, <%= measurement_period(frameworks) %>, with <%= frameworks.workers_count %> workers each. Released versions: <%= frameworks.ruby %>; <%= frameworks.python %>. Each figure is the mean of <%= framework_rounds(frameworks) %> rounds. Requests per second are the better of 32 and 64 concurrent connections; memory is the total PSS of every server process after each run.</dd>
+        </div>
+        <div class="fact">
+          <dt class="fact-name text-label">Not measured yet</dt>
+          <dd class="fact-text text-body">The benchmarks on the released Ruby 4.1.0 and Python 3.15, and on Linux.</dd>
+        </div>
+        <div class="fact">
+          <dt class="fact-name text-label">Code and data</dt>
+          <dd class="fact-text text-body">Most of the benchmark code was written with coding agents. <a href="<%= report.source_url %>" class="link">The code, the raw results and how to run them again</a>.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="join-title">
+    <div class="column">
+      <h2 id="join-title" class="heading text-essay-heading">Build it with SF Ruby</h2>
+      <p class="reading text-reading">Founders and engineers who ship on Ruby meet in San Francisco. Come and show what you are building.</p>
+      <div class="actions">
+        <a href="<%= meetup_path %>" class="button">Come to a meetup</a>
+        <a href="<%= startups_path %>" class="button button-secondary">Meet the startups</a>
+      </div>
+      <nav aria-label="More from SF Ruby" class="next text-body-sm">
+        <a href="<%= why_ruby_path %>" class="link">Why build on Ruby</a>
+        <a href="<%= jobs_path %>" class="link">Ruby and Rails jobs</a>
+      </nav>
+    </div>
+  </section>
+</article>

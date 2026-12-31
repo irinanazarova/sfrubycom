@@ -1,307 +1,124 @@
-<%# locals: (conference:, ticket_tier:, ticker_tiers:, sponsored_conference:, skyline:, crowd:) -%>
+<%# locals: (next_meetup:) -%>
 
-<%# herb:disable style-no-literal-values all %>
 <style scoped>
   @layer components {
     .hero {
-      position: relative;
-      overflow: hidden;
-      color: var(--color-text-on-sky);
+      padding-top: var(--height-header);
     }
 
-    .sky {
-      position: relative;
+    .grid {
       display: grid;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--container-padding);
 
-      > * {
-        grid-area: 1 / 1;
-        min-width: 0;
+      @media (width >= 56rem) {
+        padding-inline-start: max(var(--container-padding), calc((min(100%, var(--container-max)) - var(--width-essay)) / 2 + var(--container-padding)));
       }
 
-      @media (width >= 64rem) {
-        min-height: calc(100svh - 9rem);
-      }
-
-      &:has(.panorama:focus-visible)::after {
-        content: "";
-        z-index: 20;
-        grid-area: 1 / 1;
-        border: var(--focus-ring-width) solid var(--color-brand);
-        pointer-events: none;
+      @media (width >= 56rem) {
+        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        align-items: center;
       }
     }
 
-    .panorama {
-      position: relative;
-      overflow-x: auto;
-      overflow-y: hidden;
-      overscroll-behavior-x: contain;
-      scrollbar-width: none;
-    }
+    .text {
+      display: grid;
+      align-content: center;
+      gap: var(--gap-essay);
+      padding-block: var(--padding-page-block) 0;
 
-    .stage {
-      position: relative;
-      min-width: 67.5rem;
-      height: 100%;
-    }
-
-    .city {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      image-rendering: pixelated;
-    }
-
-    .inner {
-      position: relative;
-      z-index: 10;
-      justify-self: center;
-      width: 100%;
-      max-width: var(--width-band);
-      padding: 6rem var(--padding-header-inline) 24rem;
-      text-align: center;
-      pointer-events: none;
-
-      a {
-        pointer-events: auto;
-      }
-
-      @media (width >= 40rem) {
-        padding-inline: var(--padding-header-inline-sm);
-      }
-
-      @media (width >= 64rem) {
-        padding: 6.5rem var(--padding-header-inline-lg) 19rem;
-      }
-
-      @media (width >= 120rem) {
-        padding-top: 14svh;
+      @media (width >= 56rem) {
+        padding-block: var(--padding-essay-block);
+        padding-inline-end: var(--gap-essay-columns);
       }
     }
 
     .title {
-      max-width: 36rem;
-      margin: 0 auto 1.25rem;
-      color: var(--color-title-on-sky);
-      text-shadow: var(--shadow-text-outlined);
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-ink);
+    }
+
+    .sentence {
+      display: block;
       text-wrap: balance;
+    }
+
+    .lede {
+      max-width: var(--width-lede);
+      margin: 0;
+      font-family: var(--font-display);
+      color: var(--color-text-secondary);
     }
 
     .actions {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      justify-items: center;
+      display: flex;
+      flex-wrap: wrap;
       gap: var(--gap-actions-wide);
     }
 
-    .sponsor {
-      padding: var(--padding-button-pixel-block) var(--padding-button-pixel-inline);
+    .meetup-button {
+      flex-wrap: wrap;
+      padding-block: var(--padding-button-wrapped-block);
     }
 
-    .label {
-      margin: 0 0 1rem;
-
-      @media (width >= 48rem) {
-        margin-bottom: 1.25rem;
-      }
-
-      @media (width >= 64rem) {
-        margin-bottom: 1rem;
-      }
-    }
-
-    .plate {
-      padding: var(--padding-plate-block) var(--padding-plate-inline);
-
-      @media (width >= 48rem) {
-        font-size: var(--font-pixel-10-size);
-      }
-    }
-
-    .tagline {
-      max-width: var(--width-tagline);
-      margin: 0 auto 1.25rem;
-      color: var(--color-text-on-sky);
-      font-family: var(--font-display);
-      text-shadow: var(--shadow-text-outlined);
-      text-wrap: balance;
-
-      @media (width >= 64rem) {
-        max-width: none;
-      }
-    }
-
-    .tickets {
-      gap: var(--gap-cta);
-      max-width: 100%;
-      padding: var(--padding-cta-block) var(--padding-cta-inline);
-      text-align: start;
-
-      @media (width < 24rem) {
-        padding-inline: 1rem;
-
-        .px-coinslot {
-          display: none;
-        }
-      }
-    }
-
-    .tickets-text {
-      display: flex;
-      flex-direction: column;
-      gap: var(--gap-cta-lines);
-    }
-
-    .tickets-call {
-      display: flex;
-      align-items: center;
-      gap: var(--gap-inline);
-    }
-
-    .tickets-tier {
-      opacity: var(--opacity-hover-fade);
+    .when {
       white-space: nowrap;
     }
 
-    .dragon-link {
-      display: none;
-
-      @media (width >= 64rem) {
-        position: absolute;
-        top: 5rem;
-        right: var(--padding-header-inline-lg);
-        display: block;
-      }
-
-      @media (width >= 80rem) {
-        right: 0.5rem;
-      }
+    .where {
+      font-weight: var(--font-weight-regular);
+      white-space: nowrap;
+      opacity: var(--opacity-hover-fade);
     }
 
-    .dragon {
-      width: 11rem;
-      height: auto;
-      image-rendering: pixelated;
-
-      @media (width >= 80rem) {
-        width: 13rem;
-      }
-    }
-
-    .legend {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      gap: var(--gap-inline) var(--gap-actions-wide);
-      padding: var(--padding-card) var(--padding-header-inline-sm);
-      background-color: var(--color-ink);
-      color: var(--color-on-ink);
-      text-align: center;
-
-      @media (width >= 64rem) {
-        display: grid;
-        grid-template-columns: 1fr auto 1fr;
-
-        :first-child {
-          text-align: start;
-        }
-
-        :last-child {
-          text-align: end;
-        }
-      }
-    }
-
-    .caption {
+    .scene {
+      position: relative;
       margin: 0;
+      mask-image: var(--mask-art-fade);
     }
 
-    .roles-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--gap-actions-wide);
+    .art {
+      display: block;
+      width: 100%;
+      height: auto;
     }
 
-    .roles-link {
-      color: var(--color-title-on-sky);
+    .gem {
+      position: absolute;
+      inset: 0;
+      animation: var(--animation-voxel-float);
 
-      @media (pointer: coarse) {
-        display: inline-flex;
-        align-items: center;
-        min-height: var(--control-touch);
+      @media (prefers-reduced-motion: reduce) {
+        animation: none;
       }
-    }
-
-    .companies-button {
-      padding: 0;
-      border: 0;
-      background: none;
-      font: inherit;
-      cursor: pointer;
     }
   }
 </style>
 
-<% caption = skyline.any? ? "Every window is an open Ruby role: #{skyline.roles_count} at #{pluralize(skyline.companies_count, "company")}" : "San Francisco, right now" %>
-
-<section id="conf" class="hero" data-city="<%= skyline.buildings.to_json %>" data-city-jobs-path="<%= jobs_path %>">
-  <div class="sky px-sky-grad-dusk">
-    <div class="panorama" role="region" aria-label="San Francisco" data-city-panorama>
-      <div class="stage">
-        <canvas class="city" role="img" aria-label="A pixel San Francisco at this hour: a building for each company that hires Ruby developers, a window for each open role"></canvas>
-        <%= render "home/crowd", cards: crowd %>
-      </div>
-    </div>
-
-    <div class="inner">
-      <p class="label">
-        <span class="plate px-plate px-font text-pixel-8">Year <%= t("conferences.edition_words.#{conference.edition}", default: conference.edition.to_s) %> · <%= l(conference.starts_on, format: :month_day_year) %> · <%= conference.venue %></span>
-      </p>
-      <h1 class="title px-font text-hero-title"><%= conference.name %></h1>
-      <p class="tagline text-hero-tagline">Let's bring programmer delight and Ruby into the future.</p>
+<section class="hero" aria-labelledby="hero-title">
+  <div class="grid">
+    <div class="text">
+      <h1 id="hero-title" class="title text-essay-title"><span class="sentence">Ruby was born in Japan.</span> <span class="sentence">It grew up in San Francisco.</span></h1>
+      <p class="lede text-reading">Stripe, Figma, GitHub, Gusto and Chime grew up here on Ruby. Once a month, SF Ruby meets at an HQ in the city to show what we're building, and to hire each other.</p>
       <div class="actions">
-        <a href="<%= conference.ticket_url("hero") %>" target="_blank" rel="noopener noreferrer" class="tickets px-btn px-btn--gold tap-press <%= ticket_event_class("hero") %>">
-          <span class="px-coinslot" aria-hidden="true">
-            <span class="px-coinslot__well">
-              <img src="/px-coin.png" alt="" width="12" height="12" class="px-pixelated px-coinslot__coin">
-            </span>
-            <span class="px-coinslot__slot"></span>
-          </span>
-          <span class="tickets-text">
-            <span class="tickets-call px-font text-pixel-cta"><span class="px-blink"><%= svg "pixel/play" %></span>Get <%= conference.year %> tickets</span>
-            <% if ticket_tier %>
-              <span class="tickets-tier px-font text-pixel-8">
-                <%= number_to_currency(ticket_tier.price_usd, precision: 0) %> <%= ticket_tier.name.downcase %><% if ticket_tier.ends_on %> · until <%= l(ticket_tier.ends_on, format: :month_day) %><% end %>
-              </span>
+        <% if next_meetup %>
+          <a href="<%= next_meetup.luma_url %>" target="_blank" rel="noopener noreferrer" class="meetup-button button">
+            <span class="when">Come on <%= l(next_meetup.local_date, format: :long_month_day) %></span>
+            <% if next_meetup.place_name %>
+              <span class="where">at <%= next_meetup.place_name %></span>
             <% end %>
-          </span>
-        </a>
-        <a href="<%= sponsors_path %>" class="sponsor px-btn px-btn--white px-font text-pixel-10 tap-press">Sponsor <%= conference.year %></a>
+          </a>
+        <% else %>
+          <a href="<%= meetup_path %>" class="button">Come to the meetup</a>
+        <% end %>
+        <a href="<%= jobs_path %>" class="button button-secondary">Find a Ruby job</a>
       </div>
-
-      <a href="<%= conference.ticket_url("hero-dragon") %>" target="_blank" rel="noopener noreferrer" class="dragon-link tap-press <%= ticket_event_class("hero-dragon") %>" aria-label="See you in <%= conference.year %>. Get a <%= conference.year %> ticket">
-        <img src="/see_you_2027_dragon.png" alt="A pixel dragon holding a sign that reads See you in 2027" width="1064" height="696" class="dragon px-float">
-      </a>
     </div>
+    <figure class="scene">
+      <img src="/home/downtown-base.webp" alt="A ruby made of small cubes floats above downtown San Francisco built from pale blue cubes: Salesforce Tower, the Transamerica Pyramid and their neighbors." width="1384" height="1592" class="art" fetchpriority="high">
+      <img src="/home/downtown-gem.webp" alt="" width="1384" height="1592" class="art gem" fetchpriority="high">
+    </figure>
   </div>
-
-  <div class="legend text-body-sm">
-    <p class="caption" data-city-caption="<%= caption %>"><%= caption %></p>
-    <span class="roles-links">
-      <a href="<%= jobs_path %>" class="roles-link">See all jobs</a>
-      <% if skyline.any? %>
-        <button type="button" class="roles-link companies-button" commandfor="companies-hiring" command="show-modal">Companies hiring</button>
-      <% end %>
-    </span>
-    <span><span data-city-clock><%= l(Time.current.in_time_zone(AppConfig.time_zone), format: :clock) %></span> in San Francisco</span>
-  </div>
-  <% if sponsored_conference %>
-    <%= render "sponsor_tiers/ticker", tiers: ticker_tiers, year: sponsored_conference.year %>
-  <% end %>
 </section>
-
-<% if skyline.any? %>
-  <%= render "home/companies_hiring", skyline: %>
-<% end %>

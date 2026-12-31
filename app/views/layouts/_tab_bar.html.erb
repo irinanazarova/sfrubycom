@@ -1,16 +1,16 @@
-<%# locals: (account_page: nil) -%>
+<%# locals: (conference: nil, account_page: nil) -%>
 
 <% here = request.path.delete_suffix("/").presence || "/" %>
 <% active = ->(href) { (href == "/") ? here == "/" : here.start_with?(href) } %>
 <% more_items = [
-  ["2026 conference", "/2026", "calendar-blank"],
+  (["#{conference.year} conference", root_path(anchor: "conference"), "calendar-blank"] if conference && !conference.over?),
   ["Videos", "/videos", "play-circle"],
   ["Blog", "/blog", "pencil-simple"],
   ["Startups", "/startups", "rocket-launch"],
   ["Sponsor", "/sponsor-2027", "hand-heart"],
   ["About", "/about", "info"],
   [*(account_page || ["Sign in", auth_sign_in_path]), "user"]
-] %>
+].compact %>
 <% more_active = more_items.any? { |_, href, _| active.(href) } %>
 
 <style scoped>
@@ -27,7 +27,7 @@
       padding-bottom: calc(var(--padding-dock-block) + env(safe-area-inset-bottom));
       pointer-events: none;
 
-      @media (width >= 64rem) {
+      @media (width >= 72rem) {
         display: none;
       }
     }
@@ -129,7 +129,7 @@
         background-color: oklch(from var(--color-text) l c h / 0.45);
       }
 
-      @media (width >= 64rem) {
+      @media (width >= 72rem) {
         display: none;
       }
 

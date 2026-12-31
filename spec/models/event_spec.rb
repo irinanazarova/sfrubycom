@@ -24,6 +24,13 @@ describe Event do
     end
   end
 
+  describe "#place_name" do
+    it "names the host company, else the venue" do
+      expect(build(:event, host_company: build(:company, name: "Datadog"), venue: "Datadog HQ").place_name).to eq("Datadog")
+      expect(build(:event, host_company: nil, venue: "Datadog HQ").place_name).to eq("Datadog HQ")
+    end
+  end
+
   describe "#over?" do
     let(:event) { build(:event, starts_at: Time.utc(2026, 12, 16, 2), ends_at: Time.utc(2026, 12, 16, 5)) }
 

@@ -1,0 +1,101 @@
+<%# locals: () -%>
+<% report = @report %>
+<% median = report.small_program_median_speedup %>
+<% frameworks = report.frameworks %>
+<% fastapi = frameworks.fastapi %>
+<% shipped_rails = frameworks.rails_as_shipped %>
+<% pitchfork = frameworks.rails_on_pitchfork %>
+<% puma_single_thread = frameworks.puma_single_thread %>
+<% tokens = report.tokens %>
+<% tool = method(:ruby_tool_markdown) %>
+# Build your startup on Ruby
+
+> With Rails, a team of two has the whole web stack on the first day. Ruby code stays easy to read, for you and for the agents that write it with you. And Ruby with ZJIT is <%= times_label(median.round) %> faster than CPython on the <%= report.small_programs.size %> Are We Fast Yet benchmarks.
+
+HTML version: <%= canonical_url(why_ruby_path) %>. Meet the startups: <%= markdown_url(startups_path) %>
+
+## <%= speed_headline(report) %>
+
+On raw speed, Ruby with ZJIT wins <%= report.small_program_wins %> of the <%= report.small_programs.size %> <%= tool.("Are We Fast Yet", "small programs") %> that language teams use to compare their compilers, and is <%= times_label(median.round) %> faster at the median. With YJIT, it wins <%= report.yjit_small_program_wins %> and is <%= times_label(report.yjit_small_program_median_speedup.round(1)) %> faster.
+
+Ruby's speed against the fastest of <%= report.python_small_program_builds_count %> CPython builds (above 1x, Ruby is faster): <%= report.small_programs_fastest_first.map { "#{it.name} #{number_with_precision(it.ruby_speedup, precision: 2)}x" }.join(", ") %>.
+
+<%= small_program_caption(report).map { it.is_a?(Hash) ? it[:href] : it }.join %>
+
+### <%= frameworks_headline(frameworks) %>
+
+We built the same blog in Rails and in FastAPI, the way each one's guides build it. With the defaults of `rails new` and <%= frameworks.workers_count %> workers each, Rails served <%= number_with_delimiter(shipped_rails.rps) %> requests a second to FastAPI's <%= number_with_delimiter(fastapi.rps) %>, in <%= shipped_rails.memory_mb %> MB to FastAPI's <%= fastapi.memory_mb %> MB.
+
+Requests per second, the mean of <%= framework_rounds(frameworks) %> rounds. <%= frameworks.workload %>, on <%= frameworks.machine %>; <%= frameworks.ruby %>, <%= frameworks.python %>; <%= measurement_period(frameworks) %>.
+
+See the full comparison: <%= markdown_url(ruby_vs_python_path) %>
+
+## Rails 8 ships the whole stack
+
+Background jobs, email, uploads, live pages and the cache come with a new app, and sign-in takes one command, so your first week goes to the product. Jobs, the cache and WebSockets run on your database, so there is no Redis to run. When you outgrow a default, a gem takes its place.
+
+- Data: <%= tool.("Active Record") %>. Models, migrations, validations and queries on SQLite, Postgres or MySQL.
+- Web server: <%= tool.("Puma") %>. The default, with threads in each worker. In our benchmark, <%= tool.("Pitchfork") %> from Shopify served <%= number_with_delimiter(pitchfork.rps) %> requests a second to Puma's <%= number_with_delimiter(puma_single_thread.rps) %> with one thread per worker, in <%= percent_difference(pitchfork.memory_vs(puma_single_thread)) %> memory. <%= tool.("Falcon") %> suits apps that mostly wait on LLM calls or streams.
+- Sign-in: <%= tool.("Authentication generator") %>. One command, `bin/rails generate authentication`, writes sessions, password resets and rate limits. You add the sign-up form.
+- Authorization: <%= tool.("Action Policy") %>. Who can do what, in one policy class per model, with scopes that filter lists and matchers for your tests.
+- Background jobs: <%= tool.("Solid Queue") %>. Jobs and recurring tasks, run from your database. When the volume grows, <%= tool.("Sidekiq") %> runs them on Redis. For long workflows that must survive restarts, <%= tool.("Temporal") %> has a Ruby SDK.
+- Frontend: <%= tool.("Hotwire") %> and <%= tool.("Herb") %>. Hotwire updates pages from the server without a single-page app. Herb lints your HTML and ERB templates, and has an experimental formatter. For React, Vue or Svelte, <%= tool.("Inertia.js") %> renders them from your Rails controllers, with no API in between.
+- Live updates: <%= tool.("Action Cable") %>. WebSockets, with your channels written in Ruby. When connections reach the thousands, or messages need delivery guarantees, <%= tool.("AnyCable") %> serves the same channels from Go.
+- Uploads: <%= tool.("Active Storage") %>. Files on S3 or on disk, with image variants made on demand. <%= tool.("imgproxy") %> resizes images on the fly in a server of its own, away from your app.
+- Email: <%= tool.("Action Mailer") %> and <%= tool.("Action Mailbox") %>. Send email, and receive it into your app.
+- Rich text: <%= tool.("Action Text") %> and <%= tool.("Lexxy") %>. Lexxy is the editor, built on <%= tool.("Lexical") %>, with attachments stored with your records. For documents that several people edit at once, <%= tool.("y-rb") %> brings Y.js to Ruby.
+- Cache: <%= tool.("Solid Cache") %>. A cache in your database. It lives on disk, so it can grow far larger than a cache in memory.
+- JavaScript: <%= tool.("Import maps") %> and <%= tool.("Propshaft") %>. No build step by default. When your frontend needs a bundler, <%= tool.("Vite Ruby") %> adds Vite, with hot reload.
+- AI features: <%= tool.("RubyLLM") %>. Chat, tools, streaming and embeddings with OpenAI, Anthropic, Gemini or a local model, behind one API. <%= tool.("Anthropic Ruby SDK", "Anthropic") %> and <%= tool.("OpenAI Ruby SDK", "OpenAI") %> publish official Ruby SDKs too, and <%= tool.("onnxruntime-ruby") %> runs a model trained in Python inside your app.
+- Secrets: <%= tool.("Credentials") %>. Encrypted in the repository, with a file per environment if you want one. Keep the key only in your CI's secrets, such as GitHub Actions, and the coding agents working in your repository can't read the values.
+
+## You start with the tools that 37signals, Shopify, Stripe, GitHub, Gusto, thoughtbot and Evil Martians gave back
+
+These companies open-sourced the tools they built for their own Ruby apps. Some matter on day one, like the compilers. Others, like packs and Trilogy, matter once you have a large team, and they are ready when you get there.
+
+- 37signals: <%= tool.("Rails") %> itself, <%= tool.("Hotwire") %>, <%= tool.("Kamal") %> for deploys, and the <%= tool.("Solid Queue") %>, <%= tool.("Solid Cache") %> and <%= tool.("Solid Cable") %> defaults of Rails 8.
+- Shopify: <%= tool.("YJIT") %> and <%= tool.("ZJIT") %>, the two just-in-time compilers inside Ruby. Shopify engineers also built <%= tool.("Prism") %>, Ruby's parser, and <%= tool.("Ruby LSP") %>.
+- Stripe: <%= tool.("Sorbet") %>, a type checker for Ruby. Stripe built it for its own codebase, now <%= tool.("Stripe monorepo", "about 50 million lines of Ruby") %>, and opened the source in 2019.
+- GitHub: <%= tool.("Trilogy") %>, the MySQL client of GitHub's Rails monolith, an adapter in Rails itself since 7.1, and <%= tool.("ViewComponent") %>, which builds views as Ruby objects you can test on their own.
+- Gusto: the <%= tool.("packs tools") %>, such as <%= tool.("code_ownership") %>, that keep a large Rails app in modules as the team grows.
+- thoughtbot: <%= tool.("factory_bot") %> and <%= tool.("shoulda-matchers") %> for tests, <%= tool.("Clearance") %> for sign-in and <%= tool.("Administrate") %> for admin panels.
+- Evil Martians: <%= tool.("AnyCable") %>, <%= tool.("imgproxy") %>, <%= tool.("Lefthook") %>, <%= tool.("TestProf") %> and <%= tool.("Action Policy") %>. Evil Martians also organize SF Ruby.
+
+## Ruby takes fewer tokens than Python
+
+You read your code far more often than you write it, and now your agents read it too. Lines from the job board model of this site:
+
+```ruby
+class Job < ApplicationRecord
+  belongs_to :company, optional: true
+
+  validates :hold_reason, presence: true, if: :held?
+  validates :archive_reason, presence: true, if: :archived?
+
+  scope :listed, -> { live.where(gone_from_board_at: nil) }
+  scope :newest_first, -> { order(posted_on: :desc, id: :asc) }
+
+  def hold(reason:) = change_status("held", hold_reason: reason)
+end
+```
+
+Ported line for line, the same <%= report.small_programs.size %> programs take <%= token_saving_range(tokens) %> fewer tokens in Ruby than in Python. Across <%= number_with_delimiter(tokens.rosetta_tasks_count) %> Rosetta Code tasks, solved by different people in each language, the Ruby solutions take <%= whole_percent(tokens.rosetta_saving) %> fewer in total: that is closer to how people write each language. Counted with <%= tokens.tokenizers %> tokenizers.
+
+> “So Ruby is designed to make programmers happy.”
+>
+> Yukihiro Matsumoto, creator of Ruby, quoted in an interview with Bill Venners, 2003: https://www.artima.com/articles/the-philosophy-of-ruby
+
+## Y Combinator's own software runs on Rails
+
+YC's software team lists its stack as Rails, React and Postgres (https://www.ycombinator.com/software). Its CEO opened SF Ruby Conf 2026 by video: <%= Video.watch_url(Video::OPENING_ADDRESS_2026_YOUTUBE_ID) %>
+
+> “I think people are sleeping a bit on how much Ruby on Rails + Claude Code is a *crazy unlock* - I mean Rails was designed for people who love syntactic sugar, and LLMs are sugar fiends.”
+>
+> Garry Tan, President and CEO of Y Combinator, on X, February 2, 2026: https://x.com/garrytan/status/2018368128108167344
+
+## Build it with SF Ruby
+
+Founders and engineers who ship on Ruby meet in San Francisco. Come and show what you are building.
+
+- Meetups: <%= markdown_url(meetup_path) %>
+- Ruby and Rails jobs: <%= markdown_url(jobs_path) %>

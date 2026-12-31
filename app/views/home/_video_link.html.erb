@@ -1,0 +1,54 @@
+<%# locals: (video:, href:, external: false, plays_in_place: false) -%>
+
+<style scoped>
+  @layer components {
+    .video {
+      position: relative;
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: var(--border-pixel) solid var(--color-ink);
+      background-color: var(--color-ink);
+      box-shadow: var(--shadow-pixel);
+    }
+
+    .image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .play {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      width: var(--control-play);
+      height: var(--control-play);
+      margin: auto;
+      border: var(--border-pixel) solid var(--color-ink);
+      background-color: var(--color-coin);
+      color: var(--color-ink);
+      font-size: var(--icon-lg);
+    }
+
+    .duration {
+      position: absolute;
+      inset-block-end: var(--gap-card);
+      inset-inline-end: var(--gap-card);
+      padding-inline: var(--padding-badge-inline);
+      background-color: var(--color-ink);
+      color: var(--color-paper);
+    }
+  }
+</style>
+
+<a href="<%= href %>" class="video" aria-label="Watch <%= video.title %>" <%= tag.attributes(target: ("_blank" if external), rel: ("noopener noreferrer" if external), "data-play-clip": (video.embed_url(autoplay: true) if plays_in_place), "data-clip-title": (video.title if plays_in_place)) %>>
+  <%= image_tag video.thumbnail_url, alt: "", width: 480, height: 360, loading: "lazy", class: "image" %>
+  <span class="play"><%= svg "ph/play-fill" %></span>
+  <% if video.duration_seconds %>
+    <span class="duration text-meta"><%= clock_time(video.duration_seconds) %></span>
+  <% end %>
+</a>

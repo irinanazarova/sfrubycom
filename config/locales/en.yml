@@ -5,6 +5,7 @@ en:
       weekday_month_day: "%A, %b %-d"
       month_year: "%b %Y"
       month_day_year: "%b %-d, %Y"
+      long_month_day: "%B %-d"
       long_month_day_year: "%B %-d, %Y"
   time:
     formats:

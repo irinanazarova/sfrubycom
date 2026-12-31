@@ -1,4 +1,4 @@
-<%# locals: (next_meetup:, more_upcoming:, conference:, surface: "sky") -%>
+<%# locals: (next_meetup:, more_upcoming:, conference:) -%>
 
 <style scoped>
   @layer components {
@@ -43,6 +43,6 @@
   <% end %>
 
   <% if more_upcoming.any? || conference %>
-    <%= render "meetups/more_upcoming", events: more_upcoming, conference:, surface: %>
+    <%= render "meetups/more_upcoming", events: more_upcoming, conference: %>
   <% end %>
 </div>

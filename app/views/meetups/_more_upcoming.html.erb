@@ -1,4 +1,4 @@
-<%# locals: (events:, conference:, surface: "sky") -%>
+<%# locals: (events:, conference:) -%>
 
 <style scoped>
   @layer components {
@@ -10,10 +10,6 @@
       margin-top: var(--gap-heading);
       margin-bottom: var(--gap-heading);
       color: var(--color-text-on-sky);
-
-      &:is([data-surface="page"] *) {
-        color: var(--color-text-muted);
-      }
     }
 
     .list {
@@ -64,7 +60,7 @@
   }
 </style>
 
-<div class="more" data-surface="<%= surface %>">
+<div class="more">
   <h2 class="heading px-font text-pixel-8">More upcoming</h2>
   <ul class="list">
     <% events.each do |event| %>

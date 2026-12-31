@@ -1,0 +1,59 @@
+<%# locals: (race:, ruby_name:, python_name:) -%>
+
+<% voxel_race = VoxelRace.new([
+  VoxelRace::Lane.new(name: ruby_name, material: :ruby, steps_ms: race.ruby_ms),
+  VoxelRace::Lane.new(name: python_name, material: :stone, steps_ms: race.python_ms)
+]) %>
+<% view_box = voxel_race.view_box %>
+
+<style scoped>
+  @layer components {
+    .race {
+      display: block;
+      width: 100%;
+      height: auto;
+      background-image: radial-gradient(var(--color-voxel-sky), var(--color-voxel-sky-edge));
+    }
+
+    .step:is([data-running] *),
+    .lane-time:is([data-running] *) {
+      animation: var(--animation-race-arrive);
+      animation-delay: var(--done-at);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .step:is([data-running] *),
+      .lane-time:is([data-running] *) {
+        animation: none;
+      }
+    }
+
+    .lane-name,
+    .lane-time {
+      fill: var(--color-voxel-label);
+      font-family: var(--font-mono);
+    }
+  }
+</style>
+
+<svg viewBox="<%= view_box.to_svg %>" width="<%= view_box.width.round %>" height="<%= view_box.height.round %>" class="race" role="img" aria-label="<%= voxel_race.lanes.map { "#{it.name}: #{number_with_precision(it.total_ms / 1000.0, precision: 2)} s" }.join(", ") %>">
+  <g stroke-width="<%= VoxelScene::EDGE_STROKE_WIDTH %>" stroke-linejoin="round">
+    <%= render "shared/voxel_faces", faces: voxel_race.ground_faces %>
+    <% voxel_race.placed_lanes.each do |placed| %>
+      <% placed.steps.each do |step| %>
+        <g class="step" style="--done-at: <%= step.done_at_ms %>ms">
+          <%= render "shared/voxel_faces", faces: step.faces %>
+        </g>
+      <% end %>
+    <% end %>
+  </g>
+  <g aria-hidden="true">
+    <% voxel_race.placed_lanes.each do |placed| %>
+      <% name_x, name_y = placed.name_position %>
+      <% time_x, time_y = placed.time_position %>
+      <text x="<%= name_x.round(1) %>" y="<%= name_y.round(1) %>" font-size="13" text-anchor="end" class="lane-name"><%= placed.lane.name %></text>
+      <text x="<%= time_x.round(1) %>" y="<%= time_y.round(1) %>" font-size="14" transform="rotate(<%= VoxelScene::AXIS_ANGLE_DEGREES %> <%= time_x.round(1) %> <%= time_y.round(1) %>)" class="lane-time" style="--done-at: <%= placed.steps.last.done_at_ms %>ms"><%= number_with_precision(placed.lane.total_ms / 1000.0, precision: 2) %> s</text>
+    <% end %>
+  </g>
+  <%= render "shared/voxel_grain", id: "race-grain", view_box: %>
+</svg>

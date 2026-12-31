@@ -1,8 +1,8 @@
 - path: /
   twin:
-    section: Conference
-    title: San Francisco Ruby Conference 2027
-    description: "The next conference at SFJAZZ: tickets, sponsorship packages, the next monthly meetups and the rest of SF Ruby."
+    section: Community
+    title: SF Ruby
+    description: "The Ruby community of San Francisco: why build on Ruby, the monthly meetup, Ruby jobs and introductions, the blog and Slack, and the 2027 conference."
 - path: /sponsor-2027
   twin:
     section: Conference
@@ -58,6 +58,16 @@
     section: Community
     title: About SF Ruby
     description: "What SF Ruby is and does: meetups, the conference, the startup directory, jobs, the scholarship, and how to reach us."
+- path: /ruby-vs-python
+  twin:
+    section: Community
+    title: Is Ruby faster than Python? Ruby 4.1 against CPython
+    description: "Ruby 4.1 against CPython 3.16 on the Are We Fast Yet benchmarks, with ZJIT and YJIT; Rails against FastAPI on the same blog, requests and memory; and how we measured."
+- path: /why-ruby
+  twin:
+    section: Community
+    title: Why build your startup on Ruby
+    description: "What a new Rails app ships with, the open source tools 37signals, Shopify, Stripe, GitHub, Gusto, thoughtbot and Evil Martians gave back, AI features with RubyLLM, why Ruby code reads well for people and agents, and how fast Ruby 4.1 with ZJIT is against CPython."
 - path: /host
 - path: /scholarship
   twin:

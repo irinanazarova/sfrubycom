@@ -1,0 +1,78 @@
+<%# locals: (faces:, waterline: nil) -%>
+
+<style scoped>
+  @layer components {
+    .voxel {
+      stroke: var(--color-voxel-seam);
+
+      &:is([data-side="top"]) {
+        fill: var(--voxel-top);
+      }
+
+      &:is([data-side="left"]) {
+        fill: var(--voxel-left);
+      }
+
+      &:is([data-side="right"]) {
+        fill: var(--voxel-right);
+      }
+
+      &:is([data-material="ruby"]) {
+        --voxel-top: var(--color-voxel-ruby-top);
+        --voxel-left: var(--color-voxel-ruby-left);
+        --voxel-right: var(--color-voxel-ruby-right);
+      }
+
+      &:is([data-material="stone"]) {
+        --voxel-top: var(--color-voxel-stone-top);
+        --voxel-left: var(--color-voxel-stone-left);
+        --voxel-right: var(--color-voxel-stone-right);
+      }
+
+      &:is([data-material="ground"]) {
+        --voxel-top: var(--color-voxel-ground-top);
+        --voxel-left: var(--color-voxel-ground-left);
+        --voxel-right: var(--color-voxel-ground-right);
+      }
+
+      &:is([data-tone="night"] *) {
+        stroke: var(--color-voxel-night-seam);
+      }
+
+      &:is([data-material="ruby"]):is([data-tone="night"] *) {
+        --voxel-top: var(--color-voxel-night-ruby-top);
+        --voxel-left: var(--color-voxel-night-ruby-left);
+        --voxel-right: var(--color-voxel-night-ruby-right);
+      }
+
+      &:is([data-material="stone"]):is([data-tone="night"] *) {
+        --voxel-top: var(--color-voxel-night-stone-top);
+        --voxel-left: var(--color-voxel-night-stone-left);
+        --voxel-right: var(--color-voxel-night-stone-right);
+      }
+
+      &:is([data-material="ground"]):is([data-tone="night"] *) {
+        --voxel-top: var(--color-voxel-night-ground-top);
+        --voxel-left: var(--color-voxel-night-ground-left);
+        --voxel-right: var(--color-voxel-night-ground-right);
+      }
+    }
+
+    .waterline {
+      fill: none;
+      stroke: var(--color-voxel-glass-edge);
+      stroke-linecap: round;
+
+      &:is([data-tone="night"] *) {
+        stroke: var(--color-voxel-night-glass-edge);
+      }
+    }
+  }
+</style>
+
+<% faces.each do |face| %>
+  <polygon points="<%= face.points %>" class="voxel" data-material="<%= face.material %>" data-side="<%= face.side %>"></polygon>
+  <% if waterline&.call(face) %>
+    <polyline points="<%= face.bottom_edge_points %>" stroke-width="1" class="waterline"></polyline>
+  <% end %>
+<% end %>

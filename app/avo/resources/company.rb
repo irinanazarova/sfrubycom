@@ -10,7 +10,7 @@ class Avo::Resources::Company < Avo::BaseResource
     field :id, as: :id
     field :logo, as: :file, is_image: true, accept: "image/png,image/jpeg,image/webp"
     field :logo_on_dark, as: :file, is_image: true, accept: "image/png,image/jpeg,image/webp", hide_on: :index, name: "Logo on dark",
-      help: "The brand's own file for a dark background. The sponsor ticker on the home page shows it as it is; without it, the ticker turns the logo white"
+      help: "The brand's own file for a dark background. No page shows it now"
     field :name, as: :text, link_to_record: true
     field :slug, as: :text, help: "The address of the company on the site: lowercase words joined by dashes"
     field :url, as: :text

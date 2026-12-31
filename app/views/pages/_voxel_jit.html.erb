@@ -1,0 +1,64 @@
+<%# locals: (blocks_count:) -%>
+
+<% jit = VoxelJit.new(blocks_count:) %>
+<% view_box = jit.view_box %>
+<% timer_label_x, timer_label_y = jit.timer_label_position %>
+
+<style scoped>
+  @layer components {
+    .art {
+      display: block;
+      width: 100%;
+      height: auto;
+      background-image: radial-gradient(var(--color-voxel-sky), var(--color-voxel-sky-edge));
+    }
+
+    .timer-label {
+      fill: var(--color-voxel-label);
+      font-family: var(--font-mono);
+    }
+
+    .jit-block {
+      --voxel-top: var(--color-voxel-stone-top);
+      --voxel-left: var(--color-voxel-stone-left);
+      --voxel-right: var(--color-voxel-stone-right);
+
+      &:is([data-state="counted"]) {
+        --voxel-top: var(--color-voxel-blue-top);
+        --voxel-left: var(--color-voxel-blue-left);
+        --voxel-right: var(--color-voxel-blue-right);
+      }
+
+      &:is([data-state="compiled"]) {
+        --voxel-top: var(--color-voxel-gold-top);
+        --voxel-left: var(--color-voxel-gold-left);
+        --voxel-right: var(--color-voxel-gold-right);
+      }
+    }
+
+    .timer-compiled {
+      display: none;
+    }
+
+    .timer-compiled:is([data-compiled] *) {
+      display: revert-layer;
+    }
+
+    .timer-interpreted:is([data-compiled] *) {
+      display: none;
+    }
+  }
+</style>
+
+<svg viewBox="<%= view_box.to_svg %>" width="<%= view_box.width.round %>" height="<%= view_box.height.round %>" class="art" role="img" aria-label="<%= blocks_count %> blocks of bytecode, and the time per call">
+  <g stroke-width="<%= VoxelScene::EDGE_STROKE_WIDTH %>" stroke-linejoin="round">
+    <% jit.block_faces.each do |faces| %>
+      <g class="jit-block" data-state="interpreted">
+        <%= render "shared/voxel_faces", faces: %>
+      </g>
+    <% end %>
+    <g class="timer-interpreted"><%= render "shared/voxel_faces", faces: jit.interpreted_timer_faces %></g>
+    <g class="timer-compiled"><%= render "shared/voxel_faces", faces: jit.compiled_timer_faces %></g>
+  </g>
+  <text x="<%= timer_label_x.round(1) %>" y="<%= timer_label_y.round(1) %>" font-size="8" dominant-baseline="hanging" transform="rotate(<%= VoxelScene::AXIS_ANGLE_DEGREES %> <%= timer_label_x.round(1) %> <%= timer_label_y.round(1) %>)" class="timer-label" aria-hidden="true">Time per call</text>
+</svg>

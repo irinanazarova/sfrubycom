@@ -1,5 +1,6 @@
 class Video < ApplicationRecord
   YOUTUBE_ID_FORMAT = YoutubeUrl::ID
+  OPENING_ADDRESS_2026_YOUTUBE_ID = "IC0vY5NACpM"
   EMBED_RELATED_FROM_SAME_CHANNEL = {rel: 0}.freeze
 
   belongs_to :event, optional: true
@@ -18,8 +19,6 @@ class Video < ApplicationRecord
   scope :meetup_recordings, -> { where.associated(:event) }
   scope :conference_videos, -> { where.associated(:conference) }
   scope :newest_first, -> { order(recorded_on: :desc, position: :asc, id: :desc) }
-  scope :with_talks, -> { where.associated(:chapters) }
-  scope :in_stage_order, -> { order(:recorded_on, :position) }
 
   def self.youtube_id_in(link_or_id) = link_or_id.to_s[YOUTUBE_ID_FORMAT] || YoutubeUrl.parse(link_or_id.to_s)&.youtube_id
 
@@ -39,7 +38,11 @@ class Video < ApplicationRecord
 
   def hosted_only? = presenter_name.blank? && interviewer_name.present?
 
-  def watch_url(start_second: 0) = "https://www.youtube.com/watch?#{{v: youtube_id, t: start_second.nonzero?}.compact.to_query}"
+  def self.watch_url(youtube_id, start_second: 0) = "https://www.youtube.com/watch?#{{v: youtube_id, t: start_second.nonzero?}.compact.to_query}"
+
+  def self.opening_address_2026 = find_by(youtube_id: OPENING_ADDRESS_2026_YOUTUBE_ID)
+
+  def watch_url(start_second: 0) = self.class.watch_url(youtube_id, start_second:)
 
   def embed_url(start_second: 0, autoplay: false)
     "https://www.youtube-nocookie.com/embed/#{youtube_id}?#{{start: start_second.nonzero?, **EMBED_RELATED_FROM_SAME_CHANNEL, autoplay: (1 if autoplay)}.compact.to_query}"

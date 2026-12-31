@@ -1,0 +1,34 @@
+<%# locals: (report:) -%>
+
+<style scoped>
+  @layer components {
+    .figures {
+      display: grid;
+      gap: var(--gap-essay);
+      margin: 0;
+
+      @media (width >= 30rem) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .figure {
+      font-family: var(--font-display);
+      color: var(--color-ink);
+    }
+
+    .figure-text {
+      margin: var(--gap-icon) 0 0;
+      color: var(--color-text-muted);
+    }
+  }
+</style>
+
+<dl class="figures">
+  <% benchmark_figures(report).each do |figure| %>
+    <div>
+      <dt class="figure text-essay-heading"><%= figure[:figure] %></dt>
+      <dd class="figure-text text-meta"><%= figure[:text] %></dd>
+    </div>
+  <% end %>
+</dl>

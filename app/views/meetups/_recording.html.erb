@@ -108,7 +108,7 @@
   }
 </style>
 
-<% place = video.event.host_company&.name || video.event.venue %>
+<% place = video.event.place_name %>
 
 <article class="recording px-card">
   <a href="<%= video.watch_url %>" target="_blank" rel="noopener noreferrer" class="thumbnail" tabindex="-1" aria-hidden="true">

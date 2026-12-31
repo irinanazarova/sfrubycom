@@ -31,7 +31,7 @@ Every talk is on YouTube. The full library: <%= markdown_url(videos_path) %>.
 
 ### <%= video.title %>
 
-<%= [l(video.recorded_on, format: :long_month_day_year), video.event.host_company&.name || video.event.venue].compact.join(" · ") %>. Full video: <%= video.watch_url %>
+<%= [l(video.recorded_on, format: :long_month_day_year), video.event.place_name].compact.join(" · ") %>. Full video: <%= video.watch_url %>
 
 <%= render "meetups/talks", video: %>
 <% end %>

@@ -1,0 +1,105 @@
+<%# locals: (report:) -%>
+
+<% programs = report.small_programs_fastest_first %>
+<% longest = programs.map(&:ruby_speedup).max %>
+<% median = report.small_program_median_speedup %>
+
+<style scoped>
+  @layer components {
+    .speedups {
+      display: grid;
+      gap: var(--gap-card);
+      padding: var(--padding-figure);
+    }
+
+    .legend {
+      margin: 0;
+      color: var(--color-voxel-label);
+
+      &:is([data-tone="night"] *) {
+        color: var(--color-on-night-secondary);
+      }
+    }
+
+    .rows {
+      display: grid;
+      gap: var(--gap-icon);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: var(--width-speedup-name) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: var(--gap-inline);
+    }
+
+    .name,
+    .value {
+      color: var(--color-voxel-label);
+
+      &:is([data-tone="night"] *) {
+        color: var(--color-on-night-secondary);
+      }
+    }
+
+    .track {
+      position: relative;
+      height: var(--height-speedup-bar);
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        inset-block: calc(-1 * var(--gap-icon));
+        border-left: var(--border-pixel-sm) solid;
+      }
+
+      &::before {
+        left: calc(var(--tie) * 100%);
+        border-color: var(--color-voxel-glass-edge);
+
+        &:is([data-tone="night"] *) {
+          border-color: var(--color-voxel-night-glass-edge);
+        }
+      }
+
+      &::after {
+        left: calc(var(--median) * 100%);
+        border-color: var(--color-brand);
+      }
+    }
+
+    .bar {
+      display: block;
+      width: calc(var(--share) * 100%);
+      height: 100%;
+      background-image: repeating-linear-gradient(90deg, var(--color-voxel-ruby-top) 0 calc(var(--width-speedup-cube) - var(--border-pixel-sm)), transparent 0 var(--width-speedup-cube));
+
+      &:is([data-outcome="python_faster"]) {
+        background-image: repeating-linear-gradient(90deg, var(--color-voxel-stone-top) 0 calc(var(--width-speedup-cube) - var(--border-pixel-sm)), transparent 0 var(--width-speedup-cube));
+      }
+    }
+
+    .mark-median {
+      color: var(--color-brand);
+    }
+  }
+</style>
+
+<div class="speedups">
+  <p class="legend text-meta">Ruby's speed against <%= report.python %>. The grey line is a tie, 1x; the <span class="mark-median">red line is the median, <%= times_label(median.round(1)) %></span>.</p>
+  <ol class="rows">
+    <% programs.each do |program| %>
+      <li class="row">
+        <span class="name text-meta"><%= program.name %></span>
+        <span class="track" style="--share: <%= program.ruby_speedup.fdiv(longest).round(4) %>; --tie: <%= 1.fdiv(longest).round(4) %>; --median: <%= median.fdiv(longest).round(4) %>" aria-hidden="true">
+          <span class="bar" data-outcome="<%= program.outcome %>"></span>
+        </span>
+        <span class="value text-meta"><%= number_with_precision(program.ruby_speedup, precision: 2) %>x</span>
+      </li>
+    <% end %>
+  </ol>
+</div>

@@ -84,10 +84,12 @@ export default {
 | Attribute | What it does |
 |---|---|
 | `data-autosubmit` | Submits its form after the user stops typing (the job board search) |
-| `data-city` | Draws the pixel San Francisco of the home page on its canvas, and names the building or the person under the pointer |
 | `data-copy` | Copies the value of the attribute to the clipboard and sets `data-copied` for a moment |
 | `data-header` | Makes the header solid after the page scrolls |
+| `data-jit-model` | Steps the model of a JIT on /why-ruby: each click adds `data-calls-per-click` calls, the blocks turn from interpreted to counted, and at `data-threshold-calls` they turn compiled (`data-compiled`) |
 | `data-live-preview` | Copies what a person types in a form into the parts of the page that preview it: a field `proposal[title]` fills the element with `data-preview-of="proposal[title]"`, and an empty field shows its `data-placeholder` |
+| `data-play-clip` | Swaps a video link for the YouTube player of `data-play-clip` on a click, so the video plays in place; a click with a modifier key opens the link as usual |
+| `data-race` | Runs the race animation once half of it is on screen, and shows its replay button; does nothing under reduced motion |
 | `data-sheet` | Stops a playing video and returns focus when a sheet dialog closes; keeps a sheet open through a refresh of the same page |
 | `data-toast` | Hides the flash messages |
 
