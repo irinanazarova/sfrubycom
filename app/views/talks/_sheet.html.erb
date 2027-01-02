@@ -140,7 +140,7 @@
 <% video = talk.video %>
 <% abstract = talk.display_abstract %>
 
-<%= render layout: "shared/sheet", locals: {id:, labelled_by: "#{id}-title", deep_link:, width: "content"} do %>
+<%= render layout: "archive/sheet", locals: {id:, labelled_by: "#{id}-title", deep_link:, width: "content"} do %>
   <% if share_card&.attached? %>
     <%= image_tag polymorphic_url(share_card), class: "poster", width: 1280, height: 720, alt: "#{speakers.first.person.name}, animated talk card", loading: "lazy" %>
   <% elsif sprite&.attached? %>
@@ -199,7 +199,7 @@
   <% links = speakers.flat_map { it.person.social_links } %>
   <% if links.any? || share_card&.attached? %>
     <div class="links">
-      <%= render partial: "people/social_link", collection: links, as: :link %>
+      <%= render partial: "archive/social_link", collection: links, as: :link %>
       <% if share_card&.attached? %>
         <a href="<%= rails_blob_path(share_card, disposition: "attachment") %>" class="download px-btn px-btn--sky px-font text-pixel-10">Download GIF</a>
       <% end %>

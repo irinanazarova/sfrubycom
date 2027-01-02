@@ -89,7 +89,7 @@
   }
 </style>
 
-<%= render layout: "shared/page_hero", locals: {title: "SF Ruby 2026 sponsors", lede: "The 2026 sponsorship is closed. You can sponsor the 2027 conference."} do %>
+<%= render layout: "archive/page_hero", locals: {title: "SF Ruby 2026 sponsors", lede: "The 2026 sponsorship is closed. You can sponsor the 2027 conference."} do %>
   <div class="actions">
     <a href="<%= sponsor_2027_path(anchor: "tiers") %>" class="action px-btn px-btn--gold px-font text-pixel-9 tap-press">See 2027 packages</a>
   </div>
@@ -100,7 +100,7 @@
     <section id="tiers" aria-labelledby="tiers-title">
       <h2 id="tiers-title" class="tiers-title text-section-title">2026 packages (closed)</h2>
       <div class="packages">
-        <%= render partial: "sponsor_packages/package", collection: @packages %>
+        <%= render partial: "archive/package", collection: @packages %>
       </div>
     </section>
   </div>
@@ -108,7 +108,7 @@
   <div class="wall-column container">
     <section class="panel wall-panel px-card" aria-labelledby="sponsors-title">
       <h2 id="sponsors-title" class="panel-title wall-title text-section-title">SF Ruby 2026 was possible thanks to</h2>
-      <%= render "sponsor_tiers/wall", tiers: @tiers %>
+      <%= render "archive/wall", tiers: @tiers %>
       <%= render "sponsor_pages/sold_out_2025", sponsors_count: @sponsors_count_2025 %>
     </section>
   </div>
@@ -118,4 +118,4 @@
   </div>
 </div>
 
-<%= render "conference_teams/room", room: @room, title: "Ruby companies in the room" %>
+<%= render "archive/room", room: @room, title: "Ruby companies in the room" %>

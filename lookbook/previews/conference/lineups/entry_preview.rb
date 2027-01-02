@@ -1,5 +1,6 @@
 module Conference::Lineups
   class EntryPreview < ApplicationViewComponentPreview
+    layout "lookbook/archive_preview"
     self.default_preview_template = "conference/lineups/entry_preview/default"
 
     # @!group States

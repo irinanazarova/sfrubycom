@@ -2,10 +2,12 @@
 <% description = content_for(:description).presence || "Join the SF Ruby community: monthly meetups, talks, jobs, and the annual conference. Connect with founders and engineers building with Ruby." %>
 <% og_image_url = URI.join(canonical_url("/"), content_for(:og_image).presence || "/og/home.png") %>
 <% og_image_width_px, og_image_height_px = 1200, 630 %>
+<% design_system = content_for?(:archive) ? "archive" : "field-guide" %>
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-design-system="<%= design_system %>">
   <head>
     <title><%= title %></title>
+    <meta name="design-system" content="<%= design_system %>" data-turbo-track="reload">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="application-name" content="<%= AppConfig.app_name %>">
     <meta name="description" content="<%= description %>">
@@ -54,15 +56,27 @@
   <body class="shell">
     <a href="#main" class="skip-link">Skip to content</a>
     <% upcoming_conference = Conference.upcoming %>
-    <%= render "layouts/header", conference: upcoming_conference, dark_hero: !content_for?(:light_top), account_page: account_page(current_user) %>
+    <% if content_for?(:archive) %>
+      <%= render "archive/header", conference: upcoming_conference, dark_hero: !content_for?(:light_top), account_page: account_page(current_user) %>
+    <% else %>
+      <%= render "layouts/header", conference: upcoming_conference, dark_hero: !content_for?(:light_top), account_page: account_page(current_user) %>
+    <% end %>
     <div id="flash"><%= render "layouts/flash" %></div>
 
     <main id="main" class="shell-main" tabindex="-1">
       <%= yield %>
     </main>
 
-    <%= render "layouts/footer" %>
+    <% if content_for?(:archive) %>
+      <%= render "archive/footer" %>
+    <% else %>
+      <%= render "layouts/footer" %>
+    <% end %>
     <%= render "layouts/impersonation", user: current_user if impersonation && current_user == impersonation.user %>
-    <%= render "layouts/tab_bar", conference: upcoming_conference, account_page: account_page(current_user) %>
+    <% if content_for?(:archive) %>
+      <%= render "archive/tab_bar", conference: upcoming_conference, account_page: account_page(current_user) %>
+    <% else %>
+      <%= render "layouts/tab_bar", conference: upcoming_conference, account_page: account_page(current_user) %>
+    <% end %>
   </body>
 </html>

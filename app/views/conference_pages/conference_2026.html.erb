@@ -66,7 +66,7 @@
   }
 </style>
 
-<%= render layout: "shared/page_hero", locals: {title: @conference.name, label: "#{conference_dates(@conference)} · #{@conference.venue}", lede: "Thank you to every speaker, sponsor, volunteer and attendee. The talks are out. Photos are coming.", next_color: "surface-muted"} do %>
+<%= render layout: "archive/page_hero", locals: {title: @conference.name, label: "#{conference_dates(@conference)} · #{@conference.venue}", lede: "Thank you to every speaker, sponsor, volunteer and attendee. The talks are out. Photos are coming.", next_color: "surface-muted"} do %>
   <div class="actions">
     <% if @next_conference %>
       <a href="<%= @next_conference.ticket_url("2026-page") %>" target="_blank" rel="noopener noreferrer" class="cta px-btn px-btn--gold px-font text-pixel-9 tap-press <%= ticket_event_class("2026-page") %>"><%= @next_conference.year %> tickets · <%= l(@next_conference.starts_on, format: :month_day_year) %></a>
@@ -98,7 +98,7 @@
       <p class="section-lede text-lead">Thank you to the companies behind the conference.</p>
     </div>
     <div class="wall">
-      <%= render "sponsor_tiers/wall", tiers: @tiers %>
+      <%= render "archive/wall", tiers: @tiers %>
     </div>
   </div>
 </section>

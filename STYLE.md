@@ -9,6 +9,19 @@ This document describes how the app is styled. Read it before you change a templ
 - A template (a page or a partial) keeps its own styles in a `<style scoped>` block.
 - Component CSS uses design tokens only.
 
+## The site and the conference archive
+
+The site has two looks, and `<html data-design-system>` names the look of a page:
+
+- `field-guide`: the live site, every page that is not in the archive. The home page, `/why-ruby` and `/ruby-vs-python` have the look; the other live pages still have pixel parts (`shared/_page_hero`, the `px-` classes) and move to it one by one. Pale day sky, Martian Grotesk headings, ink-bordered boxes with hard shadows, soft voxel art.
+- `archive`: the sites of past conferences as they were on their last day (`/2026`, `/speakers-2026`, `/sponsor-2026`, `/schedule-2025`, `/speakers-2025`, `/sponsors-2025`). The pixel look: the blue pixel sky, Press Start titles, pixel clouds and crenels.
+
+An archive page uses the `archive` layout (`layout "archive"` in its controller). The layout sets `data-design-system="archive"` and renders the chrome of the archive (`archive/_header`, `archive/_footer`, `archive/_tab_bar`); `layouts/_flash` and `layouts/_impersonation` are the only parts it shares with the live site. An archive HTML template renders only partials that the live site does not render: the partials of `app/views/archive/` (copies of the partials that both sites used: `_page_hero`, `_sheet`, `_room`, `_package`, `_wall`, and `_social_link`, which only the archive uses) and the partials that only the archive has (`schedules/`, `schedule_blocks/`, `talks/_sheet`, `conference/lineups/`, `conference_pages/`, `sponsor_pages/_sold_out_2025`). So a change to a live partial does not change the look of the archive. The Markdown twins of `/2026` and `/sponsor-2026` still render the live `sponsor_tiers/_wall.md` and `sponsor_packages/_package.md`, so a change to their text changes those twins too.
+
+A page changes its `data-design-system` with a full page load: the layout puts the value in `<meta name="design-system" data-turbo-track="reload">`, and Turbo reloads the page when a tracked element of the next page differs. Turbo copies only `lang` and `dir` of the new `<html>`, so without the reload a click from the live site would keep the old value on an archive page. A Lookbook preview of an archive partial uses `layout "lookbook/archive_preview"`, which sets the same value.
+
+Do not change the archive. Fix a broken link, a wrong fact or an accessibility defect in it, nothing more. The global styles (`app/assets/stylesheets/`) are shared: before you change a token value or a global class, make sure the archive does not use it, or keep its old value for the archive under `[data-design-system="archive"]`. Compare screenshots of the archive pages before and after such a change.
+
 ## Layers
 
 The layout links all files in `app/assets/stylesheets/` in alphabetical order. `application.css` loads first and sets the order of the layers. A later layer wins over an earlier one.
@@ -56,7 +69,7 @@ Add a utility class only when a template uses it. `.tap-press` gives a primary a
 - Size tokens have semantic names by component kind (`--avatar-sm`, `--icon-md`), not a general scale. Name a new token by its role, not by its value. Make it from `--space` when it must scale with the density.
 - Exception: breakpoints in media conditions (`@media (width >= 40rem)`), since custom properties do not work there. The common ones: `40rem` (phones to tablets), `48rem`, `56rem` (the two columns of a home page section and the home hero), `64rem`, `72rem` (the header's full navigation; below it, the tab bar) and `80rem`.
 - Exception: optional, self-contained components (for example, `layouts/_decorations`) can keep their own values.
-- Exception: scene art keeps its own positions and sizes (the clouds of `shared/_page_hero` and `conference_teams/_room`), with `<%# herb:disable style-no-literal-values all %>`.
+- Exception: scene art keeps its own positions and sizes (the clouds of `shared/_page_hero` and `conference_teams/_room`, and of their copies `archive/_page_hero` and `archive/_room`), with `<%# herb:disable style-no-literal-values all %>`.
 
 ## Typography
 

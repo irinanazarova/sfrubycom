@@ -1,6 +1,8 @@
 class ConferencePagesController < ApplicationController
   include GuestCached
 
+  layout "archive"
+
   def conference_2026
     @conference = Conference.find_by!(year: 2026)
     @schedule = Conference::Schedule.new(@conference)

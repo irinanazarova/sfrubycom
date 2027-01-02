@@ -1,5 +1,6 @@
 module ScheduleBlocks
   class BlockPreview < ApplicationViewComponentPreview
+    layout "lookbook/archive_preview"
     self.default_preview_template = "schedule_blocks/block_preview/default"
 
     # @!group States

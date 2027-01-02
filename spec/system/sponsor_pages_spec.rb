@@ -11,6 +11,7 @@ describe "Sponsor 2026" do
   it "keeps the packages and the sponsors, takes no payment, and leads to the 2027 packages" do
     visit "/sponsor-2026"
 
+    expect(page).to have_css("html[data-design-system='archive']")
     expect(page).to have_css("article", count: 2)
     expect(page).to have_css("section[aria-label='Ruby Sponsors']", text: "Typesense")
     expect(page).to have_no_link(href: /stripe/)
@@ -31,6 +32,7 @@ describe "Sponsor 2027" do
   it "asks about a package with an email that names the package and its price" do
     visit "/sponsor-2027"
 
+    expect(page).to have_css("html[data-design-system='field-guide']")
     expect(page).to have_link("See packages from $20,000", href: "#tiers")
     within("article", text: "$20,000") { click_on "Ask about Pickaxe" }
 
@@ -110,5 +112,27 @@ describe "Sponsors 2025" do
     expect(page).to have_no_link(href: /stripe|mailto:/, visible: :all)
     expect(page).to have_no_button("Contact")
     expect(page).to have_link("See 2027 packages", href: "/sponsor-2027#tiers")
+  end
+end
+
+describe "Sponsor pages across design systems" do
+  before do
+    create(:conference, year: 2026, starts_on: 1.month.ago.to_date)
+    create(:sponsor_package, conference: create(:conference, year: 2027, starts_on: 1.year.from_now.to_date), name: "Pickaxe", price_usd: 20_000)
+  end
+
+  it "switches the design system when a click leads from the live site to the archive and back" do
+    visit "/sponsor-2027"
+    within("footer") { click_on "2026 sponsors" }
+
+    expect(page).to have_css("html[data-design-system='archive']")
+
+    click_on "See 2027 packages"
+
+    expect(page).to have_css("html[data-design-system='field-guide']")
+
+    page.go_back
+
+    expect(page).to have_css("html[data-design-system='archive']")
   end
 end
