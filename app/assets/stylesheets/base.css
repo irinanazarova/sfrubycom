@@ -3,9 +3,12 @@
     font-family: var(--font-sans);
     background-color: var(--color-page);
     color: var(--color-text);
-    scroll-behavior: smooth;
     scroll-padding-top: var(--offset-anchor);
     text-size-adjust: 100%;
+
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
   }
 
   body {
@@ -32,6 +35,14 @@
   :focus-visible {
     outline: var(--focus-ring-width) solid var(--color-brand);
     outline-offset: 2px;
+
+    &:is([data-design-system="field-guide"] *) {
+      outline-color: var(--color-ink);
+    }
+
+    &:is([data-design-system="field-guide"] [data-tone="night"] *) {
+      outline-color: var(--color-on-night);
+    }
   }
 
   .px-font,

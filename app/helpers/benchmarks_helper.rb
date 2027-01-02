@@ -28,9 +28,9 @@ module BenchmarksHelper
 
   def token_saving_range(tokens) = tokens.ported_savings.map { "#{number_with_precision(it * 100, precision: 1, strip_insignificant_zeros: true)}%" }.uniq.join(" to ")
 
-  def speed_headline(report) = "Ruby with ZJIT is #{times_label(report.small_program_median_speedup.round)} faster than CPython"
+  def speed_headline(report) = "Ruby with ZJIT is #{times_label(report.small_program_median_speedup.round)} faster than CPython at the median of #{report.small_programs.size} benchmarks"
 
-  def frameworks_headline(frameworks) = "Rails serves #{against_fastapi(frameworks.requests_ratio(frameworks.rails_as_shipped), "requests")}"
+  def frameworks_headline(frameworks) = "Rails served #{against_fastapi(frameworks.requests_ratio(frameworks.rails_as_shipped), "requests")} on the same blog"
 
   def against_fastapi(ratio, amount)
     percent = whole_percent_from_one(ratio)
@@ -55,8 +55,8 @@ module BenchmarksHelper
   def benchmark_figures(report)
     frameworks = report.frameworks
     [
-      {figure: times_label(report.small_program_median_speedup.round), text: "Ruby with ZJIT against CPython, at the median of #{report.small_programs.size} Are We Fast Yet benchmarks"},
-      {figure: signed_percent_difference(frameworks.requests_ratio(frameworks.rails_as_shipped)), text: "requests a second for Rails against FastAPI, in #{memory_comparison(frameworks.memory_ratio(frameworks.rails_as_shipped))}"}
+      {figure: times_label(report.small_program_median_speedup.round), text: "Ruby with ZJIT against CPython, development builds, at the median of #{report.small_programs.size} Are We Fast Yet benchmarks"},
+      {figure: signed_percent_difference(frameworks.requests_ratio(frameworks.rails_as_shipped)), text: "requests a second for Rails against FastAPI, the same blog on the same machine, in #{memory_comparison(frameworks.memory_ratio(frameworks.rails_as_shipped))}"}
     ]
   end
 
@@ -133,7 +133,7 @@ module BenchmarksHelper
       "#{small_program_title(report)}. ",
       "#{report.ruby} with ZJIT; #{report.python}, the fastest of #{report.python_small_program_builds_count} builds, JIT on or off. ",
       "One #{report.machine_name}, #{report.measured_on.strftime("%B %Y")}. ",
-      "PyPy and TruffleRuby are faster than both on these programs; this compares the default runtimes, CRuby with ZJIT turned on and CPython. ",
+      "PyPy and TruffleRuby are faster than both on these programs; this compares each language's main implementation, CRuby with ZJIT turned on and CPython. ",
       {link: AppConfig.canonical_url(ruby_vs_python_path).delete_prefix("https://").delete_prefix("http://"), href: AppConfig.canonical_url(ruby_vs_python_path)}
     ]
   end

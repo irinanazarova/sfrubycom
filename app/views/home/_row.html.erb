@@ -39,7 +39,7 @@
   }
 </style>
 
-<a href="<%= href %>" class="row" data-layout="<%= timecode ? "timed" : "plain" %>" <%= tag.attributes(target: ("_blank" if external), rel: ("noopener noreferrer" if external)) %>>
+<a href="<%= href %>" class="row" data-layout="<%= timecode ? "timed" : "plain" %>" <% if external %>target="_blank" rel="noopener noreferrer"<% end %>>
   <% if timecode %>
     <span class="timecode text-meta"><%= timecode %></span>
   <% end %>

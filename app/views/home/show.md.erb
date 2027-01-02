@@ -50,10 +50,10 @@ Past meetups, recordings and hosts: <%= markdown_url(meetup_path) %>.
 
 All jobs: <%= markdown_url(jobs_path) %>. Make a profile: <%= canonical_url(my_profile_path) %>.
 
-Hiring Ruby engineers? Sponsors’ roles come first on the job board, where engineers ask us for an introduction to your team: <%= canonical_url(sponsors_path) %>.
+Hiring Ruby engineers? Sponsors’ roles come first on the job board, where engineers ask us for an introduction to your team: <%= markdown_url(sponsor_2027_path) %>.
 
 <% end %>
-## Between meetups
+## SF Ruby all year round
 
 <% if @latest_post %>
 From the blog: [<%= @latest_post.title %>](<%= markdown_url(post_path(@latest_post)) %>). <%= @latest_post.summary %>
@@ -71,7 +71,7 @@ From the blog: [<%= @latest_post.title %>](<%= markdown_url(post_path(@latest_po
 
 Tickets on Luma<% if @ticket_tier %>, <%= number_to_currency(@ticket_tier.price_usd, precision: 0) %><%= " until #{l(@ticket_tier.ends_on, format: :month_day)}" if @ticket_tier.ends_on %><% end %>: <%= @conference.ticket_url("index-md") %>
 
-Sponsor the <%= @conference.year %> conference: your team meets the Ruby engineers in the room, and we name you on stage. Packages: <%= canonical_url(sponsors_path) %>. Questions: <%= CommunityConfig.sponsorship_email %>.
+Sponsor the <%= @conference.year %> conference: your team meets the Ruby engineers in the room, and we name you on stage. Packages: <%= markdown_url(sponsor_2027_path) %>. Questions: <%= CommunityConfig.sponsorship_email %>.
 <% end %>
 
 Questions: <%= CommunityConfig.contact_email %>

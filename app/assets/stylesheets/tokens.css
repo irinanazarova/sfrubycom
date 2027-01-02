@@ -456,7 +456,6 @@
     --sprite-slot: calc(var(--space) * 12);
     --portrait-speaker: calc(var(--space) * 28);
     --media-card: calc(var(--space) * 40);
-    --media-hero: calc(var(--space) * 100);
     --height-preview: calc(var(--space) * 64);
     --divider-width: calc(var(--space) * 32);
     --divider-thickness: var(--space-1);
@@ -544,6 +543,7 @@
     --width-content: 56rem;
     --width-essay: 65rem;
     --width-essay-term: 12rem;
+    --width-hero-art: 32rem;
     --width-speedup-name: 6.5rem;
     --width-speedup-cube: var(--space-2);
     --height-speedup-bar: var(--space-3);
@@ -575,5 +575,17 @@
     --opacity-disabled: 0.5;
     --opacity-empty-seat: 0.4;
     --opacity-hover-fade: 0.8;
+  }
+
+  @media (width >= 40rem) {
+    :root {
+      --container-padding: var(--space-6);
+    }
+  }
+
+  @media (width >= 64rem) {
+    :root {
+      --container-padding: var(--space-8);
+    }
   }
 }

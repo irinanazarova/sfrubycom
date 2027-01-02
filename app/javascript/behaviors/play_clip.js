@@ -19,6 +19,7 @@ export default {
         if (name.startsWith("data-herb-scope")) player.setAttribute(name, value)
       }
       element.replaceWith(player)
+      document.addEventListener("turbo:before-cache", () => player.replaceWith(element), { once: true })
       player.focus()
     }
 

@@ -20,7 +20,7 @@ class VoxelBarChart
   NOTE_FONT_PX = 12
   TIE_LABEL_FONT_PX = 13
   SERIES_LABEL_FONT_PX = 16
-  TOWER_LABEL_FONT_PX = 11
+  TOWER_LABEL_FONT_PX = 13
 
   attr_reader :bars, :scene, :note_count, :cubes_per_1x
 

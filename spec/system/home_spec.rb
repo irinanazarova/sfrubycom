@@ -145,6 +145,21 @@ describe "Home" do
     expect(page).to have_css("#why-ruby iframe[title='Opening address']")
   end
 
+  it "shows the opening address as a link again after a visit to another page and back" do
+    create(:video, youtube_id: Video::OPENING_ADDRESS_2026_YOUTUBE_ID, title: "Opening address")
+
+    visit "/"
+    find("#why-ruby a[aria-label='Watch Opening address']").click
+    expect(page).to have_css("#why-ruby iframe[title='Opening address']")
+
+    within("#why-ruby") { click_on "Why build on Ruby" }
+    expect(page).to have_css("h1", text: "Build your startup on Ruby")
+    page.go_back
+
+    expect(page).to have_css("#why-ruby a[aria-label='Watch Opening address']")
+    expect(page).to have_no_css("#why-ruby iframe")
+  end
+
   it "leaves out the jobs, the recording and the video without records" do
     visit "/"
 

@@ -148,21 +148,15 @@
     .chart-wide {
       display: none;
 
-      @media (width >= 48rem) {
+      @media (width >= 64rem) {
         display: block;
-      }
-    }
-
-    .chart-narrow {
-      @media (width >= 48rem) {
-        display: none;
       }
     }
 
     .chart-wide-note {
       display: none;
 
-      @media (width >= 48rem) {
+      @media (width >= 64rem) {
         display: inline;
       }
     }
@@ -230,7 +224,7 @@
   <section class="section hero" aria-labelledby="title">
     <div class="column">
       <h1 id="title" class="title text-essay-title"><%= speed_headline(report) %></h1>
-      <p class="reading text-reading">We measured <%= report.ruby_short %> against <%= report.python_short %> on the <%= small_program_count %> Are We Fast Yet benchmarks, on one machine in <%= report.measured_on.strftime("%B %Y") %>. Then we served the same blog from Rails, Roda and FastAPI on a Linux server.</p>
+      <p class="reading text-reading">We measured development builds of <%= report.ruby_short %> and <%= report.python_short %> on the <%= small_program_count %> Are We Fast Yet benchmarks, on one machine in <%= report.measured_on.strftime("%B %Y") %>. Then we served the same blog from Rails, Roda and FastAPI on a Linux server.</p>
       <%= render "shared/benchmark_figures", report: %>
       <nav aria-label="On this page" class="next text-body-sm">
         <a href="#small-programs" class="link"><%= small_program_count %> benchmarks</a>
@@ -246,10 +240,10 @@
       <h2 id="small-programs-title" class="heading text-essay-heading">With ZJIT, Ruby wins <%= report.small_program_wins %> of <%= small_program_count %> benchmarks</h2>
       <p class="reading text-reading">Are We Fast Yet ports the same small programs to many languages under the same rules (Marr, Daloze and Mössenböck, 2016): a JSON parser, a constraint solver, a physics simulation, a loop finder. The chart shows Ruby's speed against CPython's fastest build; above 1x, Ruby is faster. Only <%= report.small_program_losses.map(&:name).to_sentence %> is slower in Ruby.</p>
       <figure class="figure" aria-labelledby="towers-caption">
-        <div class="chart-wide">
+        <div class="chart-wide" aria-hidden="true">
           <%= render "pages/voxel_towers", **small_program_chart(report), id: "small-programs" %>
         </div>
-        <div class="chart-narrow">
+        <div class="sr-only-wide">
           <%= render "pages/speedup_rows", **small_program_speedups(report) %>
         </div>
         <figcaption id="towers-caption" class="caption text-meta"><%= render "shared/segments", segments: small_program_caption(report) %></figcaption>
@@ -260,23 +254,23 @@
   <section id="frameworks" class="section" data-tone="surface" aria-labelledby="frameworks-title">
     <div class="column">
       <h2 id="frameworks-title" class="heading text-essay-heading"><%= frameworks_headline(frameworks) %></h2>
-      <p class="reading text-reading">We built the same blog in each framework, the way its own guides build it, and served it from one 8-core Linux machine with <%= frameworks.workers_count %> workers each. With the defaults of <code>rails new</code>, Rails served <%= number_with_delimiter(shipped_rails.rps) %> requests a second to FastAPI's <%= number_with_delimiter(fastapi.rps) %>, in <%= shipped_rails.memory_mb %> MB to FastAPI's <%= fastapi.memory_mb %> MB. On Pitchfork, Rails serves <%= times_label(frameworks.requests_ratio(pitchfork)) %> FastAPI's requests in <%= percent_difference(frameworks.memory_ratio(pitchfork)) %> memory. Roda, a small Ruby framework, served <%= times_label(frameworks.requests_ratio(roda)) %> FastAPI's requests in <%= percent_difference(frameworks.memory_ratio(roda)) %> memory, on a second machine of the same type, in the same round as FastAPI.</p>
+      <p class="reading text-reading">We built the same blog in each framework, the way its own guides build it, and served it from one 8 vCPU Linux machine with <%= frameworks.workers_count %> workers each. With the defaults of <code>rails new</code>, Rails served <%= number_with_delimiter(shipped_rails.rps) %> requests a second to FastAPI's <%= number_with_delimiter(fastapi.rps) %>, in <%= shipped_rails.memory_mb %> MB to FastAPI's <%= fastapi.memory_mb %> MB. On Pitchfork, Rails serves <%= times_label(frameworks.requests_ratio(pitchfork)) %> FastAPI's requests in <%= percent_difference(frameworks.memory_ratio(pitchfork)) %> memory. Roda, a small Ruby framework, served <%= times_label(frameworks.requests_ratio(roda)) %> FastAPI's requests in <%= percent_difference(frameworks.memory_ratio(roda)) %> memory, on a second machine of the same type, in the same round as FastAPI.</p>
 
       <figure class="figure" aria-labelledby="framework-requests-caption">
-        <div class="chart-wide">
+        <div class="chart-wide" aria-hidden="true">
           <%= render "pages/voxel_towers", **framework_chart(frameworks, :requests), id: "framework-requests" %>
         </div>
-        <div class="chart-narrow">
+        <div class="sr-only-wide">
           <%= render "pages/speedup_rows", **framework_speedups(frameworks, :requests) %>
         </div>
         <figcaption id="framework-requests-caption" class="caption text-meta"><span class="chart-wide-note"><%= BenchmarksHelper::SPOTLIGHT_CUBES_PER_1X %> cubes stand for FastAPI's figure, and the glass marks it. </span>The better of 32 and 64 concurrent connections, the mean of <%= framework_rounds(frameworks.rows_measured_with_fastapi) %> rounds. On two other machines, Rails without jemalloc served <%= times_label(frameworks.other_machines_requests_ratio.round(1)) %> FastAPI's requests.</figcaption>
       </figure>
 
       <figure class="figure" aria-labelledby="framework-memory-caption">
-        <div class="chart-wide">
+        <div class="chart-wide" aria-hidden="true">
           <%= render "pages/voxel_towers", **framework_chart(frameworks, :memory), id: "framework-memory" %>
         </div>
-        <div class="chart-narrow">
+        <div class="sr-only-wide">
           <%= render "pages/speedup_rows", **framework_speedups(frameworks, :memory) %>
         </div>
         <figcaption id="framework-memory-caption" class="caption text-meta"><span class="chart-wide-note"><%= BenchmarksHelper::SPOTLIGHT_CUBES_PER_1X %> cubes stand for FastAPI's figure, and the glass marks it. </span>The total PSS of every server process after each run, the mean of <%= framework_rounds(frameworks.rows_measured_with_fastapi) %> rounds.</figcaption>
@@ -314,7 +308,7 @@
         </div>
         <div class="fact">
           <dt class="fact-name text-label">Frameworks</dt>
-          <dd class="fact-text text-body">The same blog in each framework, on one <%= frameworks.machine %>, <%= measurement_period(frameworks) %>, with <%= frameworks.workers_count %> workers each. Released versions: <%= frameworks.ruby %>; <%= frameworks.python %>. Each figure is the mean of <%= framework_rounds(frameworks.rows_measured_with_fastapi) %> rounds. Requests per second are the better of 32 and 64 concurrent connections; memory is the total PSS of every server process after each run.</dd>
+          <dd class="fact-text text-body">The same blog in each framework, on one <%= frameworks.machine %>, <%= measurement_period(frameworks) %>, with <%= frameworks.workers_count %> workers each, and Django on <%= django.server %>. Released versions: <%= frameworks.ruby %>; <%= frameworks.python %>. Servers: <%= frameworks.rows_measured_with_fastapi.map { "#{[it.name, it.note].compact.join(" ")} on #{it.server}" }.to_sentence %>. Each figure is the mean of <%= framework_rounds(frameworks.rows_measured_with_fastapi) %> rounds; Roda ran on a second machine of the same type, in the same round as FastAPI. Requests per second are the better of 32 and 64 concurrent connections; memory is the total PSS of every server process after each run.</dd>
         </div>
         <div class="fact">
           <dt class="fact-name text-label">Not measured yet</dt>
