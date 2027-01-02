@@ -156,6 +156,50 @@
         79
       ],
       "note": "SponsorPackage validates payment_url as an https URL (HTTPS_URL), so a javascript: URL never reaches the view"
+    },
+    {
+      "warning_type": "Cross-Site Scripting",
+      "warning_code": 4,
+      "fingerprint": "22a04f2afd52d29cb682b80890327e9a3aedfa982646ea7eff7105f711f11b82",
+      "check_name": "LinkToHref",
+      "message": "Potentially unsafe model attribute in `link_to` href",
+      "file": "app/views/archive/_package.html.erb",
+      "line": 142,
+      "link": "https://brakemanscanner.org/docs/warning_types/link_to_href",
+      "code": "link_to(\"Pay (Stripe)\", Conference.new.payment_url, :class => \"action pay px-btn px-font text-pixel-9\", :target => \"_blank\", :rel => \"noopener noreferrer\")",
+      "render_path": [
+        {
+          "type": "controller",
+          "class": "SponsorPagesController",
+          "method": "sponsor_2026",
+          "line": 20,
+          "file": "app/controllers/sponsor_pages_controller.rb",
+          "rendered": {
+            "name": "sponsor_pages/sponsor_2026",
+            "file": "app/views/sponsor_pages/sponsor_2026.html.erb"
+          }
+        },
+        {
+          "type": "template",
+          "name": "sponsor_pages/sponsor_2026",
+          "line": 103,
+          "file": "app/views/sponsor_pages/sponsor_2026.html.erb",
+          "rendered": {
+            "name": "archive/_package",
+            "file": "app/views/archive/_package.html.erb"
+          }
+        }
+      ],
+      "location": {
+        "type": "template",
+        "template": "archive/_package"
+      },
+      "user_input": "Conference.new.payment_url",
+      "confidence": "Weak",
+      "cwe_id": [
+        79
+      ],
+      "note": "SponsorPackage validates payment_url as an https URL (HTTPS_URL), so a javascript: URL never reaches the view"
     }
   ],
   "brakeman_version": "8.1.1"
