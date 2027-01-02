@@ -140,7 +140,7 @@
 <% video = talk.video %>
 <% abstract = talk.display_abstract %>
 
-<%= render layout: "shared/sheet", locals: {id:, labelled_by: "#{id}-title", deep_link:, width: "content"} do %>
+<%= render layout: "archive/sheet", locals: {id:, labelled_by: "#{id}-title", deep_link:, width: "content"} do %>
   <% if share_card&.attached? %>
     <%= image_tag polymorphic_url(share_card), class: "poster", width: 1280, height: 720, alt: "#{speakers.first.person.name}, animated talk card", loading: "lazy" %>
   <% elsif sprite&.attached? %>

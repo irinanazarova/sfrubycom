@@ -158,7 +158,7 @@
   }
 </style>
 
-<%= render layout: "shared/page_hero", locals: {title: "SF Ruby #{year} sponsors", lede: "Thank you to the companies behind the first San Francisco Ruby Conference."} do %>
+<%= render layout: "archive/page_hero", locals: {title: "SF Ruby #{year} sponsors", lede: "Thank you to the companies behind the first San Francisco Ruby Conference."} do %>
   <a href="<%= sponsor_2027_path(anchor: "tiers") %>" class="cta-action px-btn px-btn--gold px-font text-pixel-9 tap-press">Sponsor 2027</a>
 <% end %>
 
@@ -166,7 +166,7 @@
   <div class="column container">
     <section class="wall-panel px-card" aria-labelledby="sponsors-title">
       <h2 id="sponsors-title" class="heading centered text-section-title">SF Ruby <%= year %> was possible thanks to</h2>
-      <%= render "sponsor_tiers/wall", tiers: @tiers %>
+      <%= render "archive/wall", tiers: @tiers %>
     </section>
   </div>
 
@@ -206,7 +206,7 @@
 </div>
 
 <% @packages.each do |package| %>
-  <%= render layout: "shared/sheet", locals: {id: dom_id(package, :benefits), labelled_by: dom_id(package, :benefits_title)} do %>
+  <%= render layout: "archive/sheet", locals: {id: dom_id(package, :benefits), labelled_by: dom_id(package, :benefits_title)} do %>
     <h2 id="<%= dom_id(package, :benefits_title) %>" class="sheet-title px-font text-pixel-10"><%= package.name %> Tier Benefits</h2>
     <ul class="benefit-list">
       <% package.benefits.each do |benefit| %>

@@ -9,6 +9,17 @@ This document describes how the app is styled. Read it before you change a templ
 - A template (a page or a partial) keeps its own styles in a `<style scoped>` block.
 - Component CSS uses design tokens only.
 
+## The site and the conference archive
+
+The site has two looks, and `<html data-design-system>` names the look of a page:
+
+- `field-guide`: the live site (the home page, `/why-ruby`, `/ruby-vs-python`, and every page that is not in the archive). Pale day sky, Martian Grotesk headings, ink-bordered boxes with hard shadows, soft voxel art.
+- `archive`: the sites of past conferences as they were on their last day (`/2026`, `/speakers-2026`, `/sponsor-2026`, `/schedule-2025`, `/speakers-2025`, `/sponsors-2025`). The pixel look: the blue pixel sky, Press Start titles, pixel clouds and crenels.
+
+An archive page uses the `archive` layout (`layout "archive"` in its controller). The layout sets `data-design-system="archive"` and renders the chrome of the archive (`archive/_header`, `archive/_footer`, `archive/_tab_bar`). An archive template renders only partials that the live site does not render: the partials of `app/views/archive/` (copies of the partials that both sites used: `_page_hero`, `_sheet`, `_room`, `_package`, `_wall`) and the partials that only the archive has (`schedules/`, `schedule_blocks/`, `talks/_sheet`, `conference/lineups/`, `conference_pages/`, `sponsor_pages/_sold_out_2025`). So a change to a live partial does not change the archive.
+
+Do not change the archive. Fix a broken link, a wrong fact or an accessibility defect in it, nothing more. The global styles (`app/assets/stylesheets/`) are shared: before you change a token value or a global class, make sure the archive does not use it, or keep its old value for the archive under `[data-design-system="archive"]`. Compare screenshots of the archive pages before and after such a change.
+
 ## Layers
 
 The layout links all files in `app/assets/stylesheets/` in alphabetical order. `application.css` loads first and sets the order of the layers. A later layer wins over an earlier one.

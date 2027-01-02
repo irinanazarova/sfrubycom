@@ -24,7 +24,7 @@
   }
 </style>
 
-<%= render layout: "shared/page_hero", locals: {title: "Speakers 2026", label: "#{conference_dates(@conference)} · #{@conference.venue}", lede: "The 2026 lineup, kept as an archive. Open a talk for the abstract and the video.", next_color: "page"} do %>
+<%= render layout: "archive/page_hero", locals: {title: "Speakers 2026", label: "#{conference_dates(@conference)} · #{@conference.venue}", lede: "The 2026 lineup, kept as an archive. Open a talk for the abstract and the video.", next_color: "page"} do %>
   <div class="actions">
     <a href="<%= conference_2026_path(anchor: "schedule") %>" class="action px-btn px-btn--gold px-font text-pixel-9 tap-press">2026 schedule</a>
     <a href="<%= speakers_2025_path %>" class="action px-btn px-btn--white px-font text-pixel-9 tap-press">2025 speakers</a>

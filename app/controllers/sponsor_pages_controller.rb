@@ -1,6 +1,10 @@
 class SponsorPagesController < ApplicationController
   include GuestCached
 
+  ARCHIVED_ACTIONS = %w[sponsors_2025 sponsor_2026].freeze
+
+  layout -> { ARCHIVED_ACTIONS.include?(action_name) ? "archive" : "application" }
+
   def sponsors_2025
     @conference = Conference.find_by!(year: 2025)
     @packages = @conference.sponsor_packages.reorder(price_usd: :desc)
