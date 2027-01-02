@@ -2,10 +2,12 @@
 <% description = content_for(:description).presence || "Join the SF Ruby community: monthly meetups, talks, jobs, and the annual conference. Connect with founders and engineers building with Ruby." %>
 <% og_image_url = URI.join(canonical_url("/"), content_for(:og_image).presence || "/og/home.png") %>
 <% og_image_width_px, og_image_height_px = 1200, 630 %>
+<% design_system = content_for?(:archive) ? "archive" : "field-guide" %>
 <!DOCTYPE html>
-<html lang="en" data-design-system="<%= content_for?(:archive) ? "archive" : "field-guide" %>">
+<html lang="en" data-design-system="<%= design_system %>">
   <head>
     <title><%= title %></title>
+    <meta name="design-system" content="<%= design_system %>" data-turbo-track="reload">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="application-name" content="<%= AppConfig.app_name %>">
     <meta name="description" content="<%= description %>">

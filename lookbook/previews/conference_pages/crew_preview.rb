@@ -1,5 +1,6 @@
 module ConferencePages
   class CrewPreview < ApplicationViewComponentPreview
+    layout "lookbook/archive_preview"
     self.default_preview_template = "conference_pages/crew_preview/default"
 
     # @!group States

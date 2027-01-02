@@ -1,5 +1,6 @@
 module ScheduleBlocks
   class TrackPreview < ApplicationViewComponentPreview
+    layout "lookbook/archive_preview"
     self.default_preview_template = "schedule_blocks/track_preview/default"
 
     # @!group Tracks

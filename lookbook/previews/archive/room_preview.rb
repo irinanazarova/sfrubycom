@@ -1,5 +1,6 @@
 module Archive
   class RoomPreview < ApplicationViewComponentPreview
+    layout "lookbook/archive_preview"
     self.default_preview_template = "archive/room_preview/default"
 
     # @!group States

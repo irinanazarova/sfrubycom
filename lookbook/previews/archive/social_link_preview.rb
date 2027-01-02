@@ -1,6 +1,7 @@
-module People
+module Archive
   class SocialLinkPreview < ApplicationViewComponentPreview
-    self.default_preview_template = "people/social_link_preview/default"
+    layout "lookbook/archive_preview"
+    self.default_preview_template = "archive/social_link_preview/default"
 
     # @!group States
     def every_brand = render_with(links: Person::SocialLink.parse(%w[x.com/palkan_tula linkedin.com/in/palkan bsky.app/profile/palkan

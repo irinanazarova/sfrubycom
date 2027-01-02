@@ -114,3 +114,25 @@ describe "Sponsors 2025" do
     expect(page).to have_link("See 2027 packages", href: "/sponsor-2027#tiers")
   end
 end
+
+describe "Sponsor pages across design systems" do
+  before do
+    create(:conference, year: 2026, starts_on: 1.month.ago.to_date)
+    create(:sponsor_package, conference: create(:conference, year: 2027, starts_on: 1.year.from_now.to_date), name: "Pickaxe", price_usd: 20_000)
+  end
+
+  it "switches the design system when a click leads from the live site to the archive and back" do
+    visit "/sponsor-2027"
+    within("footer") { click_on "2026 sponsors" }
+
+    expect(page).to have_css("html[data-design-system='archive']")
+
+    click_on "See 2027 packages"
+
+    expect(page).to have_css("html[data-design-system='field-guide']")
+
+    page.go_back
+
+    expect(page).to have_css("html[data-design-system='archive']")
+  end
+end
