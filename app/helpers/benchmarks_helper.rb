@@ -153,6 +153,8 @@ module BenchmarksHelper
     counts.one? ? counts.first.to_s : "#{counts.first} to #{counts.last}"
   end
 
+  def framework_servers(frameworks) = frameworks.rows.map { "#{[it.name, it.note].compact.join(" ")} (#{it.server})" }.join("; ")
+
   private
 
   def small_program_title(report) = "Ruby against CPython on #{report.small_programs.size} Are We Fast Yet benchmarks"

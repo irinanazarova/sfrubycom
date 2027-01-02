@@ -193,7 +193,13 @@
     .next {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--gap-inline) var(--gap-feed);
+      column-gap: var(--gap-feed);
+
+      & .link {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: var(--control-touch);
+      }
     }
 
     .primitives {

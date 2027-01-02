@@ -81,11 +81,11 @@
       display: block;
       width: calc(var(--share) * 100%);
       height: 100%;
-      background-image: linear-gradient(var(--color-voxel-ruby-top) 0 35%, var(--color-voxel-ruby-left) 35%);
+      background-image: linear-gradient(var(--color-voxel-ruby-top) 0 var(--share-speedup-bar-top), var(--color-voxel-ruby-left) var(--share-speedup-bar-top));
       mask-image: repeating-linear-gradient(90deg, var(--color-ink) 0 calc(var(--width-speedup-cube) - var(--border-pixel-sm)), transparent 0 var(--width-speedup-cube));
 
       &:is([data-material="stone"]) {
-        background-image: linear-gradient(var(--color-voxel-stone-left) 0 35%, var(--color-voxel-stone-right) 35%);
+        background-image: linear-gradient(var(--color-voxel-stone-left) 0 var(--share-speedup-bar-top), var(--color-voxel-stone-right) var(--share-speedup-bar-top));
       }
     }
 

@@ -209,7 +209,13 @@
     .next {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--gap-inline) var(--gap-feed);
+      column-gap: var(--gap-feed);
+
+      & .link {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: var(--control-touch);
+      }
     }
 
     .actions {
@@ -308,7 +314,7 @@
         </div>
         <div class="fact">
           <dt class="fact-name text-label">Frameworks</dt>
-          <dd class="fact-text text-body">The same blog in each framework, on one <%= frameworks.machine %>, <%= measurement_period(frameworks) %>, with <%= frameworks.workers_count %> workers each, and Django on <%= django.server %>. Released versions: <%= frameworks.ruby %>; <%= frameworks.python %>. Servers: <%= frameworks.rows_measured_with_fastapi.map { "#{[it.name, it.note].compact.join(" ")} on #{it.server}" }.to_sentence %>. Each figure is the mean of <%= framework_rounds(frameworks.rows_measured_with_fastapi) %> rounds; Roda ran on a second machine of the same type, in the same round as FastAPI. Requests per second are the better of 32 and 64 concurrent connections; memory is the total PSS of every server process after each run.</dd>
+          <dd class="fact-text text-body">The same blog in each framework, on one <%= frameworks.machine %>, <%= measurement_period(frameworks) %>, with <%= frameworks.workers_count %> workers each, and Django on <%= django.server %>. Released versions: <%= frameworks.ruby %>; <%= frameworks.python %>. Servers: <%= framework_servers(frameworks) %>. Each figure is the mean of <%= framework_rounds(frameworks.rows_measured_with_fastapi) %> rounds; Roda ran on a second machine of the same type, in the same round as FastAPI. Requests per second are the better of 32 and 64 concurrent connections; memory is the total PSS of every server process after each run.</dd>
         </div>
         <div class="fact">
           <dt class="fact-name text-label">Not measured yet</dt>

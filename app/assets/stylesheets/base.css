@@ -40,7 +40,7 @@
       outline-color: var(--color-ink);
     }
 
-    &:is([data-design-system="field-guide"] [data-tone="night"] *) {
+    &:is([data-design-system="field-guide"] :is([data-tone="night"], .px-night) *) {
       outline-color: var(--color-on-night);
     }
   }

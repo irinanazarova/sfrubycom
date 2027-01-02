@@ -547,6 +547,7 @@
     --width-speedup-name: 6.5rem;
     --width-speedup-cube: var(--space-2);
     --height-speedup-bar: var(--space-3);
+    --share-speedup-bar-top: 35%;
     --width-row-time: 4.5rem;
     --width-packages: 72rem;
     --width-dialog: 42rem;
@@ -587,5 +588,9 @@
     :root {
       --container-padding: var(--space-8);
     }
+  }
+
+  :root[data-design-system="archive"] {
+    --container-padding: var(--space-4);
   }
 }

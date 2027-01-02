@@ -714,6 +714,7 @@ layout:
         "--width-speedup-name": The column of the benchmark names in the phone version of the benchmarks chart
         "--width-speedup-cube": One cube of a bar, gap included, in the phone version of the benchmarks chart
         "--height-speedup-bar": The height of a bar in the phone version of the benchmarks chart
+        "--share-speedup-bar-top": The part of a bar in the phone version of the benchmarks chart that shows the top face of its cubes
         "--width-row-time": The column of the start times beside the talks of a recording on the home page
         "--width-packages": 'The packages of a sponsor page: three cards in a row'
         "--width-form": A page with a form (sign-in, profile settings)
