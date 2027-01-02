@@ -607,7 +607,6 @@ sizes:
       title: Media
       tokens:
         "--media-card": The height of the cover of a calendar card
-        "--media-hero": The height of a question cover and a large image
         "--height-preview": The height of a cut reply preview
     divider:
       title: Dividers
@@ -711,9 +710,11 @@ layout:
         "--width-content": 'A page of text: a question, a person, the about page'
         "--width-essay": The column of a long-form page with wide figures (/ruby-vs-python), and of the home page sections
         "--width-essay-term": The column of the terms in a list of facts on a long-form page, from 40rem
+        "--width-hero-art": The widest the art of a hero grows when it stands under the text, on phones and tablets
         "--width-speedup-name": The column of the benchmark names in the phone version of the benchmarks chart
         "--width-speedup-cube": One cube of a bar, gap included, in the phone version of the benchmarks chart
         "--height-speedup-bar": The height of a bar in the phone version of the benchmarks chart
+        "--share-speedup-bar-top": The part of a bar in the phone version of the benchmarks chart that shows the top face of its cubes
         "--width-row-time": The column of the start times beside the talks of a recording on the home page
         "--width-packages": 'The packages of a sponsor page: three cards in a row'
         "--width-form": A page with a form (sign-in, profile settings)

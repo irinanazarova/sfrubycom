@@ -50,24 +50,30 @@
       display: grid;
       gap: var(--gap-feed);
       margin: 0;
+      padding: 0;
+      list-style: none;
     }
 
     .place {
+      display: grid;
+      gap: var(--gap-icon);
       padding-inline-start: var(--padding-card);
       border-inline-start: var(--border-pixel) solid var(--color-ink);
+      text-decoration: none;
+
+      &:hover .place-name {
+        color: var(--color-link-hover);
+        text-decoration: underline;
+        text-underline-offset: var(--offset-underline);
+      }
     }
 
-    .place-link {
+    .place-name {
       color: var(--color-ink);
-
-      &:hover {
-        color: var(--color-link-hover);
-      }
     }
 
     .place-text {
       font-family: var(--font-display);
-      margin: var(--gap-icon) 0 0;
       color: var(--color-text-secondary);
     }
   }
@@ -94,12 +100,14 @@
       <p class="lede text-reading">Between meetups: the Slack, the videos and the blog.</p>
     <% end %>
   </div>
-  <dl class="places">
+  <ul class="places">
     <% places.each do |place| %>
-      <div class="place">
-        <dt class="text-label"><a href="<%= place[:href] %>" class="place-link" <%= tag.attributes(target: ("_blank" if place[:external]), rel: ("noopener noreferrer" if place[:external])) %>><%= place[:name] %></a></dt>
-        <dd class="place-text text-body"><%= place[:text] %></dd>
-      </div>
+      <li>
+        <a href="<%= place[:href] %>" class="place" <% if place[:external] %>target="_blank" rel="noopener noreferrer"<% end %>>
+          <span class="place-name text-label"><%= place[:name] %></span>
+          <span class="place-text text-body"><%= place[:text] %></span>
+        </a>
+      </li>
     <% end %>
-  </dl>
+  </ul>
 <% end %>

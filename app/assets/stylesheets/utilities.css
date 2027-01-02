@@ -11,6 +11,20 @@
     border-width: 0;
   }
 
+  .sr-only-wide {
+    @media (width >= 64rem) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border-width: 0;
+    }
+  }
+
   @media (hover: none) {
     .tap-press {
       transition: transform 80ms ease;

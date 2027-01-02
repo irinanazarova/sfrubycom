@@ -143,6 +143,13 @@ describe BenchmarksHelper do
     end
   end
 
+  describe "#framework_servers" do
+    it "names the server of every framework row" do
+      expect(helper.framework_servers(BenchmarkReport.ruby_vs_python.frameworks)).to eq("FastAPI (fastapi run, 8 workers); Rails as shipped (Puma 8 × 3, jemalloc); " \
+        "Rails on Pitchfork (Pitchfork 8 × 1, jemalloc); Roda (Puma 8 × 3)")
+    end
+  end
+
   describe "#token_saving_range" do
     it "gives the smaller and the bigger saving of the two tokenizers" do
       expect(helper.token_saving_range(BenchmarkReport.ruby_vs_python.tokens)).to eq("3% to 3.5%")

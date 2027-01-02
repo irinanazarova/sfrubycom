@@ -8,7 +8,7 @@
 <% pitchfork = frameworks.rails_on_pitchfork %>
 <% puma_single_thread = frameworks.puma_single_thread %>
 <% tokens = report.tokens %>
-<% lede = "With Rails, a team of two has the whole web stack on the first day. Ruby code stays easy to read, for you and for the agents that write it with you. And Ruby with ZJIT is #{times_label(median.round)} faster than CPython on the #{report.small_programs.size} Are We Fast Yet benchmarks." %>
+<% lede = "With Rails, a team of two has the whole web stack on the first day. Ruby code stays easy to read, for you and for the agents that write it with you. And Ruby with ZJIT is #{times_label(median.round)} faster than CPython at the median of the #{report.small_programs.size} Are We Fast Yet benchmarks." %>
 <% tool = method(:ruby_tool_link) %>
 <% primitives = [
   {need: "Data", tools: [tool.("Active Record")], text: "Models, migrations, validations and queries on SQLite, Postgres or MySQL."},
@@ -24,7 +24,7 @@
   {need: "Cache", tools: [tool.("Solid Cache")], text: "A cache in your database. It lives on disk, so it can grow far larger than a cache in memory."},
   {need: "JavaScript", tools: [tool.("Import maps"), " and ", tool.("Propshaft")], text: "No build step by default.", later: ["When your frontend needs a bundler, ", tool.("Vite Ruby"), " adds Vite, with hot reload."]},
   {need: "AI features", tools: [tool.("RubyLLM")], text: "Chat, tools, streaming and embeddings with OpenAI, Anthropic, Gemini or a local model, behind one API.", later: [tool.("Anthropic Ruby SDK", "Anthropic"), " and ", tool.("OpenAI Ruby SDK", "OpenAI"), " publish official Ruby SDKs too, and ", tool.("onnxruntime-ruby"), " runs a model trained in Python inside your app."]},
-  {need: "Secrets", tools: [tool.("Credentials")], text: "Encrypted in the repository, with a file per environment if you want one.", later: "Keep the key only in your CI's secrets, such as GitHub Actions, and the coding agents working in your repository can't read the values."}
+  {need: "Secrets", tools: [tool.("Credentials")], text: "Encrypted in the repository, with a file per environment if you want one.", later: "Keep the key only in your CI's secrets, such as GitHub Actions. Without the key file on its machine, a coding agent sees only the encrypted file."}
 ] %>
 <% trailblazers = [
   {company: "37signals", text: [tool.("Rails"), " itself, ", tool.("Hotwire"), ", ", tool.("Kamal"), " for deploys, and the ", tool.("Solid Queue"), ", ", tool.("Solid Cache"), " and ", tool.("Solid Cable"), " defaults of Rails 8."]},
@@ -151,21 +151,15 @@
     .chart-wide {
       display: none;
 
-      @media (width >= 48rem) {
+      @media (width >= 64rem) {
         display: block;
-      }
-    }
-
-    .chart-narrow {
-      @media (width >= 48rem) {
-        display: none;
       }
     }
 
     .chart-wide-note {
       display: none;
 
-      @media (width >= 48rem) {
+      @media (width >= 64rem) {
         display: inline;
       }
     }
@@ -199,7 +193,13 @@
     .next {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--gap-inline) var(--gap-feed);
+      column-gap: var(--gap-feed);
+
+      & .link {
+        display: inline-flex;
+        align-items: center;
+        min-block-size: var(--control-touch);
+      }
     }
 
     .primitives {
@@ -348,10 +348,10 @@
       <h2 id="speed-title" class="heading text-essay-heading"><%= speed_headline(report) %></h2>
       <p class="reading text-reading">On raw speed, Ruby with ZJIT wins <%= report.small_program_wins %> of the <%= report.small_programs.size %> <a href="<%= RubyTools.url("Are We Fast Yet") %>" class="link">small programs</a> that language teams use to compare their compilers, and is <%= times_label(median.round) %> faster at the median. With YJIT, it wins <%= report.yjit_small_program_wins %> and is <%= times_label(report.yjit_small_program_median_speedup.round(1)) %> faster.</p>
       <figure class="figure" aria-labelledby="towers-caption">
-        <div class="chart-wide">
+        <div class="chart-wide" aria-hidden="true">
           <%= render "pages/voxel_towers", **small_program_chart(report), id: "small-programs" %>
         </div>
-        <div class="chart-narrow">
+        <div class="sr-only-wide">
           <%= render "pages/speedup_rows", **small_program_speedups(report) %>
         </div>
         <figcaption id="towers-caption" class="caption text-meta"><%= render "shared/segments", segments: small_program_caption(report) %></figcaption>
@@ -365,11 +365,11 @@
           </nav>
         </div>
         <figure class="figure" aria-labelledby="frameworks-caption">
-          <div class="chart-wide">
+          <div class="chart-wide" aria-hidden="true">
             <% baseline, challenger = framework_duel(frameworks) %>
             <%= render "pages/voxel_duel", baseline:, challenger:, delta_label: signed_percent_difference(frameworks.requests_ratio(shipped_rails)), id: "frameworks" %>
           </div>
-          <div class="chart-narrow">
+          <div class="sr-only-wide">
             <%= render "pages/speedup_rows", **framework_speedups(frameworks, :requests, rows: frameworks.duel) %>
           </div>
           <figcaption id="frameworks-caption" class="caption text-meta">Requests per second, the mean of <%= framework_rounds(frameworks.duel) %> rounds. <span class="chart-wide-note">The glass marks FastAPI's figure. </span><%= frameworks.workload %>, on <%= frameworks.machine %>; <%= frameworks.ruby %>, <%= frameworks.python %>; <%= measurement_period(frameworks) %>.</figcaption>
@@ -432,7 +432,7 @@
 <span class="kw">end</span></code></pre>
         <figcaption id="code-caption" class="caption text-meta">Lines from the job board model of this site.</figcaption>
       </figure>
-      <p class="reading text-reading">Ported line for line, the same <%= report.small_programs.size %> programs take <%= token_saving_range(tokens) %> fewer tokens in Ruby than in Python. Across <%= number_with_delimiter(tokens.rosetta_tasks_count) %> Rosetta Code tasks, solved by different people in each language, the Ruby solutions take <%= whole_percent(tokens.rosetta_saving) %> fewer in total: that is closer to how people write each language. Counted with <%= tokens.tokenizers %> tokenizers.</p>
+      <p class="reading text-reading">Ported line for line, the same <%= report.small_programs.size %> programs take <%= token_saving_range(tokens) %> fewer tokens in Ruby than in Python. Across <%= number_with_delimiter(tokens.rosetta_tasks_count) %> Rosetta Code tasks, solved by different people in each language and so closer to how people write each one, the Ruby solutions take <%= whole_percent(tokens.rosetta_saving) %> fewer in total. Counted with <%= tokens.tokenizers %> tokenizers.</p>
       <figure class="quote">
         <blockquote class="quote-text text-lead" cite="https://www.artima.com/articles/the-philosophy-of-ruby">
           <p>“So Ruby is designed to make programmers happy.”</p>

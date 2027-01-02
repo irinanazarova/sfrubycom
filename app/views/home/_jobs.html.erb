@@ -90,7 +90,7 @@
 <%= render layout: "home/section", locals: {id: "jobs", tone: "surface"} do %>
   <div class="head">
     <h2 id="jobs-title" class="heading text-essay-heading">Your next Ruby job</h2>
-    <a href="<%= jobs_path %>" class="link text-body-sm"><%= pluralize(shortlist.roles_count, "open role") %> at <%= pluralize(shortlist.companies_count, "company") %></a>
+    <a href="<%= jobs_path %>" class="link tap-hit text-body-sm"><%= pluralize(shortlist.roles_count, "open role") %> at <%= pluralize(shortlist.companies_count, "company") %></a>
   </div>
   <div class="columns">
     <div class="seekers">

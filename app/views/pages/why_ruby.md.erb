@@ -10,7 +10,7 @@
 <% tool = method(:ruby_tool_markdown) %>
 # Build your startup on Ruby
 
-> With Rails, a team of two has the whole web stack on the first day. Ruby code stays easy to read, for you and for the agents that write it with you. And Ruby with ZJIT is <%= times_label(median.round) %> faster than CPython on the <%= report.small_programs.size %> Are We Fast Yet benchmarks.
+> With Rails, a team of two has the whole web stack on the first day. Ruby code stays easy to read, for you and for the agents that write it with you. And Ruby with ZJIT is <%= times_label(median.round) %> faster than CPython at the median of the <%= report.small_programs.size %> Are We Fast Yet benchmarks.
 
 HTML version: <%= canonical_url(why_ruby_path) %>. Meet the startups: <%= markdown_url(startups_path) %>
 
@@ -47,7 +47,7 @@ Background jobs, email, uploads, live pages and the cache come with a new app, a
 - Cache: <%= tool.("Solid Cache") %>. A cache in your database. It lives on disk, so it can grow far larger than a cache in memory.
 - JavaScript: <%= tool.("Import maps") %> and <%= tool.("Propshaft") %>. No build step by default. When your frontend needs a bundler, <%= tool.("Vite Ruby") %> adds Vite, with hot reload.
 - AI features: <%= tool.("RubyLLM") %>. Chat, tools, streaming and embeddings with OpenAI, Anthropic, Gemini or a local model, behind one API. <%= tool.("Anthropic Ruby SDK", "Anthropic") %> and <%= tool.("OpenAI Ruby SDK", "OpenAI") %> publish official Ruby SDKs too, and <%= tool.("onnxruntime-ruby") %> runs a model trained in Python inside your app.
-- Secrets: <%= tool.("Credentials") %>. Encrypted in the repository, with a file per environment if you want one. Keep the key only in your CI's secrets, such as GitHub Actions, and the coding agents working in your repository can't read the values.
+- Secrets: <%= tool.("Credentials") %>. Encrypted in the repository, with a file per environment if you want one. Keep the key only in your CI's secrets, such as GitHub Actions. Without the key file on its machine, a coding agent sees only the encrypted file.
 
 ## You start with the tools that 37signals, Shopify, Stripe, GitHub, Gusto, thoughtbot and Evil Martians gave back
 
@@ -79,7 +79,7 @@ class Job < ApplicationRecord
 end
 ```
 
-Ported line for line, the same <%= report.small_programs.size %> programs take <%= token_saving_range(tokens) %> fewer tokens in Ruby than in Python. Across <%= number_with_delimiter(tokens.rosetta_tasks_count) %> Rosetta Code tasks, solved by different people in each language, the Ruby solutions take <%= whole_percent(tokens.rosetta_saving) %> fewer in total: that is closer to how people write each language. Counted with <%= tokens.tokenizers %> tokenizers.
+Ported line for line, the same <%= report.small_programs.size %> programs take <%= token_saving_range(tokens) %> fewer tokens in Ruby than in Python. Across <%= number_with_delimiter(tokens.rosetta_tasks_count) %> Rosetta Code tasks, solved by different people in each language and so closer to how people write each one, the Ruby solutions take <%= whole_percent(tokens.rosetta_saving) %> fewer in total. Counted with <%= tokens.tokenizers %> tokenizers.
 
 > “So Ruby is designed to make programmers happy.”
 >

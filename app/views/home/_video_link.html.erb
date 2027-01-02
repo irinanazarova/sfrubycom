@@ -45,7 +45,7 @@
   }
 </style>
 
-<a href="<%= href %>" class="video" aria-label="Watch <%= video.title %>" <%= tag.attributes(target: ("_blank" if external), rel: ("noopener noreferrer" if external), "data-play-clip": (video.embed_url(autoplay: true) if plays_in_place), "data-clip-title": (video.title if plays_in_place)) %>>
+<a href="<%= href %>" class="video" aria-label="Watch <%= video.title %>" <% if external %>target="_blank" rel="noopener noreferrer"<% end %> <% if plays_in_place %>data-play-clip="<%= video.embed_url(autoplay: true) %>" data-clip-title="<%= video.title %>"<% end %>>
   <%= image_tag video.thumbnail_url, alt: "", width: 480, height: 360, loading: "lazy", class: "image" %>
   <span class="play"><%= svg "ph/play-fill" %></span>
   <% if video.duration_seconds %>

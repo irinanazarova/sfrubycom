@@ -26,7 +26,7 @@
       display: grid;
       align-content: center;
       gap: var(--gap-essay);
-      padding-block: var(--padding-page-block) 0;
+      padding-block: var(--padding-page-block) var(--gap-essay);
 
       @media (width >= 56rem) {
         padding-block: var(--padding-essay-block);
@@ -75,8 +75,14 @@
 
     .scene {
       position: relative;
-      margin: 0;
+      width: 100%;
+      max-width: var(--width-hero-art);
+      margin: 0 auto;
       mask-image: var(--mask-art-fade);
+
+      @media (width >= 56rem) {
+        max-width: none;
+      }
     }
 
     .art {
